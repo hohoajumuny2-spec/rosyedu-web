@@ -2579,6 +2579,7 @@
                             <div class="flex flex-wrap gap-1.5">
                                 <button onclick="switchAdminTab('admin-overview')" id="btn-admin-overview" class="admin-nav-btn" title="키오스크 출결과 성적을 학생마다 한 줄로">한눈에 보기</button>
                                 <button onclick="switchAdminTab('admin-weak')" id="btn-admin-weak" class="admin-nav-btn" title="채점 결과로 학생마다 약한 유형 · 정답률 · 틀린 이유">약점 분석 🎯</button>
+                                <button onclick="switchAdminTab('admin-qna')" id="btn-admin-qna" class="admin-nav-btn" title="학생이 남긴 질문에 답하고, 답을 다른 학생에게도 보여 주기">학생 질문 🙋<span id="admin-qna-badge" class="hidden ml-1 text-[10px] font-black bg-rose-600 text-white rounded-full px-1.5 py-0.5"></span></button>
                                 <button onclick="switchAdminTab('admin-users')" id="btn-admin-users" class="admin-nav-btn">학생 명단</button>
                                 <a href="https://logyedu.com/admin/study/nudge" target="_blank" rel="noopener" class="admin-nav-btn admin-nav-link" title="재촉 · 클리닉 카톡은 홈페이지 관리자로 옮겼습니다">재촉 · 클리닉 카톡 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5"></i></a>
                                 <span id="admin-dm-badge" class="hidden"></span>
@@ -2928,6 +2929,25 @@
                                 <p class="text-[11px] text-gray-500 mt-2">이번 주(월~일)에 얻은 경험치 순위. 월요일에 새로 시작합니다.</p>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- 🙋 학생 질문 (2026-11-30): 질문 게시판의 원장님용 기능(답 · 해설 영상 · 공개 범위)을 관리자 메뉴에서 쓴다 -->
+                    <div id="admin-qna" class="admin-tab-content" style="display:none">
+                        <div class="bg-[#1a1e29] p-4 rounded-xl border border-gray-700 mb-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h3 class="text-white font-black text-lg">🙋 학생 질문</h3>
+                                <button type="button" onclick="loadQna()" class="text-[12px] text-gray-400 hover:text-white"><i class="fa-solid fa-rotate mr-1"></i>새로고침</button>
+                            </div>
+                            <p class="text-[11px] text-gray-400 mb-3">학생이 과제 · 클리닉에서 남긴 질문과 질문 게시판 글입니다. <b class="text-gray-200">답 보기 · 답하기</b>를 눌러 답을 쓰고, 선생님께만 온 질문은 함께 볼 학생(공개 범위)을 정할 수 있어요. 새 질문과 답은 텔레그램으로도 알려 드립니다.</p>
+                            <div class="flex flex-wrap items-center gap-2 text-sm">
+                                <button data-f="teacher" onclick="setQnaFilter('teacher')" class="qna-filter px-3 py-1.5 rounded-full font-bold">답할 질문 <span id="admin-qna-count" class="ml-0.5"></span></button>
+                                <button data-f="open" onclick="setQnaFilter('open')" class="qna-filter px-3 py-1.5 rounded-full font-bold">해결 안 된 질문</button>
+                                <button data-f="all" onclick="setQnaFilter('all')" class="qna-filter px-3 py-1.5 rounded-full font-bold">전체</button>
+                                <label for="admin-qna-find" class="sr-only">찾기</label>
+                                <input type="text" id="admin-qna-find" oninput="renderQna()" placeholder="학생 이름 · 과제 제목 · 내용으로 찾기" class="flex-1 min-w-[12rem] p-2 bg-[#1e2430] border border-gray-600 rounded text-white text-xs outline-none focus:border-rose-500">
+                            </div>
+                        </div>
+                        <div id="admin-qna-list" class="space-y-4"></div>
                     </div>
 
                     <!-- 🎯 학생별 약점 분석 (2026-11-26) -->
@@ -6010,7 +6030,7 @@ let lavUid = 0;
                 document.getElementById('dashboard-screen').style.display='block'; document.getElementById('program-view').style.display='block';
                 const t=document.getElementById('prog-'+h.replace('prog-','')); if(t) t.style.display='block';
                 showProgramIntro(h.replace('prog-',''), t);
-                if(h==='prog-admin') { switchAdminTab(lastAdminTab()); checkTzFix(); }
+                if(h==='prog-admin') { switchAdminTab(lastAdminTab()); checkTzFix(); if (lastAdminTab() !== 'admin-qna') loadQna(); }
                 if(h==='prog-homework' && pendingHomeworkId()) openPendingHomework();
                 if(h==='prog-study') loadStudyRoom();
                 if(h==='prog-qna') loadQna();
@@ -7765,6 +7785,7 @@ let lavUid = 0;
             if(id==='admin-counsel'){initCounselTab();}
             if(id==='admin-overview'){loadOverview();}
             if(id==='admin-weak'){loadWeakStudents();}
+            if(id==='admin-qna'){ QNA_FILTER = 'teacher'; loadQna(); }   // 열 때마다 '답할 질문'부터
             if(id==='admin-nudge'){loadNudge(); if (!document.getElementById('nd-cl-day').value) ndClinicDay(0); else loadNudgeClinics();}
             if(id==='admin-schedule'){initScheduleTab();}
             if(id==='admin-exam'){loadAdminExams();}
@@ -8801,9 +8822,21 @@ let lavUid = 0;
 
         function qnaMine(x) { return !!currentUser && (currentUser.isAdmin || x.author === currentUser.name); }
 
+        // 관리자 메뉴 '학생 질문' 탭이 열려 있으면 그쪽에, 아니면 질문 게시판에 그린다.
+        // 답 칸 id 가 겹치지 않게 한쪽에만 그리고 다른 쪽은 비운다.
+        function qnaInAdmin() { const t = document.getElementById('admin-qna'); return !!(t && t.offsetParent !== null); }
+
         function renderQna() {
+            const inAdmin = qnaInAdmin();
+            const toTeacherN = QNA_POSTS.filter(p => (p.topic || p.private) && !p.teacher_answered && !p.solved).length;
+            const badge = document.getElementById('admin-qna-badge');
+            if (badge) { badge.innerText = toTeacherN; badge.classList.toggle('hidden', !toTeacherN); }
+            const aCount = document.getElementById('admin-qna-count');
+            if (aCount) aCount.innerText = toTeacherN ? `(${toTeacherN})` : '';
+            const otherBox = document.getElementById(inAdmin ? 'qna-list' : 'admin-qna-list');
+            if (otherBox) otherBox.innerHTML = '';
             document.querySelectorAll('.qna-filter').forEach(b => {
-                const on = b.id === `qna-filter-${QNA_FILTER}`;
+                const on = (b.dataset.f || b.id.replace('qna-filter-', '')) === QNA_FILTER;
                 b.className = `qna-filter px-3 py-1.5 rounded-full font-bold ${on ? 'bg-rose-600 text-white' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'}`;
                 b.setAttribute('aria-selected', on);
             });
@@ -8820,10 +8853,18 @@ let lavUid = 0;
                 document.getElementById('qna-teacher-count').innerText = n ? `(${n})` : '';
             }
             if (QNA_FILTER === 'teacher' && !isAdm) QNA_FILTER = 'all';
-            const rows = QNA_POSTS.filter(p => QNA_FILTER === 'all' ? true : QNA_FILTER === 'open' ? !p.solved
-                : QNA_FILTER === 'teacher' ? toTeacher(p) : p.author === me);
-            const box = document.getElementById('qna-list');
-            if (!rows.length) { box.innerHTML = `<p class="text-center text-gray-500 py-10">${QNA_FILTER === 'mine' ? '아직 올린 질문이 없어요.' : '아직 질문이 없어요. 첫 질문을 올려 보세요!'}</p>`; return; }
+            if (inAdmin && QNA_FILTER === 'mine') QNA_FILTER = 'teacher';
+            const find = inAdmin ? ((document.getElementById('admin-qna-find') || {}).value || '').trim() : '';
+            const hit = p => !find || [p.author, p.task_title, p.text, p.school, p.grade, ...(p.reasons || [])].some(v => String(v || '').includes(find));
+            const rows = QNA_POSTS.filter(p => (QNA_FILTER === 'all' ? true : QNA_FILTER === 'open' ? !p.solved
+                : QNA_FILTER === 'teacher' ? toTeacher(p) : p.author === me) && hit(p));
+            const box = document.getElementById(inAdmin ? 'admin-qna-list' : 'qna-list');
+            if (!rows.length) {
+                const msg = inAdmin ? (find ? '찾는 질문이 없어요.' : QNA_FILTER === 'teacher' ? '답할 질문이 없어요. 새 질문이 오면 텔레그램으로 알려 드려요.' : '질문이 없어요.')
+                    : QNA_FILTER === 'mine' ? '아직 올린 질문이 없어요.' : '아직 질문이 없어요. 첫 질문을 올려 보세요!';
+                box.innerHTML = `<p class="text-center text-gray-500 py-10 ${inAdmin ? 'bg-[#1a1e29] rounded-xl border border-gray-700' : ''}">${msg}</p>`;
+                return;
+            }
             box.innerHTML = rows.map(p => {
                 const open = QNA_OPEN.has(p.id);
                 const answers = p.answers.map(a => `
