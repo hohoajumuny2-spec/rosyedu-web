@@ -3862,6 +3862,20 @@
                             </div>
                             <!-- 💡 2026-11-10: 학년을 누르면 그 학년 과제 · 클리닉마다 정답을 올렸는지와 낸 학생 · 안 낸 학생 -->
                             <div id="admin-hw-grades" class="mt-2 flex flex-wrap items-center gap-1.5 text-[12px]"></div>
+                            <!-- 💡 2026-12-01 원장님: 과제를 다 펼치지 말고 마감일별 · 반별로 묶어 접어서 -->
+                            <div id="admin-hw-by" class="mt-2 flex flex-wrap items-center gap-1.5 text-[12px]">
+                                <span class="text-gray-400 mr-0.5">묶어 보기</span>
+                                <button id="admin-hw-by-due" onclick="setAdminHwBy('due')" class="px-3 py-1 rounded-full font-bold">📅 마감일별</button>
+                                <button id="admin-hw-by-class" onclick="setAdminHwBy('class')" class="px-3 py-1 rounded-full font-bold">👥 반별</button>
+                                <button onclick="setAllHwGroups(true)" class="ml-auto text-gray-400 hover:text-white px-2 py-1">모두 펼치기</button>
+                                <button onclick="setAllHwGroups(false)" class="text-gray-400 hover:text-white px-2 py-1">모두 접기</button>
+                            </div>
+                            <style>
+                                #admin-hw-view-list summary { list-style: none; }
+                                #admin-hw-view-list summary::-webkit-details-marker { display: none; }
+                                #admin-hw-view-list .chev { display: inline-block; transition: transform .15s; }
+                                #admin-hw-view-list details[open] > summary .chev { transform: rotate(90deg); }
+                            </style>
                             <!-- 정리하기: 지난 과제를 골라 한 번에 지우기(2026-11-27) · 숨기기 -->
                             <div id="admin-hw-tidy" class="hidden mt-3 p-3 rounded-lg border border-red-900/60 bg-red-950/20 text-[12px] space-y-2">
                                 <p class="text-gray-300">과제 앞 체크칸으로 고른 뒤 지우세요. <span class="text-gray-500">학생이 낸 기록 · 성적은 지워도 남습니다.</span></p>
@@ -14448,7 +14462,7 @@ let lavUid = 0;
             const tone = days <= 1 ? 'bg-rose-600 text-white' : days <= 3 ? 'bg-amber-500/90 text-black' : 'bg-emerald-700 text-white';
             return `<span class="px-2 py-0.5 rounded-full font-bold ${tone}">${tag}</span> <span class="text-gray-300">${escapeHtml(hwDeadlineLabel(h.deadline))}</span>`;
         }
-        function hwCardHtml(h, i) {
+        function hwCardHtml(h, i, noPick) {
             const clinic = h.kind === 'clinic';
             const more = HW_MORE.has(i);
             const picked = HW_DEL.has(h.title);
@@ -14474,7 +14488,7 @@ let lavUid = 0;
                 </div>` : '';
             return `<div class="hw-card bg-[#1c2230] border ${picked ? 'border-red-500' : 'border-gray-700/70'} hover:border-gray-500 rounded-lg p-3 mb-2 ${h.hidden ? 'opacity-60' : ''}">
                 <div class="flex flex-wrap items-start gap-2.5">
-                    ${HW_TIDY ? `<input type="checkbox" class="hw-del-pick mt-1 w-4 h-4 accent-red-500 shrink-0" data-t="${t}" ${picked ? 'checked' : ''} onchange="toggleHwDelete(this)" title="지울 과제로 고르기">` : ''}
+                    ${HW_TIDY && !noPick ? `<input type="checkbox" class="hw-del-pick mt-1 w-4 h-4 accent-red-500 shrink-0" data-t="${t}" ${picked ? 'checked' : ''} onchange="toggleHwDelete(this)" title="지울 과제로 고르기">` : ''}
                     <div class="min-w-[210px] flex-1">
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="text-[10px] px-1.5 py-0.5 rounded ${clinic ? 'bg-purple-900/70 text-purple-200' : 'bg-blue-900/70 text-blue-200'}">${clinic ? '클리닉' : '수업'}</span>
@@ -14526,20 +14540,133 @@ let lavUid = 0;
                 .some(x => String(x || '').toLowerCase().includes(q));
             const rows = all.map((h, i) => ({ h, i })).filter(({ h }) =>
                 (!h.hidden || showHidden) && (ADMIN_HW_KIND === 'all' || (h.kind === 'clinic' ? 'clinic' : 'class') === ADMIN_HW_KIND) && hit(h));
-            const when = h => { const d = parseHwDeadline(h.deadline); return d ? d.getTime() : null; };
-            const sec = [
-                ['⏳ 마감 전', rows.filter(({ h }) => !h.hidden && when(h) !== null && !isHomeworkPast(h)).sort((a, b) => when(a.h) - when(b.h))],
-                ['📌 마감일 없음', rows.filter(({ h }) => !h.hidden && when(h) === null)],
-                ['✔ 마감 지남', rows.filter(({ h }) => !h.hidden && isHomeworkPast(h)).sort((a, b) => when(b.h) - when(a.h))],
-                ['🙈 학생에게 숨긴 과제', rows.filter(({ h }) => h.hidden)],
-            ].filter(([, list]) => list.length);
-            c.innerHTML = sec.map(([name, list]) => `<div class="mb-4">
-                    <p class="text-[12px] font-bold text-gray-300 mb-1.5 px-0.5">${name} <span class="font-normal text-gray-500">${list.length}개</span></p>
-                    ${list.map(({ h, i }) => hwCardHtml(h, i)).join('')}
-                </div>`).join('');
+            ['due', 'class'].forEach(k => {
+                const b = document.getElementById('admin-hw-by-' + k); if (!b) return;
+                b.className = `px-3 py-1 rounded-full font-bold ${ADMIN_HW_BY === k ? 'bg-sky-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'}`;
+            });
+            c.innerHTML = hwGroupsHtml(rows, !!q);
             HW_DEL = new Set([...HW_DEL].filter(t => all.some(h => h.title === t)));
             updateHwDeleteBtn();
             if (!rows.length) c.innerHTML = `<p class="text-center text-gray-500 text-sm py-6">${q ? `'${escapeHtml(q)}'에 맞는 과제가 없습니다.` : hiddenN ? '보이는 과제가 없습니다. 숨긴 과제는 [🧹 정리하기] → [숨긴 과제도 보기]로 볼 수 있습니다.' : '올린 과제가 없습니다.'}</p>`;
+        }
+
+        // ── 올린 과제 묶어 보기: 마감일별 · 반별 (2026-12-01 원장님 요청) ──
+        //   묶음은 접혀 있고 제목에 과제 수 · 가장 가까운 마감이 보인다. 과제는 한 줄로 보이고 누르면 카드가 펼쳐진다.
+        //   펼친 묶음 · 과제는 다시 그려도(고치기 · 숨기기 뒤) 그대로 펼쳐 둔다.
+        let ADMIN_HW_BY = (() => { try { return localStorage.getItem('logyedu_hw_by') === 'class' ? 'class' : 'due'; } catch (e) { return 'due'; } })();
+        const HW_OPEN = new Set(), HW_OPEN_ITEM = new Set();
+        let HW_OPEN_INIT = '';
+        function setAdminHwBy(b) {
+            ADMIN_HW_BY = b === 'class' ? 'class' : 'due';
+            try { localStorage.setItem('logyedu_hw_by', ADMIN_HW_BY); } catch (e) {}
+            HW_OPEN.clear(); HW_OPEN_INIT = '';
+            renderAdminHWList();
+        }
+        function setAllHwGroups(open) {
+            document.querySelectorAll('#admin-hw-view-list details.hw-grp').forEach(d => {
+                d.open = open; open ? HW_OPEN.add(d.dataset.k) : HW_OPEN.delete(d.dataset.k);
+            });
+        }
+        function hwGrpToggle(el) { el.open ? HW_OPEN.add(el.dataset.k) : HW_OPEN.delete(el.dataset.k); }
+        function hwItemToggle(el) { el.open ? HW_OPEN_ITEM.add(el.dataset.t) : HW_OPEN_ITEM.delete(el.dataset.t); }
+        const HW_WD = '일월화수목금토';
+        function hwDayLabel(d) {
+            const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+            const x = new Date(d); x.setHours(0, 0, 0, 0);
+            const diff = Math.round((x - t0) / 864e5);
+            const md = `${x.getMonth() + 1}월 ${x.getDate()}일(${HW_WD[x.getDay()]})`;
+            return diff === 0 ? `오늘 · ${md}` : diff === 1 ? `내일 · ${md}` : md;
+        }
+        function hwHm(d) { return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+        function hwShort(d) { return `${d.getMonth() + 1}/${d.getDate()}(${HW_WD[d.getDay()]}) ${hwHm(d)}`; }
+        // 반별 묶음에서 한 과제가 속한 묶음들
+        function hwClassKeys(h) {
+            const cls = h.target_classes || [];
+            if (cls.length) return cls.map(c => ['c:' + c, '👥 ' + c]);
+            if ((h.target_students || []).length) return [['s:', '👤 학생 지정']];
+            return [['a:', '🌐 전체 학생']];
+        }
+        function hwRowHtml({ h, i }, mode) {
+            const t = escAttr(h.title), picked = HW_DEL.has(h.title), clinic = h.kind === 'clinic';
+            const d = parseHwDeadline(h.deadline), past = isHomeworkPast(h);
+            const ans = h.question_count ? `<span class="text-emerald-300" title="정답 ${h.question_count}문항 · OMR 자동 채점">✅ ${h.question_count}</span>`
+                : h.answer_file ? '<span class="text-sky-300" title="해답 파일만 있음">📄</span>'
+                : '<span class="text-amber-300" title="정답을 아직 안 올림">⚠️</span>';
+            const target = ((h.target_classes || []).length || (h.target_students || []).length) ? boardTargetLabel(h) : '전체 학생';
+            const right = mode === 'due'
+                ? `<span class="text-amber-200/80 truncate max-w-[40%]" title="받는 대상">🎯 ${escapeHtml(target)}</span><span class="ml-auto shrink-0 text-gray-300 tabular-nums">${d ? (past ? hwShort(d) : hwHm(d)) : ''}</span>`
+                : `<span class="ml-auto shrink-0">${hwDdayBadge(h)}</span>`;
+            return `<details class="hw-item border ${picked ? 'border-red-500' : 'border-gray-700/70'} rounded-md mb-1 ${h.hidden || (mode === 'class' && past) ? 'opacity-70' : ''}" data-t="${t}" ${HW_OPEN_ITEM.has(h.title) ? 'open' : ''} ontoggle="hwItemToggle(this)">
+                <summary class="cursor-pointer select-none flex items-center gap-2 px-2.5 py-1.5 text-[13px] hover:bg-white/5 rounded-md">
+                    ${HW_TIDY ? `<input type="checkbox" class="hw-del-pick w-4 h-4 accent-red-500 shrink-0" data-t="${t}" ${picked ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleHwDelete(this)" title="지울 과제로 고르기">` : ''}
+                    <span class="chev text-gray-500 text-[10px] shrink-0">▶</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded shrink-0 ${clinic ? 'bg-purple-900/70 text-purple-200' : 'bg-blue-900/70 text-blue-200'}">${clinic ? '클리닉' : '수업'}</span>
+                    <b class="text-white truncate min-w-0">${escapeHtml(h.title)}</b>
+                    ${h.hidden ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-600 text-gray-200 shrink-0">숨김</span>' : ''}
+                    ${right}
+                    <span class="shrink-0 text-[12px]">${ans}</span>
+                </summary>
+                <div class="px-1.5 pb-1">${hwCardHtml(h, i, true)}</div>
+            </details>`;
+        }
+        function hwGroupsHtml(rows, forceOpen) {
+            const when = h => { const d = parseHwDeadline(h.deadline); return d ? d.getTime() : null; };
+            const upcomingFirst = (a, b) => {
+                const pa = isHomeworkPast(a.h), pb = isHomeworkPast(b.h), wa = when(a.h), wb = when(b.h);
+                const rank = x => x.h.hidden ? 3 : isHomeworkPast(x.h) ? 2 : when(x.h) === null ? 1 : 0;
+                if (rank(a) !== rank(b)) return rank(a) - rank(b);
+                if (wa === null || wb === null) return 0;
+                return pa && pb ? wb - wa : wa - wb;
+            };
+            let groups = [];   // [key, label, items, extra]
+            if (ADMIN_HW_BY === 'class') {
+                const map = new Map();
+                rows.forEach(r => hwClassKeys(r.h).forEach(([k, label]) => {
+                    if (!map.has(k)) map.set(k, { label, items: [] });
+                    map.get(k).items.push(r);
+                }));
+                const order = k => k.startsWith('c:') ? 0 : k.startsWith('s:') ? 1 : 2;
+                groups = [...map.entries()]
+                    .sort((a, b) => order(a[0]) - order(b[0]) || a[1].label.localeCompare(b[1].label, 'ko', { numeric: true }))
+                    .map(([k, g]) => {
+                        const items = g.items.sort(upcomingFirst);
+                        const next = items.find(x => !x.h.hidden && when(x.h) !== null && !isHomeworkPast(x.h));
+                        const pastN = items.filter(x => !x.h.hidden && isHomeworkPast(x.h)).length;
+                        const extra = [next ? `다음 마감 ${hwShort(parseHwDeadline(next.h.deadline))}` : '', pastN ? `마감 지남 ${pastN}` : ''].filter(Boolean).join(' · ');
+                        return [k, g.label, items, extra];
+                    });
+            } else {
+                const days = new Map();
+                rows.filter(({ h }) => !h.hidden && when(h) !== null && !isHomeworkPast(h)).forEach(r => {
+                    const d = parseHwDeadline(r.h.deadline);
+                    const k = 'd:' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+                    if (!days.has(k)) days.set(k, { day: d, items: [] });
+                    days.get(k).items.push(r);
+                });
+                groups = [...days.entries()].sort((a, b) => a[1].day - b[1].day).map(([k, g]) => {
+                    const items = g.items.sort((a, b) => when(a.h) - when(b.h));
+                    const cls = [...new Set(items.flatMap(x => x.h.target_classes || []))];
+                    return [k, '📅 ' + hwDayLabel(g.day), items, cls.length ? cls.slice(0, 4).join(', ') + (cls.length > 4 ? ` 외 ${cls.length - 4}` : '') : ''];
+                });
+                const none = rows.filter(({ h }) => !h.hidden && when(h) === null);
+                if (none.length) groups.push(['none', '📌 마감일 없음', none, '']);
+                const past = rows.filter(({ h }) => !h.hidden && isHomeworkPast(h)).sort((a, b) => when(b.h) - when(a.h));
+                if (past.length) groups.push(['past', '✔ 마감 지남', past, '최근 마감 순']);
+                const hid = rows.filter(({ h }) => h.hidden);
+                if (hid.length) groups.push(['hidden', '🙈 학생에게 숨긴 과제', hid, '']);
+            }
+            // 처음 그릴 때는 맨 위 묶음 하나만 펼친다
+            const initKey = ADMIN_HW_BY;
+            if (HW_OPEN_INIT !== initKey && groups.length) { HW_OPEN.add(groups[0][0]); HW_OPEN_INIT = initKey; }
+            return groups.map(([k, label, items, extra]) => `<details class="hw-grp mb-2" data-k="${escAttr(k)}" ${forceOpen || HW_OPEN.has(k) ? 'open' : ''} ontoggle="hwGrpToggle(this)">
+                    <summary class="cursor-pointer select-none flex items-center gap-2 px-3 py-2 rounded-lg bg-[#222a3b] hover:bg-[#28324a] text-[13px]">
+                        <span class="chev text-gray-400 text-[10px]">▶</span>
+                        <b class="text-white">${escapeHtml(label)}</b>
+                        <span class="text-gray-400">${items.length}개</span>
+                        ${extra ? `<span class="ml-auto text-[11px] text-gray-400 truncate">${escapeHtml(extra)}</span>` : ''}
+                    </summary>
+                    <div class="mt-1.5 pl-2">${items.map(r => hwRowHtml(r, ADMIN_HW_BY)).join('')}</div>
+                </details>`).join('');
         }
 
         // ── 과제 한 번에 지우기 (2026-11-27) ──
@@ -14556,7 +14683,7 @@ let lavUid = 0;
         }
         function toggleHwDelete(cb) {
             cb.checked ? HW_DEL.add(cb.dataset.t) : HW_DEL.delete(cb.dataset.t);
-            const card = cb.closest('.hw-card');
+            const card = cb.closest('.hw-card') || cb.closest('.hw-item');
             if (card) card.classList.toggle('border-red-500', cb.checked), card.classList.toggle('border-gray-700/70', !cb.checked);
             else if (!HW_TIDY && HW_DEL.size) { HW_TIDY = true; renderAdminHWList(); }      // 학년별 화면에서 고르면 정리 칸을 연다
             updateHwDeleteBtn();
