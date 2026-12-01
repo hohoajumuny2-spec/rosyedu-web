@@ -13835,7 +13835,8 @@ let lavUid = 0;
                 const dup = names.find((x, k) => names.indexOf(x) !== k);
                 if (dup) return alert(`'${dup}' 과제명이 겹칩니다. 과제마다 다른 이름을 넣어주세요.`);
                 const clash = names.find(x => ADMIN_HW_LIST.some(h => h.title === x));
-                if (clash && !confirm(`'${clash}'는 이미 있는 과제입니다. 덮어쓸까요?`)) return;
+                // 💡 2026-12-01: 같은 반이면 고쳐 쓰고, 다른 반이면 서버가 '과제명 (반 이름)'으로 따로 저장한다
+                if (clash && !confirm(`'${clash}'는 이미 있는 과제입니다.\n\n같은 반이면 그 과제를 고쳐 쓰고, 다른 반이면 '${clash} (반 이름)'으로 따로 저장합니다. 계속할까요?`)) return;
                 if (!document.getElementById('hw-group').value.trim()) fillTodayHwGroup();
                 return createHomeworkBundle(t, answers, extras);
             }
@@ -13860,10 +13861,12 @@ let lavUid = 0;
                 if (data.success) {
                     loadAdminHWList();
                     const inGroup = !isEdit && group;
+                    const renamed = data.renamed_from ? `\n\n같은 이름의 과제가 다른 반에 있어서 '${data.title}'(으)로 따로 저장했습니다. 기존 과제는 그대로 있습니다.` : '';
                     alert(isEdit ? "과제를 수정했습니다." : (data.question_count
                         ? `과제를 배포했습니다. 정답 ${data.question_count}문항이 등록되어 OMR 자동 채점이 됩니다.`
                         : "과제를 배포했습니다. (정답표가 없어 자동 채점은 되지 않습니다)")
                         + (isEdit ? '' : '\n\n알림 · 카톡은 자동으로 가지 않습니다. 과제를 다 올린 뒤 [📚 숙제 카톡 보내기]에서 과제와 학생을 골라 보내세요.')
+                        + renamed
                         + (inGroup ? `\n\n'${group}' 묶음에 들어갔습니다. 같은 묶음에 넣을 과제가 더 있으면 과제명과 정답표만 넣고 이어서 배포하세요.` : ''));
                     cancelEditHomework(!!inGroup);
                     if (inGroup) document.getElementById('hw-title').focus();
@@ -13899,7 +13902,7 @@ let lavUid = 0;
                 if (it.file) fd.append("answer_file", it.file);
                 try {
                     const data = await uploadFormData(`${API_URL}/api/admin/homework`, fd);
-                    if (data.success) done.push(`${it.title} (${data.question_count || 0}문항)`);
+                    if (data.success) done.push(`${data.title || it.title} (${data.question_count || 0}문항)` + (data.renamed_from ? ' ← 다른 반에 같은 이름이 있어 따로 저장' : ''));
                     else failed.push(`${it.title}: ${data.detail || '실패'}`);
                 } catch (e) { failed.push(`${it.title}: ${e.message}`); }
             }
