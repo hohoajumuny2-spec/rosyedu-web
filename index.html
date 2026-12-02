@@ -8935,7 +8935,7 @@ let lavUid = 0;
                         ${qnaMine(p) ? `<button onclick="markQnaSolved('${escAttr(p.id)}', ${!p.solved})" class="text-[12px] text-gray-400 hover:text-white">${p.solved ? '해결 안 됨으로' : '해결됐어요'}</button>
                             <button onclick="deleteQna('${escAttr(p.id)}','')" class="text-[12px] text-gray-500 hover:text-red-400">지우기</button>` : ''}
                     </div>
-                    ${open ? `<div class="mt-3 space-y-2">${answers}
+                    ${open ? `<div class="mt-3 space-y-2">${qnaProbBox(p)}${answers}
                         <div class="bg-[#151922] rounded-lg p-3 border border-dashed border-gray-600">
                             <label for="qna-answer-text-${escAttr(p.id)}" class="sr-only">답 쓰기</label>
                             <textarea id="qna-answer-text-${escAttr(p.id)}" rows="2" placeholder="아는 만큼 답해 주세요. 풀이를 찍어 올리거나 Ctrl+V 로 붙여넣을 수 있어요." class="w-full p-2 bg-transparent text-white text-sm outline-none resize-y"></textarea>
@@ -8948,6 +8948,7 @@ let lavUid = 0;
                         </div></div>` : ''}
                 </article>`;
             }).join('');
+            QNA_OPEN.forEach(id => { const pp = QNA_POSTS.find(x => x.id === id); if (pp && qnaProbNums(pp).length && pp.task_title && !QNA_PROB[id]) loadQnaProb(id); });
             QNA_OPEN.forEach(id => {
                 if (!(id in QNA_SHARE)) { const pp = QNA_POSTS.find(x => x.id === id); QNA_SHARE[id] = pp ? [...(pp.shared_with || [])] : []; }
                 renderQnaShare(id);
@@ -8955,6 +8956,59 @@ let lavUid = 0;
                 const t = document.getElementById(`qna-answer-text-${id}`);
                 if (t && drafts[id]) t.value = drafts[id];
             });
+        }
+
+        // ── 📄 질문한 문제 보기 (2026-12-02 원장님): '과제 몇 번' 문제와 지문을 질문 안에서 바로 본다(내려받기 아님).
+        //    원장님에게는 정답 · 해설 · 학생이 고른 답도 함께, 학생에게는 문제와 지문만.
+        const QNA_PROB = {};
+        function qnaProbNums(p) { return (p.qnums && p.qnums.length) ? p.qnums : (p.qnum ? [p.qnum] : []); }
+        function qnaProbBox(p) {
+            if (!p.task_title || !qnaProbNums(p).length) return '';
+            return `<details open class="bg-[#151922] rounded-lg border border-violet-800/70" style="padding:10px 12px">
+                <summary class="text-sm font-bold text-violet-200" style="cursor:pointer">📄 문제 보기 · ${escapeHtml(p.task_title)} ${escapeHtml(qnaProbNums(p).join('·'))}번 (지문 포함)</summary>
+                <div id="qna-prob-${escAttr(p.id)}" class="mt-2 space-y-3">${qnaProbHtml(QNA_PROB[p.id])}</div></details>`;
+        }
+        async function loadQnaProb(id) {
+            QNA_PROB[id] = { loading: true };
+            try {
+                const me = currentUser && !currentUser.isAdmin ? `?student_name=${encodeURIComponent(currentUser.name || '')}` : '';
+                const headers = (currentUser && currentUser.admin_token) ? { 'x-admin-token': currentUser.admin_token } : {};
+                const res = await fetch(`${API_URL}/api/qna/${encodeURIComponent(id)}/problem${me}`, { headers });
+                const d = await res.json();
+                QNA_PROB[id] = d.success ? { data: d } : { error: d.detail || '문제를 불러오지 못했어요.' };
+            } catch (e) { QNA_PROB[id] = { error: '서버에 연결하지 못했어요.' }; }
+            const box = document.getElementById(`qna-prob-${id}`);
+            if (box) box.innerHTML = qnaProbHtml(QNA_PROB[id]);
+        }
+        function qnaProbHtml(st) {
+            if (!st || st.loading) return '<p class="text-xs text-gray-400">문제를 불러오는 중…</p>';
+            if (st.error) return `<p class="text-xs text-gray-400">⚠ ${escapeHtml(st.error)}</p>`;
+            const d = st.data || {};
+            if (!d.found) return `<p class="text-xs text-gray-400">${escapeHtml(d.detail || '문제를 찾지 못했어요.')}</p>`;
+            let last = '';
+            const items = (d.items || []).map(it => {
+                const same = it.passage && it.passage === last;
+                if (it.passage) last = it.passage;
+                const right = it.mine && it.answer && String(it.mine) === String(it.answer);
+                const meta = [it.answer ? `<span style="background:#334155;color:#e2e8f0;border-radius:999px;padding:2px 10px">정답 ${escapeHtml(it.answer)}</span>` : '',
+                    it.mine ? `<span style="background:${right ? '#14532d' : '#7f1d1d'};color:#fff;border-radius:999px;padding:2px 10px">학생 답 ${escapeHtml(it.mine)} ${right ? '✓' : '✗'}</span>`
+                        : (it.mine === '' ? '<span style="background:#334155;color:#cbd5e1;border-radius:999px;padding:2px 10px">학생 답 없음</span>' : '')].join('');
+                return `<div>
+                    ${it.intro ? `<p class="text-xs font-bold text-violet-300">${escapeHtml(it.intro)}</p>` : ''}
+                    ${it.passage ? (same ? '<p class="text-[11px] text-gray-500">(지문은 위와 같아요)</p>'
+                        : `<div class="text-sm text-gray-200 whitespace-pre-wrap rounded-lg border border-gray-700" style="background:#0f131b;padding:10px 12px;line-height:1.75;max-height:320px;overflow:auto;margin-top:4px">${escapeHtml(it.passage)}</div>`) : ''}
+                    ${it.problem ? `<div class="text-white whitespace-pre-wrap" style="border-left:4px solid #8b5cf6;padding:6px 12px;margin-top:8px;line-height:1.75">${escapeHtml(it.problem)}</div>`
+                        : `<p class="text-xs text-gray-400">${escapeHtml(String(it.no))}번 문제 글을 찾지 못했어요.</p>`}
+                    ${meta ? `<div class="flex flex-wrap gap-2 text-[12px] font-bold" style="margin-top:8px">${meta}</div>` : ''}
+                    ${it.explanation ? `<div class="text-[13px] text-gray-300 whitespace-pre-wrap rounded-lg" style="background:#1f2633;padding:8px 10px;margin-top:6px"><b>해설</b>\n${escapeHtml(it.explanation)}</div>` : ''}
+                </div>`;
+            }).join('');
+            const f = d.file;
+            const src = f ? (/^https?:/.test(f.url) ? f.url : API_URL + f.url) : '';
+            const file = !f ? '' : f.kind === 'image'
+                ? `<img src="${escAttr(src)}" alt="과제 파일" loading="lazy" style="max-width:100%;border-radius:8px">`
+                : `<iframe src="${escAttr(src)}#toolbar=0&navpanes=0" title="과제 파일" loading="lazy" style="width:100%;height:520px;border:0;border-radius:8px;background:#fff"></iframe>`;
+            return items + (file ? `<p class="text-[11px] text-gray-400">과제 파일에서 글을 꺼내지 못해 원본을 보여 드려요.</p>${file}` : '');
         }
 
         function toggleQnaAnswers(id) {
