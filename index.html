@@ -13697,7 +13697,7 @@ let lavUid = 0;
             let skipped = false, finished = false;
             const paint = () => {
                 const sec = Math.round((Date.now() - t0) / 1000);
-                showLoader(`해설지를 읽고 문항별 해설을 채우는 중입니다... ${sec}초\n(쪽수가 많으면 1~2분 걸려요. 3분이 넘으면 읽은 데까지만 채워요)`);
+                showLoader(`해설지를 읽고 문항별 해설을 채우는 중입니다... ${sec}초\n(쪽수가 많으면 1~2분, AI가 느린 날은 더 걸려요. 5분이 넘으면 읽은 데까지만 채워요)`);
                 if (sec >= 15 && skipBtn) skipBtn.classList.remove('hidden');
             };
             paint();
