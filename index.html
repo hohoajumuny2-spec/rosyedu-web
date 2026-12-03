@@ -265,6 +265,7 @@
             <div class="absolute inset-2 border-r-4 border-emerald-500 border-solid rounded-full animate-spin" style="animation-direction: reverse; animation-duration: 1.5s;"></div>
         </div>
         <p id="global-loader-text" class="text-xl font-black text-emerald-400 tracking-wider text-center px-4 animate-pulse">처리 중입니다...</p>
+        <button type="button" id="global-loader-skip" class="hidden mt-8 bg-gray-700 hover:bg-gray-600 text-white font-bold px-6 py-3 rounded-xl">기다리지 않고 계속하기</button>
     </div>
 
     <div id="toast-container"></div>
@@ -4203,7 +4204,7 @@
         };
 
         function showLoader(text = "처리 중입니다...") { document.getElementById('global-loader-text').innerText = text; document.getElementById('global-loader').style.display = 'flex'; }
-        function hideLoader() { document.getElementById('global-loader').style.display = 'none'; }
+        function hideLoader() { document.getElementById('global-loader').style.display = 'none'; const k = document.getElementById('global-loader-skip'); if (k) { k.classList.add('hidden'); k.onclick = null; } }
 
         // ─────────────────────────────────────────────
         // 자료별 출제 문항 수 배분
@@ -13690,13 +13691,30 @@ let lavUid = 0;
             if (!file) return;
             const isPdf = /\.pdf$/i.test(file.name || '') || file.type === 'application/pdf';
             if (!isPdf && !/^image\//.test(file.type || '')) return;   // 한글 · 워드 파일은 첨부만 한다
-            showLoader("해설지를 읽고 문항별 해설을 채우는 중입니다...\n(3쪽씩 나눠 읽어요. 쪽수가 많으면 1~2분 걸릴 수 있어요)");
+            // 💡 2026-12-03 원장님: 이 화면에서 끝없이 기다렸다. 걸린 시간을 보여 주고, 15초가 지나면
+            //    [기다리지 않고 계속하기]로 과제 올리기를 먼저 할 수 있게 한다(해설은 뒤에서 계속 읽어 다 되면 채운다).
+            const t0 = Date.now(), skipBtn = document.getElementById('global-loader-skip');
+            let skipped = false, finished = false;
+            const paint = () => {
+                const sec = Math.round((Date.now() - t0) / 1000);
+                showLoader(`해설지를 읽고 문항별 해설을 채우는 중입니다... ${sec}초\n(쪽수가 많으면 1~2분 걸려요. 3분이 넘으면 읽은 데까지만 채워요)`);
+                if (sec >= 15 && skipBtn) skipBtn.classList.remove('hidden');
+            };
+            paint();
+            const tick = setInterval(() => { if (!skipped && !finished) paint(); }, 1000);
+            if (skipBtn) skipBtn.onclick = () => {
+                skipped = true; clearInterval(tick); hideLoader();
+                showToast('해설지는 뒤에서 계속 읽어요. 다 읽으면 해설 칸을 채워 드릴게요. 해설 없이 배포해도 됩니다.');
+            };
             const fd = new FormData();
             fd.append('files', file, file.name || 'answer.pdf');
             let data;
             try { data = await uploadFormData(`${API_URL}/api/admin/extract_explanations`, fd); }
-            catch (e) { hideLoader(); return alert("해설지를 보내지 못했습니다: " + e.message + "\n파일은 첨부되어 있으니 그대로 배포해도 됩니다."); }
-            hideLoader();
+            catch (e) { finished = true; clearInterval(tick); if (!skipped) hideLoader(); return alert("해설지를 보내지 못했습니다: " + e.message + "\n파일은 첨부되어 있으니 그대로 배포해도 됩니다."); }
+            finished = true; clearInterval(tick);
+            if (!skipped) hideLoader();
+            // 기다리지 않고 넘어간 사이 다른 과제로 바꿨으면(해설지 파일이 바뀌었으면) 채우지 않는다
+            if (skipped && typeof hwFilesAdmin !== 'undefined' && !(hwFilesAdmin || []).some(x => x.name === file.name && x.size === file.size)) return;
             const items = (data && data.success && data.items) || {};
             const nums = Object.keys(items).map(Number).filter(n => n >= 1).sort((a, b) => a - b);
             if (!nums.length) return alert(((data && data.detail) || "해설을 찾지 못했습니다.") + "\n파일은 첨부되어 있으니 그대로 배포해도 됩니다.");
