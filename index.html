@@ -14172,9 +14172,32 @@ let lavUid = 0;
                         reject(new Error(`[${xhr.status}] ` + xhr.responseText));
                     }
                 };
-                xhr.onerror = () => reject(new Error('네트워크 연결에 실패했습니다.'));
+                // 💡 2026-12-06 원장님: '네트워크 연결에 실패했습니다'만 떠서 무엇이 문제인지 알 수 없었다.
+                //    끊기면 서버가 켜져 있는지 바로 물어보고, 무엇을 하면 되는지까지 알려 준다.
+                const startedAt = Date.now();
+                xhr.onerror = () => uploadFailReason(startedAt, formData).then(msg => reject(new Error(msg)));
                 xhr.send(formData);
             });
+        }
+        // 올리다 끊긴 까닭: 내 인터넷 / 서버가 다시 켜지는 중 / 올리는 중에만 끊김
+        function uploadFailWords(online, serverUp, sec, mb) {
+            const size = mb >= 0.1 ? ` · 파일 ${mb.toFixed(1)}MB` : '';
+            const tail = ` (${sec}초 만에 끊김${size})`;
+            if (!online) return '이 기기의 인터넷이 끊겼습니다. 와이파이 · 인터넷 연결을 확인한 뒤 다시 눌러 주세요.' + tail;
+            if (!serverUp) return '서버가 응답하지 않습니다. 서버가 다시 켜지는 중일 수 있으니 1~2분 뒤 다시 눌러 주세요. 올리던 내용은 화면에 그대로 있습니다.' + tail;
+            return '올리는 중에 연결이 끊겼습니다. 서버는 켜져 있으니 한 번 더 눌러 주세요. 같은 파일에서 또 끊기면 이 화면을 찍어 알려 주세요.' + tail;
+        }
+        async function uploadFailReason(startedAt, formData) {
+            const sec = Math.round((Date.now() - startedAt) / 1000);
+            let bytes = 0;
+            try { for (const [, v] of formData.entries()) if (v && typeof v === 'object' && v.size) bytes += v.size; } catch (e) {}
+            let serverUp = false;
+            try {
+                const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+                const r = await fetch(`${API_URL}/api/health`, { cache: 'no-store', signal: ctl.signal }); clearTimeout(t);
+                serverUp = r.ok;
+            } catch (e) {}
+            return uploadFailWords(navigator.onLine !== false, serverUp, sec, bytes / 1048576);
         }
 
         async function submitHomework() {
