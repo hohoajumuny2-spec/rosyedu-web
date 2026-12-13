@@ -69,9 +69,10 @@
            첫 화면(로그인 전) 디자인 — 2026-12-13 원장님 요청: 개발 도구 사이트처럼
            거의 검은 바탕 · 가는 회색 테두리 · 초록 포인트 · 작은 둥근 모서리.
            색 · 간격은 아래 --hm-* 값만 쓴다 (바꾸려면 여기만 고치면 된다).
-           학생이 공부하는 화면(로그인 뒤)은 예전 어두운 판 그대로 둔다.
+           로그인 뒤 학습실 바탕화면(.dash-theme)도 같은 값을 쓴다 (2026-12-13).
+           퀴즈 · 과제 같은 공부하는 화면 안쪽은 예전 어두운 판 그대로 둔다.
            ───────────────────────────────────────────────────────── */
-        .home-theme {
+        .home-theme, .dash-theme {
             --hm-bg: #121212;            /* 바탕 */
             --hm-bg-alt: #161616;        /* 그림칸 속 바탕 */
             --hm-surface: #1c1c1c;       /* 카드 */
@@ -145,6 +146,83 @@
         .home-theme .home-note p { color: var(--hm-text-muted); }
         .home-theme .home-note b { color: var(--hm-text) !important; }
         .home-theme .home-note .text-gray-500, .home-theme .home-note .text-gray-400 { color: var(--hm-text-faint) !important; }
+
+        /* ── 로그인 뒤 학습실 바탕화면 (.dash-theme) — 첫 화면과 같은 느낌 ── */
+        /* 위쪽 머리 줄 */
+        .dash-theme #main-nav { background: rgba(18, 18, 18, .78); backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid var(--hm-border); }
+        .dash-theme #main-nav .nav-word { color: var(--hm-text-muted); transition: color var(--hm-fast) var(--hm-ease); }
+        .dash-theme #main-nav .nav-word:hover { color: var(--hm-text); }
+        .dash-theme #main-nav .nav-logo { color: var(--hm-text); }
+        .dash-theme #main-nav .nav-logo span { color: var(--hm-green); }
+        .dash-theme #main-nav .border-gray-700 { border-color: var(--hm-border); }
+        .dash-theme #header-user-info { color: var(--hm-green); }
+        .dash-theme #nav-avatar-avatar-level-num { background: var(--hm-green); color: var(--hm-green-ink); border-color: var(--hm-bg); }
+        .dash-theme #nav-avatar-avatar-progress-bar { background: var(--hm-green); }
+        .dash-theme #user-nav .bg-gray-700 { background: var(--hm-surface-2); }
+        .dash-theme #btn-mypage-nav { color: var(--hm-green); border-color: var(--hm-green-line); background: var(--hm-green-soft); border-radius: var(--hm-radius-sm); }
+        .dash-theme #user-nav button.border-gray-600 { color: var(--hm-text); border-color: var(--hm-border-strong); border-radius: var(--hm-radius-sm); }
+        .dash-theme #mobile-menu { background: var(--hm-surface); border-top-color: var(--hm-border); }
+        .dash-theme #mobile-menu > *, .dash-theme #mobile-menu span > * { border-color: var(--hm-border); }
+        .dash-theme #dashboard-home { color: var(--hm-text); }
+        .dash-theme #dashboard-home h2 { color: var(--hm-text); letter-spacing: -0.03em; }
+        .dash-theme #dashboard-home h2 + p { color: var(--hm-text-muted); }
+        /* 카드는 살짝만 뜨고, 테두리만 밝아진다 */
+        .dash-theme #dashboard-home .app-card { transition: border-color var(--hm-fast) var(--hm-ease), transform var(--hm-fast) var(--hm-ease); }
+        .dash-theme #dashboard-home .app-card:hover { transform: translateY(-2px); box-shadow: none; border-color: var(--hm-border-strong); }
+        /* 아직 할 일 줄 */
+        .dash-theme #study-strip, .dash-theme #todo-strip { background: var(--hm-surface); border-color: var(--hm-border); border-radius: var(--hm-radius); }
+        .dash-theme #study-strip:hover, .dash-theme #todo-strip:hover { border-color: var(--hm-border-strong); }
+        .dash-theme #study-strip-text, .dash-theme #todo-strip .text-sky-200 { color: var(--hm-text); }
+        .dash-theme #study-strip .text-teal-300, .dash-theme #todo-strip .text-sky-200 i, .dash-theme #todo-strip .text-sky-400 { color: var(--hm-green); }
+        .dash-theme #todo-strip-detail { color: var(--hm-text-muted); }
+        /* 환영 칸 */
+        .dash-theme #home-welcome-banner { background: var(--hm-surface); border-color: var(--hm-border); border-radius: var(--hm-radius-lg); }
+        .dash-theme #home-welcome-text { color: var(--hm-text); }
+        .dash-theme #home-avatar-avatar-level-name { color: var(--hm-green); }
+        .dash-theme #home-avatar-avatar-level-num, .dash-theme #home-avatar-avatar-progress-text { color: var(--hm-text-faint); }
+        .dash-theme #home-welcome-banner .bg-gray-800 { background: var(--hm-surface-2); }
+        .dash-theme #home-avatar-avatar-progress-bar { background: var(--hm-green); }
+        .dash-theme #home-welcome-banner > button.border-teal-700 { color: var(--hm-text); background: var(--hm-surface-2); border-color: var(--hm-border-strong); border-radius: var(--hm-radius-sm);
+            transition: border-color var(--hm-fast) var(--hm-ease), color var(--hm-fast) var(--hm-ease); }
+        .dash-theme #home-welcome-banner > button.border-teal-700:hover { background: var(--hm-surface-2); border-color: var(--hm-green-line); color: var(--hm-green); }
+        /* 시험 D-day · 클리닉 · 시간 고르기 · 설문 칸: 바탕은 카드 색, 뜻이 있는 글자색(시험 급함 등)은 그대로 */
+        .dash-theme #schedule-banner .rounded-xl, .dash-theme #clinic-poll-banner > div, .dash-theme #survey-banner > div {
+            background: var(--hm-surface); border-color: var(--hm-border); border-radius: var(--hm-radius-lg); }
+        .dash-theme #schedule-banner p.font-bold { color: var(--hm-text-muted); }
+        .dash-theme #schedule-banner .text-sky-300, .dash-theme #schedule-banner .text-sky-400 { color: var(--hm-green); }
+        .dash-theme #schedule-banner .bg-\[\#1e2430\] { background: var(--hm-surface-2); border-color: var(--hm-border); }
+        .dash-theme #clinic-poll-banner .text-violet-200, .dash-theme #survey-banner .text-violet-200 { color: var(--hm-text); }
+        .dash-theme #clinic-poll-banner input.bg-\[\#1e2430\], .dash-theme #survey-banner textarea { background: var(--hm-bg-alt); border-color: var(--hm-border-strong); border-radius: var(--hm-radius-sm); }
+        .dash-theme #clinic-poll-banner button.bg-violet-600, .dash-theme #survey-banner button.bg-violet-600 { background: var(--hm-green); color: var(--hm-green-ink); border-radius: var(--hm-radius-sm); }
+        .dash-theme #clinic-poll-banner button.bg-violet-600:hover, .dash-theme #survey-banner button.bg-violet-600:hover { background: var(--hm-green-hover); }
+        /* 연속 기록 */
+        .dash-theme #streak-card > div { background: var(--hm-surface); border-width: 1px; border-color: var(--hm-border); border-radius: var(--hm-radius-lg); --tw-ring-shadow: 0 0 #0000; box-shadow: none; }
+        .dash-theme #streak-card > div.border-orange-500\/80 { border-color: rgba(251, 146, 60, .55); }   /* 오늘 아직 안 했을 때만 주황 테두리 */
+        .dash-theme #streak-card .bg-black\/20, .dash-theme #streak-card .bg-black\/25 { background: var(--hm-bg-alt); border-color: var(--hm-border); border-radius: var(--hm-radius); }
+        .dash-theme #streak-card .bg-gray-800 { background: var(--hm-surface-2); border-color: var(--hm-border); }
+        /* 24시간 AI 도우미 — 국최는 초록 빛이 도는 큰 카드 */
+        .dash-theme #ai-subject-tiles [data-subject="korean"] { background-image: radial-gradient(120% 160% at 0% 0%, rgba(62, 207, 142, .16), transparent 55%);
+            background-color: var(--hm-surface); border-width: 1px; border-color: var(--hm-green-line); border-radius: var(--hm-radius-lg); box-shadow: none; }
+        .dash-theme #ai-subject-tiles [data-subject="korean"]:hover { border-color: var(--hm-green); }
+        .dash-theme #ai-subject-tiles [data-subject="korean"] > .absolute { opacity: .06; }
+        .dash-theme #ai-subject-tiles [data-subject="korean"] .ring-4 { --tw-ring-color: var(--hm-green-line); border-radius: var(--hm-radius-lg); box-shadow: 0 0 0 3px var(--hm-green-line); }
+        .dash-theme #ai-subject-tiles [data-subject="korean"] .ring-4 > span { background: var(--hm-green); color: var(--hm-green-ink); }
+        .dash-theme #ai-subject-tiles [data-subject="korean"] .bg-amber-300 { background: var(--hm-green-soft); color: var(--hm-green); border: 1px solid var(--hm-green-line); font-weight: 600; }
+        .dash-theme #ai-subject-tiles [data-subject="korean"] h3 { color: var(--hm-text); }
+        .dash-theme #ai-subject-tiles [data-subject="korean"] p { color: var(--hm-text-muted); }
+        .dash-theme #ai-subject-tiles [data-subject="korean"] span.bg-white { background: var(--hm-green); color: var(--hm-green-ink); border-radius: var(--hm-radius-sm); box-shadow: none; }
+        .dash-theme #ai-subject-tiles [data-subject="korean"]:hover span.bg-white { background: var(--hm-green-hover); }
+        /* 수학 · 영어 칸과 스마트 학습실 칸 */
+        .dash-theme #ai-subject-tiles [data-subject]:not([data-subject="korean"]),
+        .dash-theme #student-smart-room .app-card, .dash-theme #admin-smart-room .app-card {
+            background: var(--hm-surface); border-width: 1px; border-color: var(--hm-border); border-radius: var(--hm-radius-lg); box-shadow: none; }
+        .dash-theme #ai-subject-tiles [data-subject]:not([data-subject="korean"]) > .shrink-0,
+        .dash-theme #student-smart-room .app-card > div:first-child, .dash-theme #admin-smart-room .app-card > div:first-child {
+            background: var(--hm-surface-2); border: 1px solid var(--hm-border-strong); border-radius: var(--hm-radius); }
+        .dash-theme #ai-subject-tiles [data-subject] h3, .dash-theme #student-smart-room .app-card h3, .dash-theme #admin-smart-room .app-card h3 { color: var(--hm-text); }
+        .dash-theme #ai-subject-tiles [data-subject]:not([data-subject="korean"]) p,
+        .dash-theme #student-smart-room .app-card p, .dash-theme #admin-smart-room .app-card p { color: var(--hm-text-muted); }
+        .dash-theme #student-smart-room .app-card h3 span { color: var(--hm-green); }
 
         /* 큰 제목 — 크고 굵게, 글자는 바짝. 강조 말은 초록 */
         .hero-wrap { position: relative; isolation: isolate; }
@@ -8254,11 +8332,15 @@ let lavUid = 0;
 
         function stopHeroDemo() { clearInterval(heroTimer); heroTimer = null; }
 
-        // 로그인 전 첫 화면에만 첫 화면 디자인(.home-theme)을 입힌다. 학생이 공부하는 화면은 예전 그대로.
+        // 로그인 전 첫 화면(.home-theme)과 로그인 뒤 학습실 바탕화면(.dash-theme)에 새 디자인을 입힌다.
+        // 퀴즈 · 과제처럼 학생이 공부하는 화면 안쪽은 예전 그대로.
         function syncHomeTheme() {
             const home = document.getElementById('home-view');
             const onHome = home && getComputedStyle(home).display !== 'none';
             document.body.classList.toggle('home-theme', !!onHome);
+            const dash = document.getElementById('dashboard-home'), dscr = document.getElementById('dashboard-screen');
+            const onDash = dash && dscr && getComputedStyle(dash).display !== 'none' && getComputedStyle(dscr).display !== 'none';
+            document.body.classList.toggle('dash-theme', !!onDash && !onHome);
             if (onHome) startHeroDemo(); else stopHeroDemo();
         }
         window.addEventListener('DOMContentLoaded', () => setTimeout(syncHomeTheme, 60));
