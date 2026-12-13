@@ -66,73 +66,146 @@
         .feature-reveal.is-visible { opacity: 1; transform: translateY(0); }
 
         /* ─────────────────────────────────────────────────────────
-           첫 화면(로그인 전)만 밝게. 학생이 공부하는 화면은 지금처럼 어둡게 둔다
-           — 밤에 문제를 풀 때 눈이 덜 부시기 때문.
+           첫 화면(로그인 전) 디자인 — 2026-12-13 원장님 요청: 개발 도구 사이트처럼
+           거의 검은 바탕 · 가는 회색 테두리 · 초록 포인트 · 작은 둥근 모서리.
+           색 · 간격은 아래 --hm-* 값만 쓴다 (바꾸려면 여기만 고치면 된다).
+           학생이 공부하는 화면(로그인 뒤)은 예전 어두운 판 그대로 둔다.
            ───────────────────────────────────────────────────────── */
-        .home-light { background: #fbfaf9; }
-        .home-light #home-view { background: #fbfaf9; color: #17161a; }
-        .home-light #main-nav { background: rgba(251,250,249,.82); backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid #ecebe9; }
-        .home-light #main-nav .nav-word { color: #4b4a52; }
-        .home-light #main-nav .nav-word:hover { color: #17161a; }
-        .home-light #main-nav .nav-logo { color: #17161a; }
-        .home-light #intro-section, .home-light #guide-section { border-top-color: #ecebe9; }
-        .home-light .feature-reveal { background: #ffffff; border-color: #ecebe9; }
-        .home-light .feature-reveal h3 { color: #17161a; }
-        .home-light .feature-reveal p { color: #4b4a52; }
-        .home-light .feature-reveal li { color: #6b6a72; }
-        /* 스마트 상담 시스템 — 밝은 홈에서는 다른 카드처럼 흰 판이다.
-           다만 위의 .feature-reveal 규칙이 h3·p·li 만 어둡게 바꾸므로,
-           h4 와 굵은 글씨는 흰색 그대로 남아 흰 바탕에서 안 보인다. 여기서 맞춘다. */
-        .home-light #feature-counsel h4,
-        .home-light #feature-counsel li b { color: #17161a; }
-        /* 그림칸은 실제 프로그램 화면(어두운 색)을 흉내 낸 것이다.
-           그 안 글씨까지 어둡게 바뀌면 안 보이므로 되돌린다. */
-        .home-light #feature-counsel figure .text-gray-200 { color: #e5e7eb; }
-        .home-light #feature-counsel figure .text-gray-300 { color: #d1d5db; }
-        .home-light #feature-counsel figure .text-gray-400 { color: #9ca3af; }
-        .home-light #feature-counsel figure .text-gray-500 { color: #6b7280; }
-        .home-light #home-view h2 { color: #17161a; }
-        .home-light #home-view .sub-note { color: #6b6a72; }
-        /* 알림 안내 상자 — 밝은 바탕에 맞춰 옅은 초록으로 */
-        .home-light .home-note { background: #f0faf3 !important; border-color: #bfe6cd !important; }
-        .home-light .home-note p:first-child { color: #15803d !important; }
-        .home-light .home-note p { color: #4b5563; }
-        .home-light .home-note b { color: #17161a !important; }
-        .home-light .home-note .text-amber-300 { color: #b45309 !important; }
-        .home-light .home-note .text-gray-500 { color: #8e8d95 !important; }
-        .home-light .home-note .text-gray-400 { color: #6b6a72 !important; }
+        .home-theme {
+            --hm-bg: #121212;            /* 바탕 */
+            --hm-bg-alt: #161616;        /* 그림칸 속 바탕 */
+            --hm-surface: #1c1c1c;       /* 카드 */
+            --hm-surface-2: #242424;     /* 카드 속 칸 · 아이콘 판 */
+            --hm-border: #2e2e2e;        /* 가는 테두리 */
+            --hm-border-strong: #3e3e3e; /* 눌러지는 것 테두리 */
+            --hm-text: #ededed;          /* 글자 */
+            --hm-text-muted: #a1a1a1;    /* 설명 글 */
+            --hm-text-faint: #6f6f6f;    /* 작은 안내 */
+            --hm-green: #3ecf8e;         /* 포인트 */
+            --hm-green-hover: #5ad8a0;
+            --hm-green-ink: #0d1f16;     /* 초록 위 글자 */
+            --hm-green-soft: rgba(62, 207, 142, .10);
+            --hm-green-line: rgba(62, 207, 142, .32);
+            --hm-radius-sm: 6px;         /* 단추 */
+            --hm-radius: 10px;           /* 작은 칸 */
+            --hm-radius-lg: 14px;        /* 카드 */
+            --hm-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+            --hm-ease: cubic-bezier(.4, 0, .2, 1);
+            --hm-fast: 150ms;
+            background: var(--hm-bg);
+        }
+        .home-theme #home-view { background: var(--hm-bg); color: var(--hm-text); overflow-x: hidden; }
+        /* 위쪽 머리 줄 */
+        .home-theme #main-nav { background: rgba(18, 18, 18, .78); backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid var(--hm-border); }
+        .home-theme #main-nav .nav-word { color: var(--hm-text-muted); transition: color var(--hm-fast) var(--hm-ease); }
+        .home-theme #main-nav .nav-word:hover { color: var(--hm-text); }
+        .home-theme #main-nav .nav-logo { color: var(--hm-text); }
+        .home-theme #main-nav .nav-logo span { color: var(--hm-green); }
+        .home-theme #auth-nav .bg-blue-600 { background: var(--hm-green); color: var(--hm-green-ink); border: 1px solid var(--hm-green); border-radius: var(--hm-radius-sm);
+            transition: background var(--hm-fast) var(--hm-ease); }
+        .home-theme #auth-nav .bg-blue-600:hover { background: var(--hm-green-hover); }
+        .home-theme #mobile-menu { background: var(--hm-surface); border-top-color: var(--hm-border); }
+        .home-theme #mobile-menu > *, .home-theme #mobile-menu span > * { border-color: var(--hm-border); }
+        /* 소개 · 안내 */
+        .home-theme #intro-section, .home-theme #guide-section { border-top-color: var(--hm-border); }
+        .home-theme #home-view h2 { color: var(--hm-text); letter-spacing: -0.03em; }
+        .home-theme #home-view h2 i { color: var(--hm-green); }
+        .home-theme #home-view h2 + p, .home-theme #home-view .sub-note { color: var(--hm-text-muted); }
+        .home-theme .feature-reveal { background: var(--hm-surface); border-color: var(--hm-border); border-radius: var(--hm-radius-lg);
+            transition: opacity .6s ease-out, transform .6s ease-out, border-color var(--hm-fast) var(--hm-ease); }
+        .home-theme .feature-reveal:hover { border-color: var(--hm-border-strong); }
+        .home-theme .feature-reveal h3, .home-theme .feature-reveal h4 { color: var(--hm-text); }
+        .home-theme .feature-reveal p { color: var(--hm-text-muted); }
+        .home-theme .feature-reveal li { color: var(--hm-text-muted); }
+        .home-theme .feature-reveal b.text-white, .home-theme .feature-reveal li b { color: var(--hm-text); }
+        /* 카드 왼쪽 그림 판: 색 판 대신 가는 테두리의 짙은 판 (이모지는 그대로) */
+        .home-theme .feature-reveal > .shrink-0 > div { background: var(--hm-surface-2) !important; border: 1px solid var(--hm-border-strong); box-shadow: none !important; }
+        /* 이용 안내의 번호 판은 초록 숫자 */
+        .home-theme #guide-section .feature-reveal > .shrink-0 > div { color: var(--hm-green); font-family: var(--hm-mono); font-weight: 600; }
+        .home-theme #guide-section .border-emerald-700 { border-color: var(--hm-green-line); }
+        .home-theme .feature-reveal .bg-\[\#0f131b\] { background: var(--hm-bg-alt); }
+        .home-theme .feature-reveal .border-gray-700 { border-color: var(--hm-border); }
+        /* 스마트 상담 큰 판 */
+        .home-theme #intro-section #feature-counsel { background: var(--hm-surface); border-color: var(--hm-border); }
+        .home-theme #feature-counsel > p:first-child { color: var(--hm-green); font-family: var(--hm-mono); font-weight: 600; letter-spacing: .12em; }
+        .home-theme #feature-counsel .bg-blue-950\/60 { background: var(--hm-green-soft); border-color: var(--hm-green-line); color: var(--hm-green); }
+        .home-theme #feature-counsel figure { background: var(--hm-bg-alt); border-color: var(--hm-border); box-shadow: none; border-radius: var(--hm-radius-lg); }
+        .home-theme #feature-counsel figure .bg-\[\#151922\] { background: var(--hm-surface); border-color: var(--hm-border); }
+        .home-theme #feature-counsel figure .bg-\[\#1e2430\] { background: var(--hm-surface-2); }
+        .home-theme #feature-counsel figure .bg-blue-600 { background: var(--hm-green); }
+        .home-theme #feature-counsel figure .bg-blue-600 p { color: var(--hm-green-ink); }
+        .home-theme #feature-counsel figure .bg-blue-500 { background: var(--hm-green); }
+        .home-theme #feature-counsel figure .text-blue-300 { color: var(--hm-green); }
+        .home-theme #feature-counsel figure .text-gray-200 { color: var(--hm-text); }
+        .home-theme #feature-counsel figure .text-gray-300 { color: var(--hm-text); }
+        .home-theme #feature-counsel figure .text-gray-400, .home-theme #feature-counsel figure .text-gray-500 { color: var(--hm-text-muted); }
+        /* 알림 안내 상자 — 옅은 초록 */
+        .home-theme .home-note { background: var(--hm-green-soft) !important; border-color: var(--hm-green-line) !important; border-radius: var(--hm-radius-lg) !important; }
+        .home-theme .home-note p:first-child { color: var(--hm-green) !important; }
+        .home-theme .home-note p { color: var(--hm-text-muted); }
+        .home-theme .home-note b { color: var(--hm-text) !important; }
+        .home-theme .home-note .text-gray-500, .home-theme .home-note .text-gray-400 { color: var(--hm-text-faint) !important; }
 
-        /* 큰 제목 — 노션처럼 글자를 바짝 붙이고, 토스처럼 크고 굵게 */
-        .hero-title { letter-spacing: -0.045em; line-height: 1.08; font-weight: 800; color: #17161a; }
-        .hero-accent { background: linear-gradient(180deg, transparent 62%, #cfe0ff 62%); }
-        .hero-sub { color: #5c5b63; letter-spacing: -0.02em; }
-        /* 타입폼처럼 거의 검정인 버튼, 모서리는 넉넉하게 */
-        .hero-cta { background: #17161a; color: #fff; border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease; }
-        .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.18); }
-        .hero-ghost { border: 1px solid #dcdbd8; color: #33323a; border-radius: 14px; background: #fff; }
-        .hero-ghost:hover { border-color: #b9b8b4; }
+        /* 큰 제목 — 크고 굵게, 글자는 바짝. 강조 말은 초록 */
+        .hero-wrap { position: relative; isolation: isolate; }
+        /* 바탕의 옅은 격자와 초록 빛 — 가운데 위에서 퍼지고 가장자리로 갈수록 사라진다 */
+        .hero-wrap::before { content: ''; position: absolute; inset: -80px 0 -40px; z-index: -1; pointer-events: none;
+            background-image: linear-gradient(var(--hm-border) 1px, transparent 1px), linear-gradient(90deg, var(--hm-border) 1px, transparent 1px);
+            background-size: 56px 56px; opacity: .45;
+            -webkit-mask-image: radial-gradient(60% 55% at 50% 30%, #000 0%, transparent 75%); mask-image: radial-gradient(60% 55% at 50% 30%, #000 0%, transparent 75%); }
+        .hero-wrap::after { content: ''; position: absolute; left: 50%; top: -120px; width: min(900px, 100%); height: 420px; transform: translateX(-50%); z-index: -1; pointer-events: none;
+            background: radial-gradient(closest-side, rgba(62, 207, 142, .16), transparent); }
+        .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em;
+            color: var(--hm-text-muted); background: var(--hm-surface); border: 1px solid var(--hm-border); border-radius: 999px; padding: 5px 12px; }
+        .hero-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--hm-green); box-shadow: 0 0 0 3px var(--hm-green-soft); display: inline-block; }
+        .hero-title { letter-spacing: -0.045em; line-height: 1.1; font-weight: 800; color: var(--hm-text); }
+        .hero-accent { color: var(--hm-green); }
+        .hero-sub { color: var(--hm-text-muted); letter-spacing: -0.02em; }
+        .hero-sub b { color: var(--hm-text); }
+        /* 단추: 초록(들어가기) · 짙은 판(더 보기). 모서리는 작게 */
+        .hero-cta { background: var(--hm-green); color: var(--hm-green-ink); border: 1px solid var(--hm-green); border-radius: var(--hm-radius-sm);
+            transition: background var(--hm-fast) var(--hm-ease), box-shadow var(--hm-fast) var(--hm-ease); }
+        .hero-cta:hover { background: var(--hm-green-hover); box-shadow: 0 0 0 4px var(--hm-green-soft); }
+        .hero-ghost { background: var(--hm-surface); color: var(--hm-text); border: 1px solid var(--hm-border-strong); border-radius: var(--hm-radius-sm);
+            transition: border-color var(--hm-fast) var(--hm-ease), background var(--hm-fast) var(--hm-ease); }
+        .hero-ghost:hover { border-color: var(--hm-text-faint); background: var(--hm-surface-2); }
+        .hero-cta:focus-visible, .hero-ghost:focus-visible { outline: 2px solid var(--hm-green); outline-offset: 2px; }
 
         /* ── 프로그램 화면 미리보기 (영상 대신 코드로 움직인다) ──
            💡 영상 파일이면 3~10MB에 휴대폰에서 버벅이고 확대하면 뭉개진다.
               화면을 코드로 그리면 30KB 남짓에 늘 선명하고, 글자만 고쳐도 내용이 바뀐다.
               나중에 진짜 녹화 영상을 넣고 싶으면 #hero-video 에 mp4만 걸면 된다. */
-        .device { background: #fff; border: 1px solid #e6e5e2; border-radius: 18px; box-shadow: 0 24px 60px -18px rgba(23,22,26,.22); overflow: hidden; }
-        .device-bar { background: #f5f4f2; border-bottom: 1px solid #ecebe9; }
+        .device { background: var(--hm-surface); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-lg); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); overflow: hidden; }
+        .device-bar { background: var(--hm-bg-alt); border-bottom: 1px solid var(--hm-border); }
+        .device .dot { background: var(--hm-border-strong); }
+        /* 미리보기 속 글자 · 칸 */
+        .d-strong { color: var(--hm-text); } .d-muted { color: var(--hm-text-muted); } .d-faint { color: var(--hm-text-faint); }
+        .d-panel { background: var(--hm-surface); }
+        .d-tile { border: 1px solid var(--hm-border); background: var(--hm-bg-alt); }
+        .d-tile-on { border: 1px solid var(--hm-green); background: var(--hm-green); }
+        .d-tile-on p { color: var(--hm-green-ink) !important; }
+        .d-row { background: var(--hm-bg-alt); border: 1px solid var(--hm-border); }
+        .d-ok { color: var(--hm-green); } .d-warn { color: #f5a524; }
+        .d-arrow { color: var(--hm-text-faint); transition: color var(--hm-fast) var(--hm-ease), background var(--hm-fast) var(--hm-ease); }
+        .d-arrow:hover { color: var(--hm-text); background: var(--hm-surface-2); }
+        .demo-dot { background: var(--hm-border-strong); transition: background var(--hm-fast) var(--hm-ease); }
+        .demo-dot.on { background: var(--hm-green); }
         .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
         .scene { display: none; }
         .scene.on { display: block; animation: sceneIn .5s ease-out both; }
         @keyframes sceneIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         .bubble { border-radius: 14px; padding: 9px 13px; font-size: 13px; line-height: 1.55; max-width: 86%; }
-        .bubble-me { background: #17161a; color: #fff; margin-left: auto; border-bottom-right-radius: 5px; }
-        .bubble-ai { background: #f2f1ef; color: #26252b; border-bottom-left-radius: 5px; }
+        .bubble-me { background: var(--hm-green); color: var(--hm-green-ink); margin-left: auto; border-bottom-right-radius: 5px; }
+        .bubble-ai { background: var(--hm-surface-2); color: var(--hm-text); border: 1px solid var(--hm-border); border-bottom-left-radius: 5px; }
+        .bubble-ai b { color: var(--hm-green); }
         /* 커서가 깜빡이며 글이 써지는 느낌 */
-        .typing::after { content: '▍'; margin-left: 1px; animation: caret 1s steps(1) infinite; color: #8e8d95; }
+        .typing::after { content: '▍'; margin-left: 1px; animation: caret 1s steps(1) infinite; color: var(--hm-green); }
         @keyframes caret { 50% { opacity: 0; } }
-        .opt-row { border: 1px solid #e6e5e2; border-radius: 10px; padding: 8px 11px; font-size: 12.5px; color: #3b3a42; transition: all .3s ease; }
-        .opt-row.pick { border-color: #17161a; background: #17161a; color: #fff; }
-        .opt-row.right { border-color: #16a34a; background: #eafaef; color: #14532d; }
-        .bar { background: #ecebe9; border-radius: 99px; overflow: hidden; height: 7px; }
-        .bar > i { display: block; height: 100%; background: #17161a; border-radius: 99px; animation: grow 1.6s ease-out both; }
+        .opt-row { border: 1px solid var(--hm-border); border-radius: var(--hm-radius-sm); padding: 8px 11px; font-size: 12.5px; color: var(--hm-text-muted); background: var(--hm-bg-alt); transition: all .3s var(--hm-ease); }
+        .opt-row.pick { border-color: var(--hm-text-faint); background: var(--hm-surface-2); color: var(--hm-text); }
+        .opt-row.right { border-color: var(--hm-green); background: var(--hm-green-soft); color: var(--hm-green); }
+        .bar { background: var(--hm-surface-2); border-radius: 99px; overflow: hidden; height: 7px; }
+        .bar > i { display: block; height: 100%; background: var(--hm-green); border-radius: 99px; animation: grow 1.6s ease-out both; }
         @keyframes grow { from { width: 0; } }
         .pin { animation: pinDrop .5s cubic-bezier(.2,1.4,.4,1) both; }
         @keyframes pinDrop { from { opacity: 0; transform: translateY(-12px) scale(.6); } to { opacity: 1; transform: none; } }
@@ -1333,14 +1406,15 @@
     </nav>
 
     <div id="home-view" class="w-full flex-grow flex flex-col items-center pt-20 px-4 overflow-y-auto">
-        <div class="z-10 fade-in w-full max-w-6xl mx-auto pt-6 pb-4">
+        <div class="hero-wrap z-10 fade-in w-full max-w-6xl mx-auto pt-6 pb-4">
             <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
                 <div class="text-center lg:text-left">
+                    <p class="mb-5"><span class="hero-eyebrow"><i></i>로지에듀 AI 스마트 프로그램</span></p>
                     <h1 class="hero-title text-[2.1rem] sm:text-[2.6rem] md:text-[3rem] lg:text-[3.15rem] word-break-keep-all">
                         <span class="hero-accent">'로지는 언제나 올바름'</span>을<br>찾아냈습니다.
                     </h1>
                     <p class="hero-sub mt-5 text-lg md:text-xl font-semibold word-break-keep-all">
-                        그리고 그것이 <b class="text-[#17161a]">정답</b>이 되는 길을 만들었습니다.
+                        그리고 그것이 <b>정답</b>이 되는 길을 만들었습니다.
                     </p>
                     <p class="hero-sub mt-3 text-[15px] md:text-base leading-relaxed word-break-keep-all opacity-90">
                         24시간 답해주는 AI 국최, 틀린 유형만 골라 주는 매일 문제,<br class="hidden md:block">
@@ -1362,12 +1436,12 @@
                     <video id="hero-video" class="hidden w-full" autoplay muted loop playsinline></video>
                     <div id="hero-demo">
                         <div class="device-bar flex items-center gap-1.5 px-3 py-2.5">
-                            <span class="dot" style="background:#ff5f57"></span>
-                            <span class="dot" style="background:#febc2e"></span>
-                            <span class="dot" style="background:#28c840"></span>
-                            <span id="demo-tab" class="ml-2 text-[11px] font-bold text-[#6b6a72]">AI 국최에게 질문하기</span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span id="demo-tab" class="ml-2 text-[11px] font-bold d-muted">AI 국최에게 질문하기</span>
                         </div>
-                        <div class="p-4 h-[292px] bg-white">
+                        <div class="p-4 h-[292px] d-panel">
                             <!-- ① AI에게 질문하기 -->
                             <div class="scene on" data-scene="0">
                                 <div class="space-y-2.5">
@@ -1378,65 +1452,65 @@
                                     </div>
                                     <div class="bubble bubble-ai typing">예를 들어 방금 그 지문에서는</div>
                                 </div>
-                                <p class="text-[10.5px] text-[#9b9aa2] mt-3">밤 11시에도, 사진을 찍어 올려도 바로 답해줍니다</p>
+                                <p class="text-[10.5px] d-faint mt-3">밤 11시에도, 사진을 찍어 올려도 바로 답해줍니다</p>
                             </div>
                             <!-- ② 타임어택 퀴즈 -->
                             <div class="scene" data-scene="1">
-                                <p class="text-[12px] font-bold text-[#17161a] mb-1">Q3. ㉠의 의미로 가장 적절한 것은?</p>
-                                <p class="text-[11.5px] text-[#6b6a72] mb-3">㉠<u>길에 나아갑니다</u></p>
+                                <p class="text-[12px] font-bold d-strong mb-1">Q3. ㉠의 의미로 가장 적절한 것은?</p>
+                                <p class="text-[11.5px] d-muted mb-3">㉠<u>길에 나아갑니다</u></p>
                                 <div class="space-y-1.5">
                                     <div class="opt-row">① 만남의 장소</div>
                                     <div class="opt-row" id="demo-pick">② 삶의 여정</div>
                                     <div class="opt-row">③ 도피의 통로</div>
                                 </div>
                                 <div class="flex items-center gap-2 mt-3">
-                                    <span class="text-[11px] font-bold text-[#17161a]">남은 시간</span>
+                                    <span class="text-[11px] font-bold d-strong">남은 시간</span>
                                     <div class="bar flex-grow"><i style="width:38%"></i></div>
-                                    <span class="text-[11px] text-[#6b6a72]">02:14</span>
+                                    <span class="text-[11px] d-muted">02:14</span>
                                 </div>
-                                <p class="text-[10.5px] text-[#9b9aa2] mt-3">제출하면 바로 채점 — 친구들 정답률까지 같이 보여요</p>
+                                <p class="text-[10.5px] d-faint mt-3">제출하면 바로 채점 — 친구들 정답률까지 같이 보여요</p>
                             </div>
                             <!-- ③ 지원 가능 대학 -->
                             <div class="scene" data-scene="2">
-                                <p class="text-[12px] font-bold text-[#17161a] mb-2">내 백분위로 지금 갈 수 있는 대학</p>
+                                <p class="text-[12px] font-bold d-strong mb-2">내 백분위로 지금 갈 수 있는 대학</p>
                                 <div class="grid grid-cols-3 gap-2 mb-3">
-                                    <div class="rounded-xl border border-[#e6e5e2] p-2.5 text-center pin" style="animation-delay:.05s">
-                                        <p class="text-[10px] text-[#9b9aa2]">상향</p><p class="text-[17px] font-black text-[#17161a]">12</p>
+                                    <div class="rounded-xl d-tile p-2.5 text-center pin" style="animation-delay:.05s">
+                                        <p class="text-[10px] d-faint">상향</p><p class="text-[17px] font-black d-strong">12</p>
                                     </div>
-                                    <div class="rounded-xl border border-[#17161a] bg-[#17161a] p-2.5 text-center pin" style="animation-delay:.2s">
-                                        <p class="text-[10px] text-white/70">적정</p><p class="text-[17px] font-black text-white">27</p>
+                                    <div class="rounded-xl d-tile-on p-2.5 text-center pin" style="animation-delay:.2s">
+                                        <p class="text-[10px] ">적정</p><p class="text-[17px] font-black text-white">27</p>
                                     </div>
-                                    <div class="rounded-xl border border-[#e6e5e2] p-2.5 text-center pin" style="animation-delay:.35s">
-                                        <p class="text-[10px] text-[#9b9aa2]">안정</p><p class="text-[17px] font-black text-[#17161a]">19</p>
+                                    <div class="rounded-xl d-tile p-2.5 text-center pin" style="animation-delay:.35s">
+                                        <p class="text-[10px] d-faint">안정</p><p class="text-[17px] font-black d-strong">19</p>
                                     </div>
                                 </div>
                                 <div class="space-y-1.5">
-                                    <div class="flex items-center justify-between rounded-lg bg-[#f7f6f4] px-3 py-2">
-                                        <span class="text-[12px] font-bold text-[#17161a]">단국대(천안) · 임상병리학과</span>
-                                        <span class="text-[11px] font-bold text-[#16a34a]">안정</span>
+                                    <div class="flex items-center justify-between rounded-lg d-row px-3 py-2">
+                                        <span class="text-[12px] font-bold d-strong">단국대(천안) · 임상병리학과</span>
+                                        <span class="text-[11px] font-bold d-ok">안정</span>
                                     </div>
-                                    <div class="flex items-center justify-between rounded-lg bg-[#f7f6f4] px-3 py-2">
-                                        <span class="text-[12px] font-bold text-[#17161a]">경기대 · 국어국문학과</span>
-                                        <span class="text-[11px] font-bold text-[#b45309]">6점 모자람</span>
+                                    <div class="flex items-center justify-between rounded-lg d-row px-3 py-2">
+                                        <span class="text-[12px] font-bold d-strong">경기대 · 국어국문학과</span>
+                                        <span class="text-[11px] font-bold d-warn">6점 모자람</span>
                                     </div>
                                 </div>
-                                <p class="text-[10.5px] text-[#9b9aa2] mt-3">과목 점수를 올려보며 어디까지 열리는지 미리 봅니다</p>
+                                <p class="text-[10.5px] d-faint mt-3">과목 점수를 올려보며 어디까지 열리는지 미리 봅니다</p>
                             </div>
                         </div>
                         <!-- 💡 손가락으로 밀어도 넘어가지만, 밀 수 있다는 걸 모르는 분을 위해
                              화살표도 함께 둔다. 자동 넘김을 꺼둔 기기에서는 이게 유일한 길이다. -->
-                        <div class="flex items-center justify-center gap-3 pb-3 bg-white">
+                        <div class="flex items-center justify-center gap-3 pb-3 d-panel">
                             <button onclick="showHeroScene(heroScene - 1, true)" aria-label="이전 화면"
-                                class="w-8 h-8 rounded-full text-[#6b6a72] hover:text-[#17161a] hover:bg-[#f2f1ef] transition flex items-center justify-center">
+                                class="w-8 h-8 rounded-full d-arrow flex items-center justify-center">
                                 <i class="fa-solid fa-chevron-left text-xs"></i>
                             </button>
                             <div class="flex items-center gap-1.5">
-                                <button onclick="showHeroScene(0, true)" data-dotidx="0" class="demo-dot w-6 h-1.5 rounded-full bg-[#17161a]" aria-label="첫 번째 화면"></button>
-                                <button onclick="showHeroScene(1, true)" data-dotidx="1" class="demo-dot w-6 h-1.5 rounded-full bg-[#dcdbd8]" aria-label="두 번째 화면"></button>
-                                <button onclick="showHeroScene(2, true)" data-dotidx="2" class="demo-dot w-6 h-1.5 rounded-full bg-[#dcdbd8]" aria-label="세 번째 화면"></button>
+                                <button onclick="showHeroScene(0, true)" data-dotidx="0" class="demo-dot w-6 h-1.5 rounded-full on" aria-label="첫 번째 화면"></button>
+                                <button onclick="showHeroScene(1, true)" data-dotidx="1" class="demo-dot w-6 h-1.5 rounded-full" aria-label="두 번째 화면"></button>
+                                <button onclick="showHeroScene(2, true)" data-dotidx="2" class="demo-dot w-6 h-1.5 rounded-full" aria-label="세 번째 화면"></button>
                             </div>
                             <button onclick="showHeroScene(heroScene + 1, true)" aria-label="다음 화면"
-                                class="w-8 h-8 rounded-full text-[#6b6a72] hover:text-[#17161a] hover:bg-[#f2f1ef] transition flex items-center justify-center">
+                                class="w-8 h-8 rounded-full d-arrow flex items-center justify-center">
                                 <i class="fa-solid fa-chevron-right text-xs"></i>
                             </button>
                         </div>
@@ -8110,7 +8184,7 @@ let lavUid = 0;
             heroScene = (i + scenes.length) % scenes.length;
             scenes.forEach((el, n) => el.classList.toggle('on', n === heroScene));
             document.querySelectorAll('.demo-dot').forEach((d, n) => {
-                d.className = 'demo-dot w-6 h-1.5 rounded-full ' + (n === heroScene ? 'bg-[#17161a]' : 'bg-[#dcdbd8]');
+                d.className = 'demo-dot w-6 h-1.5 rounded-full' + (n === heroScene ? ' on' : '');
             });
             const tab = document.getElementById('demo-tab');
             if (tab) tab.innerText = HERO_SCENE_LABELS[heroScene] || '';
@@ -8180,11 +8254,11 @@ let lavUid = 0;
 
         function stopHeroDemo() { clearInterval(heroTimer); heroTimer = null; }
 
-        // 로그인 전 첫 화면만 밝게. 학생이 공부하는 화면은 어두운 그대로 둔다.
+        // 로그인 전 첫 화면에만 첫 화면 디자인(.home-theme)을 입힌다. 학생이 공부하는 화면은 예전 그대로.
         function syncHomeTheme() {
             const home = document.getElementById('home-view');
             const onHome = home && getComputedStyle(home).display !== 'none';
-            document.body.classList.toggle('home-light', !!onHome);
+            document.body.classList.toggle('home-theme', !!onHome);
             if (onHome) startHeroDemo(); else stopHeroDemo();
         }
         window.addEventListener('DOMContentLoaded', () => setTimeout(syncHomeTheme, 60));
