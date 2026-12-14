@@ -69,8 +69,8 @@
            첫 화면(로그인 전) 디자인 — 2026-12-13 원장님 요청: 개발 도구 사이트처럼
            거의 검은 바탕 · 가는 회색 테두리 · 초록 포인트 · 작은 둥근 모서리.
            색 · 간격은 아래 --hm-* 값만 쓴다 (바꾸려면 여기만 고치면 된다).
-           로그인 뒤 학습실 바탕화면(.dash-theme)도 같은 값을 쓴다 (2026-12-13).
-           퀴즈 · 과제 같은 공부하는 화면 안쪽은 예전 어두운 판 그대로 둔다.
+           로그인 뒤 학습실 바탕화면(.dash-theme)도 같은 값을 쓴다 (2026-12-13),
+           퀴즈 · 과제 화면도 (2026-12-14). 그 밖의 프로그램 화면은 아직 예전 판 그대로.
            ───────────────────────────────────────────────────────── */
         .home-theme, .dash-theme {
             --hm-bg: #121212;            /* 바탕 */
@@ -224,6 +224,79 @@
         .dash-theme #student-smart-room .app-card p, .dash-theme #admin-smart-room .app-card p { color: var(--hm-text-muted); }
         .dash-theme #student-smart-room .app-card h3 span { color: var(--hm-green); }
 
+        /* 휴대폰 · 태블릿에서 여는 오른쪽 위 메뉴(☰) */
+        .dash-theme #mobile-menu button, .dash-theme #mobile-menu a { transition: color var(--hm-fast) var(--hm-ease); }
+        .dash-theme #mobile-menu button:hover, .dash-theme #mobile-menu a:hover { color: var(--hm-text); }
+        .dash-theme #mobile-menu #mobile-mypage-btn { color: var(--hm-green); }
+
+        /* ── 퀴즈 · 과제 화면 (타임어택 퀴즈 목록 · 퀴즈 푸는 화면 · 과제/클리닉 제출) ──
+           칸 모양과 하는 일은 그대로, 색만 바탕화면과 맞춘다.
+           맞음(초록) · 틀림(빨강) · 모름(주황) · 마감 같은 뜻이 있는 색은 그대로 둔다. */
+        .dash-theme #program-view > button:first-child { color: var(--hm-text-muted); transition: color var(--hm-fast) var(--hm-ease); }
+        .dash-theme #program-view > button:first-child:hover { color: var(--hm-text); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) { background: var(--hm-surface); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-lg); box-shadow: none; }
+        .dash-theme #prog-quiz-room > .sticky { background: var(--hm-surface); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) > h2, .dash-theme #quiz-room-title { color: var(--hm-text); letter-spacing: -0.03em; }
+        /* 화면 첫머리 안내 칸 */
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .prog-intro { background: var(--hm-green-soft); border-color: var(--hm-green-line); border-radius: var(--hm-radius); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .prog-intro p { color: var(--hm-text); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .prog-intro p i, .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .prog-intro li > span:first-child { color: var(--hm-green); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .prog-intro li { color: var(--hm-text-muted); }
+        /* 바탕 · 테두리 */
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .bg-\[\#151922\], .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .bg-\[\#1b212c\] { background: var(--hm-bg-alt); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .bg-\[\#1a1e29\] { background: var(--hm-bg); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .bg-gray-800, .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .bg-gray-800\/60 { background: var(--hm-surface-2); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .border-gray-800, .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .border-gray-700 { border-color: var(--hm-border); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .border-gray-600, .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .border-gray-500 { border-color: var(--hm-border-strong); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) .rounded-xl { border-radius: var(--hm-radius-lg); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) input:not([type=radio]):not([type=checkbox]), .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) textarea { background: var(--hm-bg-alt); border-color: var(--hm-border-strong); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) input:not([type=radio]):not([type=checkbox]):focus, .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) textarea:focus { border-color: var(--hm-green); }
+        /* 단추: 하는 일이 가장 중요한 것은 초록, 나머지는 어두운 단추 */
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) :is(button, a).bg-emerald-600, .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) button.bg-orange-600, .dash-theme #quiz-result-view button.bg-blue-600 {
+            background: var(--hm-green); color: var(--hm-green-ink); border-radius: var(--hm-radius-sm); box-shadow: none;
+            transition: background var(--hm-fast) var(--hm-ease); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) :is(button, a).bg-emerald-600:hover, .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) button.bg-orange-600:hover, .dash-theme #quiz-result-view button.bg-blue-600:hover { background: var(--hm-green-hover); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) :is(button, a):is(.bg-sky-700, .bg-amber-600, .bg-indigo-600, .bg-violet-700, .bg-gray-700) {
+            background: var(--hm-surface-2); color: var(--hm-text); border: 1px solid var(--hm-border-strong); border-radius: var(--hm-radius-sm); box-shadow: none;
+            transition: border-color var(--hm-fast) var(--hm-ease); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) :is(button, a):is(.bg-sky-700, .bg-amber-600, .bg-indigo-600, .bg-violet-700):hover { background: var(--hm-surface-2); border-color: var(--hm-green-line); }
+        .dash-theme :is(#prog-quiz-list, #prog-quiz-room, #prog-homework) button.bg-gray-700.cursor-not-allowed { color: var(--hm-text-faint); }
+        /* 타임어택 퀴즈 목록 카드: 아직 안 푼 퀴즈는 초록 테두리 */
+        .dash-theme #student-quiz-list > div.border-orange-500 { border-color: var(--hm-green-line); box-shadow: none; transition: border-color var(--hm-fast) var(--hm-ease); }
+        .dash-theme #student-quiz-list > div.border-orange-500:hover { border-color: var(--hm-green); }
+        .dash-theme #student-quiz-list .text-orange-400 { color: var(--hm-green); }
+        .dash-theme #student-quiz-list .text-sky-300 { color: var(--hm-green); }
+        /* 퀴즈 푸는 화면 */
+        .dash-theme #quiz-timer { color: var(--hm-green); font-family: var(--hm-mono); font-weight: 600; letter-spacing: -0.02em; }
+        .dash-theme #quiz-questions-container h4 > .text-orange-400 { color: var(--hm-green); font-family: var(--hm-mono); }
+        .dash-theme #quiz-questions-container .text-orange-300 { color: var(--hm-text-muted); }
+        .dash-theme #quiz-questions-container .border-orange-900 { border-color: var(--hm-border-strong); }
+        .dash-theme #quiz-questions-container .text-orange-400 { color: var(--hm-green); }
+        .dash-theme #quiz-questions-container label { border-radius: var(--hm-radius); transition: border-color var(--hm-fast) var(--hm-ease), background var(--hm-fast) var(--hm-ease); }
+        .dash-theme #quiz-questions-container label.border-transparent { border-color: var(--hm-border); }
+        .dash-theme #quiz-questions-container label.border-transparent:hover { border-color: var(--hm-border-strong); }
+        .dash-theme #quiz-questions-container label.border-transparent:has(input:checked) { border-color: var(--hm-green); background: var(--hm-green-soft); }
+        .dash-theme #quiz-questions-container .accent-orange-500 { accent-color: var(--hm-green); }
+        .dash-theme #quiz-result-view > h3.text-orange-400 { color: var(--hm-text); }
+        .dash-theme #quiz-rank-card.from-blue-900\/40 { background: var(--hm-bg-alt); border-color: var(--hm-border); }   /* 4등부터: 파란 판 대신 어두운 판 (1~3등 금색 판은 그대로) */
+        .dash-theme #quiz-rank-card .bg-blue-400 { background: var(--hm-green); }
+        /* 과제 · 클리닉 제출 */
+        .dash-theme #prog-homework .hw-kind-tab { border: 1px solid var(--hm-border); border-radius: var(--hm-radius-sm); }
+        .dash-theme #prog-homework .hw-kind-tab:is(.bg-emerald-600, .bg-purple-600) { background: var(--hm-green); color: var(--hm-green-ink); border-color: var(--hm-green); }
+        .dash-theme #prog-homework .hw-kind-tab.bg-gray-800 { background: var(--hm-surface-2); color: var(--hm-text-muted); }
+        .dash-theme #prog-homework .hw-kind-tab.bg-gray-800:hover { color: var(--hm-text); }
+        .dash-theme #student-hw-list .border-emerald-700 { border-color: var(--hm-green-line); }
+        .dash-theme #student-hw-list .text-emerald-400 { color: var(--hm-text); }
+        .dash-theme #student-hw-list .text-emerald-400 > i { color: var(--hm-green); }
+        .dash-theme #student-hw-list :is(.bg-blue-900\/60, .bg-purple-900\/60, .bg-amber-900\/60) { background: var(--hm-surface-2); color: var(--hm-text-muted); border: 1px solid var(--hm-border); }
+        .dash-theme #student-hw-list .bg-gray-700 { background: var(--hm-surface-2); }
+        .dash-theme #student-hw-list .bg-emerald-500 { background: var(--hm-green); }
+        .dash-theme #student-hw-list .text-emerald-300 { color: var(--hm-green); }
+        .dash-theme #hw-submit-area { border-color: var(--hm-green-line); box-shadow: none; }
+        /* 태블릿 너비(768px 안팎)에서 과제 단추가 넷이면 화면 밖으로 밀려나던 것 — 줄을 바꿔 아래로 내린다 (디자인과 상관없이 늘) */
+        #student-hw-list .md\:flex-row { flex-wrap: wrap; }
+        #student-hw-list .md\:flex-row > .flex-grow { min-width: 0; }
+
         /* 큰 제목 — 크고 굵게, 글자는 바짝. 강조 말은 초록 */
         .hero-wrap { position: relative; isolation: isolate; }
         /* 바탕의 옅은 격자와 초록 빛 — 가운데 위에서 퍼지고 가장자리로 갈수록 사라진다 */
@@ -360,6 +433,7 @@
     <!-- 🎨 도구 모드(logyedu.com 관리자 화면 안) 밝은 테마 — 2026-11-09. 그 사이트 관리자 화면과 같은 밝은 색으로 맞춘다 -->
     <style id="nav-fit">
       #main-nav > div { gap:16px; }
+      #main-nav > #mobile-menu { gap:0; }   /* 위 줄 간격이 휴대폰 · 태블릿 메뉴(☰)에도 걸려 칸 사이가 들쭉날쭉했던 것 */
       #main-nav > div > .nav-logo, #main-nav > div > div:last-child { flex-shrink:0; }
       #main-nav > div > div:nth-child(2) { min-width:0; flex:1 1 auto; justify-content:safe center; overflow-x:auto; scrollbar-width:none; }
       #main-nav > div > div:nth-child(2)::-webkit-scrollbar { display:none; }
@@ -8332,15 +8406,18 @@ let lavUid = 0;
 
         function stopHeroDemo() { clearInterval(heroTimer); heroTimer = null; }
 
-        // 로그인 전 첫 화면(.home-theme)과 로그인 뒤 학습실 바탕화면(.dash-theme)에 새 디자인을 입힌다.
-        // 퀴즈 · 과제처럼 학생이 공부하는 화면 안쪽은 예전 그대로.
+        // 로그인 전 첫 화면(.home-theme)과 로그인 뒤 학습실 바탕화면 · 퀴즈 · 과제 화면(.dash-theme)에
+        // 새 디자인을 입힌다. 그 밖의 프로그램 화면은 아직 예전 그대로.
         function syncHomeTheme() {
             const home = document.getElementById('home-view');
             const onHome = home && getComputedStyle(home).display !== 'none';
             document.body.classList.toggle('home-theme', !!onHome);
-            const dash = document.getElementById('dashboard-home'), dscr = document.getElementById('dashboard-screen');
-            const onDash = dash && dscr && getComputedStyle(dash).display !== 'none' && getComputedStyle(dscr).display !== 'none';
-            document.body.classList.toggle('dash-theme', !!onDash && !onHome);
+            const dscr = document.getElementById('dashboard-screen');
+            const shown = id => { const el = document.getElementById(id); return !!el && getComputedStyle(el).display !== 'none'; };
+            // 학습실 바탕화면, 그리고 같은 디자인으로 바꾼 퀴즈 · 과제 화면
+            const onDash = !!dscr && getComputedStyle(dscr).display !== 'none'
+                && (shown('dashboard-home') || (shown('program-view') && ['prog-quiz-list', 'prog-quiz-room', 'prog-homework'].some(shown)));
+            document.body.classList.toggle('dash-theme', onDash && !onHome);
             if (onHome) startHeroDemo(); else stopHeroDemo();
         }
         window.addEventListener('DOMContentLoaded', () => setTimeout(syncHomeTheme, 60));
