@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>오늘 수업 리포트 · 로지에듀</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+  /* 학부모가 수업 뒤 카톡에서 여는 리포트(2026-12-15). 주소에 붙은 열쇠(#t=…)로만 열린다. */
+  :root { --bg:#f4f6f5; --card:#fff; --ink:#15201b; --sub:#5b6762; --line:#dfe5e2; --acc:#0e6a50; --acc-soft:#e3f1ea;
+          --warn:#a8540a; --warn-soft:#fdf1df; --ok:#1d6b3a; --ok-soft:#e2f3e7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101614; --card:#18211d; --ink:#e7eeea; --sub:#9db0a7; --line:#2b3833; --acc:#4fc3a1; --acc-soft:#1d2f28;
+            --warn:#f0b35c; --warn-soft:#3a2c14; --ok:#7fd699; --ok-soft:#183322; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Pretendard, -apple-system, 'Malgun Gothic', sans-serif; font-size: 16px; line-height: 1.6; word-break: keep-all; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { margin-bottom: 18px; }
+  header p { margin: 0; color: var(--sub); font-size: 14px; }
+  header h1 { margin: 4px 0 0; font-size: 24px; line-height: 1.3; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  h2 { margin: 0 0 10px; font-size: 17px; display: flex; gap: 8px; align-items: center; }
+  h2 .n { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--acc-soft); color: var(--acc); font-size: 13px; font-weight: 800; align-items: center; justify-content: center; }
+  .res { padding: 10px 0; border-top: 1px solid var(--line); }
+  .res:first-of-type { border-top: 0; padding-top: 0; }
+  .res .t { font-weight: 700; }
+  .res .score { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { font-size: 13px; border-radius: 999px; padding: 2px 10px; background: var(--acc-soft); color: var(--ink); }
+  .chip.ok { background: var(--ok-soft); color: var(--ok); font-weight: 700; }
+  .chip.warn { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+  .wrong { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .wrong li { font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; }
+  .photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .photos button { padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); cursor: zoom-in; }
+  .photos img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .photos span { display: block; font-size: 12px; color: var(--sub); padding: 4px; text-align: center; }
+  .q { padding: 10px 0; border-top: 1px solid var(--line); }
+  .q:first-of-type { border-top: 0; padding-top: 0; }
+  .q dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; }
+  .q dt { color: var(--sub); font-size: 13px; padding-top: 2px; }
+  .q dd { margin: 0; overflow-wrap: anywhere; }
+  .q .ans { background: var(--acc-soft); border-radius: 10px; padding: 8px 10px; white-space: pre-wrap; }
+  .empty { color: var(--sub); font-size: 14px; margin: 0; }
+  .msg { text-align: center; padding: 48px 16px; color: var(--sub); }
+  footer { color: var(--sub); font-size: 12px; text-align: center; margin-top: 16px; }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 10; }
+  .zoom.on { display: flex; }
+  .zoom img { max-width: 100%; max-height: 100%; border-radius: 6px; }
+  .zoom button { position: absolute; top: 12px; right: 12px; min-width: 48px; min-height: 48px; border-radius: 999px; border: 0; background: #fff; color: #111; font-size: 16px; font-weight: 800; }
+</style>
+</head>
+<body>
+<main id="app"><p class="msg">리포트를 불러오는 중입니다…</p></main>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="시험지 사진 크게 보기">
+  <img id="zoom-img" alt="">
+  <button type="button" onclick="closeZoom()" aria-label="닫기">닫기</button>
+</div>
+<script>
+  const API = 'https://korean-ai-tutor.onrender.com';
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const token = (location.hash.match(/t=([A-Za-z0-9_-]+)/) || [])[1] || '';
+  function dateLabel(d) {
+    const x = new Date(d + 'T00:00:00Z');
+    return isNaN(x) ? d : `${x.getUTCMonth() + 1}월 ${x.getUTCDate()}일 (${'일월화수목금토'[x.getUTCDay()]})`;
+  }
+  function openZoom(src, alt) { $('zoom-img').src = src; $('zoom-img').alt = alt; $('zoom').classList.add('on'); }
+  function closeZoom() { $('zoom').classList.remove('on'); $('zoom-img').src = ''; }
+  $('zoom').addEventListener('click', e => { if (e.target.id === 'zoom') closeZoom(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeZoom(); });
+  document.addEventListener('click', e => { const b = e.target.closest('.zbtn'); if (b) openZoom(b.dataset.src, b.dataset.alt); });
+  function render(r, exp) {
+    const res = r.results.length ? r.results.map(x => `
+      <div class="res">
+        <div class="t">${esc(x.title)}</div>
+        <div class="score">${esc(x.score)}</div>
+        <div class="chips">
+          ${x.class_average != null ? `<span class="chip">반 평균 ${esc(x.class_average)}%</span>` : ''}
+          ${x.passed == null ? '' : x.passed ? `<span class="chip ok">기준 점수 통과</span>` : `<span class="chip warn">기준 점수(${esc(r.pass_percent)}%) 미달</span>`}
+        </div>
+      </div>`).join('') : '<p class="empty">오늘 본 시험이나 과제 결과가 없습니다.</p>';
+    const wrongs = r.results.filter(x => x.wrong.length);
+    const wr = wrongs.length ? wrongs.map(x => `
+      <div class="res"><div class="t">${esc(x.title)}</div>
+        <ul class="wrong">${x.wrong.map(w => `<li>${esc(w.no)}번${w.tag ? ` · ${esc(w.tag)}` : ''}</li>`).join('')}</ul></div>`).join('')
+      : `<p class="empty">${r.results.length ? '틀린 문제가 없습니다.' : '-'}</p>`;
+    const ph = r.photos.length ? `<div class="photos">${r.photos.map(p => {
+        const src = /^https?:/.test(p.url) ? p.url : API + p.url;
+        const alt = `${p.title} ${p.page}쪽`;
+        return `<button type="button" class="zbtn" data-src="${esc(src)}" data-alt="${esc(alt)}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><span>${esc(p.title)} ${esc(p.page)}쪽</span></button>`;
+      }).join('')}</div>` : '<p class="empty">오늘 찍은 시험지 사진이 없습니다.</p>';
+    const qs = r.questions.length ? r.questions.map(q => `
+      <div class="q"><dl>
+        <dt>어디</dt><dd>${esc(q.where)}</dd>
+        <dt>물은 것</dt><dd>${esc(q.what)}</dd>
+        <dt>결과</dt><dd><b>${esc(q.result)}</b></dd>
+        ${q.answer ? `<dt>원장 답변</dt><dd class="ans">${esc(q.answer)}</dd>` : ''}
+      </dl></div>`).join('') : '<p class="empty">오늘 남긴 질문이 없습니다.</p>';
+    $('app').innerHTML = `
+      <header><p>로지에듀학원 · ${esc(dateLabel(r.date))}</p><h1>${esc(r.name)} 학생 오늘 수업 리포트</h1></header>
+      <section><h2><span class="n">1</span>오늘의 결과</h2>${res}</section>
+      <section><h2><span class="n">2</span>틀린 문제</h2>${wr}</section>
+      <section><h2><span class="n">3</span>시험지 사진</h2>${ph}</section>
+      <section><h2><span class="n">4</span>오늘 한 질문</h2>${qs}</section>
+      <footer>이 주소는 ${esc(exp)}까지 열립니다. 다른 분께 전달하지 말아 주세요.</footer>`;
+  }
+  async function load() {
+    if (!token) { $('app').innerHTML = '<p class="msg">주소가 올바르지 않습니다. 카톡에 온 주소를 다시 눌러 주세요.</p>'; return; }
+    const slow = setTimeout(() => { if ($('app').querySelector('.msg')) $('app').innerHTML = '<p class="msg">서버가 깨어나는 중입니다. 1분쯤 걸릴 수 있어요…</p>'; }, 6000);
+    try {
+      const res = await fetch(`${API}/api/report/${encodeURIComponent(token)}`);
+      const d = await res.json().catch(() => ({}));
+      clearTimeout(slow);
+      if (res.status === 410) { $('app').innerHTML = '<p class="msg">30일이 지나 닫힌 리포트입니다.</p>'; return; }
+      if (!res.ok || !d.success) { $('app').innerHTML = `<p class="msg">${esc(d.detail || '리포트를 찾지 못했습니다.')}</p>`; return; }
+      render(d.report, d.expires_at);
+    } catch (e) {
+      clearTimeout(slow);
+      $('app').innerHTML = '<p class="msg">불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>';
+    }
+  }
+  load();
+</script>
+</body>
+</html>
