@@ -21125,7 +21125,7 @@ let lavUid = 0;
             const r = await adminGet(`/api/admin/kvocab/words?level=${lv}`);
             const tb = document.getElementById('kva-words');
             if (!r.ok) { tb.innerHTML = `<tr><td colspan="5" class="warn">${escapeHtml(r.message)}</td></tr>`; return; }
-            tb.innerHTML = r.data.words.map(w => `<tr><td class="no">${w.no}</td><td><b>${escapeHtml(w.word)}</b> <span class="no">${escapeHtml(w.hanja)}</span></td>
+            tb.innerHTML = r.data.words.map(w => `<tr><td class="no">${w.no}</td><td><b>${escapeHtml(w.word)}</b> <span class="no">${escapeHtml(w.hanja)}</span>${w.mine ? ' <span class="ok" style="font-size:11px">원장님 단어</span>' : ''}${w.custom ? ' <span class="warn" style="font-size:11px">올린 단어</span>' : ''}</td>
                 <td>${escapeHtml(w.kind)}</td><td class="wrap">${escapeHtml(w.meaning)}</td>
                 <td>${w.custom ? `<button class="abtn red" onclick="kvaDelWord('${escAttr(w.id)}')">삭제</button>` : ''}</td></tr>`).join('');
         }
