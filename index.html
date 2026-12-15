@@ -576,6 +576,92 @@
         .kv-dots { display: inline-flex; gap: 3px; margin-top: 4px; }
         .kv-dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--kv-surface-2); border: 1px solid var(--kv-border-strong); }
         .kv-dots i.on { background: var(--kv-green); border-color: var(--kv-green); }
+        /* 수업 질문 · 시험지 촬영 (2026-12-15) */
+        html.role-assistant #prog-admin .admin-nav-btn:not([data-asst]), html.role-assistant #prog-admin .admin-nav-link, html.role-assistant .as-owner-only, html.role-admin .as-owner-only-strict { display: none !important; }
+        html.role-assistant #prog-admin .admin-nav-group:not(:has([data-asst])) { display: none !important; }
+        .as-nav-n { display: inline-block; margin-left: 4px; min-width: 18px; padding: 0 5px; border-radius: 999px; background: #f59e0b; color: #111; font-size: 11px; font-weight: 900; line-height: 18px; text-align: center; }
+        .as-nav-n.hidden { display: none; }
+        .as-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+        .as-counts div { background: #111827; border: 1px solid #374151; border-radius: 10px; padding: 10px 12px; }
+        .as-counts b { display: block; font-size: 24px; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+        .as-counts span { font-size: 12px; color: #9ca3af; }
+        .as-counts .p b { color: #fbbf24; }
+        .as-alert { background: rgba(245, 158, 11, .12); border: 1px solid rgba(245, 158, 11, .45); color: #fde68a; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+        .as-cols { display: grid; gap: 14px; }
+        @media (min-width: 1024px) { .as-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+        .as-cols .kv-box { margin-bottom: 0; }
+        .as-cols + .kv-box { margin-top: 14px; }
+        .as-q { border: 1px solid #374151; border-left: 5px solid #34d399; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #151922; }
+        .as-q.f-principal { border-left-color: #f59e0b; }
+        .as-q.f-done, .as-q.f-returned { border-left-color: #4b5563; opacity: .8; }
+        .as-q-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+        .as-q-head strong { color: #fff; font-size: 16px; }
+        .as-meta { color: #9ca3af; font-size: 13px; }
+        .as-pill { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: #1f2937; color: #d1d5db; }
+        .as-pill.p { background: rgba(245, 158, 11, .15); color: #fbbf24; }
+        .as-pill.d { background: rgba(52, 211, 153, .12); color: #34d399; }
+        .as-q dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; margin: 8px 0 0; font-size: 14px; }
+        .as-q dt { color: #9ca3af; font-size: 12px; padding-top: 2px; white-space: nowrap; }
+        .as-q dd { margin: 0; color: #e5e7eb; overflow-wrap: anywhere; }
+        .as-q dd.blk { color: #fbbf24; }
+        .as-sol { background: #0f1720; border: 1px solid #1f3b33; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; color: #e5e7eb; }
+        .as-sol .ans { font-size: 16px; font-weight: 900; color: #34d399; }
+        .as-sol p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .as-sol a { color: #6ee7b7; font-weight: 700; text-decoration: underline; }
+        .as-sol .none { color: #fbbf24; font-weight: 800; }
+        .as-sol .note { color: #9ca3af; font-size: 12px; }
+        .as-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .as-acts .abtn { min-height: 40px; }
+        .as-acts .abtn.amber { background: transparent; color: #fbbf24; border: 1px solid #b45309; }
+        .as-ask { margin-top: 10px; }
+        .as-ask textarea, .as-admin textarea { background: #151922; border: 1px solid #4b5563; border-radius: 6px; color: #fff; padding: 8px 10px; font-size: 14px; width: 100%; min-height: 64px; resize: vertical; }
+        .as-ask .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+        .as-ask .row label { display: inline-flex; gap: 4px; align-items: center; margin: 0; font-size: 13px; color: #d1d5db; }
+        .as-ask .row input[type=checkbox] { width: auto; }
+        .as-foot { margin: 8px 0 0; font-size: 12px; color: #9ca3af; }
+        .as-form .as-need.off { display: none; }
+        .as-need-item { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #262b36; font-size: 14px; color: #e5e7eb; }
+        .as-need-item b { color: #fff; }
+        .as-rep h4 { color: #fff; font-weight: 800; margin: 12px 0 6px; font-size: 14px; }
+        .as-rep .q1 { font-size: 14px; color: #e5e7eb; padding: 6px 0; border-bottom: 1px solid #262b36; }
+        .as-link { display: flex; gap: 6px; align-items: center; background: #111827; border: 1px solid #374151; border-radius: 8px; padding: 8px 10px; font-size: 13px; color: #d1d5db; overflow-wrap: anywhere; }
+        .as-missing { margin: 12px 0 8px; font-size: 18px; font-weight: 900; color: #fbbf24; }
+        .as-missing.ok { color: #34d399; }
+        .ph-roster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        @media (min-width: 640px) { .ph-roster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (min-width: 1024px) { .ph-roster { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+        .ph-st { display: flex; flex-direction: column; gap: 6px; background: #151922; border: 1px solid #374151; border-radius: 12px; padding: 12px; min-height: 92px; text-align: left; color: #e5e7eb; }
+        .ph-st b { font-size: 18px; color: #fff; }
+        .ph-st .c { font-size: 13px; color: #fbbf24; font-weight: 800; }
+        .ph-st.has { border-color: #065f46; }
+        .ph-st.has .c { color: #34d399; }
+        .ph-st .see { align-self: flex-start; font-size: 12px; color: #9ca3af; text-decoration: underline; background: none; padding: 0; }
+        .ph-thumbs { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; background: #0f131b; border-radius: 10px; }
+        .ph-thumbs figure { margin: 0; display: flex; flex-direction: column; gap: 4px; align-items: center; font-size: 12px; color: #9ca3af; }
+        .ph-thumbs img { width: 96px; height: 128px; object-fit: cover; border-radius: 6px; border: 1px solid #374151; background: #111; }
+        .ph-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, .82); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .ph-ov-card { width: min(520px, 100%); background: #111827; border: 1px solid #374151; border-radius: 16px; padding: 20px; text-align: center; }
+        .ph-ov-state { color: #9ca3af; font-size: 14px; margin: 0; }
+        .ph-ov-state.ok { color: #34d399; font-weight: 800; }
+        .ph-ov-state.err { color: #f87171; font-weight: 800; }
+        .ph-ov-name { color: #fff; font-size: clamp(40px, 11vw, 72px); font-weight: 900; line-height: 1.1; margin: 8px 0 4px; overflow-wrap: anywhere; }
+        .ph-ov-sub { color: #d1d5db; font-size: 15px; margin: 0 0 10px; }
+        .ph-ov-img { max-height: 32vh; max-width: 100%; margin: 0 auto 12px; border-radius: 8px; display: none; }
+        .ph-ov-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .ph-ov-btns .abtn { min-height: 48px; padding: 10px 18px; font-size: 15px; }
+        .kva-days { display: flex; flex-wrap: wrap; gap: 6px; }
+        .kva-days label { display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 6px 12px; border: 1px solid #4b5563; border-radius: 999px; color: #e5e7eb; font-size: 14px; cursor: pointer; }
+        .kva-days input { width: auto; }
+        .kva-days label:has(input:checked) { background: #16a34a; border-color: #16a34a; color: #fff; }
+        .kva-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+        .kva-week div { border: 1px solid #374151; border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 12px; color: #9ca3af; min-width: 0; }
+        .kva-week div b { display: block; color: #e5e7eb; font-size: 13px; }
+        .kva-week div.d { border-color: #16a34a; color: #bbf7d0; }
+        .kva-week div.r { border-color: #f59e0b; color: #fde68a; }
+        .kva-week div.t { outline: 2px solid #e5e7eb; }
+        .kva-plan { border: 1px solid #374151; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+        .kva-plan.off { opacity: .6; }
+        .kv-today { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--kv-green); color: var(--kv-green-ink); font-size: 11px; font-weight: 700; vertical-align: middle; }
         .kv-hw { cursor: pointer; transition: border-color 150ms var(--kv-ease); align-items: center; }
         .kv-hw:hover { border-color: var(--kv-border-strong); }
         .kv-badge-pass { font-size: 12px; font-weight: 800; color: var(--kv-green); }
@@ -2656,7 +2742,7 @@
                         </select>
                         <label for="qna-topic" class="sr-only">질문 종류</label>
                         <select id="qna-topic" onchange="onQnaTopicChange()" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                            <option value="">자유 질문</option><option value="homework">과제 질문</option><option value="clinic">클리닉 질문</option>
+                            <option value="">자유 질문</option><option value="homework">과제 질문</option><option value="quiz">퀴즈 질문</option><option value="exam">모의고사 질문</option><option value="clinic">클리닉 질문</option>
                         </select>
                         <p id="qna-who-hint" class="text-[11px] text-gray-400 self-center">학원 친구들과 선생님이 모두 보고 답해 줄 수 있어요.</p>
                     </div>
@@ -2676,6 +2762,28 @@
                         <div>
                             <p class="text-[12px] font-bold text-gray-200 mb-1.5">② 왜 질문하나요? <span class="font-normal text-gray-500">해당하는 것을 모두 골라요</span></p>
                             <div id="qna-reasons" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                    </div>
+                    <!-- 💡 2026-12-15 수업 질문: 문제 내용 질문은 세 가지를 꼭 적는다(비면 안 올라감) -->
+                    <div id="qna-class-row" class="hidden mb-3 qna-cls">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <label for="qna-kind" class="text-[12px] font-bold text-gray-200">질문 종류</label>
+                            <select id="qna-kind" onchange="onQnaKindChange()" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                                <option value="내용">문제 내용 (왜 그 답인지)</option><option value="해설 위치">해설이 어디 있는지</option>
+                                <option value="제출·일정">제출 방법 · 일정</option><option value="기기">태블릿 · 인쇄 문제</option>
+                                <option value="생활">생활 · 고민</option><option value="상담">상담 요청</option><option value="기타">기타</option>
+                            </select>
+                        </div>
+                        <div id="qna-need3" class="space-y-2">
+                            <p class="text-[12px] text-amber-200">문제 내용 질문은 아래 세 가지를 다 적어야 올라가요. ① 위에서 문제 번호를 하나 골라 주세요.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <div><label for="qna-my-answer" class="block text-[12px] text-gray-300 mb-1">내가 고른 답</label>
+                                    <input id="qna-my-answer" maxlength="40" placeholder="예: ②" class="w-full p-2 bg-[#151922] text-white rounded border border-gray-600 text-sm"></div>
+                                <div class="sm:col-span-2"><label for="qna-my-reason" class="block text-[12px] text-gray-300 mb-1">그렇게 생각한 이유</label>
+                                    <input id="qna-my-reason" maxlength="300" placeholder="예: 3문단에 그렇게 나와 있어서" class="w-full p-2 bg-[#151922] text-white rounded border border-gray-600 text-sm"></div>
+                            </div>
+                            <div><label for="qna-blocked" class="block text-[12px] text-gray-300 mb-1">해설에서 이해되지 않는 문장</label>
+                                <input id="qna-blocked" maxlength="300" placeholder="해설에서 막힌 문장을 그대로 옮겨 적어 주세요" class="w-full p-2 bg-[#151922] text-white rounded border border-gray-600 text-sm"></div>
                         </div>
                     </div>
                     <label for="qna-text" class="sr-only">질문 내용</label>
@@ -2830,7 +2938,7 @@
                 <div class="kv-tabs" role="tablist">
                     <button data-kvtab="today" onclick="kvTab('today')">오늘 어휘</button>
                     <button data-kvtab="miss" onclick="kvTab('miss')">틀린 단어<em id="kv-miss-n" class="hidden"></em></button>
-                    <button data-kvtab="hw" onclick="kvTab('hw')">숙제<em id="kv-hw-n" class="hidden"></em></button>
+                    <button data-kvtab="hw" onclick="kvTab('hw')">시험<em id="kv-hw-n" class="hidden"></em></button>
                     <button data-kvtab="me" onclick="kvTab('me')">내 기록</button>
                 </div>
                 <div id="kv-body"><div class="kv-empty">불러오는 중…</div></div>
@@ -2988,12 +3096,19 @@
                     </style>
                     <nav aria-label="관리자 메뉴" class="admin-nav">
                         <div class="admin-nav-group">
+                            <p class="admin-nav-title"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>수업 운영</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="switchAdminTab('admin-assist')" id="btn-admin-assist" data-asst class="admin-nav-btn" title="조교가 받은 질문 · 원장님 답변 · 해설 제작 목록 · 학부모 리포트">수업 질문<span id="as-nav-n" class="as-nav-n hidden"></span></button>
+                                <button onclick="switchAdminTab('admin-photo')" id="btn-admin-photo" data-asst class="admin-nav-btn" title="학원 태블릿으로 시험지를 찍으면 그 학생 기록에 바로 저장">시험지 촬영 📷</button>
+                            </div>
+                        </div>
+                        <div class="admin-nav-group">
                             <p class="admin-nav-title"><i class="fa-solid fa-user-group mr-1.5"></i>학생 관리</p>
                             <div class="flex flex-wrap gap-1.5">
-                                <button onclick="switchAdminTab('admin-overview')" id="btn-admin-overview" class="admin-nav-btn" title="키오스크 출결과 성적을 학생마다 한 줄로">한눈에 보기</button>
+                                <button onclick="switchAdminTab('admin-overview')" id="btn-admin-overview" data-asst class="admin-nav-btn" title="키오스크 출결과 성적을 학생마다 한 줄로">한눈에 보기</button>
                                 <button onclick="switchAdminTab('admin-weak')" id="btn-admin-weak" class="admin-nav-btn" title="채점 결과로 학생마다 약한 유형 · 정답률 · 틀린 이유">약점 분석 🎯</button>
                                 <button onclick="switchAdminTab('admin-qna')" id="btn-admin-qna" class="admin-nav-btn" title="학생이 남긴 질문에 답하고, 답을 다른 학생에게도 보여 주기">학생 질문 🙋<span id="admin-qna-badge" class="hidden ml-1 text-[10px] font-black bg-rose-600 text-white rounded-full px-1.5 py-0.5"></span></button>
-                                <button onclick="switchAdminTab('admin-users')" id="btn-admin-users" class="admin-nav-btn">학생 명단</button>
+                                <button onclick="switchAdminTab('admin-users')" id="btn-admin-users" data-asst class="admin-nav-btn">학생 명단</button>
                                 <a href="https://logyedu.com/admin/study/nudge" target="_blank" rel="noopener" class="admin-nav-btn admin-nav-link" title="재촉 · 클리닉 카톡은 홈페이지 관리자로 옮겼습니다">재촉 · 클리닉 카톡 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5"></i></a>
                                 <span id="admin-dm-badge" class="hidden"></span>
                             </div>
@@ -3001,11 +3116,11 @@
                         <div class="admin-nav-group">
                             <p class="admin-nav-title"><i class="fa-solid fa-book-open mr-1.5"></i>수업 · 과제</p>
                             <div class="flex flex-wrap gap-1.5">
-                                <button onclick="switchAdminTab('admin-hw')" id="btn-admin-hw" class="admin-nav-btn">과제</button>
+                                <button onclick="switchAdminTab('admin-hw')" id="btn-admin-hw" data-asst class="admin-nav-btn">과제</button>
                                 <button onclick="switchAdminTab('admin-kvocab')" id="btn-admin-kvocab" class="admin-nav-btn" title="중1 ~ 고3 매일 국어 어휘 · 반별 어휘 숙제 · 단어장">스마트 어휘 📚</button>
                                 <button onclick="switchAdminTab('admin-lecture')" id="btn-admin-lecture" class="admin-nav-btn">강의</button>
-                                <button onclick="switchAdminTab('admin-schedule')" id="btn-admin-schedule" class="admin-nav-btn">시험일정 · 클리닉</button>
-                                <button onclick="switchAdminTab('admin-clinic')" id="btn-admin-clinic" class="admin-nav-btn">클리닉 운영 🩺</button>
+                                <button onclick="switchAdminTab('admin-schedule')" id="btn-admin-schedule" data-asst class="admin-nav-btn">시험일정 · 클리닉</button>
+                                <button onclick="switchAdminTab('admin-clinic')" id="btn-admin-clinic" data-asst class="admin-nav-btn">클리닉 운영 🩺</button>
                                 <button onclick="switchAdminTab('admin-survey')" id="btn-admin-survey" class="admin-nav-btn">설문조사 📝</button>
                             </div>
                         </div>
@@ -3242,6 +3357,104 @@
                     </div>
 
                     <!-- 📚 스마트 어휘: 오늘 현황 · 어휘 숙제 · 하루 단어 수 · 단어장 (2026-12-15) -->
+                    <!-- 🙋 수업 질문: 조교 대기판 · 원장님 답변 · 해설 제작 목록 · 학부모 리포트 (2026-12-15 개발 요청서) -->
+                    <div id="admin-assist" class="admin-tab-content kv-admin as-admin" style="display:none">
+                        <div class="kv-box">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="mr-auto">🙋 수업 질문<small>조교는 설명하지 않고, 해설을 같이 보고 처리만 골라요</small></h3>
+                                <select id="as-class" onchange="asLoadBoard()" style="width:auto"><option value="">모든 반</option></select>
+                                <select id="as-status" onchange="asLoadBoard()" style="width:auto">
+                                    <option value="open">처리할 것</option><option value="wait">조교 확인 대기</option>
+                                    <option value="principal">원장 답변 대기</option><option value="done">완료 · 반려</option>
+                                </select>
+                                <button onclick="asLoadBoard()" class="abtn gray" aria-label="새로 고침"><i class="fa-solid fa-rotate-right"></i></button>
+                            </div>
+                            <div id="as-counts" class="as-counts"></div>
+                            <div id="as-dups"></div>
+                            <div id="as-list" class="as-list"><p class="no">불러오는 중…</p></div>
+                        </div>
+                        <div class="as-cols">
+                            <div class="kv-box">
+                                <h3 style="margin-bottom:10px">✍️ 질문 받아 적기<small>수업 중 학생 대신 올려요</small></h3>
+                                <div class="kv-grid as-form">
+                                    <div><label>학생</label><input id="as-w-student" list="as-students" placeholder="이름" maxlength="20"></div>
+                                    <div><label>종류</label><select id="as-w-kind" onchange="asKindChange()"></select></div>
+                                    <div style="grid-column:1/-1" class="as-need"><label>시험</label><select id="as-w-task" onchange="asTaskChange()"><option value="">시험을 고르세요</option></select></div>
+                                    <div class="as-need"><label>문제 번호</label><select id="as-w-no"><option value="">-</option></select></div>
+                                    <div class="as-need"><label>학생이 고른 답</label><input id="as-w-answer" maxlength="40" placeholder="예: ②"></div>
+                                    <div style="grid-column:1/-1" class="as-need"><label>그렇게 생각한 이유</label><input id="as-w-reason" maxlength="300"></div>
+                                    <div style="grid-column:1/-1" class="as-need"><label>해설에서 이해되지 않는 문장</label><input id="as-w-block" maxlength="300"></div>
+                                    <div style="grid-column:1/-1"><label>메모 (선택)</label><input id="as-w-memo" maxlength="300"></div>
+                                </div>
+                                <datalist id="as-students"></datalist>
+                                <button onclick="asWrite()" class="abtn" style="margin-top:10px">대기판에 올리기</button>
+                                <p class="text-[12px] text-gray-400 mt-2">내용 질문은 문제 번호 · 고른 답과 이유 · 막힌 문장이 다 있어야 올라가요.</p>
+                            </div>
+                            <div class="kv-box">
+                                <h3 style="margin-bottom:6px">🛠 해설 제작 목록<small>'해설 없음'으로 넘어온 문항 · 해설을 넣으면 빠져요</small></h3>
+                                <div id="as-need-list"><p class="no">불러오는 중…</p></div>
+                            </div>
+                        </div>
+                        <div class="kv-box as-owner-only">
+                            <h3 style="margin-bottom:10px">📨 학부모 리포트<small>오늘의 결과 · 틀린 문제 · 시험지 사진 · 오늘 한 질문</small></h3>
+                            <div class="flex flex-wrap items-end gap-2">
+                                <div style="width:160px"><label>학생</label><input id="as-r-name" list="as-students" maxlength="20"></div>
+                                <div style="width:170px"><label>날짜</label><input id="as-r-date" type="date"></div>
+                                <button onclick="asReportPreview()" class="abtn gray">미리 보기</button>
+                                <button onclick="asReportLink()" class="abtn">주소 만들기</button>
+                            </div>
+                            <div id="as-r-out" style="margin-top:10px"></div>
+                            <details style="margin-top:12px">
+                                <summary style="cursor:pointer;color:#e5e7eb;font-weight:700">⚙️ 리포트 · 사진 설정 <small style="color:#9ca3af;font-weight:400">원장님 계정만 바꿀 수 있어요</small></summary>
+                                <div class="kv-grid" style="margin-top:10px">
+                                    <div><label>기준 점수 (%)</label><input id="as-c-pass" type="number" min="0" max="100"></div>
+                                    <div><label>시험지 사진 보관 (일)</label><input id="as-c-keep" type="number" min="7" max="365"></div>
+                                    <div style="grid-column:span 2"><label>성적 카톡 템플릿의 리포트 변수 이름</label><input id="as-c-var" placeholder="예: 리포트 (비우면 붙이지 않아요)" maxlength="20"></div>
+                                    <div style="grid-column:1/-1"><label>리포트 화면 주소</label><input id="as-c-base" maxlength="200"></div>
+                                </div>
+                                <p class="text-[12px] text-gray-400 mt-2">카톡 알림톡은 검수받은 문구만 나가요. 성적 알림 템플릿 끝에 <b>#{리포트}</b> 같은 변수를 넣어 다시 검수받은 뒤, 그 변수 이름을 여기에 적으면 성적 카톡에 학생마다 리포트 주소가 붙어요. 검수 전에는 비워 두세요.</p>
+                                <button onclick="asSaveConfig()" class="abtn" style="margin-top:8px">설정 저장</button>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- 📷 시험지 촬영: 학생을 누르면 카메라가 열리고, 찍는 즉시 그 학생 그 시험에 저장 (2026-12-15) -->
+                    <div id="admin-photo" class="admin-tab-content kv-admin as-admin" style="display:none">
+                        <div class="kv-box">
+                            <h3 style="margin-bottom:10px">📷 시험지 촬영<small>학생을 누르면 카메라가 열리고, 찍는 즉시 저장돼요 (저장 단추 없음)</small></h3>
+                            <div id="ph-device-warn" class="as-alert" style="display:none"></div>
+                            <div class="kv-grid">
+                                <div><label>반</label><select id="ph-class" onchange="phClassChange()"><option value="">반을 고르세요</option></select></div>
+                                <div style="grid-column:span 3"><label>시험</label><select id="ph-task" onchange="phLoad()"><option value="">시험을 고르세요</option></select></div>
+                            </div>
+                            <div id="ph-missing" class="as-missing" style="display:none"></div>
+                            <div id="ph-roster" class="ph-roster"></div>
+                            <input type="file" id="ph-file" accept="image/*" capture="environment" class="hidden" onchange="phShot(this)">
+                        </div>
+                        <div class="kv-box as-owner-only">
+                            <h3 style="margin-bottom:6px">📱 학원 태블릿 등록<small>조교 계정은 등록한 기기에서만 찍을 수 있어요</small></h3>
+                            <p class="text-[12px] text-gray-400">학원 태블릿에서 원장님 계정으로 로그인한 뒤 아래 단추를 누르면, 그 기기가 등록돼요. 조교 개인 휴대폰에는 사진이 남지 않게 학원 태블릿으로만 찍어 주세요.</p>
+                            <div class="flex flex-wrap items-end gap-2" style="margin-top:8px">
+                                <div style="width:200px"><label>기기 이름</label><input id="ph-dev-name" value="학원 태블릿" maxlength="30"></div>
+                                <button onclick="phRegister()" class="abtn">이 기기를 학원 태블릿으로 등록</button>
+                            </div>
+                            <div id="ph-devices" style="margin-top:10px"></div>
+                        </div>
+                    </div>
+                    <div id="ph-overlay" class="ph-overlay kv-admin" style="display:none" role="dialog" aria-modal="true" aria-labelledby="ph-ov-name">
+                        <div class="ph-ov-card">
+                            <p class="ph-ov-state" id="ph-ov-state">저장하는 중…</p>
+                            <p class="ph-ov-name" id="ph-ov-name"></p>
+                            <p class="ph-ov-sub" id="ph-ov-sub"></p>
+                            <img id="ph-ov-img" alt="" class="ph-ov-img">
+                            <div class="ph-ov-btns">
+                                <button onclick="phMore()" class="abtn">한 장 더 찍기</button>
+                                <button onclick="phNext()" class="abtn gray">다음 학생</button>
+                                <button onclick="phCloseOverlay()" class="abtn gray">닫기</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <div id="admin-kvocab" class="admin-tab-content kv-admin" style="display:none">
                         <div class="kv-box">
                             <div class="flex flex-wrap items-center gap-2">
@@ -3257,6 +3470,26 @@
                             </table></div>
                         </div>
                         <div class="kv-box">
+                            <h3 style="margin-bottom:6px">📅 주간 자동 시험<small>반마다 한 번만 정해 두면 요일마다 시험이 저절로 나와요</small></h3>
+                            <p class="text-[12px] text-gray-400" style="margin-bottom:10px">매일 시험은 정한 단어 수만큼 다음 번호로 넘어가고(단계를 다 쓰면 다음 단계로), 복습 요일에는 그 주에 나온 단어를 모아 다시 봐요(최대 30단어).</p>
+                            <div class="kv-grid">
+                                <div style="grid-column:1/-1"><label>대상 반 (안 고르면 전체)</label><div id="kva-au-class" class="class-picker bg-gray-800 rounded border border-gray-600 p-2"></div></div>
+                                <div><label>단계</label><select id="kva-au-level" onchange="kvaAuHint()"></select></div>
+                                <div><label>시작 번호</label><input id="kva-au-start" type="number" min="1" value="1" oninput="kvaAuHint()"></div>
+                                <div><label>하루 단어 수 (3~20)</label><input id="kva-au-per" type="number" min="3" max="20" value="10" oninput="kvaAuHint()"></div>
+                                <div><label>통과 점수</label><input id="kva-au-pass" type="number" min="0" max="100" value="80"></div>
+                                <div><label>시작일</label><input id="kva-au-date" type="date"></div>
+                                <div><label>복습 시험 요일</label><select id="kva-au-review"><option value="-1">없음</option></select></div>
+                                <div style="grid-column:1/-1"><label>매일 시험 요일</label><div id="kva-au-days" class="kva-days"></div></div>
+                            </div>
+                            <p id="kva-au-hint" class="text-[12px] text-gray-400 mt-2"></p>
+                            <button id="kva-au-save" onclick="kvaAuSave()" class="abtn" style="margin-top:10px">자동 시험 시작</button>
+                            <button id="kva-au-cancel" onclick="kvaAuReset()" class="abtn gray" style="margin-top:10px;display:none">고치기 취소</button>
+                            <div id="kva-au-list" style="margin-top:14px"></div>
+                        </div>
+                        <details class="kv-box">
+                            <summary style="cursor:pointer;color:#e5e7eb;font-weight:700">✍️ 따로 어휘 숙제 내기 <small style="color:#9ca3af;font-weight:400">자동 시험 말고 한 번만 낼 때</small></summary>
+                            <div style="margin-top:10px">
                             <h3 style="margin-bottom:10px">✍️ 어휘 숙제 내기<small>단계의 몇 번째 단어부터 몇 번째까지 — 한 번에 50단어까지</small></h3>
                             <div class="kv-grid">
                                 <div style="grid-column:1/-1"><label>제목 (비우면 자동)</label><input id="kva-hw-title" placeholder="예: 고1 1주차 어휘"></div>
@@ -3270,7 +3503,8 @@
                             <p id="kva-hw-hint" class="text-[12px] text-gray-400 mt-2"></p>
                             <button onclick="kvaHwCreate()" class="abtn" style="margin-top:10px">숙제 내기</button>
                             <div id="kva-hw-list" style="margin-top:14px"></div>
-                        </div>
+                            </div>
+                        </details>
                         <div class="kv-box">
                             <h3 style="margin-bottom:10px">⚙️ 설정 · 단어장</h3>
                             <div class="flex flex-wrap items-end gap-2">
@@ -3514,6 +3748,12 @@
                                     <input type="text" id="new-admin-name" placeholder="이름" class="w-1/3 p-2 bg-gray-800 text-white rounded text-sm">
                                     <input type="password" id="new-admin-pw" placeholder="비밀번호" class="flex-1 p-2 bg-gray-800 text-white rounded text-sm">
                                     <input type="password" id="new-admin-pw2" placeholder="확인" class="flex-1 p-2 bg-gray-800 text-white rounded text-sm">
+                                </div>
+                                <div class="flex gap-2 mb-2 items-center">
+                                    <select id="new-admin-role" class="p-2 bg-gray-800 text-white rounded text-sm">
+                                        <option value="admin">관리자 (모든 메뉴)</option>
+                                        <option value="assistant">조교 (현황 보기 · 수업 질문 분류 · 시험지 촬영만)</option>
+                                    </select>
                                 </div>
                                 <button onclick="createAdminAccount()" class="w-full bg-emerald-600 hover:bg-emerald-700 py-2 text-white font-bold rounded text-sm transition mb-4">관리자 추가</button>
                                 <div id="admin-account-list" class="space-y-1 max-h-72 overflow-y-auto"></div>
@@ -6564,7 +6804,7 @@ let lavUid = 0;
                 <div class="flex items-center justify-between bg-gray-800 px-3 py-2 rounded mb-1.5">
                     <div>
                         <span class="text-white font-bold text-sm">${escapeHtml(a.name)}</span>
-                        ${a.is_owner ? '<span class="text-[10px] text-yellow-400 ml-1 font-bold">원장님</span>' : ''}
+                        ${a.is_owner ? '<span class="text-[10px] text-yellow-400 ml-1 font-bold">원장님</span>' : a.role === 'assistant' ? '<span class="text-[10px] text-sky-300 ml-1 font-bold">조교</span>' : ''}
                         <span class="text-[10px] text-gray-500 block">${escapeHtml(a.created_at || '')}</span>
                     </div>
                     ${a.is_owner ? '' : `<button onclick="deleteAdminAccount('${escAttr(a.name)}')" class="text-red-400 text-xs bg-red-900/30 hover:bg-red-900/50 px-2 py-1 rounded transition">삭제</button>`}
@@ -6579,7 +6819,8 @@ let lavUid = 0;
             if (pw.length < 4) return alert("비밀번호는 4자 이상이어야 합니다.");
             if (pw !== pw2) return alert("비밀번호 확인이 일치하지 않습니다.");
             showLoader("추가 중...");
-            const r = await adminPost('/api/admin/admins', { name, password: pw });
+            const role = document.getElementById('new-admin-role').value;
+            const r = await adminPost('/api/admin/admins', { name, password: pw, role });
             hideLoader();
             if (!r.ok) return alert(r.message);
             document.getElementById('new-admin-name').value = '';
@@ -8247,13 +8488,16 @@ let lavUid = 0;
             if (TOOL) return TOOL_TABS[TOOL];
             let id = '';
             try { id = localStorage.getItem('logyedu_admin_tab') || ''; } catch (e) {}
-            return (id && document.getElementById(id) && document.getElementById('btn-' + id)) ? id : 'admin-users';
+            const asst = !!(currentUser && currentUser.isAdmin && currentUser.role === 'assistant');
+            const okTab = id && document.getElementById(id) && document.getElementById('btn-' + id) && (!asst || document.getElementById('btn-' + id).hasAttribute('data-asst'));
+            return okTab ? id : (asst ? 'admin-assist' : 'admin-users');
         }
 
         function switchAdminTab(id) {
             // 💡 관리자 화면에 들어오면 맡겨둔 작업이 어떻게 되어가는지 계속 지켜본다 —
             //    출제를 맡겨놓고 다른 탭으로 옮겨도 끝나면 알려주기 위함.
             if (!JOB_TIMER) startJobPolling();
+            if (typeof applyAdminRole === 'function') applyAdminRole();   // 조교 계정이면 열린 메뉴만 보이게
             document.querySelectorAll('.admin-tab-content').forEach(el=>el.style.display='none'); document.querySelectorAll('#prog-admin .admin-nav-btn').forEach(b => { const on = b.id === 'btn-' + id; b.classList.toggle('admin-nav-active', on); if (b.id) b.setAttribute('aria-current', on ? 'page' : 'false'); });
             // 💡 탭 내용은 대부분 grid 레이아웃인데 display:'block'으로 덮어써서
             //    칸이 옆으로 나뉘지 않고 전부 위아래로 쌓여버리던 문제 수정
@@ -8271,6 +8515,8 @@ let lavUid = 0;
             if(id==='admin-qna'){ QNA_FILTER = 'teacher'; loadQna(); }   // 열 때마다 '답할 질문'부터
             if(id==='admin-nudge'){loadNudge(); if (!document.getElementById('nd-cl-day').value) ndClinicDay(0); else loadNudgeClinics();}
             if(id==='admin-kvocab'){kvaLoad();}
+            if(id==='admin-assist'){asLoad();}
+            if(id==='admin-photo'){phInit();}
             if(id==='admin-schedule'){initScheduleTab();}
             if(id==='admin-exam'){loadAdminExams();}
             if(id==='admin-lecture'){loadAdminLectures();}
@@ -8474,7 +8720,7 @@ let lavUid = 0;
                 if(data.success) {
                     currentUser={school:s||"미상",grade:g||"미상",name:n || "원장님",isAdmin:data.is_admin};
                     if(data.admin_token) currentUser.admin_token = data.admin_token;
-                    if(data.is_admin) { currentUser.name = data.admin_name || currentUser.name; currentUser.is_owner = !!data.is_owner; }
+                    if(data.is_admin) { currentUser.name = data.admin_name || currentUser.name; currentUser.is_owner = !!data.is_owner; currentUser.role = data.role || (data.is_owner ? 'owner' : 'admin'); }
 
                     localStorage.setItem('logyedu_user',JSON.stringify(currentUser));
                     if(data.level_up) localStorage.setItem('logyedu_pending_levelup', JSON.stringify(data.level_up));
@@ -9114,7 +9360,18 @@ let lavUid = 0;
             const text = document.getElementById('qna-text').value.trim();
             const imgs = QNA_IMAGES.post || [];
             const topicNow = document.getElementById('qna-topic').value;
-            if (topicNow) {
+            const struct = QNA_STRUCT.includes(topicNow), kind = struct ? document.getElementById('qna-kind').value : '';
+            const myAns = document.getElementById('qna-my-answer').value.trim(), myWhy = document.getElementById('qna-my-reason').value.trim();
+            const blocked = document.getElementById('qna-blocked').value.trim();
+            if (struct && kind === '내용') {
+                const miss = [];
+                if (!document.getElementById('qna-task').value || QNA_QNUM_PICK.size !== 1) miss.push('시험과 문제 번호 하나');
+                if (!myAns || !myWhy) miss.push('내가 고른 답과 그렇게 생각한 이유');
+                if (!blocked) miss.push('해설에서 이해되지 않는 문장');
+                if (miss.length) return alert('다음을 채워 주세요:\n· ' + miss.join('\n· '));
+            } else if (struct) {
+                if (!text && !imgs.length) return alert('무엇이 궁금한지 적어 주세요.');
+            } else if (topicNow) {
                 if (!QNA_REASON_PICK.size) return alert('② 왜 질문하는지 이유를 하나 이상 골라 주세요.');
                 if (QNA_REASON_PICK.has('etc') && !text) return alert("'기타'를 골랐다면 무엇이 궁금한지 적어 주세요.");
             } else if (!text && !imgs.length) return alert('질문 내용을 적거나 사진을 올려 주세요.');
@@ -9132,6 +9389,10 @@ let lavUid = 0;
                 fd.append('qnums', nums.join(','));
                 fd.append('reasons', [...QNA_REASON_PICK].join(','));
                 fd.append('private', document.getElementById('qna-private').checked ? '1' : '');
+                if (struct) {
+                    fd.append('kind', kind);
+                    if (kind === '내용') { fd.append('student_answer', myAns); fd.append('student_reason', myWhy); fd.append('blocked_line', blocked); }
+                }
             }
             imgs.forEach((f, i) => fd.append('images', f, `photo${i + 1}.jpg`));
             const btn = document.getElementById('qna-submit-btn');
@@ -9145,6 +9406,7 @@ let lavUid = 0;
             document.getElementById('qna-text').value = '';
             document.getElementById('qna-qnum').value = '';
             QNA_QNUM_PICK = new Set(); QNA_REASON_PICK = new Set(); renderQnaPick();
+            ['qna-my-answer', 'qna-my-reason', 'qna-blocked'].forEach(id => { document.getElementById(id).value = ''; });
             QNA_IMAGES.post = []; renderQnaThumbs('post');
             showToast(topic && document.getElementById('qna-private').checked
                 ? '선생님께 질문을 보냈어요. 해설이나 영상으로 답이 오면 알려 드릴게요.'
@@ -9191,9 +9453,24 @@ let lavUid = 0;
         }
 
         // ── 과제 · 클리닉 질문 ──
+        let QNA_EXAM_TASKS = null;   // 퀴즈 · 모의고사 질문: 내가 받은 시험(문항 수와 함께)
+        const QNA_STRUCT = ['homework', 'quiz', 'exam'];
         async function fillQnaTasks(topic, pick) {
             const sel = document.getElementById('qna-task');
             if (!sel) return;
+            if (topic === 'quiz' || topic === 'exam') {
+                if (!QNA_EXAM_TASKS && currentUser && !currentUser.isAdmin) {
+                    try {
+                        const d = await (await fetch(`${API_URL}/api/assist/tasks?student_name=${encodeURIComponent(currentUser.name || '')}`)).json();
+                        QNA_EXAM_TASKS = d.success ? d.tasks : [];
+                    } catch (e) { QNA_EXAM_TASKS = []; }
+                }
+                const items = (QNA_EXAM_TASKS || []).filter(t => t.topic === topic);
+                sel.innerHTML = `<option value="">${topic === 'quiz' ? '퀴즈를' : '모의고사를'} 골라 주세요</option>`
+                    + items.map(t => `<option value="${escAttr(t.title)}">${escapeHtml(t.title)}</option>`).join('');
+                if (pick) sel.value = pick;
+                return;
+            }
             let list = (typeof STUDENT_HW_LIST !== 'undefined' && STUDENT_HW_LIST) || [];
             if (!list.length && currentUser) {
                 try {
@@ -9217,7 +9494,14 @@ let lavUid = 0;
             document.getElementById('qna-who-hint').innerText = topic
                 ? '선생님이 해설이나 영상으로 답해 드려요. 문항과 이유를 골라 주면 더 빨라요.'
                 : '학원 친구들과 선생님이 모두 보고 답해 줄 수 있어요.';
+            document.getElementById('qna-class-row').classList.toggle('hidden', !QNA_STRUCT.includes(topic));
+            onQnaKindChange();
             if (topic) fillQnaTasks(topic, pick).then(renderQnaPick);
+        }
+        function onQnaKindChange() {
+            const topic = document.getElementById('qna-topic').value;
+            const need = QNA_STRUCT.includes(topic) && document.getElementById('qna-kind').value === '내용';
+            document.getElementById('qna-need3').classList.toggle('hidden', !need);
         }
         // ── 과제 질문: 문항 여러 개 · 질문 이유 고르기 (2026-11-28) ── 열쇠는 서버 QNA_REASONS 와 같다
         const QNA_REASON_LIST = [
@@ -9230,13 +9514,23 @@ let lavUid = 0;
         function qnaTaskInfo() {
             const title = (document.getElementById('qna-task') || {}).value || '';
             const list = (typeof STUDENT_HW_LIST !== 'undefined' && STUDENT_HW_LIST) || [];
+            const topicNow = (document.getElementById('qna-topic') || {}).value || '';
+            if (topicNow === 'quiz' || topicNow === 'exam') {
+                const t = (QNA_EXAM_TASKS || []).find(x => x.topic === topicNow && x.title === title) || {};
+                return { title, count: Number(t.count || 0), wrong: new Set() };
+            }
             const hw = list.find(h => h.title === title) || {};
             const rep = (typeof MY_HW_REPORTS !== 'undefined' && MY_HW_REPORTS[title]) || null;
             const wrong = new Set(((rep && (rep.wrongs || rep.first_wrongs)) || []).map(Number));
             const count = Number(hw.question_count || (hw.answers || []).length || 0) || (wrong.size ? Math.max(...wrong) : 0);
             return { title, count, wrong };
         }
-        function toggleQnaQnum(n) { QNA_QNUM_PICK.has(n) ? QNA_QNUM_PICK.delete(n) : QNA_QNUM_PICK.add(n); renderQnaPick(); }
+        function toggleQnaQnum(n) {
+            // 문제 내용 질문은 한 문항씩(그 문항 해설을 불러와야 해서)
+            const one = QNA_STRUCT.includes(document.getElementById('qna-topic').value) && document.getElementById('qna-kind').value === '내용';
+            if (QNA_QNUM_PICK.has(n)) QNA_QNUM_PICK.delete(n); else { if (one) QNA_QNUM_PICK = new Set(); QNA_QNUM_PICK.add(n); }
+            renderQnaPick();
+        }
         function toggleQnaReason(k) { QNA_REASON_PICK.has(k) ? QNA_REASON_PICK.delete(k) : QNA_REASON_PICK.add(k); renderQnaPick(); }
         function pickQnaWrongs() { const { wrong } = qnaTaskInfo(); wrong.forEach(n => QNA_QNUM_PICK.add(n)); renderQnaPick(); }
         function addQnaTypedNums(v) {
@@ -12570,13 +12864,21 @@ let lavUid = 0;
         // 서버 응답을 사람이 읽을 수 있는 말로 바꿔주는 공통 처리.
         // 예전에는 서버가 404를 주면 FastAPI가 보낸 'Not Found'가 그대로 떠서
         // 무슨 일인지 알 수 없었음 — 특히 새 기능이 배포되기 전 몇 분 동안.
+        // 💡 2026-12-15: 서버가 이유(detail)를 주면 그대로 보여 준다(조교 계정 막힘 · 입력 확인 등)
+        async function adminErrText(res) {
+            let detail = '';
+            try { const j = await res.clone().json(); detail = typeof j.detail === 'string' ? j.detail : ''; } catch (e) {}
+            if (res.status === 401) return "관리자 로그인이 풀렸습니다. 다시 로그인해주세요.";
+            if (detail && detail !== 'Not Found') return detail;
+            if (res.status === 404) return "서버에 새 기능이 아직 반영되지 않았습니다.\n1~2분 뒤에 다시 시도해주세요.";
+            if (res.status === 403) return "관리자 로그인이 풀렸습니다. 다시 로그인해주세요.";
+            return `서버 오류가 발생했습니다. (${res.status})`;
+        }
         async function adminGet(path) {
             let res;
             try { res = await fetch(`${API_URL}${path}`); }
             catch(e) { return {ok:false, message:"서버에 연결하지 못했습니다. 인터넷 연결을 확인해주세요."}; }
-            if (res.status === 404) return {ok:false, message:"서버에 새 기능이 아직 반영되지 않았습니다.\n1~2분 뒤에 다시 시도해주세요."};
-            if (res.status === 401 || res.status === 403) return {ok:false, message:"관리자 로그인이 풀렸습니다. 다시 로그인해주세요."};
-            if (!res.ok) return {ok:false, message:`서버 오류가 발생했습니다. (${res.status})`};
+            if (!res.ok) return {ok:false, status:res.status, message: await adminErrText(res)};
             let data;
             try { data = await res.json(); } catch(e) { return {ok:false, message:"서버 응답을 읽지 못했습니다."}; }
             if (!data.success) return {ok:false, message: data.detail || "불러오지 못했습니다."};
@@ -12590,9 +12892,7 @@ let lavUid = 0;
             } catch(e) {
                 return {ok:false, message:"서버에 연결하지 못했습니다. 인터넷 연결을 확인해주세요."};
             }
-            if (res.status === 404) return {ok:false, message:"서버에 새 기능이 아직 반영되지 않았습니다.\n1~2분 뒤에 다시 시도해주세요."};
-            if (res.status === 401 || res.status === 403) return {ok:false, message:"관리자 로그인이 풀렸습니다. 다시 로그인해주세요."};
-            if (!res.ok) return {ok:false, message:`서버 오류가 발생했습니다. (${res.status})`};
+            if (!res.ok) return {ok:false, status:res.status, message: await adminErrText(res)};
             let data;
             try { data = await res.json(); } catch(e) { return {ok:false, message:"서버 응답을 읽지 못했습니다."}; }
             if (!data.success) return {ok:false, message: data.detail || "처리에 실패했습니다."};
@@ -20932,15 +21232,15 @@ let lavUid = 0;
             KV.hwList = d.homeworks;
             const n = d.homeworks.filter(h => !h.passed).length, hn = document.getElementById('kv-hw-n');
             hn.textContent = n; hn.classList.toggle('hidden', !n);
-            if (!d.homeworks.length) { body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">📭</div><h3>어휘 숙제가 없어요</h3><p>선생님이 숙제를 내면 여기 나와요.</p></div>`; return; }
+            if (!d.homeworks.length) { body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">📭</div><h3>오늘은 어휘 시험이 없어요</h3><p>시험이 있는 날이면 여기 나와요.</p></div>`; return; }
             const today = new Date().toISOString().slice(0, 10);
             body.innerHTML = `<div class="kv-list">${d.homeworks.map((h, i) => `
                 <div class="kv-item kv-hw" onclick="kvOpenHw(${i})">
-                    <div style="min-width:0"><div class="w">${escapeHtml(h.title)}</div>
-                    <div class="m">${escapeHtml(h.level_name)} ${h.start}~${h.end}번 · ${h.count}단어 · ${h.pass_score}점 통과${h.due ? ` · 마감 ${escapeHtml(h.due.slice(5).replace('-', '/'))}` : ''}</div></div>
+                    <div style="min-width:0"><div class="w">${escapeHtml(h.title)}${h.today ? '<span class="kv-today">오늘</span>' : ''}</div>
+                    <div class="m">${h.auto ? `${h.kind === 'review' ? '이번 주 복습 · ' : ''}${h.count}단어` : `${escapeHtml(h.level_name)} ${h.start}~${h.end}번 · ${h.count}단어`} · ${h.pass_score}점 통과${h.due && !h.auto ? ` · 마감 ${escapeHtml(h.due.slice(5).replace('-', '/'))}` : ''}</div></div>
                     <div class="side">${h.passed ? `<span class="kv-badge-pass">통과 ${h.best}점</span>`
                         : h.best != null ? `<span class="kv-badge-due">${h.best}점 · 다시</span>`
-                        : `<span class="kv-badge-due">${h.due && h.due < today ? '마감 지남' : '아직 안 함'}</span>`}</div>
+                        : `<span class="kv-badge-due">${h.auto ? (h.today ? '아직 안 함' : '못 본 시험') : h.due && h.due < today ? '마감 지남' : '아직 안 함'}</span>`}</div>
                 </div>`).join('')}</div>`;
         }
         async function kvOpenHw(i) {
@@ -21052,6 +21352,114 @@ let lavUid = 0;
                 kvaHwRange(); kvaLoadWords();
             }
             if (h.ok) kvaRenderHw(h.data.homeworks);
+            kvaAuInit(); kvaAuLoad();
+        }
+        // ── 주간 자동 시험 (2026-12-15) ──
+        const KVA_WD = ['월', '화', '수', '목', '금', '토', '일'];
+        function kvaAuInit() {
+            const lv = document.getElementById('kva-au-level');
+            if (KVA.levels && !lv.options.length) lv.innerHTML = KVA.levels.map(l => `<option value="${l.level}">${l.name} (${l.count}단어)</option>`).join('');
+            const days = document.getElementById('kva-au-days');
+            if (!days.children.length) days.innerHTML = KVA_WD.map((w, i) => `<label><input type="checkbox" value="${i}" ${i < 5 ? 'checked' : ''} onchange="kvaAuHint()">${w}</label>`).join('');
+            const rv = document.getElementById('kva-au-review');
+            if (rv.options.length < 2) { rv.innerHTML = '<option value="-1">없음</option>' + KVA_WD.map((w, i) => `<option value="${i}" ${i === 5 ? 'selected' : ''}>${w}요일</option>`).join(''); }
+            const dt = document.getElementById('kva-au-date');
+            if (!dt.value) dt.value = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+            kvaAuHint();
+        }
+        function kvaAuHint() {
+            const lv = (KVA.levels || []).find(l => l.level === document.getElementById('kva-au-level').value);
+            const per = Math.max(3, Math.min(20, +document.getElementById('kva-au-per').value || 10));
+            const n = [...document.querySelectorAll('#kva-au-days input:checked')].length;
+            const start = +document.getElementById('kva-au-start').value || 1;
+            document.getElementById('kva-au-hint').textContent = lv
+                ? `일주일에 ${n}번 × ${per}단어 = ${n * per}단어씩 나가요. ${lv.name} ${start}번부터 시작하면 약 ${Math.max(1, Math.ceil((lv.count - start + 1) / Math.max(1, n * per)))}주 뒤 다음 단계로 넘어가요.` : '';
+        }
+        function kvaAuBody() {
+            return {
+                level: document.getElementById('kva-au-level').value,
+                start: +document.getElementById('kva-au-start').value || 1,
+                per_day: +document.getElementById('kva-au-per').value || 10,
+                pass_score: +document.getElementById('kva-au-pass').value || 80,
+                start_date: document.getElementById('kva-au-date').value,
+                review_day: +document.getElementById('kva-au-review').value,
+                days: [...document.querySelectorAll('#kva-au-days input:checked')].map(x => +x.value),
+                target_classes: getPickedClasses('kva-au-class'),
+            };
+        }
+        async function kvaAuSave() {
+            const body = kvaAuBody();
+            if (!body.days.length) { alert('매일 시험 요일을 하나 이상 골라 주세요.'); return; }
+            const id = KVA.auEdit;
+            if (id) body.paused = !!(KVA.auPlans || []).find(p => p.id === id)?.paused;
+            const r = await adminPost(id ? `/api/admin/kvocab/auto/${encodeURIComponent(id)}` : '/api/admin/kvocab/auto', body);
+            if (!r.ok) { alert(r.message); return; }
+            showToast(id ? '자동 시험을 고쳤어요.' : '자동 시험을 시작했어요. 정한 요일마다 저절로 나와요.');
+            kvaAuReset(); kvaAuLoad();
+        }
+        function kvaAuReset() {
+            KVA.auEdit = '';
+            document.getElementById('kva-au-save').textContent = '자동 시험 시작';
+            document.getElementById('kva-au-cancel').style.display = 'none';
+        }
+        function kvaAuEdit(id) {
+            const p = (KVA.auPlans || []).find(x => x.id === id); if (!p) return;
+            KVA.auEdit = id;
+            document.getElementById('kva-au-level').value = p.level;
+            document.getElementById('kva-au-start').value = p.start;
+            document.getElementById('kva-au-per').value = p.per_day;
+            document.getElementById('kva-au-pass').value = p.pass_score;
+            document.getElementById('kva-au-date').value = p.start_date;
+            document.getElementById('kva-au-review').value = p.review_day;
+            document.querySelectorAll('#kva-au-days input').forEach(x => { x.checked = p.days.includes(+x.value); });
+            setPickedClasses('kva-au-class', p.target_classes);
+            document.getElementById('kva-au-save').textContent = '고친 내용 저장';
+            document.getElementById('kva-au-cancel').style.display = '';
+            kvaAuHint();
+            document.getElementById('kva-au-level').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        async function kvaAuLoad() {
+            const r = await adminGet('/api/admin/kvocab/auto');
+            const box = document.getElementById('kva-au-list');
+            if (!r.ok) { box.innerHTML = `<p class="warn">${escapeHtml(r.message)}</p>`; return; }
+            KVA.auPlans = r.data.plans;
+            const today = r.data.today;
+            box.innerHTML = r.data.plans.length ? r.data.plans.map(p => `
+                <div class="kva-plan ${p.paused ? 'off' : ''}">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <b style="color:#fff">${escapeHtml(p.target_classes.length ? p.target_classes.join(', ') : '전체 학생')}</b>
+                        <span class="no">${escapeHtml(p.level_name)} ${p.start}번부터 · 하루 ${p.per_day}단어 · ${p.days.map(d => KVA_WD[d]).join('')}${p.review_day >= 0 ? ` · ${KVA_WD[p.review_day]} 복습` : ''} · ${p.pass_score}점 통과${p.paused ? ' · <span class="warn">멈춤</span>' : ''}</span>
+                        <span style="margin-left:auto"></span>
+                        <button class="abtn gray" onclick="kvaAuWeek('${escAttr(p.id)}')">이번 주 점수</button>
+                        <button class="abtn gray" onclick="kvaAuEdit('${escAttr(p.id)}')">고치기</button>
+                        <button class="abtn gray" onclick="kvaAuPause('${escAttr(p.id)}')">${p.paused ? '다시 시작' : '멈추기'}</button>
+                        <button class="abtn red" onclick="kvaAuDelete('${escAttr(p.id)}')">삭제</button>
+                    </div>
+                    <div class="kva-week">${p.week.map(w => `<div class="${w.kind === 'daily' ? 'd' : w.kind === 'review' ? 'r' : ''} ${w.date === today ? 't' : ''}" title="${escAttr(w.title)}"><b>${w.weekday}</b>${w.kind ? `${w.kind === 'review' ? '복습 ' : ''}${w.count}단어` : '쉼'}</div>`).join('')}</div>
+                    <div id="kva-au-wk-${escAttr(p.id)}"></div>
+                </div>`).join('') : '<p class="text-[12px] text-gray-500">아직 정한 자동 시험이 없습니다. 위에서 반을 고르고 시작해 주세요.</p>';
+        }
+        async function kvaAuPause(id) {
+            const p = KVA.auPlans.find(x => x.id === id); if (!p) return;
+            const r = await adminPost(`/api/admin/kvocab/auto/${encodeURIComponent(id)}`, { ...p, paused: !p.paused });
+            if (!r.ok) { alert(r.message); return; }
+            kvaAuLoad();
+        }
+        async function kvaAuDelete(id) {
+            if (!confirm('이 자동 시험과 학생들 점수를 지울까요?')) return;
+            try { await fetch(`${API_URL}/api/admin/kvocab/auto/${encodeURIComponent(id)}`, { method: 'DELETE' }); } catch (e) {}
+            kvaAuLoad();
+        }
+        async function kvaAuWeek(id) {
+            const box = document.getElementById('kva-au-wk-' + id);
+            if (box.innerHTML) { box.innerHTML = ''; return; }
+            box.innerHTML = '<p class="no" style="margin-top:8px">불러오는 중…</p>';
+            const r = await adminGet(`/api/admin/kvocab/auto/${encodeURIComponent(id)}/week`);
+            if (!r.ok) { box.innerHTML = `<p class="warn">${escapeHtml(r.message)}</p>`; return; }
+            const t = r.data.tests, ps = r.data.pass_score;
+            if (!t.length) { box.innerHTML = '<p class="no" style="margin-top:8px">이번 주에 나온 시험이 아직 없습니다.</p>'; return; }
+            box.innerHTML = `<div class="overflow-x-auto" style="margin-top:8px"><table><thead><tr><th>이름</th>${t.map(x => `<th>${escapeHtml(x.date.slice(5).replace('-', '/'))}${x.kind === 'review' ? ' 복습' : ''}</th>`).join('')}</tr></thead><tbody>
+                ${r.data.students.map(s => `<tr><td><b>${escapeHtml(s.name)}</b></td>${s.scores.map(v => `<td>${v == null ? '<span class="no">안 함</span>' : `<span class="${v >= ps ? 'ok' : 'warn'}">${v}점</span>`}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${t.length + 1}" class="no">대상 학생이 없습니다.</td></tr>`}</tbody></table></div>`;
         }
         function kvaRenderOverview() {
             const cls = document.getElementById('kva-class').value, only = document.getElementById('kva-only').checked;
@@ -21158,6 +21566,378 @@ let lavUid = 0;
             kvaLoad();
         }
         // ── 스마트 어휘 끝 ──
+        // ── 수업 질문 · 시험지 촬영 · 학부모 리포트 (2026-12-15 원장님 개발 요청서) ──
+        //   조교는 설명하지 않는다. 해설을 함께 보고 '해설로 해결 · 해설 봐도 모름 · 해설 없음' 중 하나만 고른다.
+        function isAssistant() { return !!(currentUser && currentUser.isAdmin && currentUser.role === 'assistant'); }
+        function applyAdminRole() {
+            const h = document.documentElement;
+            h.classList.toggle('role-assistant', isAssistant());
+            h.classList.toggle('role-owner', !!(currentUser && currentUser.is_owner));
+        }
+        try { applyAdminRole(); } catch (e) {}
+        const AS = { tasks: [], board: null, sol: {}, ask: {}, role: '' };
+        const AS_TOPIC = { quiz: '퀴즈', exam: '모의고사', homework: '과제' };
+        function asTaskKey(t) { return t.topic + '|' + t.title; }
+        async function asLoad() {
+            applyAdminRole();
+            const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+            if (!document.getElementById('as-r-date').value) document.getElementById('as-r-date').value = d;
+            asLoadStudents();
+            asLoadTasks('');
+            asLoadBoard();
+            asLoadNeed();
+            if (!isAssistant()) asLoadConfig();
+        }
+        async function asLoadStudents() {
+            if (AS.studentsLoaded) return;
+            const r = await adminGet('/api/admin/students');
+            if (!r.ok) return;
+            AS.studentsLoaded = true;
+            AS.students = r.data.students.filter(s => !s.withdrawn).map(s => s.id).sort();
+            document.getElementById('as-students').innerHTML = AS.students.map(n => `<option value="${escAttr(n)}">`).join('');
+        }
+        async function asLoadTasks(cls) {
+            const r = await adminGet('/api/admin/assist/tasks' + (cls ? `?class_name=${encodeURIComponent(cls)}` : ''));
+            if (!r.ok) return [];
+            if (!cls) {
+                AS.tasks = r.data.tasks;
+                const k = document.getElementById('as-w-kind');
+                if (!k.options.length) k.innerHTML = r.data.kinds.map(x => `<option>${escapeHtml(x)}</option>`).join('');
+                document.getElementById('as-w-task').innerHTML = '<option value="">시험을 고르세요</option>' +
+                    AS.tasks.map((t, i) => `<option value="${i}">[${AS_TOPIC[t.topic]}] ${escapeHtml(t.title)} (${t.count}문항)</option>`).join('');
+                asKindChange();
+            }
+            return r.data.tasks;
+        }
+        function asKindChange() {
+            const need = document.getElementById('as-w-kind').value === '내용';
+            document.querySelectorAll('#admin-assist .as-need').forEach(el => el.classList.toggle('off', !need));
+        }
+        function asTaskChange() {
+            const t = AS.tasks[+document.getElementById('as-w-task').value];
+            const n = t ? Math.max(1, Math.min(200, t.count || 40)) : 0;
+            document.getElementById('as-w-no').innerHTML = '<option value="">-</option>' + Array.from({ length: n }, (_, i) => `<option>${i + 1}</option>`).join('');
+        }
+        async function asWrite() {
+            const kind = document.getElementById('as-w-kind').value;
+            const t = AS.tasks[+document.getElementById('as-w-task').value];
+            const body = {
+                student: document.getElementById('as-w-student').value.trim(), kind,
+                topic: kind === '내용' && t ? t.topic : '', title: kind === '내용' && t ? t.title : '',
+                no: kind === '내용' ? document.getElementById('as-w-no').value : '',
+                student_answer: kind === '내용' ? document.getElementById('as-w-answer').value.trim() : '',
+                student_reason: kind === '내용' ? document.getElementById('as-w-reason').value.trim() : '',
+                blocked_line: kind === '내용' ? document.getElementById('as-w-block').value.trim() : '',
+                memo: document.getElementById('as-w-memo').value.trim(),
+            };
+            if (!body.student) { alert('학생 이름을 넣어 주세요.'); return; }
+            const r = await adminPost('/api/admin/assist/questions', body);
+            if (!r.ok) { alert(r.message); return; }
+            ['as-w-student', 'as-w-answer', 'as-w-reason', 'as-w-block', 'as-w-memo'].forEach(id => { document.getElementById(id).value = ''; });
+            document.getElementById('as-w-no').value = '';
+            showToast(`${body.student} 학생 질문을 올렸어요.`);
+            document.getElementById('as-w-student').focus();
+            asLoadBoard();
+        }
+        async function asLoadBoard() {
+            const st = document.getElementById('as-status').value, cls = document.getElementById('as-class').value;
+            const r = await adminGet(`/api/admin/assist/board?status=${encodeURIComponent(st)}&class_name=${encodeURIComponent(cls)}`);
+            const list = document.getElementById('as-list');
+            if (!r.ok) { list.innerHTML = `<p class="warn">${escapeHtml(r.message)}</p>`; return; }
+            AS.board = r.data; AS.role = r.data.role;
+            const c = r.data.counts;
+            document.getElementById('as-counts').innerHTML = `<div><b>${c.wait || 0}</b><span>조교 확인 대기</span></div>
+                <div class="p"><b>${c.principal || 0}</b><span>원장 답변 대기</span></div><div><b>${r.data.today_done}</b><span>오늘 완료</span></div>`;
+            const nn = document.getElementById('as-nav-n'), open = (c.wait || 0) + (c.principal || 0);
+            nn.textContent = open; nn.classList.toggle('hidden', !open);
+            document.getElementById('as-dups').innerHTML = r.data.dups.length
+                ? `<div class="as-alert">같은 문항에 3명 이상 물었어요. 다음 수업에서 전체 설명하거나 해설 영상을 만들어 주세요: ${r.data.dups.map(d => `${escapeHtml(d.item)} (${d.count}명)`).join(', ')}</div>` : '';
+            const sel = document.getElementById('as-class'), cur = sel.value;
+            sel.innerHTML = '<option value="">모든 반</option>' + r.data.classes.map(x => `<option ${x === cur ? 'selected' : ''}>${escapeHtml(x)}</option>`).join('');
+            const qs = r.data.questions;
+            list.innerHTML = qs.length ? qs.map(asCard).join('')
+                : `<p class="no" style="padding:12px 0">${st === 'open' ? '처리할 질문이 없어요.' : '해당하는 질문이 없어요.'}${st !== 'done' ? '' : ''}</p>`;
+            if (st === 'open' || st === 'principal') list.insertAdjacentHTML('afterbegin', qs.length ? `<p class="as-foot" style="margin:0 0 8px">오래된 질문이 위에 있어요. ${qs.length}건</p>` : '');
+        }
+        function asAgo(t) {
+            if (!t) return '';
+            const d = new Date(t.replace(' ', 'T') + '+09:00'), m = Math.round((Date.now() - d) / 60000);
+            return m < 1 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : t.slice(5, 16).replace('-', '/');
+        }
+        function asSolHtml(sol, forPrincipal) {
+            if (!sol) return '<div class="as-sol"><p class="note">시험 문항이 붙지 않은 질문이에요.</p></div>';
+            const parts = [];
+            if (sol.answer) parts.push(`<div class="ans">정답 ${escapeHtml(sol.answer)}</div>`);
+            if (sol.explanation) parts.push(`<p>${escapeHtml(sol.explanation)}</p>`);
+            if (sol.video) parts.push(`<p><a href="${escAttr(sol.video)}" target="_blank" rel="noopener">해설 영상 열기</a></p>`);
+            if (!sol.found) {
+                parts.push(`<p class="none">이 문항에 등록된 해설이 없어요.</p>`);
+                if (sol.file) parts.push(`<p><a href="${escAttr(/^https?:/.test(sol.file) ? sol.file : API_URL + sol.file)}" target="_blank" rel="noopener">해설지 파일 열기</a> <span class="note">(문항 해설 대신 시험 전체 해설 파일)</span></p>`);
+                if (sol.video_all) parts.push(`<p><a href="${escAttr(sol.video_all)}" target="_blank" rel="noopener">시험 전체 해설 영상</a></p>`);
+                if (!forPrincipal) parts.push('<p class="note">아래 \'해설 없음\'을 눌러 원장님께 넘겨 주세요.</p>');
+            } else parts.push('<p class="note">등록된 해설이에요. 이 내용으로만 짚어 주고, 없는 말은 덧붙이지 않아요.</p>');
+            return `<div class="as-sol">${parts.join('')}</div>`;
+        }
+        function asCard(q) {
+            const id = escAttr(q.id), principal = q.flow === 'principal', canAnswer = AS.role !== 'assistant';
+            const pill = `<span class="as-pill ${principal ? 'p' : q.flow === 'done' ? 'd' : ''}">${escapeHtml(q.flow_name)}</span>`;
+            const rows = [];
+            if (q.student_answer) rows.push(['고른 답', escapeHtml(q.student_answer)]);
+            if (q.student_reason) rows.push(['이유', escapeHtml(q.student_reason)]);
+            if (q.blocked_line) rows.push(['막힌 문장', escapeHtml(q.blocked_line), 'blk']);
+            if (!q.student_answer && q.text) rows.push(['내용', escapeHtml(q.text).replace(/\n/g, '<br>')]);
+            if (q.assistant_action_name) rows.push(['조교 처리', `${escapeHtml(q.assistant_action_name)}${q.assistant_by ? ` · ${escapeHtml(q.assistant_by)}` : ''}`]);
+            if (q.assistant_block && q.assistant_block !== q.blocked_line) rows.push(['조교가 적은 막힌 곳', escapeHtml(q.assistant_block), 'blk']);
+            if (q.principal_answer) rows.push(['원장님 답변', escapeHtml(q.principal_answer)]);
+            if (q.result) rows.push(['결과', escapeHtml(q.result)]);
+            let body = `<dl>${rows.map(r => `<dt>${r[0]}</dt><dd class="${r[2] || ''}">${r[1]}</dd>`).join('')}</dl>`;
+            if (q.images && q.images.length) body += `<p class="as-foot">사진 ${q.images.length}장 · 학생 질문 탭에서 볼 수 있어요</p>`;
+            // 원장님께 넘어온 질문: 조교가 보여 준 해설을 그대로 붙인다
+            if (principal && q.shown_solution && Object.keys(q.shown_solution).length) body += `<p class="as-foot">조교가 보여 준 해설</p>` + asSolHtml(q.shown_solution, true);
+            else if (AS.sol[q.id] !== undefined) body += asSolHtml(AS.sol[q.id]);
+            let acts = '';
+            if (q.flow === 'wait') {
+                if (AS.ask[q.id]) {
+                    acts = `<div class="as-ask"><label class="as-meta">학생이 막힌 문장 (원장님께 같이 가요)</label>
+                        <textarea id="as-ask-${id}" maxlength="300">${escapeHtml(q.blocked_line || '')}</textarea>
+                        <div class="row"><button class="abtn amber" onclick="asAct('${id}','${AS.ask[q.id]}')">원장님께 넘기기</button>
+                        <button class="abtn gray" onclick="delete AS.ask['${id}']; asLoadBoard()">취소</button></div></div>`;
+                } else {
+                    acts = `<div class="as-acts">${q.topic ? `<button class="abtn gray" onclick="asToggleSol('${id}')">${AS.sol[q.id] !== undefined ? '해설 접기' : '해설 보기'}</button>` : ''}
+                        <button class="abtn" onclick="asAct('${id}','solved')">해설로 해결</button>
+                        <button class="abtn amber" onclick="AS.ask['${id}']='unclear'; asLoadBoard()">해설 봐도 모름</button>
+                        <button class="abtn amber" onclick="AS.ask['${id}']='none'; asLoadBoard()">해설 없음</button>
+                        <select onchange="asSetKind('${id}', this.value)" style="width:auto" aria-label="질문 종류">${(AS.board.kinds || []).map(k => `<option ${k === q.kind ? 'selected' : ''}>${escapeHtml(k)}</option>`).join('')}</select>
+                        <button class="abtn red" onclick="asAct('${id}','returned')">양식 미비 · 돌려보냄</button></div>`;
+                }
+            } else if (principal && canAnswer) {
+                acts = `<div class="as-ask"><label class="as-meta">원장님 답변 (학생 질문에 답으로 달리고, 학부모 리포트에도 들어가요)</label>
+                    <textarea id="as-ans-${id}" maxlength="2000"></textarea>
+                    <div class="row"><input id="as-vid-${id}" placeholder="해설 영상 주소 (선택)" style="flex:1;min-width:180px">
+                    ${q.topic ? `<label><input type="checkbox" id="as-exp-${id}" ${q.assistant_action === 'none' ? 'checked' : ''}> 이 문항 해설로도 넣기</label>` : ''}</div>
+                    <div class="row"><button class="abtn" onclick="asAnswer('${id}', false)">답변 보내기</button>
+                    <button class="abtn gray" onclick="asAnswer('${id}', true)">다음 수업에서 답변</button>
+                    <button class="abtn gray" onclick="asAct('${id}','reopen')">조교 대기로 되돌리기</button></div></div>`;
+            } else if (q.flow !== 'principal') {
+                acts = `<div class="as-acts"><button class="abtn gray" onclick="asAct('${id}','reopen')">다시 대기로</button></div>`;
+            }
+            const foot = q.flow === 'done' && q.result ? `<p class="as-foot">학부모 리포트에 '${escapeHtml(q.result)}'로 나가요.${['생활', '상담'].includes(q.kind) ? ' (생활 · 상담 질문은 리포트에 넣지 않아요)' : ''}</p>`
+                : principal ? '<p class="as-foot">원장님 질문 목록에 올라갔어요.</p>' : '';
+            return `<div class="as-q f-${escAttr(q.flow)}"><div class="as-q-head"><strong>${escapeHtml(q.student)}</strong>
+                <span class="as-meta">${escapeHtml(q.class_name || '')}${q.item ? ' · ' + escapeHtml(q.item) : ''}</span>${pill}<span class="as-pill">${escapeHtml(q.kind)}</span>
+                ${q.written_by ? `<span class="as-meta">받아 적음: ${escapeHtml(q.written_by)}</span>` : ''}<span class="as-meta">${asAgo(q.created_at)}</span></div>${body}${acts}${foot}</div>`;
+        }
+        async function asToggleSol(id) {
+            if (AS.sol[id] !== undefined) { delete AS.sol[id]; asLoadBoard(); return; }
+            const r = await adminGet(`/api/admin/assist/questions/${encodeURIComponent(id)}/solution`);
+            if (!r.ok) { alert(r.message); return; }
+            AS.sol[id] = r.data.solution;
+            asLoadBoard();
+        }
+        async function asAct(id, action) {
+            const body = { action };
+            if (action === 'unclear' || action === 'none') {
+                const t = document.getElementById('as-ask-' + id);
+                body.blocked_line = t ? t.value.trim() : '';
+                if (!body.blocked_line) { alert('학생이 막힌 문장을 적어 주세요.'); return; }
+            }
+            if (action === 'returned' && !confirm('양식이 덜 채워진 질문으로 돌려보낼까요?')) return;
+            const r = await adminPost(`/api/admin/assist/questions/${encodeURIComponent(id)}/action`, body);
+            if (!r.ok) { alert(r.message); return; }
+            delete AS.ask[id]; delete AS.sol[id];
+            showToast(action === 'solved' ? '해설로 해결했어요.' : action === 'returned' ? '돌려보냈어요.' : action === 'reopen' ? '대기로 되돌렸어요.' : '원장님께 넘겼어요.');
+            asLoadBoard(); if (action === 'none') asLoadNeed();
+        }
+        async function asSetKind(id, kind) {
+            const r = await adminPost(`/api/admin/assist/questions/${encodeURIComponent(id)}/action`, { action: 'kind', kind });
+            if (!r.ok) { alert(r.message); asLoadBoard(); return; }
+            showToast(`종류를 '${kind}'(으)로 바꿨어요.`);
+        }
+        async function asAnswer(id, later) {
+            const body = { later };
+            if (!later) {
+                body.text = document.getElementById('as-ans-' + id).value.trim();
+                body.video = document.getElementById('as-vid-' + id).value.trim();
+                const ex = document.getElementById('as-exp-' + id); body.also_explain = !!(ex && ex.checked);
+                if (!body.text && !body.video) { alert('답변을 적어 주세요.'); return; }
+            }
+            const r = await adminPost(`/api/admin/assist/questions/${encodeURIComponent(id)}/answer`, body);
+            if (!r.ok) { alert(r.message); return; }
+            showToast(later ? '다음 수업에서 답변으로 표시했어요.' : r.data.saved_to ? `답변을 보내고 ${r.data.saved_to} 해설에도 넣었어요.` : '답변을 보냈어요.');
+            asLoadBoard(); asLoadNeed();
+        }
+        async function asLoadNeed() {
+            const r = await adminGet('/api/admin/assist/needs_solution');
+            const box = document.getElementById('as-need-list');
+            if (!r.ok) { box.innerHTML = `<p class="warn">${escapeHtml(r.message)}</p>`; return; }
+            box.innerHTML = r.data.items.length ? r.data.items.map(i => `<div class="as-need-item"><b>${escapeHtml(i.item)}</b>
+                <span class="as-meta">${i.students.length}명 · ${escapeHtml(i.students.join(', '))}</span></div>`).join('')
+                : '<p class="no">해설을 만들어야 할 문항이 없어요.</p>';
+        }
+        async function asLoadConfig() {
+            const r = await adminGet('/api/admin/assist/config');
+            if (!r.ok) return;
+            AS.config = r.data;
+            document.getElementById('as-c-pass').value = r.data.pass_percent;
+            document.getElementById('as-c-keep').value = r.data.retention_days;
+            document.getElementById('as-c-var').value = r.data.report_var || '';
+            document.getElementById('as-c-base').value = r.data.report_base || '';
+        }
+        async function asSaveConfig() {
+            const r = await adminPost('/api/admin/assist/config', {
+                pass_percent: +document.getElementById('as-c-pass').value || 80,
+                retention_days: +document.getElementById('as-c-keep').value || 90,
+                report_var: document.getElementById('as-c-var').value.trim(),
+                report_base: document.getElementById('as-c-base').value.trim(),
+            });
+            if (!r.ok) { alert(r.message); return; }
+            showToast('설정을 저장했어요.');
+        }
+        function asReportHtml(rep) {
+            const res = rep.results.length ? rep.results.map(x => `<div class="q1"><b>${escapeHtml(x.title)}</b> ${escapeHtml(x.score)}${x.class_average != null ? ` · 반 평균 ${x.class_average}%` : ''}${x.passed == null ? '' : x.passed ? ' · <span class="ok">통과</span>' : ' · <span class="warn">기준 미달</span>'}
+                ${x.wrong.length ? `<br><span class="as-meta">틀린 문제: ${x.wrong.map(w => `${escapeHtml(w.no)}번${w.tag ? `(${escapeHtml(w.tag)})` : ''}`).join(', ')}</span>` : ''}</div>`).join('') : '<p class="no">이날 본 시험 · 과제가 없어요.</p>';
+            const ph = rep.photos.length ? `<div class="ph-thumbs">${rep.photos.map(p => `<figure><a href="${escAttr(API_URL + p.url)}" target="_blank" rel="noopener"><img src="${escAttr(API_URL + p.url)}" alt="${escAttr(p.title)} ${p.page}쪽" loading="lazy"></a>${escapeHtml(p.title)} ${p.page}쪽</figure>`).join('')}</div>` : '<p class="no">사진 없음 (사진 칸만 비워서 보내요)</p>';
+            const qs = rep.questions.length ? rep.questions.map(q => `<div class="q1"><b>${escapeHtml(q.where)}</b> · ${escapeHtml(q.what)}<br><span class="as-meta">결과: ${escapeHtml(q.result)}</span>${q.answer ? `<br><span class="as-meta">원장님 답변: ${escapeHtml(q.answer)}</span>` : ''}</div>`).join('') : '<p class="no">이날 한 질문이 없어요.</p>';
+            return `<div class="as-rep"><h4>1. 오늘의 결과 · 2. 틀린 문제</h4>${res}<h4>3. 시험지 사진</h4>${ph}<h4>4. 오늘 한 질문</h4>${qs}</div>`;
+        }
+        async function asReportPreview() {
+            const name = document.getElementById('as-r-name').value.trim(), date = document.getElementById('as-r-date').value;
+            if (!name) { alert('학생 이름을 넣어 주세요.'); return; }
+            const out = document.getElementById('as-r-out'); out.innerHTML = '<p class="no">불러오는 중…</p>';
+            const r = await adminGet(`/api/admin/assist/report?name=${encodeURIComponent(name)}&date=${encodeURIComponent(date)}`);
+            out.innerHTML = r.ok ? asReportHtml(r.data.report) : `<p class="warn">${escapeHtml(r.message)}</p>`;
+        }
+        async function asReportLink() {
+            const name = document.getElementById('as-r-name').value.trim(), date = document.getElementById('as-r-date').value;
+            if (!name) { alert('학생 이름을 넣어 주세요.'); return; }
+            const r = await adminPost('/api/admin/assist/report_link', { name, date });
+            const out = document.getElementById('as-r-out');
+            if (!r.ok) { out.innerHTML = `<p class="warn">${escapeHtml(r.message)}</p>`; return; }
+            out.innerHTML = `<div class="as-link"><span style="flex:1">${escapeHtml(r.data.url)}</span><button class="abtn gray" onclick="navigator.clipboard && navigator.clipboard.writeText('${escAttr(r.data.url)}').then(() => showToast('주소를 복사했어요.'))">복사</button><a class="abtn gray" href="${escAttr(r.data.url)}" target="_blank" rel="noopener">열기</a></div>
+                <p class="as-foot">추측할 수 없는 주소이고, 30일 뒤에는 열리지 않아요.</p>`;
+        }
+
+        // ── 시험지 촬영 ──
+        const PH = { tasks: [], cur: null, roster: [], open: '' };
+        function phKey() { try { return localStorage.getItem('logyedu_device_key') || ''; } catch (e) { return ''; } }
+        async function phInit() {
+            applyAdminRole();
+            const ov = document.getElementById('ph-overlay');
+            if (ov && ov.parentNode !== document.body) document.body.appendChild(ov);
+            const sel = document.getElementById('ph-class');
+            if (sel.options.length < 2) {
+                const r = await adminGet('/api/admin/classes');
+                if (r.ok) sel.innerHTML = '<option value="">반을 고르세요</option>' + r.data.classes.map(c => `<option>${escapeHtml(c.name)}</option>`).join('');
+            }
+            if (!isAssistant()) phDevices();
+            if (PH.cur) phLoad();
+        }
+        async function phClassChange() {
+            const cls = document.getElementById('ph-class').value;
+            document.getElementById('ph-roster').innerHTML = ''; document.getElementById('ph-missing').style.display = 'none';
+            const t = document.getElementById('ph-task');
+            if (!cls) { t.innerHTML = '<option value="">시험을 고르세요</option>'; return; }
+            PH.tasks = await asLoadTasks(cls);
+            t.innerHTML = '<option value="">시험을 고르세요</option>' + PH.tasks.map((x, i) => `<option value="${i}">[${AS_TOPIC[x.topic]}] ${escapeHtml(x.title)}</option>`).join('');
+        }
+        async function phLoad() {
+            const cls = document.getElementById('ph-class').value, t = PH.tasks[+document.getElementById('ph-task').value];
+            if (!cls || !t) return;
+            PH.cur = { cls, topic: t.topic, title: t.title };
+            const r = await fetch(`${API_URL}/api/admin/assist/photos/roster?class_name=${encodeURIComponent(cls)}&topic=${t.topic}&title=${encodeURIComponent(t.title)}`, { headers: { 'x-device-key': phKey() } });
+            let d = {}; try { d = await r.json(); } catch (e) {}
+            const box = document.getElementById('ph-roster');
+            if (!r.ok || !d.success) { box.innerHTML = `<p class="warn">${escapeHtml(d.detail || '불러오지 못했어요.')}</p>`; return; }
+            PH.roster = d.students;
+            const warn = document.getElementById('ph-device-warn');
+            warn.style.display = d.device_ok ? 'none' : '';
+            warn.textContent = d.device_ok ? '' : '이 기기는 학원 태블릿으로 등록되지 않아서 찍을 수 없어요. 원장님께 학원 태블릿에서 등록을 부탁하세요.';
+            const m = document.getElementById('ph-missing');
+            m.style.display = ''; m.classList.toggle('ok', !d.missing);
+            m.textContent = d.missing ? `사진 누락 ${d.missing}명` : `모두 찍었어요 (${d.students.length}명)`;
+            phRender();
+        }
+        function phRender() {
+            const box = document.getElementById('ph-roster');
+            box.innerHTML = PH.roster.length ? PH.roster.map((s, i) => `
+                <button class="ph-st ${s.count ? 'has' : ''}" onclick="phPick(${i})"><b>${escapeHtml(s.name)}</b><span class="c">${s.count ? `${s.count}장` : '사진 없음'}</span>
+                ${s.count ? `<span class="see" role="button" onclick="event.stopPropagation(); phView(${i})">사진 보기</span>` : ''}</button>
+                ${PH.open === s.name ? `<div class="ph-thumbs" id="ph-thumbs">불러오는 중…</div>` : ''}`).join('')
+                : '<p class="no">이 반에 학생이 없어요.</p>';
+            if (PH.open) phThumbs();
+        }
+        function phPick(i) {
+            PH.student = PH.roster[i].name; PH.idx = i;
+            const f = document.getElementById('ph-file'); f.value = ''; f.click();
+        }
+        async function phShot(input) {
+            const f = input.files && input.files[0]; input.value = '';
+            if (!f || !PH.cur) return;
+            const name = PH.student;
+            const ov = document.getElementById('ph-overlay'), state = document.getElementById('ph-ov-state'), img = document.getElementById('ph-ov-img');
+            ov.style.display = 'flex'; state.className = 'ph-ov-state'; state.textContent = '저장하는 중…';
+            document.getElementById('ph-ov-name').textContent = name; document.getElementById('ph-ov-sub').textContent = PH.cur.title;
+            img.style.display = 'none';
+            const small = await shrinkImage(f, 1600, 0.8);
+            if (!small) { state.className = 'ph-ov-state err'; state.textContent = '사진을 읽지 못했어요. 다시 찍어 주세요.'; return; }
+            img.src = URL.createObjectURL(small); img.style.display = 'block';
+            const fd = new FormData();
+            fd.append('student', name); fd.append('topic', PH.cur.topic); fd.append('title', PH.cur.title); fd.append('class_name', PH.cur.cls);
+            fd.append('file', small, 'photo.jpg');
+            let d = {};
+            try { const r = await fetch(`${API_URL}/api/admin/assist/photos`, { method: 'POST', body: fd, headers: { 'x-device-key': phKey() } }); d = await r.json(); }
+            catch (e) { d = { detail: '인터넷 연결을 확인해 주세요.' }; }
+            if (!d.success) { state.className = 'ph-ov-state err'; state.textContent = '저장하지 못했어요: ' + (d.detail || ''); return; }
+            state.className = 'ph-ov-state ok'; state.textContent = `✓ 저장했어요 · ${d.count}장째`;
+            const s = PH.roster.find(x => x.name === name); if (s) s.count = d.count;
+            const missing = PH.roster.filter(x => !x.count).length, m = document.getElementById('ph-missing');
+            m.classList.toggle('ok', !missing); m.textContent = missing ? `사진 누락 ${missing}명` : `모두 찍었어요 (${PH.roster.length}명)`;
+            phRender();
+        }
+        function phCloseOverlay() { document.getElementById('ph-overlay').style.display = 'none'; }
+        function phMore() { phCloseOverlay(); const f = document.getElementById('ph-file'); f.value = ''; f.click(); }
+        function phNext() {
+            phCloseOverlay();
+            const n = PH.roster.findIndex((x, i) => i > PH.idx && !x.count);
+            const j = n >= 0 ? n : PH.roster.findIndex(x => !x.count);
+            if (j < 0) { showToast('모두 찍었어요.'); return; }
+            phPick(j);
+        }
+        function phView(i) { const n = PH.roster[i].name; PH.open = PH.open === n ? '' : n; phRender(); }
+        async function phThumbs() {
+            const box = document.getElementById('ph-thumbs'); if (!box || !PH.cur) return;
+            const r = await adminGet(`/api/admin/assist/photos?student=${encodeURIComponent(PH.open)}&topic=${PH.cur.topic}&title=${encodeURIComponent(PH.cur.title)}`);
+            if (!r.ok) { box.textContent = r.message; return; }
+            box.innerHTML = r.data.photos.map(p => `<figure><a href="${escAttr(API_URL + p.url)}" target="_blank" rel="noopener"><img src="${escAttr(API_URL + p.url)}" alt="${escAttr(PH.open)} ${p.page}쪽" loading="lazy"></a>
+                ${p.page}쪽 <button class="abtn red" style="padding:4px 10px" onclick="phDelete('${escAttr(p.id)}')">삭제</button></figure>`).join('') || '사진이 없어요.';
+        }
+        async function phDelete(id) {
+            if (!confirm('이 사진을 지울까요?')) return;
+            try { await fetch(`${API_URL}/api/admin/assist/photos/${encodeURIComponent(id)}`, { method: 'DELETE' }); } catch (e) {}
+            const s = PH.roster.find(x => x.name === PH.open); if (s) s.count = Math.max(0, s.count - 1);
+            phLoad();
+        }
+        async function phRegister() {
+            const r = await adminPost('/api/admin/assist/devices', { name: document.getElementById('ph-dev-name').value.trim() });
+            if (!r.ok) { alert(r.message); return; }
+            try { localStorage.setItem('logyedu_device_key', r.data.key); } catch (e) {}
+            showToast('이 기기를 학원 태블릿으로 등록했어요. 이 기기에서는 조교 계정으로도 찍을 수 있어요.');
+            phDevices();
+        }
+        async function phDevices() {
+            const r = await adminGet('/api/admin/assist/config');
+            const box = document.getElementById('ph-devices');
+            if (!r.ok || !r.data.devices) { box.innerHTML = ''; return; }
+            const mine = phKey();
+            box.innerHTML = r.data.devices.length ? `<table><thead><tr><th>기기</th><th>등록한 때</th><th></th></tr></thead><tbody>${r.data.devices.map(d => `<tr><td><b>${escapeHtml(d.name)}</b>${mine && mine.slice(-4) === d.key_tail ? ' <span class="ok">(이 기기)</span>' : ''}</td><td class="no">${escapeHtml(d.at)}</td>
+                <td><button class="abtn red" onclick="phDevDel('${escAttr(d.id)}')">등록 지우기</button></td></tr>`).join('')}</tbody></table>` : '<p class="no">등록한 학원 태블릿이 없어요.</p>';
+        }
+        async function phDevDel(id) {
+            if (!confirm('이 기기 등록을 지울까요? 그 기기에서는 조교 계정으로 찍을 수 없게 돼요.')) return;
+            try { await fetch(`${API_URL}/api/admin/assist/devices/${encodeURIComponent(id)}`, { method: 'DELETE' }); } catch (e) {}
+            phDevices();
+        }
+        // ── 수업 질문 끝 ──
         </script>
 </body>
 </html>
