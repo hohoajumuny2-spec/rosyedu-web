@@ -475,6 +475,166 @@
       html.tool-mode .text-teal-300 { color:#0f766e !important; }
       html.tool-mode .bg-gray-600 { background:#64748b !important; }
     </style>
+    <style>
+        /* ─────────────────────────────────────────────────────────
+           📚 스마트 국어 어휘 (2026-12-15) — 학습실과 같은 검정 · 초록 디자인.
+           Tailwind 를 새로 굽지 않으므로 여기 kv- 이름으로만 꾸민다.
+           ───────────────────────────────────────────────────────── */
+        .kv-app, .kv-strip, .kv-admin {
+            --kv-bg: #121212; --kv-alt: #161616; --kv-surface: #1c1c1c; --kv-surface-2: #242424;
+            --kv-border: #2e2e2e; --kv-border-strong: #3e3e3e;
+            --kv-text: #ededed; --kv-muted: #a1a1a1; --kv-faint: #6f6f6f;
+            --kv-green: #3ecf8e; --kv-green-hover: #5ad8a0; --kv-green-ink: #0d1f16;
+            --kv-green-soft: rgba(62, 207, 142, .10); --kv-green-line: rgba(62, 207, 142, .32);
+            --kv-red: #f87171; --kv-red-soft: rgba(248, 113, 113, .10); --kv-red-line: rgba(248, 113, 113, .40);
+            --kv-orange: #fb923c; --kv-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            --kv-ease: cubic-bezier(.4, 0, .2, 1);
+            color: var(--kv-text); word-break: keep-all;
+        }
+        #prog-kvocab.kv-app { background: var(--kv-surface); border: 1px solid var(--kv-border); border-radius: 14px; padding: 18px; max-width: 760px; margin: 0 auto; }
+        @media (min-width: 768px) { #prog-kvocab.kv-app { padding: 28px; } }
+        .kv-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .kv-top h2 { font-size: 22px; font-weight: 800; letter-spacing: -.03em; flex: 1; }
+        .kv-top h2 small { font-size: 12px; font-weight: 600; color: var(--kv-green); margin-left: 6px; font-family: var(--kv-mono); }
+        .kv-back { color: var(--kv-muted); font-size: 13px; padding: 8px 6px; }
+        .kv-back:hover { color: var(--kv-text); }
+
+        .kv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+        .kv-stat { background: var(--kv-alt); border: 1px solid var(--kv-border); border-radius: 10px; padding: 10px 12px; }
+        .kv-stat b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+        .kv-stat span { font-size: 11px; color: var(--kv-muted); }
+        .kv-stat.fire b { color: var(--kv-orange); }
+        .kv-week { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 16px; padding: 10px 12px; background: var(--kv-alt); border: 1px solid var(--kv-border); border-radius: 10px; }
+        .kv-week div { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; color: var(--kv-faint); }
+        .kv-week i { width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--kv-border-strong); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 13px; }
+        .kv-week .on i { background: var(--kv-green-soft); border-color: var(--kv-green-line); }
+        .kv-week .today { color: var(--kv-text); font-weight: 700; }
+
+        .kv-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--kv-alt); border: 1px solid var(--kv-border); border-radius: 10px; padding: 4px; margin-bottom: 16px; }
+        .kv-tabs button { padding: 10px 2px; border-radius: 7px; font-size: 13px; white-space: nowrap; letter-spacing: -.02em; font-weight: 700; color: var(--kv-muted); position: relative; transition: background 150ms var(--kv-ease), color 150ms var(--kv-ease); }
+        .kv-tabs button.on { background: var(--kv-surface-2); color: var(--kv-text); box-shadow: inset 0 0 0 1px var(--kv-border-strong); }
+        .kv-tabs button em { font-style: normal; font-size: 10px; background: var(--kv-red); color: #fff; border-radius: 999px; padding: 0 5px; margin-left: 3px; vertical-align: 1px; }
+
+        .kv-panel { background: var(--kv-alt); border: 1px solid var(--kv-border); border-radius: 14px; padding: 20px; }
+        .kv-hero { text-align: center; padding: 26px 16px; }
+        .kv-hero .big { font-size: 44px; line-height: 1; margin-bottom: 10px; }
+        .kv-hero h3 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 6px; }
+        .kv-hero p { color: var(--kv-muted); font-size: 14px; }
+        .kv-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+        .kv-chip { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--kv-surface-2); border: 1px solid var(--kv-border-strong); color: var(--kv-text); }
+        .kv-chip.g { background: var(--kv-green-soft); border-color: var(--kv-green-line); color: var(--kv-green); }
+        .kv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 800; font-size: 15px; background: var(--kv-green); color: var(--kv-green-ink); transition: background 150ms var(--kv-ease); }
+        .kv-btn:hover { background: var(--kv-green-hover); }
+        .kv-btn.ghost { background: transparent; color: var(--kv-text); border: 1px solid var(--kv-border-strong); }
+        .kv-btn.ghost:hover { border-color: var(--kv-green-line); background: var(--kv-green-soft); }
+        .kv-btn.wide { width: 100%; }
+        .kv-btn[disabled] { opacity: .45; pointer-events: none; }
+        .kv-row { display: flex; gap: 8px; margin-top: 16px; }
+        .kv-row > * { flex: 1; }
+
+        .kv-progress { height: 6px; background: var(--kv-surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+        .kv-progress > div { height: 100%; background: var(--kv-green); border-radius: 999px; transition: width 300ms var(--kv-ease); }
+        .kv-step { display: flex; justify-content: space-between; font-size: 12px; color: var(--kv-muted); margin-bottom: 8px; font-family: var(--kv-mono); }
+
+        .kv-card { background: var(--kv-surface); border: 1px solid var(--kv-border-strong); border-radius: 14px; padding: 26px 20px; text-align: center; min-height: 260px; display: flex; flex-direction: column; justify-content: center; }
+        .kv-card .kind { font-size: 11px; color: var(--kv-green); font-weight: 700; letter-spacing: .04em; margin-bottom: 10px; }
+        .kv-card .word { font-size: 34px; font-weight: 900; letter-spacing: -.03em; line-height: 1.2; }
+        .kv-card .hanja { font-size: 16px; color: var(--kv-muted); margin-top: 4px; letter-spacing: .1em; }
+        .kv-card .mean { font-size: 17px; font-weight: 600; margin-top: 18px; line-height: 1.5; }
+        .kv-card .ex { font-size: 14px; color: var(--kv-muted); margin-top: 14px; padding: 12px 14px; background: var(--kv-alt); border-radius: 10px; line-height: 1.6; text-align: left; }
+        .kv-ex mark, .kv-card .ex mark { background: none; color: var(--kv-green); font-weight: 800; }
+
+        .kv-ask { font-size: 13px; color: var(--kv-muted); margin-bottom: 8px; }
+        .kv-prompt { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; margin-bottom: 18px; }
+        .kv-prompt.long { font-size: 18px; font-weight: 700; }
+        .kv-prompt small { display: block; font-size: 14px; color: var(--kv-muted); font-weight: 500; letter-spacing: .1em; margin-top: 2px; }
+        .kv-choices { display: grid; gap: 8px; }
+        .kv-choice { text-align: left; min-height: 54px; padding: 12px 16px; border-radius: 10px; background: var(--kv-surface); border: 1px solid var(--kv-border-strong); color: var(--kv-text); font-size: 15px; font-weight: 600; line-height: 1.45; display: flex; gap: 12px; align-items: center; transition: border-color 150ms var(--kv-ease), background 150ms var(--kv-ease); }
+        .kv-choice:hover { border-color: var(--kv-green-line); }
+        .kv-choice > span:first-child { flex: none; width: 24px; height: 24px; border-radius: 6px; background: var(--kv-surface-2); color: var(--kv-muted); font-size: 12px; font-family: var(--kv-mono); display: flex; align-items: center; justify-content: center; }
+        .kv-choice.picked { border-color: var(--kv-green); background: var(--kv-green-soft); }
+        .kv-choice.right { border-color: var(--kv-green); background: var(--kv-green-soft); }
+        .kv-choice.right > span:first-child { background: var(--kv-green); color: var(--kv-green-ink); }
+        .kv-choice.wrong { border-color: var(--kv-red-line); background: var(--kv-red-soft); }
+        .kv-choice.wrong > span:first-child { background: var(--kv-red); color: #fff; }
+        .kv-choices.done .kv-choice { pointer-events: none; }
+        .kv-choices.done .kv-choice:not(.right):not(.wrong) { opacity: .5; }
+        .kv-feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--kv-green-line); background: var(--kv-green-soft); }
+        .kv-feedback.bad { border-color: var(--kv-red-line); background: var(--kv-red-soft); }
+        .kv-feedback h4 { font-weight: 800; font-size: 15px; margin-bottom: 4px; }
+        .kv-feedback.bad h4 { color: var(--kv-red); }
+        .kv-feedback:not(.bad) h4 { color: var(--kv-green); }
+        .kv-feedback p { font-size: 13.5px; color: var(--kv-text); line-height: 1.6; }
+        .kv-feedback p.kv-ex { color: var(--kv-muted); margin-top: 4px; }
+
+        .kv-list { display: grid; gap: 8px; }
+        .kv-item { background: var(--kv-surface); border: 1px solid var(--kv-border); border-radius: 10px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
+        .kv-item .w { font-weight: 800; font-size: 16px; }
+        .kv-item .w small { font-weight: 500; color: var(--kv-muted); margin-left: 4px; font-size: 12px; }
+        .kv-item .m { font-size: 13px; color: var(--kv-muted); margin-top: 2px; line-height: 1.5; }
+        .kv-item .side { margin-left: auto; text-align: right; flex: none; font-size: 11px; color: var(--kv-faint); }
+        .kv-dots { display: inline-flex; gap: 3px; margin-top: 4px; }
+        .kv-dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--kv-surface-2); border: 1px solid var(--kv-border-strong); }
+        .kv-dots i.on { background: var(--kv-green); border-color: var(--kv-green); }
+        .kv-hw { cursor: pointer; transition: border-color 150ms var(--kv-ease); align-items: center; }
+        .kv-hw:hover { border-color: var(--kv-border-strong); }
+        .kv-badge-pass { font-size: 12px; font-weight: 800; color: var(--kv-green); }
+        .kv-badge-due { font-size: 12px; font-weight: 700; color: var(--kv-orange); }
+        .kv-h { font-size: 13px; font-weight: 800; color: var(--kv-muted); margin: 18px 0 8px; letter-spacing: .02em; }
+        .kv-h:first-child { margin-top: 0; }
+        .kv-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .kv-level { padding: 12px 6px; border-radius: 10px; border: 1px solid var(--kv-border-strong); background: var(--kv-surface); font-weight: 800; font-size: 15px; }
+        .kv-level.on { border-color: var(--kv-green); background: var(--kv-green-soft); color: var(--kv-green); }
+        .kv-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .kv-bdg { text-align: center; padding: 12px 4px; border-radius: 10px; border: 1px solid var(--kv-border); background: var(--kv-surface); font-size: 12px; color: var(--kv-faint); }
+        .kv-bdg b { display: block; font-size: 22px; margin-bottom: 2px; filter: grayscale(1); opacity: .35; }
+        .kv-bdg.got { color: var(--kv-text); border-color: var(--kv-green-line); }
+        .kv-bdg.got b { filter: none; opacity: 1; }
+        .kv-bar { height: 8px; background: var(--kv-surface-2); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+        .kv-bar > div { height: 100%; background: var(--kv-green); }
+        .kv-empty { text-align: center; color: var(--kv-muted); font-size: 14px; padding: 30px 10px; }
+        .kv-note { font-size: 12px; color: var(--kv-faint); margin-top: 10px; text-align: center; }
+        @media (min-width: 640px) {
+            .kv-choices { grid-template-columns: 1fr 1fr; }
+            .kv-choices.wide { grid-template-columns: 1fr; }
+            .kv-badges { grid-template-columns: repeat(6, 1fr); }
+            .kv-levels { grid-template-columns: repeat(6, 1fr); }
+            .kv-card .word { font-size: 42px; }
+        }
+
+        /* 학습실 첫 화면의 '오늘의 어휘' 줄 */
+        .kv-strip { display: flex; align-items: center; gap: 14px; background: #1c1c1c; border: 1px solid var(--kv-border); border-radius: 14px; padding: 14px 16px; cursor: pointer; transition: border-color 150ms var(--kv-ease); }
+        .kv-strip:hover { border-color: var(--kv-green-line); }
+        .kv-strip.todo { border-color: var(--kv-green-line); background-image: radial-gradient(120% 160% at 0% 0%, rgba(62, 207, 142, .12), transparent 55%); }
+        .kv-strip .ic { flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--kv-surface-2); border: 1px solid var(--kv-border-strong); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+        .kv-strip .tx { flex: 1; min-width: 0; }
+        .kv-strip .tx b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+        .kv-strip .tx span { font-size: 12.5px; color: var(--kv-muted); }
+        .kv-strip .go { flex: none; font-size: 13px; font-weight: 800; padding: 9px 14px; border-radius: 8px; background: var(--kv-green); color: var(--kv-green-ink); }
+        .kv-strip .go.done { background: transparent; color: var(--kv-green); border: 1px solid var(--kv-green-line); }
+
+        /* 관리자 */
+        .kv-admin .kv-box { background: #1a1e29; border: 1px solid #374151; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+        .kv-admin h3 { font-size: 17px; font-weight: 900; color: #fff; }
+        .kv-admin h3 small { font-size: 12px; font-weight: 500; color: #9ca3af; margin-left: 6px; }
+        .kv-admin label { font-size: 12px; color: #9ca3af; display: block; margin-bottom: 3px; }
+        .kv-admin input, .kv-admin select { background: #151922; border: 1px solid #4b5563; border-radius: 6px; color: #fff; padding: 8px 10px; font-size: 14px; width: 100%; }
+        .kv-admin .kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        @media (min-width: 768px) { .kv-admin .kv-grid { grid-template-columns: repeat(4, 1fr); } }
+        .kv-admin table { width: 100%; font-size: 13px; border-collapse: collapse; }
+        .kv-admin th { font-size: 11px; color: #9ca3af; text-align: left; padding: 6px 8px; border-bottom: 1px solid #374151; font-weight: 600; white-space: nowrap; }
+        .kv-admin td { padding: 7px 8px; border-bottom: 1px solid #262b36; color: #e5e7eb; white-space: nowrap; }
+        .kv-admin td.wrap { white-space: normal; }
+        .kv-admin .ok { color: #34d399; font-weight: 800; }
+        .kv-admin .no { color: #6b7280; }
+        .kv-admin .warn { color: #fbbf24; }
+        .kv-admin .abtn { padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; background: #059669; color: #fff; }
+        .kv-admin .abtn.gray { background: #374151; color: #e5e7eb; }
+        .kv-admin .abtn.red { background: transparent; color: #f87171; border: 1px solid #7f1d1d; }
+        .kv-admin .kv-sum { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+        .kv-admin .kv-sum span { font-size: 12px; background: #111827; border: 1px solid #374151; border-radius: 999px; padding: 3px 10px; color: #d1d5db; }
+        .kv-admin .kv-sum b { color: #34d399; }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col relative overflow-x-hidden">
 
@@ -1494,6 +1654,7 @@
                 <span id="nav-student-menu" class="hidden md:flex items-center gap-6 border-l border-gray-700 pl-6">
                     <button onclick="goToDashboard()" class="nav-word hover:text-emerald-400">바탕화면</button>
                     <button onclick="openProgram('quiz-list'); loadStudentQuizzes();" class="nav-word hover:text-orange-400">타임어택 퀴즈</button>
+                    <button onclick="openProgram('kvocab')" class="nav-word hover:text-emerald-400">스마트 어휘</button>
                     <button onclick="openProgram('vocab-list'); loadStudentVocabTests();" class="retired nav-word hover:text-cyan-400">영어 단어 시험</button>
                     
                     <button onclick="openProgram('lecture'); loadLectures();" class="retired nav-word hover:text-purple-400">해설 강의실</button>
@@ -1541,6 +1702,7 @@
             <span id="mobile-student-menu" class="hidden" style="display:none;">
                 <button onclick="goToDashboard(); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-emerald-400 w-full">바탕화면</button>
                     <button onclick="openProgram('quiz-list'); loadStudentQuizzes(); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-orange-400 w-full">타임어택 퀴즈</button>
+                    <button onclick="openProgram('kvocab'); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-emerald-400 w-full">스마트 어휘</button>
                 <button onclick="openProgram('vocab-list'); loadStudentVocabTests(); toggleMobileMenu();" class="retired text-left p-4 border-b border-gray-800 hover:text-cyan-400 w-full">영어 단어 시험</button>
                 
                 <button onclick="openProgram('lecture'); loadLectures(); toggleMobileMenu();" class="retired text-left p-4 border-b border-gray-800 hover:text-purple-400 w-full">해설 강의실</button>
@@ -2225,6 +2387,9 @@
             <!-- 🔥 연속 기록 · 방패 · 반 주간 리그 (2026-11-24 재촉) -->
             <div id="streak-card" class="hidden mb-8"></div>
 
+            <!-- 📚 오늘의 어휘: 매일 새 단어 몇 개 + 복습 (2026-12-15) -->
+            <div id="kvocab-strip" class="hidden mb-8"></div>
+
             <!-- 🎯 오늘의 유형 문제: 틀린 유형에서 하루 몇 문제 -->
             <div id="practice-card" class="retired hidden mb-8"></div>
 
@@ -2278,6 +2443,11 @@
                         <div class="w-12 h-12 md:w-14 md:h-14 bg-orange-500 text-white rounded-xl flex items-center justify-center text-xl md:text-2xl mb-3 md:mb-5">⏱️</div>
                         <h3 class="text-base md:text-xl font-bold mb-1 text-white word-break-keep-all">타임어택 퀴즈</h3>
                         <p class="text-orange-200/70 text-[11px] md:text-sm word-break-keep-all">제한 시간 안에 풀고 바로 채점받아요.</p>
+                    </div>
+                    <div onclick="openProgram('kvocab')" class="bg-[#1e2430] border border-emerald-600/60 p-5 md:p-7 rounded-2xl cursor-pointer app-card">
+                        <div class="w-12 h-12 md:w-14 md:h-14 bg-emerald-600 text-white rounded-xl flex items-center justify-center text-xl md:text-2xl mb-3 md:mb-5">📚</div>
+                        <h3 class="text-base md:text-xl font-bold mb-1 text-white word-break-keep-all">스마트 어휘</h3>
+                        <p class="text-emerald-200/70 text-[11px] md:text-sm word-break-keep-all">매일 국어 어휘 몇 개씩, 틀린 건 다시.</p>
                     </div>
                     <div onclick="openProgram('practice')" class="retired bg-[#1e2430] border border-violet-600/60 p-5 md:p-7 rounded-2xl cursor-pointer app-card">
                         <div class="w-12 h-12 md:w-14 md:h-14 bg-violet-600 text-white rounded-xl flex items-center justify-center text-xl md:text-2xl mb-3 md:mb-5">🎯</div>
@@ -2650,6 +2820,22 @@
             </div>
 
             <!-- 🎯 오늘의 유형 문제 -->
+            <!-- 📚 스마트 국어 어휘 (2026-12-15): 매일 새 단어 카드 → 퀴즈 · 틀린 단어장 · 숙제 · 내 기록 -->
+            <div id="prog-kvocab" class="prog-content kv-app">
+                <div class="kv-top">
+                    <h2>📚 스마트 어휘<small id="kv-level-tag"></small></h2>
+                    <button onclick="closeProgram()" class="kv-back"><i class="fa-solid fa-arrow-left mr-1"></i>학습실</button>
+                </div>
+                <div id="kv-summary"></div>
+                <div class="kv-tabs" role="tablist">
+                    <button data-kvtab="today" onclick="kvTab('today')">오늘 어휘</button>
+                    <button data-kvtab="miss" onclick="kvTab('miss')">틀린 단어<em id="kv-miss-n" class="hidden"></em></button>
+                    <button data-kvtab="hw" onclick="kvTab('hw')">숙제<em id="kv-hw-n" class="hidden"></em></button>
+                    <button data-kvtab="me" onclick="kvTab('me')">내 기록</button>
+                </div>
+                <div id="kv-body"><div class="kv-empty">불러오는 중…</div></div>
+            </div>
+
             <div id="prog-practice" class="prog-content w-full max-w-3xl mx-auto bg-[#1e2430] p-4 md:p-6 rounded-xl">
                 <div class="flex items-center justify-between mb-2">
                     <h2 class="text-2xl font-black text-violet-300">🎯 오늘의 유형 문제</h2>
@@ -2816,6 +3002,7 @@
                             <p class="admin-nav-title"><i class="fa-solid fa-book-open mr-1.5"></i>수업 · 과제</p>
                             <div class="flex flex-wrap gap-1.5">
                                 <button onclick="switchAdminTab('admin-hw')" id="btn-admin-hw" class="admin-nav-btn">과제</button>
+                                <button onclick="switchAdminTab('admin-kvocab')" id="btn-admin-kvocab" class="admin-nav-btn" title="중1 ~ 고3 매일 국어 어휘 · 반별 어휘 숙제 · 단어장">스마트 어휘 📚</button>
                                 <button onclick="switchAdminTab('admin-lecture')" id="btn-admin-lecture" class="admin-nav-btn">강의</button>
                                 <button onclick="switchAdminTab('admin-schedule')" id="btn-admin-schedule" class="admin-nav-btn">시험일정 · 클리닉</button>
                                 <button onclick="switchAdminTab('admin-clinic')" id="btn-admin-clinic" class="admin-nav-btn">클리닉 운영 🩺</button>
@@ -3050,6 +3237,57 @@
                                     <th class="p-2">숙제 <span class="font-normal text-gray-500">(이번 주)</span></th>
                                     <th class="p-2 text-center">평균</th><th class="p-2">최근 성적</th></tr></thead>
                                 <tbody id="ov-body"><tr><td colspan="10" class="p-6 text-center text-gray-500">불러오는 중…</td></tr></tbody>
+                            </table></div>
+                        </div>
+                    </div>
+
+                    <!-- 📚 스마트 어휘: 오늘 현황 · 어휘 숙제 · 하루 단어 수 · 단어장 (2026-12-15) -->
+                    <div id="admin-kvocab" class="admin-tab-content kv-admin" style="display:none">
+                        <div class="kv-box">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="mr-auto">📚 오늘 어휘 현황<small id="kva-date"></small></h3>
+                                <select id="kva-class" onchange="kvaRenderOverview()" style="width:auto"><option value="">모든 반</option></select>
+                                <label style="display:flex;align-items:center;gap:4px;margin:0;font-size:13px;color:#d1d5db"><input type="checkbox" id="kva-only" style="width:auto" onchange="kvaRenderOverview()"> 오늘 안 한 학생만</label>
+                                <button onclick="kvaLoad()" class="abtn gray"><i class="fa-solid fa-rotate-right"></i></button>
+                            </div>
+                            <div id="kva-sum" class="kv-sum"></div>
+                            <div class="overflow-x-auto"><table>
+                                <thead><tr><th>반</th><th>이름</th><th>단계</th><th>오늘</th><th>연속</th><th>이번 주</th><th>배운 단어</th><th>외운 단어</th><th>틀린 단어</th><th>마지막</th></tr></thead>
+                                <tbody id="kva-body"><tr><td colspan="10" class="no" style="text-align:center;padding:20px">불러오는 중…</td></tr></tbody>
+                            </table></div>
+                        </div>
+                        <div class="kv-box">
+                            <h3 style="margin-bottom:10px">✍️ 어휘 숙제 내기<small>단계의 몇 번째 단어부터 몇 번째까지 — 한 번에 50단어까지</small></h3>
+                            <div class="kv-grid">
+                                <div style="grid-column:1/-1"><label>제목 (비우면 자동)</label><input id="kva-hw-title" placeholder="예: 고1 1주차 어휘"></div>
+                                <div><label>단계</label><select id="kva-hw-level" onchange="kvaHwRange()"></select></div>
+                                <div><label>시작 번호</label><input id="kva-hw-start" type="number" min="1" value="1"></div>
+                                <div><label>끝 번호</label><input id="kva-hw-end" type="number" min="1" value="20"></div>
+                                <div><label>통과 점수</label><input id="kva-hw-pass" type="number" min="0" max="100" value="80"></div>
+                                <div><label>마감일 (선택)</label><input id="kva-hw-due" type="date"></div>
+                                <div style="grid-column:1/-1"><label>대상 반 (안 고르면 전체)</label><div id="kva-hw-class" class="class-picker bg-gray-800 rounded border border-gray-600 p-2"></div><p id="kva-hw-class-label" class="text-[11px] mt-1 px-0.5"></p></div>
+                            </div>
+                            <p id="kva-hw-hint" class="text-[12px] text-gray-400 mt-2"></p>
+                            <button onclick="kvaHwCreate()" class="abtn" style="margin-top:10px">숙제 내기</button>
+                            <div id="kva-hw-list" style="margin-top:14px"></div>
+                        </div>
+                        <div class="kv-box">
+                            <h3 style="margin-bottom:10px">⚙️ 설정 · 단어장</h3>
+                            <div class="flex flex-wrap items-end gap-2">
+                                <div style="width:180px"><label>하루 새 단어 수 (<span id="kva-daily-range"></span>)</label><input id="kva-daily" type="number"></div>
+                                <button onclick="kvaSaveDaily()" class="abtn">저장</button>
+                                <p class="text-[12px] text-gray-400 w-full">복습 단어는 이것과 따로 하루 최대 15개까지 나옵니다. 내일부터 바뀐 수로 나와요.</p>
+                            </div>
+                            <div id="kva-levels" class="kv-sum" style="margin-top:12px"></div>
+                            <div class="flex flex-wrap items-center gap-2" style="margin-top:8px">
+                                <select id="kva-word-level" onchange="kvaLoadWords()" style="width:auto"></select>
+                                <button onclick="kvaTemplate()" class="abtn gray"><i class="fa-solid fa-download mr-1"></i>엑셀 양식</button>
+                                <label class="abtn gray" style="margin:0;cursor:pointer;color:#e5e7eb;font-size:13px"><i class="fa-solid fa-upload mr-1"></i>단어 올리기<input type="file" accept=".xlsx,.csv" class="hidden" onchange="kvaUpload(this)"></label>
+                                <span id="kva-upload-msg" class="text-[12px] text-gray-400"></span>
+                            </div>
+                            <div class="overflow-x-auto" style="margin-top:10px;max-height:420px;overflow-y:auto"><table>
+                                <thead><tr><th>번호</th><th>단어</th><th>종류</th><th>뜻</th><th></th></tr></thead>
+                                <tbody id="kva-words"></tbody>
                             </table></div>
                         </div>
                     </div>
@@ -6266,7 +6504,7 @@ let lavUid = 0;
             // 상태. 이제 모든 화면 전환 시 확실히 숨겼다가 필요한 곳에서만 다시 켠다.
             document.querySelectorAll('#home-view, #dashboard-screen, #dashboard-home, #program-view, .prog-content').forEach(el=>el.style.display='none');
             if(!h||h==='home') { document.getElementById('home-view').style.display='flex'; window.scrollTo(0,0); }
-            else if(h==='dashboard') { if(!currentUser) { window.location.hash='home'; return showModal('auth'); } document.getElementById('dashboard-screen').style.display='block'; document.getElementById('dashboard-home').style.display='block'; closeExamRoomStrict(); clearInterval(activeQuizTimer); clearInterval(activeVocabTimer); loadHomeAvatarWidget(); loadTodo(false); loadPracticeCard(); loadStreakCard(); }
+            else if(h==='dashboard') { if(!currentUser) { window.location.hash='home'; return showModal('auth'); } document.getElementById('dashboard-screen').style.display='block'; document.getElementById('dashboard-home').style.display='block'; closeExamRoomStrict(); clearInterval(activeQuizTimer); clearInterval(activeVocabTimer); loadHomeAvatarWidget(); loadTodo(false); loadPracticeCard(); loadStreakCard(); loadKvStrip(); }
             else {
                 if(!currentUser) { window.location.hash='home'; return showModal('auth'); }
                 if (h === 'prog-admin' && !currentUser.isAdmin) { alert("권한이 없습니다."); window.location.hash = 'dashboard'; return; }
@@ -6279,6 +6517,7 @@ let lavUid = 0;
                 if(h==='prog-study') loadStudyRoom();
                 if(h==='prog-qna') loadQna();
                 if(h==='prog-practice') loadPracticeToday();
+                if(h==='prog-kvocab') kvOpen();
                 renderStudyMe();
             }
         });
@@ -8031,6 +8270,7 @@ let lavUid = 0;
             if(id==='admin-weak'){loadWeakStudents();}
             if(id==='admin-qna'){ QNA_FILTER = 'teacher'; loadQna(); }   // 열 때마다 '답할 질문'부터
             if(id==='admin-nudge'){loadNudge(); if (!document.getElementById('nd-cl-day').value) ndClinicDay(0); else loadNudgeClinics();}
+            if(id==='admin-kvocab'){kvaLoad();}
             if(id==='admin-schedule'){initScheduleTab();}
             if(id==='admin-exam'){loadAdminExams();}
             if(id==='admin-lecture'){loadAdminLectures();}
@@ -8416,7 +8656,7 @@ let lavUid = 0;
             const shown = id => { const el = document.getElementById(id); return !!el && getComputedStyle(el).display !== 'none'; };
             // 학습실 바탕화면, 그리고 같은 디자인으로 바꾼 퀴즈 · 과제 화면
             const onDash = !!dscr && getComputedStyle(dscr).display !== 'none'
-                && (shown('dashboard-home') || (shown('program-view') && ['prog-quiz-list', 'prog-quiz-room', 'prog-homework'].some(shown)));
+                && (shown('dashboard-home') || (shown('program-view') && ['prog-quiz-list', 'prog-quiz-room', 'prog-homework', 'prog-kvocab'].some(shown)));
             document.body.classList.toggle('dash-theme', onDash && !onHome);
             if (onHome) startHeroDemo(); else stopHeroDemo();
         }
@@ -20463,6 +20703,461 @@ let lavUid = 0;
                 ${r.data.lines.length ? r.data.lines.map(l => `<div class="bg-[#151922] border border-gray-700 rounded-lg px-3 py-2 mb-1.5 flex items-start gap-2"><div class="cp-line flex-1 text-[12px] text-gray-200 word-break-keep-all">${escapeHtml(l.text)}</div><button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent).then(()=>showToast('복사'))" class="text-[11px] text-gray-400 hover:text-white shrink-0">복사</button></div>`).join('') : '<p class="text-xs text-gray-500">이 날짜에 클리닉을 마친 학생이 없습니다.</p>'}`;
         }
         // ── 키오스크 클리닉 관리자 스크립트 끝 ──
+        </script>
+        <script>
+        // ── 📚 스마트 국어 어휘 (2026-12-15) ─────────────────────────
+        //   매일: 새 단어 카드 → 퀴즈 (+ 복습할 단어). 틀린 문제는 끝에 한 번 더(기록은 처음 답만).
+        //   틀린 단어장 · 숙제 · 내 기록(단계 · 배지). 서버: korean-ai-tutor/vocab_api.py (/api/kvocab…)
+        const KV = { tab: 'today', sum: null, today: null, run: null, hwList: null, miss: null };
+        const KV_DAY = ['일', '월', '화', '수', '목', '금', '토'];
+        const KV_LEVELS = [['m1', '중1'], ['m2', '중2'], ['m3', '중3'], ['h1', '고1'], ['h2', '고2'], ['h3', '고3']];
+
+        async function kvApi(path, body) {
+            try {
+                const r = await fetch(`${API_URL}${path}`, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
+                if (r.status === 404 && !body && path.startsWith('/api/kvocab/today')) return { success: false, detail: '서버에 새 기능이 아직 반영되지 않았어요. 잠시 뒤 다시 열어 주세요.' };
+                const d = await r.json();
+                if (!r.ok) return { success: false, detail: d.detail || `서버 오류 (${r.status})` };
+                return d;
+            } catch (e) { return { success: false, detail: '서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.' }; }
+        }
+        const kvName = () => encodeURIComponent((currentUser && currentUser.name) || '');
+        function kvEx(text) { return escapeHtml(String(text || '')).replace(/\{([^{}]*)\}/, '<mark>$1</mark>'); }
+        function kvShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+        async function kvOpen(tab) {
+            if (tab) KV.tab = tab;
+            KV.run = null;
+            kvTab(KV.tab, true);
+        }
+        function kvTab(tab, force) {
+            if (KV.run && !force && !confirm('지금 하던 것을 그만두고 옮길까요?')) return;
+            KV.run = null; KV.tab = tab;
+            document.querySelectorAll('#prog-kvocab [data-kvtab]').forEach(b => b.classList.toggle('on', b.dataset.kvtab === tab));
+            const body = document.getElementById('kv-body');
+            body.innerHTML = '<div class="kv-empty">불러오는 중…</div>';
+            if (tab === 'today') kvLoadToday();
+            else if (tab === 'miss') kvLoadMiss();
+            else if (tab === 'hw') kvLoadHw();
+            else kvRenderMe();
+        }
+
+        function kvRenderSummary(s) {
+            if (!s) return;
+            KV.sum = s;
+            document.getElementById('kv-level-tag').textContent = s.level_name;
+            const today = new Date().toISOString().slice(0, 10);
+            const week = (s.week || []).map(w => {
+                const d = new Date(w.date + 'T00:00:00');
+                return `<div class="${w.done ? 'on' : ''} ${w.date === s.week[6].date ? 'today' : ''}"><i>${w.done ? '🔥' : ''}</i>${KV_DAY[d.getDay()]}</div>`;
+            }).join('');
+            document.getElementById('kv-summary').innerHTML = `
+                <div class="kv-stats">
+                    <div class="kv-stat fire"><b>🔥 ${s.streak}</b><span>일 연속</span></div>
+                    <div class="kv-stat"><b>${s.learned}</b><span>배운 단어</span></div>
+                    <div class="kv-stat"><b>${s.level_learned}<small style="font-size:12px;color:var(--kv-faint)">/${s.level_total}</small></b><span>${escapeHtml(s.level_name)} 진도</span></div>
+                </div>
+                <div class="kv-week">${week}</div>`;
+            const mn = document.getElementById('kv-miss-n');
+            mn.textContent = s.misses; mn.classList.toggle('hidden', !s.misses);
+        }
+
+        // ── 오늘의 어휘 ──
+        async function kvLoadToday() {
+            const d = await kvApi(`/api/kvocab/today?student_name=${kvName()}`);
+            const body = document.getElementById('kv-body');
+            if (!d.success) { body.innerHTML = `<div class="kv-empty">${escapeHtml(d.detail || '불러오지 못했어요.')}</div>`; return; }
+            KV.today = d;
+            kvRenderSummary(d.summary);
+            kvRenderTodayStart();
+        }
+        function kvRenderTodayStart() {
+            const d = KV.today, body = document.getElementById('kv-body');
+            const left = d.questions.filter(q => !(q.id in d.answered));
+            const nNew = d.cards.length, nRev = d.questions.length - nNew;
+            if (!d.questions.length) {
+                body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">🌿</div><h3>오늘은 쉬어 가요</h3><p>배울 새 단어도, 복습할 단어도 없어요.</p></div>`; return;
+            }
+            if (d.done) {
+                body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">✅</div><h3>오늘의 어휘 완료!</h3>
+                    <p>🔥 ${d.summary.streak}일 연속 · 내일 또 새 단어가 기다려요.</p>
+                    <div class="kv-row"><button class="kv-btn ghost" onclick="kvRunCards()">오늘 단어 다시 보기</button>
+                    ${d.summary.misses ? `<button class="kv-btn" onclick="kvTab('miss')">틀린 단어 연습</button>` : ''}</div></div>`; return;
+            }
+            const started = left.length < d.questions.length;
+            const lvUp = d.level_up ? `<p class="kv-note" style="color:var(--kv-green)">🎉 앞 단계를 다 배웠어요! 오늘부터 ${escapeHtml(d.level_up)} 단어예요.</p>` : '';
+            body.innerHTML = `<div class="kv-panel kv-hero">
+                <div class="big">📚</div>
+                <h3>${started ? '하던 것 이어서 해요' : '오늘의 어휘'}</h3>
+                <p>${started ? `남은 문제 ${left.length}개` : '새 단어를 카드로 보고, 바로 퀴즈로 확인해요.'}</p>
+                <div class="kv-chips">${nNew ? `<span class="kv-chip g">새 단어 ${nNew}</span>` : ''}${nRev ? `<span class="kv-chip">복습 ${nRev}</span>` : ''}<span class="kv-chip">약 ${Math.max(2, Math.round(d.questions.length * 0.4))}분</span></div>
+                <div class="kv-row">${started
+                    ? `<button class="kv-btn wide" onclick="kvRunQuiz('daily', KV.today.questions.filter(q => !(q.id in KV.today.answered)))">이어 하기</button>`
+                    : `<button class="kv-btn wide" onclick="${nNew ? 'kvRunCards()' : "kvRunQuiz('daily', KV.today.questions)"}">시작하기</button>`}</div>
+                ${lvUp}
+                <p class="kv-note">하루 한 번, 끝까지 하면 🔥 연속 기록이 이어지고 경험치를 받아요.</p></div>`;
+        }
+        function kvRunCards() {
+            KV.run = { kind: 'cards', i: 0 };
+            kvRenderCard();
+        }
+        function kvRenderCard() {
+            const cards = KV.today.cards, i = KV.run.i, c = cards[i];
+            const last = i === cards.length - 1;
+            const after = KV.today.done ? 'kvRenderTodayStart(); KV.run=null' : "kvRunQuiz('daily', KV.today.questions)";
+            document.getElementById('kv-body').innerHTML = `
+                <div class="kv-step"><span>새 단어</span><span>${i + 1} / ${cards.length}</span></div>
+                <div class="kv-progress"><div style="width:${(i + 1) / cards.length * 100}%"></div></div>
+                <div class="kv-card">
+                    <div class="kind">${escapeHtml(c.level)} · ${escapeHtml(c.kind)}</div>
+                    <div class="word">${escapeHtml(c.word)}</div>
+                    ${c.hanja ? `<div class="hanja">${escapeHtml(c.hanja)}</div>` : ''}
+                    <div class="mean">${escapeHtml(c.meaning)}</div>
+                    <div class="ex">${kvEx(c.example)}</div>
+                </div>
+                <div class="kv-row">
+                    <button class="kv-btn ghost" ${i ? '' : 'disabled'} onclick="KV.run.i--; kvRenderCard()">이전</button>
+                    <button class="kv-btn" onclick="${last ? after : 'KV.run.i++; kvRenderCard()'}">${last ? (KV.today.done ? '닫기' : '퀴즈 풀기') : '다음'}</button>
+                </div>`;
+        }
+
+        // 퀴즈: daily(오늘) · practice(틀린 단어장) · hw(숙제, 채점은 끝에 한꺼번에)
+        function kvRunQuiz(mode, questions, extra) {
+            KV.run = Object.assign({ kind: 'quiz', mode, queue: questions.slice(), i: 0, total: questions.length, first: {}, retried: {}, results: [], xp: 0, cleared: 0, answers: {} }, extra || {});
+            kvRenderQ();
+        }
+        function kvRenderQ() {
+            const R = KV.run, q = R.queue[R.i];
+            const pos = Math.min(R.i + 1, R.queue.length);
+            const label = R.mode === 'hw' ? '숙제' : R.mode === 'practice' ? '틀린 단어 연습' : '오늘의 퀴즈';
+            const long = q.type === 'wm' || q.type === 'blank';
+            const prompt = q.type === 'wm'
+                ? `${escapeHtml(q.prompt)}${q.hanja ? `<small>${escapeHtml(q.hanja)}</small>` : ''}`
+                : escapeHtml(q.prompt).replace(/\(\s+\)/, '<span style="display:inline-block;min-width:4.5em;border-bottom:2px solid var(--kv-green);margin:0 2px">&nbsp;</span>');
+            document.getElementById('kv-body').innerHTML = `
+                <div class="kv-step"><span>${label}${R.retried[q.id] ? ' · 다시 한 번' : ''}</span><span>${pos} / ${R.queue.length}</span></div>
+                <div class="kv-progress"><div style="width:${R.i / R.queue.length * 100}%"></div></div>
+                <div class="kv-panel">
+                    <p class="kv-ask">${escapeHtml(q.ask)}</p>
+                    <p class="kv-prompt ${q.type !== 'mw' && q.type !== 'wm' ? 'long' : ''}">${prompt}</p>
+                    <div class="kv-choices ${long && q.type === 'wm' ? 'wide' : ''}" id="kv-choices">
+                        ${q.choices.map((c, k) => `<button class="kv-choice" data-k="${k}" onclick="kvPick(${k})"><span>${k + 1}</span><span>${escapeHtml(c)}</span></button>`).join('')}
+                    </div>
+                    <div id="kv-fb"></div>
+                </div>`;
+        }
+        async function kvPick(k) {
+            const R = KV.run, q = R.queue[R.i], box = document.getElementById('kv-choices');
+            if (!box || box.classList.contains('done') || R.busy) return;
+            const choice = q.choices[k];
+            if (R.mode === 'hw') {
+                R.answers[q.id] = { id: q.id, type: q.type, choice };
+                box.classList.add('done');
+                box.querySelector(`[data-k="${k}"]`).classList.add('picked');
+                setTimeout(kvNext, 260);
+                return;
+            }
+            R.busy = true;
+            const d = await kvApi('/api/kvocab/answer', { student_name: currentUser.name, id: q.id, type: q.type, choice, mode: R.mode });
+            R.busy = false;
+            if (!d.success) { showToast(d.detail || '저장하지 못했어요. 다시 눌러 주세요.'); return; }
+            box.classList.add('done');
+            box.querySelectorAll('.kv-choice').forEach(b => {
+                const t = q.choices[+b.dataset.k];
+                if (t === d.answer) b.classList.add('right');
+                else if (+b.dataset.k === k) b.classList.add('wrong');
+            });
+            if (!(q.id in R.first)) { R.first[q.id] = d.correct; R.results.push({ card: d.card, correct: d.correct }); }
+            if (!d.correct && !R.retried[q.id]) { R.retried[q.id] = 1; R.queue.push(q); }
+            if (d.just_done) { R.xp = d.xp; R.perfect = d.perfect; }
+            if (d.cleared) R.cleared++;
+            if (d.summary) kvRenderSummary(d.summary);
+            const c = d.card;
+            document.getElementById('kv-fb').innerHTML = `
+                <div class="kv-feedback ${d.correct ? '' : 'bad'}">
+                    <h4>${d.correct ? '맞았어요!' : `아쉬워요 · 정답: ${escapeHtml(d.answer)}`}</h4>
+                    <p><b>${escapeHtml(c.word)}</b>${c.hanja ? ` <span style="color:var(--kv-muted)">${escapeHtml(c.hanja)}</span>` : ''} — ${escapeHtml(c.meaning)}</p>
+                    <p class="kv-ex">${kvEx(c.example)}</p>
+                </div>
+                <button class="kv-btn wide" style="margin-top:12px" onclick="kvNext()">${R.i + 1 >= R.queue.length ? '결과 보기' : '다음'}</button>`;
+            document.getElementById('kv-fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+        function kvNext() {
+            const R = KV.run;
+            if (!R) return;
+            R.i++;
+            if (R.i < R.queue.length) return kvRenderQ();
+            if (R.mode === 'hw') return kvSubmitHw();
+            kvRenderResult();
+        }
+        function kvRenderResult() {
+            const R = KV.run, right = R.results.filter(r => r.correct).length, wrong = R.results.filter(r => !r.correct);
+            const s = KV.sum || {};
+            let head;
+            if (R.mode === 'practice') head = `<div class="big">💪</div><h3>연습 끝!</h3><p>${right} / ${R.results.length} 맞힘${R.cleared ? ` · ${R.cleared}개는 틀린 단어장에서 졸업했어요` : ''}</p>`;
+            else head = `<div class="big">🔥</div><h3>오늘의 어휘 완료!</h3><p>${s.streak || 1}일 연속 · 처음 답 ${right} / ${R.results.length} 맞힘</p>
+                <div class="kv-chips">${R.xp ? `<span class="kv-chip g">+${R.xp} XP</span>` : ''}${R.perfect ? '<span class="kv-chip g">🎯 모두 맞힘</span>' : ''}<span class="kv-chip">배운 단어 ${s.learned || 0}</span></div>`;
+            const list = wrong.length ? `<p class="kv-h" style="margin-top:20px">다시 볼 단어</p><div class="kv-list">${wrong.map(r => `<div class="kv-item"><div><div class="w">${escapeHtml(r.card.word)}</div><div class="m">${escapeHtml(r.card.meaning)}</div></div></div>`).join('')}</div>` : '';
+            KV.run = null;
+            document.getElementById('kv-body').innerHTML = `<div class="kv-panel kv-hero">${head}
+                <div class="kv-row"><button class="kv-btn ghost" onclick="closeProgram()">학습실로</button>
+                ${R.mode === 'practice' ? `<button class="kv-btn" onclick="kvTab('miss')">틀린 단어장</button>` : `<button class="kv-btn" onclick="kvTab('hw')">숙제 보기</button>`}</div></div>${list}`;
+            if (R.mode === 'daily') kvApi(`/api/kvocab/today?student_name=${kvName()}`).then(d => { if (d.success) { KV.today = d; kvRenderSummary(d.summary); } });
+            loadKvStrip();
+        }
+
+        // ── 틀린 단어장 ──
+        async function kvLoadMiss() {
+            const d = await kvApi(`/api/kvocab/misses?student_name=${kvName()}`);
+            const body = document.getElementById('kv-body');
+            if (!d.success) { body.innerHTML = `<div class="kv-empty">${escapeHtml(d.detail || '불러오지 못했어요.')}</div>`; return; }
+            kvRenderSummary(d.summary);
+            KV.miss = d;
+            if (!d.words.length) { body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">🎉</div><h3>틀린 단어가 없어요</h3><p>틀린 단어는 여기 모이고, 두 번 연달아 맞히면 빠져요.</p></div>`; return; }
+            body.innerHTML = `
+                <button class="kv-btn wide" onclick="kvRunQuiz('practice', kvShuffle(KV.miss.questions.slice()))">틀린 단어 ${Math.min(20, d.words.length)}개 연습하기</button>
+                <p class="kv-note" style="margin-bottom:14px">두 번 연달아 맞히면 틀린 단어장에서 빠져요. ● = 연달아 맞힌 횟수</p>
+                <div class="kv-list">${d.words.map(w => `<div class="kv-item"><div style="min-width:0">
+                    <div class="w">${escapeHtml(w.word)}${w.hanja ? `<small>${escapeHtml(w.hanja)}</small>` : ''}</div>
+                    <div class="m">${escapeHtml(w.meaning)}</div>
+                    <div class="m kv-ex" style="color:var(--kv-faint)">${kvEx(w.example)}</div></div>
+                    <div class="side">${escapeHtml(w.level)}<br>틀림 ${w.wrong}<br><span class="kv-dots"><i class="${w.ok_run >= 1 ? 'on' : ''}"></i><i class="${w.ok_run >= 2 ? 'on' : ''}"></i></span></div></div>`).join('')}</div>`;
+        }
+
+        // ── 숙제 ──
+        async function kvLoadHw() {
+            const d = await kvApi(`/api/kvocab/hw?student_name=${kvName()}`);
+            const body = document.getElementById('kv-body');
+            if (!d.success) { body.innerHTML = `<div class="kv-empty">${escapeHtml(d.detail || '불러오지 못했어요.')}</div>`; return; }
+            KV.hwList = d.homeworks;
+            const n = d.homeworks.filter(h => !h.passed).length, hn = document.getElementById('kv-hw-n');
+            hn.textContent = n; hn.classList.toggle('hidden', !n);
+            if (!d.homeworks.length) { body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">📭</div><h3>어휘 숙제가 없어요</h3><p>선생님이 숙제를 내면 여기 나와요.</p></div>`; return; }
+            const today = new Date().toISOString().slice(0, 10);
+            body.innerHTML = `<div class="kv-list">${d.homeworks.map((h, i) => `
+                <div class="kv-item kv-hw" onclick="kvOpenHw(${i})">
+                    <div style="min-width:0"><div class="w">${escapeHtml(h.title)}</div>
+                    <div class="m">${escapeHtml(h.level_name)} ${h.start}~${h.end}번 · ${h.count}단어 · ${h.pass_score}점 통과${h.due ? ` · 마감 ${escapeHtml(h.due.slice(5).replace('-', '/'))}` : ''}</div></div>
+                    <div class="side">${h.passed ? `<span class="kv-badge-pass">통과 ${h.best}점</span>`
+                        : h.best != null ? `<span class="kv-badge-due">${h.best}점 · 다시</span>`
+                        : `<span class="kv-badge-due">${h.due && h.due < today ? '마감 지남' : '아직 안 함'}</span>`}</div>
+                </div>`).join('')}</div>`;
+        }
+        async function kvOpenHw(i) {
+            const h = KV.hwList[i];
+            const d = await kvApi(`/api/kvocab/hw/${encodeURIComponent(h.id)}?student_name=${kvName()}`);
+            if (!d.success) { showToast(d.detail || '열지 못했어요.'); return; }
+            KV.hwOpen = d;
+            document.getElementById('kv-body').innerHTML = `<div class="kv-panel kv-hero">
+                <div class="big">✍️</div><h3>${escapeHtml(h.title)}</h3>
+                <p>${d.questions.length}문제 · ${h.pass_score}점 넘으면 통과${h.best != null ? ` · 지금 최고 ${h.best}점` : ''}</p>
+                <div class="kv-row"><button class="kv-btn ghost" onclick="kvHwWords()">단어 먼저 보기</button>
+                <button class="kv-btn" onclick="kvRunQuiz('hw', KV.hwOpen.questions, {hw: KV.hwOpen.homework})">시험 보기</button></div>
+                <p class="kv-note">숙제는 다 푼 뒤에 한꺼번에 채점해요. 틀린 단어는 틀린 단어장으로 가요.</p></div>`;
+        }
+        function kvHwWords() {
+            const d = KV.hwOpen;
+            document.getElementById('kv-body').innerHTML = `
+                <div class="kv-row" style="margin:0 0 12px"><button class="kv-btn ghost" onclick="kvTab('hw')">목록</button>
+                <button class="kv-btn" onclick="kvRunQuiz('hw', KV.hwOpen.questions, {hw: KV.hwOpen.homework})">시험 보기</button></div>
+                <div class="kv-list">${d.cards.map(c => `<div class="kv-item"><div style="min-width:0">
+                    <div class="w">${escapeHtml(c.word)}${c.hanja ? `<small>${escapeHtml(c.hanja)}</small>` : ''}</div>
+                    <div class="m">${escapeHtml(c.meaning)}</div><div class="m kv-ex" style="color:var(--kv-faint)">${kvEx(c.example)}</div></div></div>`).join('')}</div>`;
+        }
+        async function kvSubmitHw() {
+            const R = KV.run;
+            document.getElementById('kv-body').innerHTML = '<div class="kv-empty">채점하는 중…</div>';
+            const d = await kvApi('/api/kvocab/hw/submit', { student_name: currentUser.name, hw_id: R.hw.id, answers: Object.values(R.answers) });
+            KV.run = null;
+            if (!d.success) { document.getElementById('kv-body').innerHTML = `<div class="kv-empty">${escapeHtml(d.detail || '제출하지 못했어요.')}</div>`; return; }
+            const wrong = d.results.filter(r => !r.correct);
+            document.getElementById('kv-body').innerHTML = `<div class="kv-panel kv-hero">
+                <div class="big">${d.passed ? '🏅' : '📝'}</div><h3>${d.score}점 ${d.passed ? '· 통과!' : `· ${d.pass_score}점부터 통과`}</h3>
+                <p>${d.results.length - wrong.length} / ${d.results.length} 맞힘${d.best > d.score ? ` · 최고 ${d.best}점` : ''}</p>
+                <div class="kv-row"><button class="kv-btn ghost" onclick="kvTab('hw')">숙제 목록</button>
+                ${d.passed ? '' : `<button class="kv-btn" onclick="kvOpenHw(KV.hwList.findIndex(h => h.id === '${escAttr(R.hw.id)}'))">다시 풀기</button>`}</div></div>
+                ${wrong.length ? `<p class="kv-h" style="margin-top:20px">틀린 단어</p><div class="kv-list">${wrong.map(r => `<div class="kv-item"><div><div class="w">${escapeHtml(r.card.word)}</div><div class="m">${escapeHtml(r.card.meaning)}</div></div></div>`).join('')}</div>` : ''}`;
+        }
+
+        // ── 내 기록 ──
+        async function kvRenderMe() {
+            if (!KV.sum) { const d = await kvApi(`/api/kvocab/today?student_name=${kvName()}`); if (d.success) { KV.today = d; kvRenderSummary(d.summary); } }
+            const s = KV.sum, body = document.getElementById('kv-body');
+            if (!s) { body.innerHTML = '<div class="kv-empty">불러오지 못했어요.</div>'; return; }
+            const icon = b => b.kind === 'streak' ? '🔥' : '📖';
+            body.innerHTML = `
+                <p class="kv-h">내 단계 <span style="font-weight:500;color:var(--kv-faint)">· 다 배우면 다음 단계로 저절로 넘어가요</span></p>
+                <div class="kv-levels">${KV_LEVELS.map(([k, n]) => `<button class="kv-level ${s.level === k ? 'on' : ''}" onclick="kvSetLevel('${k}', '${n}')">${n}</button>`).join('')}</div>
+                <div class="kv-bar"><div style="width:${s.level_total ? s.level_learned / s.level_total * 100 : 0}%"></div></div>
+                <p class="kv-note" style="text-align:left">${escapeHtml(s.level_name)} 단어 ${s.level_total}개 중 ${s.level_learned}개 배움</p>
+                <p class="kv-h">기록</p>
+                <div class="kv-stats">
+                    <div class="kv-stat fire"><b>${s.best_streak}</b><span>최고 연속</span></div>
+                    <div class="kv-stat"><b>${s.total_days}</b><span>공부한 날</span></div>
+                    <div class="kv-stat"><b>${s.mastered}</b><span>외운 단어</span></div>
+                </div>
+                <p class="kv-note" style="text-align:left">외운 단어: 복습을 이어 맞혀서 2주 넘게 기억하고 있는 단어</p>
+                <p class="kv-h">배지</p>
+                <div class="kv-badges">${s.badges.map(b => `<div class="kv-bdg ${b.got ? 'got' : ''}"><b>${icon(b)}</b>${escapeHtml(b.label)}</div>`).join('')}</div>`;
+        }
+        async function kvSetLevel(k, n) {
+            if (KV.sum && KV.sum.level === k) return;
+            if (!confirm(`${n} 단계로 바꿀까요? 오늘 아직 시작 안 했으면 오늘 새 단어도 ${n} 단어로 바뀌어요.`)) return;
+            const d = await kvApi('/api/kvocab/level', { student_name: currentUser.name, level: k });
+            if (!d.success) { showToast(d.detail || '바꾸지 못했어요.'); return; }
+            KV.today = null; kvRenderSummary(d.summary); kvRenderMe(); loadKvStrip();
+        }
+
+        // ── 학습실 첫 화면 '오늘의 어휘' 줄 ──
+        async function loadKvStrip() {
+            const box = document.getElementById('kvocab-strip');
+            if (!box) return;
+            if (!currentUser || currentUser.isAdmin) { box.classList.add('hidden'); return; }
+            const d = await kvApi(`/api/kvocab/today?student_name=${kvName()}`);
+            if (!d.success || !d.questions) { box.classList.add('hidden'); return; }
+            const s = d.summary, left = d.questions.filter(q => !(q.id in d.answered)).length;
+            let line;
+            if (d.done) line = `오늘 완료 · 🔥 ${s.streak}일 연속`;
+            else if (left < d.questions.length) line = `하던 것 남은 ${left}문제 · 이어서 끝내요`;
+            else line = `새 단어 ${d.cards.length}개${d.questions.length - d.cards.length ? ` · 복습 ${d.questions.length - d.cards.length}개` : ''} · 3분이면 끝나요`;
+            box.innerHTML = `<div class="kv-strip ${d.done ? '' : 'todo'}" onclick="openProgram('kvocab')">
+                <div class="ic">📚</div>
+                <div class="tx"><b>오늘의 어휘 <span style="font-size:12px;color:var(--kv-green);font-weight:700">${escapeHtml(s.level_name)}</span></b><span>${line}</span></div>
+                <span class="go ${d.done ? 'done' : ''}">${d.done ? '✓ 완료' : left < d.questions.length ? '이어 하기' : '시작'}</span></div>`;
+            box.classList.remove('hidden');
+        }
+
+        // ── 관리자: 스마트 어휘 ──
+        const KVA = { rows: [], levels: [] };
+        async function kvaLoad() {
+            const [o, c, h] = await Promise.all([adminGet('/api/admin/kvocab/overview'), adminGet('/api/admin/kvocab/config'), adminGet('/api/admin/kvocab/hw')]);
+            if (!o.ok) { document.getElementById('kva-body').innerHTML = `<tr><td colspan="10" class="warn" style="text-align:center;padding:20px">${escapeHtml(o.message)}</td></tr>`; return; }
+            KVA.rows = o.data.students;
+            document.getElementById('kva-date').textContent = o.data.date;
+            const sel = document.getElementById('kva-class'), cur = sel.value;
+            const classes = [...new Set(KVA.rows.map(r => r.class_name).filter(Boolean))].sort();
+            sel.innerHTML = '<option value="">모든 반</option>' + classes.map(c => `<option ${c === cur ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+            kvaRenderOverview();
+            if (c.ok) {
+                KVA.levels = c.data.levels;
+                document.getElementById('kva-daily').value = c.data.daily_new;
+                document.getElementById('kva-daily').min = c.data.min; document.getElementById('kva-daily').max = c.data.max;
+                document.getElementById('kva-daily-range').textContent = `${c.data.min}~${c.data.max}`;
+                const opts = KVA.levels.map(l => `<option value="${l.level}">${l.name} (${l.count}단어)</option>`).join('');
+                const hl = document.getElementById('kva-hw-level'), wl = document.getElementById('kva-word-level');
+                const hv = hl.value, wv = wl.value;
+                hl.innerHTML = opts; wl.innerHTML = opts;
+                if (hv) hl.value = hv; if (wv) wl.value = wv;
+                document.getElementById('kva-levels').innerHTML = KVA.levels.map(l => `<span>${l.name} <b>${l.count}</b></span>`).join('');
+                kvaHwRange(); kvaLoadWords();
+            }
+            if (h.ok) kvaRenderHw(h.data.homeworks);
+        }
+        function kvaRenderOverview() {
+            const cls = document.getElementById('kva-class').value, only = document.getElementById('kva-only').checked;
+            const all = KVA.rows.filter(r => !cls || r.class_name === cls);
+            const rows = all.filter(r => !only || !r.today_done);
+            const done = all.filter(r => r.today_done).length, started = all.filter(r => r.started).length;
+            document.getElementById('kva-sum').innerHTML = `<span>오늘 한 학생 <b>${done}</b> / ${all.length}명</span><span>시작한 학생 ${started}명</span><span>3일 이상 연속 ${all.filter(r => (r.streak || 0) >= 3).length}명</span>`;
+            document.getElementById('kva-body').innerHTML = rows.length ? rows.map(r => `<tr>
+                <td>${escapeHtml(r.class_name || '-')}</td><td><b>${escapeHtml(r.name)}</b></td>
+                <td>${r.started ? escapeHtml(r.level_name) : `<span class="no">${escapeHtml(r.grade || '')}</span>`}</td>
+                <td>${r.today_done ? '<span class="ok">✓ 완료</span>' : r.started ? '<span class="warn">아직</span>' : '<span class="no">시작 전</span>'}</td>
+                <td>${r.streak ? `🔥 ${r.streak}` : '<span class="no">0</span>'}</td>
+                <td>${r.started ? `${r.week_done}/7일` : '-'}</td><td>${r.learned ?? '-'}</td><td>${r.mastered ?? '-'}</td><td>${r.misses ?? '-'}</td>
+                <td class="no">${escapeHtml((r.last_done || '').slice(5).replace('-', '/'))}</td></tr>`).join('')
+                : '<tr><td colspan="10" class="no" style="text-align:center;padding:20px">해당하는 학생이 없습니다.</td></tr>';
+        }
+        function kvaHwRange() {
+            const lv = KVA.levels.find(l => l.level === document.getElementById('kva-hw-level').value);
+            document.getElementById('kva-hw-hint').textContent = lv ? `${lv.name} 단어는 1번부터 ${lv.count}번까지 있어요. 아래 '단어장'에서 번호를 확인할 수 있어요.` : '';
+        }
+        async function kvaHwCreate() {
+            const body = {
+                title: document.getElementById('kva-hw-title').value.trim(),
+                level: document.getElementById('kva-hw-level').value,
+                start: +document.getElementById('kva-hw-start').value || 1,
+                end: +document.getElementById('kva-hw-end').value || 1,
+                pass_score: +document.getElementById('kva-hw-pass').value || 80,
+                due: document.getElementById('kva-hw-due').value,
+                target_classes: getPickedClasses('kva-hw-class'),
+            };
+            const r = await adminPost('/api/admin/kvocab/hw', body);
+            if (!r.ok) { alert(r.message); return; }
+            showToast(`숙제를 냈어요: ${r.data.title}`);
+            document.getElementById('kva-hw-title').value = '';
+            const h = await adminGet('/api/admin/kvocab/hw'); if (h.ok) kvaRenderHw(h.data.homeworks);
+        }
+        function kvaRenderHw(list) {
+            const box = document.getElementById('kva-hw-list');
+            box.innerHTML = list.length ? `<div class="overflow-x-auto"><table><thead><tr><th>숙제</th><th>범위</th><th>대상 반</th><th>마감</th><th></th></tr></thead><tbody>
+                ${list.map(h => `<tr><td class="wrap"><b>${escapeHtml(h.title)}</b></td><td>${escapeHtml(h.level_name)} ${h.start}~${h.end} (${h.count})</td>
+                <td class="wrap">${h.target_classes.length ? escapeHtml(h.target_classes.join(', ')) : '전체'}</td><td>${escapeHtml(h.due || '-')}</td>
+                <td><button class="abtn gray" onclick="kvaHwStatus('${escAttr(h.id)}', this)">현황</button> <button class="abtn red" onclick="kvaHwDelete('${escAttr(h.id)}')">삭제</button></td></tr>
+                <tr id="kva-st-${escAttr(h.id)}" style="display:none"><td colspan="5"></td></tr>`).join('')}</tbody></table></div>`
+                : '<p class="text-[12px] text-gray-500">아직 낸 어휘 숙제가 없습니다.</p>';
+        }
+        async function kvaHwStatus(id, btn) {
+            const tr = document.getElementById('kva-st-' + id);
+            if (tr.style.display !== 'none') { tr.style.display = 'none'; return; }
+            tr.style.display = ''; tr.firstElementChild.innerHTML = '<span class="no">불러오는 중…</span>';
+            const r = await adminGet(`/api/admin/kvocab/hw/${encodeURIComponent(id)}/status`);
+            if (!r.ok) { tr.firstElementChild.innerHTML = `<span class="warn">${escapeHtml(r.message)}</span>`; return; }
+            const st = r.data.students, done = st.filter(s => s.best != null).length, pass = st.filter(s => s.passed).length;
+            tr.firstElementChild.innerHTML = `<div class="kv-sum"><span>낸 학생 <b>${done}</b> / ${st.length}</span><span>통과 <b>${pass}</b></span></div>
+                <table><thead><tr><th>이름</th><th>최고</th><th>마지막</th><th>시도</th><th>틀린 단어(마지막)</th></tr></thead><tbody>
+                ${st.map(s => `<tr><td><b>${escapeHtml(s.name)}</b></td><td>${s.best == null ? '<span class="no">안 함</span>' : `<span class="${s.passed ? 'ok' : 'warn'}">${s.best}점</span>`}</td>
+                <td>${s.last ?? '-'}</td><td>${s.attempts || '-'}</td><td class="wrap">${escapeHtml(s.wrong.join(', '))}</td></tr>`).join('')}</tbody></table>`;
+        }
+        async function kvaHwDelete(id) {
+            if (!confirm('이 숙제와 학생들 점수를 지울까요?')) return;
+            try { await fetch(`${API_URL}/api/admin/kvocab/hw/${encodeURIComponent(id)}`, { method: 'DELETE' }); } catch (e) {}
+            const h = await adminGet('/api/admin/kvocab/hw'); if (h.ok) kvaRenderHw(h.data.homeworks);
+        }
+        async function kvaSaveDaily() {
+            const r = await adminPost('/api/admin/kvocab/config', { daily_new: +document.getElementById('kva-daily').value });
+            if (!r.ok) { alert(r.message); return; }
+            document.getElementById('kva-daily').value = r.data.daily_new;
+            showToast(`하루 새 단어 ${r.data.daily_new}개로 저장했어요`);
+        }
+        async function kvaLoadWords() {
+            const lv = document.getElementById('kva-word-level').value || 'm1';
+            const r = await adminGet(`/api/admin/kvocab/words?level=${lv}`);
+            const tb = document.getElementById('kva-words');
+            if (!r.ok) { tb.innerHTML = `<tr><td colspan="5" class="warn">${escapeHtml(r.message)}</td></tr>`; return; }
+            tb.innerHTML = r.data.words.map(w => `<tr><td class="no">${w.no}</td><td><b>${escapeHtml(w.word)}</b> <span class="no">${escapeHtml(w.hanja)}</span></td>
+                <td>${escapeHtml(w.kind)}</td><td class="wrap">${escapeHtml(w.meaning)}</td>
+                <td>${w.custom ? `<button class="abtn red" onclick="kvaDelWord('${escAttr(w.id)}')">삭제</button>` : ''}</td></tr>`).join('');
+        }
+        async function kvaDelWord(id) {
+            if (!confirm('선생님이 올린 이 단어를 지울까요?')) return;
+            try { await fetch(`${API_URL}/api/admin/kvocab/custom/${encodeURIComponent(id)}`, { method: 'DELETE' }); } catch (e) {}
+            kvaLoad();
+        }
+        async function kvaTemplate() {
+            try {
+                const r = await fetch(`${API_URL}/api/admin/kvocab/template`);
+                if (!r.ok) throw new Error();
+                const url = URL.createObjectURL(await r.blob());
+                const a = document.createElement('a'); a.href = url; a.download = '국어어휘_입력양식.xlsx'; a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 2000);
+            } catch (e) { alert('양식을 받지 못했습니다.'); }
+        }
+        async function kvaUpload(input) {
+            const f = input.files[0]; input.value = '';
+            if (!f) return;
+            const msg = document.getElementById('kva-upload-msg');
+            msg.textContent = '올리는 중…';
+            const fd = new FormData(); fd.append('file', f);
+            let d;
+            try { d = await (await fetch(`${API_URL}/api/admin/kvocab/upload`, { method: 'POST', body: fd })).json(); }
+            catch (e) { msg.textContent = '올리지 못했습니다. 인터넷 연결을 확인해 주세요.'; return; }
+            if (!d.success) { msg.textContent = d.detail || '올리지 못했습니다.'; return; }
+            msg.textContent = `${d.added}개 넣었어요.` + (d.errors.length ? ` 건너뛴 줄 ${d.errors.length}개` : '');
+            if (d.errors.length) alert('건너뛴 줄\n\n' + d.errors.join('\n'));
+            kvaLoad();
+        }
+        // ── 스마트 어휘 끝 ──
         </script>
 </body>
 </html>
