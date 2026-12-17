@@ -1132,6 +1132,26 @@
                         <p class="text-[11px] text-gray-400 mt-1">폰으로 찍을 때는 <b class="text-gray-300">네 모서리의 까만 네모가 모두</b> 나오게, 밝은 곳에서 한 장씩 찍어 주세요.</p>
                         <input type="file" id="pomr-files" accept="image/*,.pdf" multiple class="hidden" onchange="pomrUpload(Array.from(this.files)); this.value='';">
                     </div>
+                    <details class="mt-2 bg-[#151922] rounded p-2 text-[11px] text-gray-400 leading-relaxed">
+                        <summary class="cursor-pointer text-amber-200 font-bold">📸 잘 읽히게 하려면 (꼭 읽어 주세요)</summary>
+                        <p class="mt-2 text-gray-300 font-bold">찍을 때</p>
+                        <ul class="list-disc pl-5">
+                            <li>네 모서리의 까만 네모 4개가 모두 사진 안에 들어오게 찍어요. 하나라도 잘리면 읽지 않아요.</li>
+                            <li>한 사진에 답안지 한 장만. 책상 위에 평평하게 펴 놓고 위에서 내려다보며 찍어요.</li>
+                            <li>조금 비스듬하거나 옆으로·거꾸로 찍혀도 괜찮아요. 휘어도 웬만하면 읽지만, 많이 구겨졌으면 펴서 찍어요.</li>
+                            <li>폰 그림자·형광등 반사가 동그라미 위에 지지 않게 해요. 어두우면 플래시보다 밝은 곳으로 옮겨요.</li>
+                            <li>여러 장이면 복합기로 한꺼번에 스캔해 PDF 하나로 올리는 게 가장 정확하고 빨라요.</li>
+                        </ul>
+                        <p class="mt-2 text-gray-300 font-bold">학생에게 알려 줄 것</p>
+                        <ul class="list-disc pl-5">
+                            <li>컴퓨터용 사인펜이나 진한 연필(B·2B)로 동그라미 안을 꽉 채워 칠해요. ✓ · / 표시는 흐리게 읽힐 수 있어요.</li>
+                            <li>고칠 때는 지우개로 깨끗이. 덜 지워진 자국은 '흐림'으로 노랗게 표시되니 그 문항만 눈으로 확인하면 돼요.</li>
+                            <li>두 개를 골라야 하는 문항(답안지에 '2개'라고 적힘)은 두 개 모두 칠해야 맞아요. 하나만 칠하거나 하나라도 틀리면 틀린 것으로 채점돼요.</li>
+                            <li>위쪽 까만 막대 · 모서리 네모 · 답안지 번호 칸에는 낙서하지 말고, 접지 말아요.</li>
+                            <li>이름이 찍힌 답안지는 그 학생 것이에요. 복사해서 다른 학생에게 주지 말고, 모자라면 '이름 없는 답안지'를 뽑아요.</li>
+                        </ul>
+                        <p class="mt-2">저장하기 전에 노란 칸(흐림 · 여러 개)과 학생 이름을 꼭 한 번 보고 저장하세요.</p>
+                    </details>
                     <p id="pomr-progress" class="text-[12px] text-gray-300 mt-2"></p>
                 </section>
                 <section id="pomr-review-wrap" class="hidden">
