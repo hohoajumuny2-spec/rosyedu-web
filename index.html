@@ -1254,6 +1254,15 @@
                     </div>
                     <span id="hw-omr-progress" class="text-[11px] text-gray-300 font-bold shrink-0 tabular-nums"></span>
                 </div>
+                <!-- 📸 종이 OMR 을 찍으면 아래 화면 OMR 에 칠해 준다 — 확인하고 제출은 평소처럼 (2026-12-17) -->
+                <div id="hw-omr-photo-box" class="hidden mt-2">
+                    <button id="hw-omr-photo-btn" onclick="document.getElementById('hw-omr-photo-file').click()" style="touch-action: manipulation;"
+                        class="w-full py-2.5 rounded-lg bg-sky-900/40 border border-sky-700 text-sky-100 text-sm font-bold active:bg-sky-900/70">
+                        📸 종이 OMR 찍어서 넣기
+                    </button>
+                    <input type="file" id="hw-omr-photo-file" accept="image/*" capture="environment" class="hidden" onchange="hwOmrPhoto(this)">
+                    <p id="hw-omr-photo-note" class="text-[11px] text-gray-400 mt-1">종이에 칠했다면 답안지 전체가 나오게 위에서 찍으세요. 읽은 답이 아래에 칠해지면 확인하고 제출하세요.</p>
+                </div>
                 <button id="hw-omr-next-blank" onclick="jumpToBlankOmr()" class="hidden w-full mt-2 py-2 rounded-lg bg-amber-900/40 border border-amber-700 text-amber-200 text-xs font-bold active:bg-amber-900/70">
                     <i class="fa-solid fa-arrow-down mr-1"></i>아직 안 푼 첫 문항으로
                 </button>
@@ -15809,8 +15818,82 @@ let lavUid = 0;
             const sb = document.getElementById('hw-omr-submit-btn');
             sb.disabled = false;
             sb.innerText = HW_OMR.editing ? '고친 답으로 다시 제출하기' : '제출하고 채점받기';
+            document.getElementById('hw-omr-photo-box').classList.toggle('hidden', !(count > 0 && count <= 100));
+            document.getElementById('hw-omr-photo-note').innerText = HW_OMR_PHOTO_TIP;
             renderHomeworkOmr();
             showModal('hwomr');
+        }
+
+        // ── 📸 종이 OMR 사진 → 화면 OMR 에 칠하기 ──────────
+        // 💡 2026-12-17 원장님: 학생 화면에도 사진으로 찍는 단추를. 서버는 읽은 답만 돌려주고(점수 · 정답 없음)
+        //    저장하지 않는다. 학생이 칠해진 답을 눈으로 보고 평소처럼 '제출'을 눌러야 들어간다.
+        //    · 단답형은 종이에서 읽지 않으므로 그대로 둔다(직접 적기)
+        //    · 2번 고쳐 잠긴 문항, 답을 안 내도 되는 문항은 건드리지 않는다
+        //    · 흐리게 칠했거나 여러 개 칠한 문항은 노란 테두리로 확인하게 한다
+        const HW_OMR_PHOTO_TIP = '종이에 칠했다면 답안지 전체가 나오게 위에서 찍으세요. 읽은 답이 아래에 칠해지면 확인하고 제출하세요.';
+
+        async function hwOmrShrink(file) {
+            // 폰 사진은 크다 — 긴 변 2600px 로 줄여 보낸다(서버도 그만큼만 본다)
+            try {
+                const bmp = await createImageBitmap(file);
+                const f = Math.min(1, 2600 / Math.max(bmp.width, bmp.height));
+                if (f >= 1 && file.size < 4 * 1024 * 1024) return file;
+                const c = document.createElement('canvas');
+                c.width = Math.round(bmp.width * f); c.height = Math.round(bmp.height * f);
+                c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+                const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
+                return blob || file;
+            } catch (e) { return file; }
+        }
+
+        async function hwOmrPhoto(input) {
+            const file = input.files && input.files[0];
+            input.value = '';
+            if (!file || !currentUser) return;
+            const btn = document.getElementById('hw-omr-photo-btn');
+            const note = document.getElementById('hw-omr-photo-note');
+            btn.disabled = true; btn.innerText = '⏳ 답안지 읽는 중…';
+            note.className = 'text-[11px] text-gray-400 mt-1'; note.innerText = '잠시만 기다려 주세요.';
+            try {
+                const fd = new FormData();
+                fd.append('student_name', currentUser.name);
+                fd.append('title', HW_OMR.title);
+                fd.append('file', await hwOmrShrink(file), 'omr.jpg');
+                const res = await fetch(`${API_URL}/api/homework/omr_read`, { method: 'POST', body: fd });
+                const d = await res.json().catch(() => ({}));
+                if (!res.ok || !d.success) throw new Error(d.detail || '답안지를 읽지 못했어요. 다시 찍어 주세요.');
+                const used = i => Number((HW_OMR.qEdits || {})[String(i + 1)] || 0);
+                const flags = d.flags || {};
+                let filled = 0, kept = 0;
+                const marks = [];
+                (d.answers || []).forEach((a, i) => {
+                    if (i >= HW_OMR.answers.length) return;
+                    const kind = (HW_OMR.kinds || [])[i];
+                    if (kind === 'none' || kind === 'short') return;
+                    if (HW_OMR.editing && used(i) >= OMR_MAX_EDITS) { kept++; return; }
+                    HW_OMR.answers[i] = String(a || '');
+                    if (a) filled++;
+                    if (flags[String(i + 1)] || !a) marks.push(i);
+                });
+                renderHomeworkOmr();
+                marks.forEach(i => { const r = document.getElementById(`hwomr-row-${i}`); if (r) r.classList.add('ring-2', 'ring-amber-400'); });
+                const shorts = (HW_OMR.kinds || []).filter(k => k === 'short').length;
+                note.className = 'text-[11.5px] text-sky-100 bg-sky-900/30 border border-sky-800 rounded-lg px-2.5 py-1.5 mt-1.5';
+                note.innerText = `📸 ${filled}문항을 읽어 칠했어요.`
+                    + (marks.length ? ` 노란 테두리 ${marks.length}문항(빈칸 · 흐림 · 여러 개)을 꼭 확인하세요.` : '')
+                    + (shorts ? ` 단답형 ${shorts}문항은 직접 적어 주세요.` : '')
+                    + (kept ? ` 더 못 고치는 ${kept}문항은 그대로 뒀어요.` : '')
+                    + ' 맞으면 아래에서 제출하세요.';
+                if (marks.length) {
+                    const r = document.getElementById(`hwomr-row-${marks[0]}`);
+                    if (r) r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            } catch (e) {
+                note.className = 'text-[11.5px] text-rose-200 bg-rose-900/30 border border-rose-800 rounded-lg px-2.5 py-1.5 mt-1.5';
+                note.innerText = '⚠ ' + (e.message || '답안지를 읽지 못했어요.') + ' 네 귀퉁이 검은 네모가 다 나오게, 그림자 없이 다시 찍어 주세요.';
+            } finally {
+                btn.disabled = false; btn.innerText = '📸 종이 OMR 찍어서 넣기';
+            }
         }
 
         // 💡 폰에서 쓰기 좋게 다시 짰다.
@@ -15876,7 +15959,7 @@ let lavUid = 0;
                        <button id="hwomr-btn-${i}-${OMR_UNSURE}" onclick="setHomeworkUnsure(${i})" style="touch-action: manipulation;"
                         class="h-9 px-3 rounded-lg border font-bold text-[10px] shrink-0 transition active:scale-95 ${v === OMR_UNSURE ? OMR_UNSURE_CLASS.join(' ') : OMR_PLAIN_CLASS.join(' ')}">모름</button>`
                     : `<div class="grid grid-cols-6 gap-1 flex-grow">
-                        ${[1, 2, 3, 4, 5, OMR_UNSURE].map(n => omrOptionBtn(i, n, String(v) === String(n))).join('')}
+                        ${[1, 2, 3, 4, 5, OMR_UNSURE].map(n => omrOptionBtn(i, n, String(n) === OMR_UNSURE ? String(v) === OMR_UNSURE : answerPicksOf(v).includes(String(n)))).join('')}
                        </div>`;
                 return `
                 <div id="hwomr-row-${i}" class="bg-[#151922] border border-gray-700 rounded-xl px-2.5 py-1.5 transition-colors">
@@ -15953,6 +16036,8 @@ let lavUid = 0;
             }
             paintHomeworkOmrRow(idx);
             updateHomeworkOmrProgress();
+            const row = document.getElementById(`hwomr-row-${idx}`);   // 사진에서 확인하라고 한 표시는 고르면 지운다
+            if (row) row.classList.remove('ring-2', 'ring-amber-400');
             // 폰에서 눌렸는지 손끝으로도 알 수 있게 아주 짧게 진동
             if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
         }
