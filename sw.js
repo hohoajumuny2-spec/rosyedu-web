@@ -1,7 +1,8 @@
 // 💡 2026-11-28: v4 — 예전(v3)에는 모든 요청(학생 앱 서버 자료 · PDF · 그림)을 캐시에 쌓아
 //    휴대폰 저장 공간이 차면 브라우저가 사이트 자료(로그인 포함)를 통째로 지워 학생이 '튕겼다'.
 //    이제 앱 껍데기(화면 · 스타일 · 아이콘)만 캐시하고, 이름을 바꿔 쌓인 예전 캐시를 지운다.
-const CACHE_NAME = 'logyedu-app-v4';
+// 💡 2026-12-18: v5 — 앱 아이콘을 LOGYEDU 로고로 바꿔서, 예전 아이콘이 캐시에 남지 않게 이름을 올렸다.
+const CACHE_NAME = 'logyedu-app-v5';
 const urlsToCache = [
   './index.html',
   './tailwind.css',
@@ -39,7 +40,7 @@ self.addEventListener('push', event => {
   const options = {
     body: data.body || '',
     icon: './icon-192.png',
-    badge: './icon-192.png',
+    badge: './badge-96.png',
     tag: data.tag || 'logyedu',
     data: { url: data.url || './' },
     renotify: true,
