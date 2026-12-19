@@ -1041,6 +1041,9 @@
         .ls-run-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
         .ls-run-top .who { font-size: 18px; font-weight: 900; }
         .ls-run-top .who small { font-size: 13px; color: var(--kv-muted); font-weight: 600; margin-left: 6px; }
+        .ls-vo { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 800; border: 1px solid var(--kv-border-strong); background: var(--kv-surface); color: var(--kv-muted); white-space: nowrap; }
+        .ls-vo.on { background: #FFF1E8; border-color: #F26A21; color: #C2410C; }
+        .ls-vo.na { opacity: .5; }
         .ls-ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
         .ls-tnote { margin-top: 12px; text-align: left; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; border-radius: 10px; padding: 10px 12px; font-size: 14px; white-space: pre-wrap; }
         .ls-who { display: grid; gap: 6px; }
@@ -3352,6 +3355,7 @@
             <div id="prog-lesson" class="prog-content kv-app ls-app">
                 <div class="kv-top">
                     <h2>⏱ 수업<small id="ls-room"></small></h2>
+                    <button id="ls-vo-s" class="ls-vo" onclick="voToggle('s')">🔇 소리 꺼짐</button>
                     <button onclick="closeProgram()" class="kv-back"><i class="fa-solid fa-arrow-left mr-1"></i>학습실</button>
                 </div>
                 <div id="ls-body"><div class="kv-empty">불러오는 중…</div></div>
@@ -8414,9 +8418,100 @@ let lavUid = 0;
         // 서버에서 받은 뒤 흐른 초를 더한다(멈춤이면 그대로)
         function lsElapsed(v, at) { return v.paused || v.status !== 'running' ? v.elapsed : v.elapsed + Math.floor((performance.now() - at) / 1000); }
 
+        // ── 🔊 음성 안내 (2026-12-19, 원장님 요청: 'AI가 말로도 알려 주기') ──
+        //   기기에 들어 있는 한국어 음성(브라우저 speechSynthesis)으로 읽는다 — 돈이 들지 않고 서버를 거치지 않는다.
+        //   선생님 화면(교실 스피커)은 처음부터 켜짐, 학생 태블릿은 처음엔 꺼짐(여러 대가 같이 말하면 울려서) — 기기마다 기억한다.
+        //   선생님만 볼 메모(tnote)는 절대 읽지 않는다: 교실 스피커로 학생에게 들리니까.
+        //   화면을 다시 그릴 때마다 지난번과 견줘 바뀐 것만 말한다 — 다른 기기(원장님 폰)에서 넘겨도 교실 화면이 똑같이 말한다.
+        const VO = { ok: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window, voice: null, t: {}, s: {} };
+        function voPick() {
+            const vs = speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang));
+            VO.voice = vs.find(v => /google|yuna|heami|sunhi|female/i.test(v.name)) || vs[0] || null;
+        }
+        if (VO.ok) {
+            try { voPick(); speechSynthesis.addEventListener('voiceschanged', voPick); } catch (e) {}
+            // iPad · 아이폰은 화면을 한 번 눌러야 소리를 낼 수 있다 — 첫 터치 때 소리 없는 말로 풀어 둔다
+            document.addEventListener('pointerdown', function voUnlock() {
+                document.removeEventListener('pointerdown', voUnlock, true);
+                try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+            }, true);
+        }
+        function voOn(who) {
+            if (!VO.ok) return false;
+            try { const v = localStorage.getItem('ls-voice-' + who); return v === null ? who === 't' : v === '1'; } catch (e) { return who === 't'; }
+        }
+        function voSay(text, cut) {
+            if (!VO.ok || !text) return;
+            try {
+                if (cut) speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'ko-KR'; if (VO.voice) u.voice = VO.voice; u.rate = 0.95;
+                speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+        function voBtn(who) {
+            const on = voOn(who);
+            return `<button id="ls-vo-${who}" class="ls-vo ${on ? 'on' : ''} ${VO.ok ? '' : 'na'}" onclick="voToggle('${who}')">${on ? '🔊 음성 안내 켜짐' : '🔇 음성 안내 꺼짐'}</button>`;
+        }
+        function voPaint(who) { const b = document.getElementById('ls-vo-' + who); if (b) b.outerHTML = voBtn(who); }
+        function voToggle(who) {
+            if (!VO.ok) return showToast('이 브라우저는 음성 안내를 못 해요. 크롬이나 사파리 최신판으로 열어 주세요.');
+            const on = !voOn(who);
+            try { localStorage.setItem('ls-voice-' + who, on ? '1' : '0'); } catch (e) {}
+            voPaint(who);
+            if (!on) { try { speechSynthesis.cancel(); } catch (e) {} return; }
+            voSay('음성 안내를 켰어요.', true);
+            const v = who === 't' ? LSA.cur : LS.lesson;
+            if (v) voSay(voStepText(v));
+        }
+        function voStepText(v) {
+            const st = v.steps[v.cur]; if (!st) return '';
+            const m = Math.max(1, Math.round(((v.limits || [])[v.cur] || st.minutes * 60) / 60));
+            const how = {
+                '문제 풀이': `${m}분 동안 문제를 풀어 보세요. 다 풀면 태블릿에서 다 풀었어요를 눌러 주세요.`,
+                '스마트 어휘': `태블릿에서 스마트 어휘를 열어 주세요. 시간은 ${m}분이에요.`,
+                '숙제 확인': `지난 숙제를 꺼내 주세요. 시간은 ${m}분이에요.`,
+                '정리': `오늘 배운 내용을 정리할게요. 시간은 ${m}분이에요.`,
+            }[st.kind] || `시간은 ${m}분이에요.`;
+            return `${v.cur + 1}단계, ${st.title || st.kind}. ${how}${st.note ? ' ' + st.note : ''}`;
+        }
+        function voAllDone(v) {   // 선생님 화면에서만: 이 단계를 모든 학생이 끝냈나
+            return !!(v.done && v.students && v.students.length && v.students.every(n => (v.done[n] || {})[String(v.cur)] !== undefined));
+        }
+        function voWatch(who, v) {
+            const S = VO[who], on = voOn(who);
+            if (!v || v.status !== 'running') { S.id = null; return; }
+            if (S.id !== v.id) {   // 처음 보는 수업: 방금 켠 수업이면 인사, 하던 수업을 연 거면 조용히
+                Object.assign(S, { id: v.id, cur: v.cur, paused: v.paused, all: voAllDone(v), warn: '', over: '' });
+                if (on && v.cur === 0 && v.elapsed < 15) voSay(`수업을 시작합니다. 오늘은 ${v.steps.length}단계예요. ` + voStepText(v), true);
+                return;
+            }
+            if (S.cur !== v.cur) {
+                Object.assign(S, { cur: v.cur, paused: v.paused, all: voAllDone(v) });
+                if (on) voSay(voStepText(v), true);
+                return;
+            }
+            if (S.paused !== v.paused) { S.paused = v.paused; if (on) voSay(v.paused ? '잠깐 멈출게요.' : '다시 시작할게요.', true); }
+            const all = voAllDone(v);
+            if (all && !S.all && on) voSay(v.steps[v.cur].kind === '문제 풀이' ? '모두 다 풀었어요.' : '모두 다 했어요.');
+            S.all = all;
+        }
+        // 1초마다: 1분 남았을 때 · 시간이 다 됐을 때 한 번씩 (지나간 뒤에 연 화면은 말하지 않게 몇 초 안쪽일 때만)
+        function voTick(who, v, rem) {
+            const S = VO[who];
+            if (!v || S.id !== v.id || v.paused || !voOn(who)) return;
+            const key = v.id + ':' + v.cur + ':' + v.limit;
+            if (v.limit >= 180 && rem <= 60 && rem > 50 && S.warn !== key) { S.warn = key; voSay('1분 남았어요.'); }
+            if (rem <= 0 && rem > -10 && S.over !== key) {
+                S.over = key;
+                voSay(v.steps[v.cur].kind === '문제 풀이' ? '시간이 다 됐어요. 풀던 문제까지만 마무리해 주세요.' : '이 단계 시간이 다 됐어요.');
+            }
+        }
+
         // ── 학생: 수업 화면 ──
         function lsOpen() {
             LS.ended = false;
+            voPaint('s');
             lsFetch();
             clearInterval(LS.poll); clearInterval(LS.tick);
             LS.poll = setInterval(() => { if (location.hash !== '#prog-lesson') return lsStop(); if (!document.hidden) lsFetch(); }, 4000);
@@ -8429,7 +8524,7 @@ let lavUid = 0;
             try { d = await (await fetch(`${API_URL}/api/student/lesson?student_name=${encodeURIComponent(currentUser.name)}`)).json(); }
             catch (e) { return; }
             if (!d || !d.success) return;
-            if (LS.lesson && !d.lesson) LS.ended = true;
+            if (LS.lesson && !d.lesson) { LS.ended = true; if (voOn('s')) voSay('수업이 끝났어요. 수고했어요.', true); }
             const changed = !LS.lesson || !d.lesson || LS.lesson.id !== d.lesson.id || LS.lesson.cur !== d.lesson.cur
                 || JSON.stringify(LS.lesson.mine) !== JSON.stringify(d.lesson.mine) || LS.lesson.paused !== d.lesson.paused
                 || JSON.stringify(LS.lesson.limits) !== JSON.stringify(d.lesson.limits);
@@ -8440,6 +8535,7 @@ let lavUid = 0;
             const body = document.getElementById('ls-body');
             if (!body) return;
             const v = LS.lesson;
+            voWatch('s', v);
             document.getElementById('ls-room').textContent = v ? v.room : '';
             if (!v) {
                 body.innerHTML = LS.ended
@@ -8477,6 +8573,7 @@ let lavUid = 0;
             const v = LS.lesson, el = document.getElementById('ls-clock');
             if (!v || !el) return;
             const e = lsElapsed(v, LS.at), rem = v.limit - e, over = rem < 0;
+            voTick('s', v, rem);
             el.textContent = lsFmt(rem);
             el.classList.toggle('over', over);
             const cap = document.getElementById('ls-cap');
@@ -8663,9 +8760,10 @@ let lavUid = 0;
             if (!r.ok) return alert(r.message);
             LSA.mode = 'run'; LSA.cur = r.data.lesson; LSA.at = performance.now(); lsaRender();
         }
-        function lsaHome() { LSA.mode = 'home'; LSA.cur = null; LSA.ended = null; lsaRefresh(true); }
+        function lsaHome() { VO.t.id = null; LSA.mode = 'home'; LSA.cur = null; LSA.ended = null; lsaRefresh(true); }
         function lsaRenderRun(box) {
             const v = LSA.cur, st = v.steps[v.cur], last = v.cur >= v.steps.length - 1;
+            voWatch('t', v);
             const who = v.students.map(n => {
                 const t = (v.done[n] || {})[String(v.cur)];
                 return `<div><b>${escapeHtml(n)}</b>${t !== undefined ? `<span class="ok">✓ ${lsMin(t)} 만에 ${st.kind === '문제 풀이' ? '다 풀었어요' : '다 했어요'}</span>` : `<span class="wait">하는 중…</span>`}</div>`;
@@ -8675,6 +8773,8 @@ let lavUid = 0;
                     <button class="ls-btn ghost" onclick="lsaHome()">← 수업 목록</button>
                     <span class="who">${escapeHtml(v.room)}<small>${escapeHtml(v.students.join(' · '))} · ${escapeHtml(v.title)}</small></span>
                     <span class="ls-muted" style="margin-left:auto">수업 시간 <b id="lsa-total" style="font-family:var(--kv-mono)"></b></span>
+                    ${voBtn('t')}
+                    <button class="ls-vo" onclick="voSay(voStepText(LSA.cur), true)" title="지금 단계를 다시 읽어 줘요">🔁 다시 말하기</button>
                 </div>
                 <div class="ls-grid two">
                     <div class="ls-box ls-now" style="margin:0">
@@ -8711,6 +8811,7 @@ let lavUid = 0;
                 const v = LSA.cur, el = document.getElementById('lsa-clock');
                 if (!el) return;
                 const e = lsElapsed(v, LSA.at), rem = v.limit - e, over = rem < 0;
+                voTick('t', v, rem);
                 el.textContent = lsFmt(rem); el.classList.toggle('over', over);
                 const cap = document.getElementById('lsa-cap');
                 cap.textContent = v.paused ? '⏸ 멈춤' : over ? '시간이 지났어요' : `남은 시간 · ${Math.round(v.limit / 60)}분 중`;
@@ -8731,7 +8832,7 @@ let lavUid = 0;
             const r = await adminPost(`/api/admin/lesson/s/${encodeURIComponent(v.id)}/act`, { act, to: act === 'go' ? x : 0, n: act === 'add' ? x : 0 });
             if (!r.ok) return alert(r.message);
             LSA.cur = r.data.lesson; LSA.at = performance.now();
-            if (act === 'end') { LSA.ended = r.data.lesson; LSA.mode = 'end'; LSA.cur = null; }
+            if (act === 'end') { LSA.ended = r.data.lesson; LSA.mode = 'end'; LSA.cur = null; VO.t.id = null; if (voOn('t')) voSay('오늘 수업을 마칩니다. 모두 수고했어요.', true); }
             lsaRender();
         }
         function lsaEnd() { if (confirm('수업을 끝낼까요? 학생 태블릿에서도 수업이 닫혀요.')) lsaAct('end'); }
