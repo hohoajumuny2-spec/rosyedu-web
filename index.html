@@ -491,7 +491,7 @@
       html.theme-a body.home-theme, html.theme-a body.dash-theme {
         --hm-bg:#F6F6F8; --hm-bg-alt:#F9FAFB; --hm-surface:#FFFFFF; --hm-surface-2:#F3F4F6;
         --hm-border:#E7E9EE; --hm-border-strong:#D3D7DF;
-        --hm-text:#1A2332; --hm-text-muted:#5D6470; --hm-text-faint:#969CA8;
+        --hm-text:#1A2332; --hm-text-muted:#4B5260; --hm-text-faint:#6B7280;
         --hm-green:#F26A21; --hm-green-hover:#E0591A; --hm-green-ink:#FFFFFF;
         --hm-green-soft:rgba(242,106,33,.08); --hm-green-line:rgba(242,106,33,.32);
         --hm-radius-sm:10px; --hm-radius:12px; --hm-radius-lg:18px;
@@ -500,7 +500,7 @@
       html.theme-a .kv-app, html.theme-a .kv-strip {
         --kv-bg:#FFFFFF; --kv-alt:#F9FAFB; --kv-surface:#FFFFFF; --kv-surface-2:#F3F4F6;
         --kv-border:#E7E9EE; --kv-border-strong:#D3D7DF;
-        --kv-text:#1A2332; --kv-muted:#5D6470; --kv-faint:#969CA8;
+        --kv-text:#1A2332; --kv-muted:#4B5260; --kv-faint:#6B7280;
         --kv-green:#F26A21; --kv-green-hover:#E0591A; --kv-green-ink:#FFFFFF;
         --kv-green-soft:rgba(242,106,33,.08); --kv-green-line:rgba(242,106,33,.32);
       }
@@ -570,6 +570,12 @@
       html.theme-a [class*="border-violet-7"], html.theme-a [class*="border-purple-7"], html.theme-a [class*="border-pink-7"] { border-color:#DDD6FE !important; }
       html.theme-a [class*="from-"][class*="-950"], html.theme-a [class*="from-"][class*="-900"] { background-image:none !important; background-color:#FFFFFF !important; }
       html.theme-a .text-gray-100 { color:#1F2937 !important; }
+      /* 2026-12-19 원장님: 밝은 화면에서 글자가 안 보이던 곳 — 아직 어두운 채로 남아 있던 바탕색들도 밝게, 그 위 흰 글자는 진하게 */
+      html.theme-a .bg-\[\#0f1218\], html.theme-a .bg-\[\#232a36\], html.theme-a .bg-\[\#1b2030\], html.theme-a .bg-\[\#0f131b\], html.theme-a .bg-\[\#1b2130\], html.theme-a .bg-\[\#12161d\], html.theme-a .bg-\[\#222a3b\], html.theme-a .bg-\[\#1c2230\], html.theme-a .bg-\[\#1b212c\], html.theme-a .bg-\[\#1a2030\], html.theme-a .bg-\[\#12161f\], html.theme-a .bg-\[\#0f1219\] { background-color:#F8FAFC !important; }
+      html.theme-a .text-rose-400 { color:#be123c !important; } html.theme-a .text-violet-400, html.theme-a .text-fuchsia-300, html.theme-a .text-fuchsia-400 { color:#6d28d9 !important; }
+      html.theme-a .text-amber-400, html.theme-a .text-amber-500, html.theme-a .text-yellow-500 { color:#b45309 !important; } html.theme-a .text-lime-500 { color:#4d7c0f !important; } html.theme-a .text-lime-400 { color:#4d7c0f !important; } html.theme-a .text-teal-400 { color:#0f766e !important; }
+      html.theme-a .hover\:bg-\[\#28324a\]:hover { background-color:#EEF1F6 !important; }
+      html.theme-a .bg-\[\#0f1218\].text-white, html.theme-a .bg-\[\#232a36\].text-white, html.theme-a .bg-\[\#1b2030\].text-white, html.theme-a .bg-\[\#0f131b\].text-white, html.theme-a .bg-\[\#1b2130\].text-white, html.theme-a .bg-\[\#12161d\].text-white, html.theme-a .bg-\[\#222a3b\].text-white, html.theme-a .bg-\[\#1c2230\].text-white, html.theme-a .bg-\[\#1b212c\].text-white, html.theme-a .bg-\[\#1a2030\].text-white, html.theme-a .bg-\[\#12161f\].text-white, html.theme-a .bg-\[\#0f1219\].text-white, html.theme-a .bg-\[\#1a1e29\].text-white { color:#111827 !important; }
       html.theme-a table thead { color:#4B5260; }
       html.theme-a #prog-admin .sticky.bg-\[\#151922\] { background:#FFFFFF !important; }
 
