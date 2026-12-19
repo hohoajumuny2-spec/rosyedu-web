@@ -1806,6 +1806,22 @@
         </div>
     </div>
 
+    <!-- 📘 문제지 만들기 교재에서 오늘 낼 부분 고르기 (2026-12-19) -->
+    <div id="makerpick-modal" class="hidden fixed inset-0 z-[200] modal-bg flex items-center justify-center p-3">
+        <div class="bg-[#1e2430] rounded-2xl w-full max-w-lg max-h-[85vh] shadow-2xl border border-sky-600 flex flex-col">
+            <div class="px-4 py-3 border-b border-gray-700 flex justify-between items-center">
+                <h2 class="text-base font-black text-white"><i class="fa-solid fa-book-open mr-2 text-sky-400"></i>어느 부분을 과제로 낼까요?</h2>
+                <button onclick="closeModal('makerpick-modal')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <p id="makerpick-sub" class="text-[11px] text-gray-400 px-4 pt-2"></p>
+            <div id="makerpick-list" class="flex-grow overflow-y-auto p-3 space-y-1"></div>
+            <div class="px-4 py-3 border-t border-gray-700 flex gap-2">
+                <button onclick="closeModal('makerpick-modal')" class="flex-1 py-2 rounded-lg bg-gray-700 text-white text-sm font-bold">닫기</button>
+                <button onclick="useMakerSections()" class="flex-[2] py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold">고른 부분으로 채우기</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 🏆 시험 성적 모아보기 (원장님) -->
     <!-- 📝 종이 OMR 채점할 과제 · 모의고사 고르기 (2026-12-17 원장님: 'OMR이 없어' — 한곳에서 바로 찾게) -->
     <div id="pomrpick-modal" class="hidden fixed inset-0 z-[190] modal-bg flex items-stretch md:items-center justify-center md:p-4">
@@ -5319,6 +5335,19 @@
                                 <span id="hw-expl-count" class="block text-[11px] text-gray-500 mt-1"></span>
                                 <input type="file" id="hw-ans-capture" accept="image/*,.pdf" multiple class="hidden" onchange="extractHomeworkAnswers(this.files); this.value='';">
                             </div>
+                            <details id="hw-expl-edit" class="hidden mb-2 rounded border border-gray-700 bg-gray-800/40">
+                                <summary class="cursor-pointer px-2 py-1.5 text-[11px] font-bold text-sky-300">해설 보기 · 고치기 <span id="hw-expl-ai-n" class="text-amber-300"></span></summary>
+                                <div id="hw-expl-edit-list" class="p-2 space-y-2 max-h-80 overflow-y-auto"></div>
+                            </details>
+                            <!-- 💡 2026-12-19 원장님: 워크북(문제지 만들기로 만든 자체 교재)은 날마다 정답 · 해설을 다는 게 힘들다.
+                                 문제지 만들기 파일(.json)에는 이미 정답 · 해설이 들어 있으니 그대로 읽는다 (AI 안 씀, 0원). -->
+                            <div onclick="document.getElementById('hw-maker-file').click()"
+                                 class="mb-2 p-3 rounded-lg border-2 border-dashed border-sky-700 bg-sky-900/10 hover:bg-sky-900/20 cursor-pointer text-center transition">
+                                <p class="text-xs font-bold text-sky-300"><i class="fa-solid fa-book-open mr-1"></i>문제지 만들기 파일(.json)로 정답 · 해설 한 번에</p>
+                                <p class="text-[11px] text-gray-400 mt-0.5">문제지 만들기의 <b class="text-gray-300">💾 파일로 내보내기</b>로 받은 파일을 고르세요. Day가 여러 개면 오늘 낼 부분만 고릅니다.</p>
+                                <p class="text-[10px] text-gray-500 mt-0.5">AI 사용료 없음 · 해설이 빈 문항만 원하면 AI가 초안을 씁니다</p>
+                            </div>
+                            <input type="file" id="hw-maker-file" accept=".json,.txt,application/json,text/plain" class="hidden" onchange="readMakerFile(this.files && this.files[0]); this.value='';">
                             <!-- 💡 정답을 손으로 옮겨 적는 게 번거롭다는 이야기 — 해답지를 찍거나
                                  화면을 캡처해 붙여넣으면 AI가 문항별 정답과 해설을 함께 읽어준다. -->
                             <div id="hw-ans-drop" onclick="document.getElementById('hw-ans-capture').click()"
@@ -17112,7 +17141,7 @@ let lavUid = 0;
             const items = (data && data.success && data.items) || {};
             const nums = Object.keys(items).map(Number).filter(n => n >= 1).sort((a, b) => a - b);
             if (!nums.length) return alert(((data && data.detail) || "해설을 찾지 못했습니다.") + "\n파일은 첨부되어 있으니 그대로 배포해도 됩니다.");
-            HW_EXPLANATIONS = {}; HW_QMETA = {};
+            HW_EXPLANATIONS = {}; HW_QMETA = {}; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
             nums.forEach(n => {
                 const it = items[n] || {};
                 if (it.detail || it.summary) HW_EXPLANATIONS[n] = it.detail || it.summary;
@@ -17135,10 +17164,107 @@ let lavUid = 0;
             if (data.warning) alert(data.warning);
         }
 
+        // ── 📘 문제지 만들기 교재 → 정답표 · 해설 (2026-12-19 원장님: 워크북 정답 · 해설 달기가 힘들다) ──
+        let MAKER = null;              // {title, sections}
+        let HW_EXPL_AI = new Set();    // AI가 초안을 쓴 해설 번호 (과제 1)
+        let HW_EXPL_MISSING = [];      // 해설이 빈 객관식 (AI 초안 대상)
+        function makerAnswerText(list) {
+            const needsLines = list.some(a => /[,\s]/.test(a) || !/^[1-5]$|^-$/.test(a));
+            return needsLines ? list.map((a, i) => `${i + 1}번 ${a}`).join('\n') : list.join(', ');
+        }
+        async function readMakerFile(f) {
+            if (!f) return;
+            showLoader('문제지를 읽는 중...');
+            const fd = new FormData();
+            fd.append('file', f, f.name || 'workbook.json');
+            let data;
+            try { data = await uploadFormData(`${API_URL}/api/admin/maker_import`, fd); }
+            catch (e) { hideLoader(); return alert('읽지 못했습니다: ' + e.message); }
+            hideLoader();
+            if (!data || !data.success) return alert((data && data.detail) || '읽지 못했습니다.');
+            MAKER = data;
+            const secs = data.sections || [];
+            if (secs.length === 1) return useMakerSections([0]);
+            document.getElementById('makerpick-sub').innerText =
+                `'${data.title || '문제지'}' — ${secs.length}부분 · 모두 ${data.total}문항. 오늘 낼 부분을 고르세요. 여러 개 고르면 과제가 여러 개(같은 묶음)로 나갑니다.`;
+            document.getElementById('makerpick-list').innerHTML = secs.map((x, i) => `
+                <label class="flex items-start gap-2 px-3 py-2 rounded-lg bg-[#151922] border border-gray-700 hover:border-sky-500 cursor-pointer">
+                    <input type="checkbox" class="makerpick-cb mt-1 w-4 h-4 accent-sky-500" value="${i}">
+                    <span class="min-w-0">
+                        <span class="block text-white text-sm font-bold">${escapeHtml(x.title || (i + 1) + '부분')}</span>
+                        <span class="block text-[11px] text-gray-400">${x.count}문항 (${x.first}~${x.last}번${x.renumbered ? ' → 과제에서는 1~' + x.count + '번' : ''})
+                            · 해설 ${Object.keys(x.explanations || {}).length}개${(x.missing || []).length ? ` · <b class="text-amber-300">해설 없음 ${x.missing.length}</b>` : ''}${(x.no_answer || []).length ? ` · <b class="text-rose-300">정답 없음 ${x.no_answer.length}</b>` : ''}</span>
+                    </span>
+                </label>`).join('');
+            showModal('makerpick');
+        }
+        function useMakerSections(pick) {
+            if (!MAKER) return;
+            if (!pick) pick = [...document.querySelectorAll('.makerpick-cb:checked')].map(c => +c.value);
+            if (!pick.length) return alert('과제로 낼 부분을 하나 이상 골라 주세요.');
+            closeModal('makerpick-modal');
+            const secs = pick.map(i => MAKER.sections[i]).filter(Boolean);
+            const name = x => [MAKER.title, x.title].filter(Boolean).join(' ').trim();
+            const first = secs[0];
+            document.getElementById('hw-answers').value = makerAnswerText(first.answer_list || []);
+            HW_EXPLANATIONS = Object.assign({}, first.explanations || {}); HW_QMETA = {};
+            HW_EXPL_AI = new Set(); HW_EXPL_MISSING = first.missing || [];
+            const titleEl = document.getElementById('hw-title');
+            if (!titleEl.value.trim() || secs.length > 1) titleEl.value = name(first);
+            updateHomeworkAnswerCount();
+            if (!EDITING_HW_TITLE) {
+                clearHwExtras();
+                secs.slice(1).forEach(x => addHwExtra(name(x), makerAnswerText(x.answer_list || []), x.explanations || {}));
+            }
+            updateHwExplCount();
+            const noAns = secs.reduce((a, x) => a + (x.no_answer || []).length, 0);
+            const miss = secs.reduce((a, x) => a + (x.missing || []).length, 0);
+            const ed = document.getElementById('hw-expl-edit'); if (ed && (first.missing || []).length) ed.open = true;
+            showToast(`정답 · 해설을 채웠습니다 (과제 ${secs.length}개).`
+                + (noAns ? ` 정답이 없는 ${noAns}문항은 '-'(채점 안 함)로 두었어요.` : '')
+                + ((first.missing || []).length ? ` 해설이 빈 ${first.missing.length}문항은 아래 [해설 보기 · 고치기]에서 AI 초안을 쓸 수 있어요.` : '')
+                + (miss - (first.missing || []).length > 0 ? ` (과제 2부터의 빈 해설은 비워 둡니다)` : ''));
+        }
+        async function draftMissingExplanations() {
+            const items = (HW_EXPL_MISSING || []).filter(q => !(HW_EXPLANATIONS || {})[q.no]);
+            if (!items.length) return showToast('해설이 빈 문항이 없습니다.');
+            const got = {};
+            for (let k = 0; k < items.length; k += 15) {
+                showLoader(`AI가 해설 초안을 쓰는 중... (${Math.min(k + 15, items.length)}/${items.length})`);
+                let r;
+                try { r = await adminPost('/api/admin/maker_draft_explanations', { items: items.slice(k, k + 15) }); }
+                catch (e) { r = { ok: false, message: e.message }; }
+                if (!r.ok || !r.data.success) { hideLoader(); alert((r.data && r.data.detail) || r.message || 'AI가 해설을 쓰지 못했습니다.'); break; }
+                Object.assign(got, r.data.items || {});
+            }
+            hideLoader();
+            Object.entries(got).forEach(([n, t]) => { if (t && !HW_EXPLANATIONS[n]) { HW_EXPLANATIONS[n] = t; HW_EXPL_AI.add(String(n)); } });
+            updateHwExplCount();
+            const ed = document.getElementById('hw-expl-edit'); if (ed && Object.keys(got).length) ed.open = true;
+            if (Object.keys(got).length) showToast(`AI 해설 초안 ${Object.keys(got).length}개를 넣었습니다. '🤖 확인 필요' 표시된 해설을 읽어 보고 고쳐 주세요.`);
+        }
+        function renderHwExplEditor() {
+            const box = document.getElementById('hw-expl-edit'), list = document.getElementById('hw-expl-edit-list');
+            if (!box || !list) return;
+            const nums = Object.keys(HW_EXPLANATIONS || {}).map(Number).filter(n => n >= 1).sort((a, b) => a - b);
+            const miss = (HW_EXPL_MISSING || []).filter(q => !(HW_EXPLANATIONS || {})[q.no]);
+            box.classList.toggle('hidden', !nums.length && !miss.length);
+            const aiN = nums.filter(n => HW_EXPL_AI.has(String(n))).length;
+            document.getElementById('hw-expl-ai-n').innerText = aiN ? `· 🤖 확인 필요 ${aiN}` : '';
+            list.innerHTML = (miss.length ? `<button type="button" onclick="draftMissingExplanations()" class="w-full py-2 rounded border border-amber-600 text-amber-300 hover:bg-amber-900/20 text-xs font-bold">
+                    <i class="fa-solid fa-wand-sparkles mr-1"></i>해설이 빈 ${miss.length}문항(${miss.map(q => q.no).join(', ')}번) AI 해설 초안 쓰기</button>` : '')
+                + nums.map(n => `<div>
+                    <div class="text-[11px] font-bold ${HW_EXPL_AI.has(String(n)) ? 'text-amber-300' : 'text-gray-300'}">${n}번${HW_EXPL_AI.has(String(n)) ? ' 🤖 AI 초안 · 확인 필요' : ''}</div>
+                    <textarea rows="2" data-n="${n}" oninput="HW_EXPLANATIONS[this.dataset.n] = this.value; HW_EXPL_AI.delete(this.dataset.n);"
+                        class="w-full p-1.5 bg-gray-800 text-white text-xs rounded outline-none border border-gray-600 focus:border-sky-500 resize-y"></textarea></div>`).join('');
+            list.querySelectorAll('textarea').forEach(t => { t.value = HW_EXPLANATIONS[t.dataset.n] || ''; });
+        }
+
         function updateHwExplCount() {
             const el = document.getElementById('hw-expl-count');
             if (!el) return;
             const n = Object.keys(HW_EXPLANATIONS || {}).length;
+            renderHwExplEditor();
             el.innerHTML = n
                 ? `<span class="text-sky-300">문항별 해설 ${n}개${Object.keys(HW_QMETA || {}).length ? '(요약 해설 포함)' : ''}가 함께 저장됩니다. 학생이 채점 뒤 눌러서 볼 수 있어요.</span>`
                 : '문항별 해설이 있으면 학생이 채점 결과에서 눌러 볼 수 있습니다.';
@@ -17191,7 +17317,7 @@ let lavUid = 0;
             if (!data || !data.success) return alert((data && data.detail) || "가져오지 못했습니다.");
 
             document.getElementById('hw-answers').value = (data.answer_list || []).join(', ');
-            HW_EXPLANATIONS = data.explanations || {}; HW_QMETA = {};
+            HW_EXPLANATIONS = data.explanations || {}; HW_QMETA = {}; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
             updateHomeworkAnswerCount();
             updateHwExplCount();
             if (idx >= 0 && !document.getElementById('hw-title').value.trim()) {
@@ -17219,7 +17345,7 @@ let lavUid = 0;
             document.getElementById('hw-group').value = h.group || '';
             setPickedClasses('hw-target-class', h.target_classes || []);
             setHwStudents(h.target_students || []);
-            HW_EXPLANATIONS = Object.assign({}, h.explanations || {}); HW_QMETA = {};
+            HW_EXPLANATIONS = Object.assign({}, h.explanations || {}); HW_QMETA = {}; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
             HW_TWIN = null; hwTwinStatus(h.twin_set ? '<span class="text-rose-300">👯 유사 문제 세트가 붙어 있어요. 새 파일을 고르면 바뀝니다.</span>' : '');
             updateHomeworkAnswerCount();
             updateHwExplCount();
@@ -17241,7 +17367,7 @@ let lavUid = 0;
                 clearClassPicker('hw-target-class');
                 setHwStudents([]);
             }
-            HW_EXPLANATIONS = {}; HW_QMETA = {};
+            HW_EXPLANATIONS = {}; HW_QMETA = {}; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
             HW_TWIN = null; hwTwinStatus('');
             updateHomeworkAnswerCount();
             updateHwExplCount();
@@ -17253,7 +17379,7 @@ let lavUid = 0;
 
         // ── 같은 묶음에 과제 여러 개 (제목 · 정답표 따로) ──
         let HW_EXTRA_SEQ = 0;
-        function addHwExtra(title, answers) {
+        function addHwExtra(title, answers, expl) {
             const id = ++HW_EXTRA_SEQ;
             const n = document.querySelectorAll('#hw-extra-list > div').length + 2;
             document.getElementById('hw-extra-list').insertAdjacentHTML('beforeend', `
@@ -17269,6 +17395,7 @@ let lavUid = 0;
             const box = document.getElementById('hw-extra-' + id);
             box.querySelector('.hw-extra-title').value = title || '';
             box.querySelector('.hw-extra-answers').value = answers || '';
+            box._expl = expl || {};   // 📘 문제지 만들기에서 가져온 해설 (과제 2부터)
             hwExtraCount(box.querySelector('.hw-extra-answers'));
             if (!document.getElementById('hw-group').value.trim()) fillTodayHwGroup();   // 여러 개를 올리면 묶음이 필요하다
             hwExtraRefresh();
@@ -17294,6 +17421,7 @@ let lavUid = 0;
             return [...document.querySelectorAll('#hw-extra-list > div')].map(r => ({
                 title: r.querySelector('.hw-extra-title').value.trim(),
                 answers: mathifyAnswers(r.querySelector('.hw-extra-answers').value.trim()),
+                explanations: r._expl || {},
             })).filter(r => r.title || r.answers);
         }
         function clearHwExtras() {
@@ -17370,7 +17498,7 @@ let lavUid = 0;
                 group,
             };
             const items = [{ title: t, answers, explanations: HW_EXPLANATIONS || {}, qmeta: HW_QMETA || {}, file: hwFilesAdmin[0] }]
-                .concat(extras.map(r => ({ title: r.title, answers: r.answers, explanations: {} })));
+                .concat(extras.map(r => ({ title: r.title, answers: r.answers, explanations: r.explanations || {} })));
             const done = [], failed = [];
             for (let k = 0; k < items.length; k++) {
                 const it = items[k];
@@ -17400,7 +17528,7 @@ let lavUid = 0;
                 const left = extras.filter(r => failed.some(f => f.startsWith(r.title + ':')));
                 const firstFailed = failed.some(f => f.startsWith(t + ':'));
                 if (!firstFailed) cancelEditHomework(true);
-                clearHwExtras(); left.forEach(r => addHwExtra(r.title, r.answers));
+                clearHwExtras(); left.forEach(r => addHwExtra(r.title, r.answers, r.explanations));
                 return;
             }
             clearHwExtras();
@@ -17528,7 +17656,7 @@ let lavUid = 0;
             document.getElementById('hw-answers').value = needsLines ? list.map((a, i) => `${i + 1}번 ${a}`).join('\n') : list.join(', ');
             if (missing.length) showToast(`${missing.join(', ')}번은 사진에서 못 읽어 '-'(안 냄)로 두었습니다. 직접 채워 주세요.`);
             // 💡 해설은 정답을 읽은 '그 한 번의 호출'에서 같이 왔다 — 추가 비용 없음
-            HW_EXPLANATIONS = data.explanations || {}; HW_QMETA = {};
+            HW_EXPLANATIONS = data.explanations || {}; HW_QMETA = {}; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
             updateHomeworkAnswerCount();
             updateHwExplCount();
             const en = Object.keys(HW_EXPLANATIONS).length;
