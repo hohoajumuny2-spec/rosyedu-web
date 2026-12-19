@@ -1141,6 +1141,32 @@
         .ls-warn .chk span.ok { border-color: var(--kv-green); color: var(--kv-green); font-weight: 800; }
         .ls-warn .chk span.no { border-color: var(--ls-red); color: var(--ls-red); font-weight: 800; }
         .ls-scr-on { font-size: 12px; font-weight: 800; color: #16A34A; }
+        /* 📷 교실 화면: 카메라 미리보기 */
+        .scr-sense.cam { grid-template-columns: 17vmin minmax(0, 1fr); column-gap: 1.2vmin; }
+        .scr-sense .cv { display: block; grid-row: 1 / span 3; position: relative; border-radius: 1.4vmin; overflow: hidden; background: #111827; min-height: 12.75vmin; }
+        @media (max-aspect-ratio: 3/2) { .scr-sense.cam { grid-template-columns: minmax(0, 1fr); } .scr-sense .cv { display: none; } }
+        @media (min-aspect-ratio: 5/4) and (max-aspect-ratio: 3/2) { .scr-face .pic { width: min(100%, 26vmin); height: min(100%, 26vmin); } }
+        .scr-sense .nt { grid-column: 1 / -1; font-size: 1.6vmin !important; }
+        .scr-sense .cv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+        .scr-sense .cv b { position: absolute; left: .6vmin; top: .6vmin; font-size: 1.4vmin; line-height: 1.3; color: #fff; background: #DC2626; padding: .1vmin .7vmin; border-radius: .6vmin; font-weight: 900; }
+        /* 📷 관리자: 교실 보기 */
+        #camv { --cv-bg: #111827; --cv-line: #374151; --cv-text: #F9FAFB; --cv-muted: #9CA3AF; position: fixed; right: 16px; bottom: 16px; z-index: 9970; width: min(440px, calc(100vw - 32px)); background: var(--cv-bg); color: var(--cv-text); border-radius: 14px; box-shadow: 0 14px 44px rgba(0,0,0,.38); overflow: hidden; display: flex; flex-direction: column; font-size: 13px; }
+        #camv.big { top: 16px; left: 16px; width: auto; }
+        #camv .hd { display: flex; align-items: center; gap: 6px; padding: 8px 10px; flex-wrap: wrap; }
+        #camv .hd strong { font-size: 14px; font-weight: 800; margin-right: 4px; color: var(--cv-text); }
+        #camv button { min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--cv-line); background: transparent; color: var(--cv-text); font-weight: 700; font-size: 13px; cursor: pointer; }
+        #camv button.on { background: #F26A21; border-color: #F26A21; color: #fff; }
+        #camv .sp { margin-left: auto; }
+        #camv .pic { position: relative; aspect-ratio: 4 / 3; background: #000; }
+        #camv.big .pic { flex: 1; aspect-ratio: auto; min-height: 0; }
+        #camv .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+        #camv .msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; color: var(--cv-muted); font-weight: 700; line-height: 1.5; }
+        #camv .tag { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 900; color: #fff; background: rgba(0,0,0,.55); padding: 3px 8px; border-radius: 6px; }
+        #camv .tag i { width: 8px; height: 8px; border-radius: 50%; background: #DC2626; animation: lsPulse 1.4s infinite; }
+        #camv .tag.old i { background: var(--cv-muted); animation: none; }
+        #camv [hidden] { display: none !important; }
+        #camv .ft { padding: 6px 10px; color: var(--cv-muted); font-size: 11.5px; }
+        .ls-cams { display: flex; gap: 8px; flex-wrap: wrap; }
         /* 학생 태블릿: 경고 · 집중 체크 */
         .ls-pop { position: fixed; inset: 0; z-index: 9980; display: none; align-items: center; justify-content: center; background: rgba(15,23,42,.55); padding: 20px; }
         .ls-pop.on { display: flex; }
@@ -8619,12 +8645,14 @@ let lavUid = 0;
         //   태블릿을 교실 모니터에 연결해 띄우는 큰 화면. 교실 하나에 묶인다: 그 교실에서 수업이 켜지면 저절로 따라가고,
         //   끝나면 다음 수업을 기다린다. 음성 안내는 이 화면이 낸다(켜져 있으면 선생님 화면은 조용해진다).
         //   원장님 캐릭터가 지켜보며 말하고, 선생님이 '주의 주기'를 누르면 화면 전체로 크게 띄운다.
-        //   카메라 · 마이크(켜면): 졸음 · 소음을 이 태블릿 안에서만 판단한다. 영상 · 소리는 저장하지도 보내지도 않는다
-        //   (서버로 가는 것은 '소음 경고 · 졸음 경고가 났다'는 사실 하나뿐). 학생 · 학부모 동의를 받은 뒤 쓰기로 함.
+        //   카메라 · 마이크(켜면): 졸음 · 소음을 이 태블릿 안에서만 판단한다. 소리는 보내지 않고, 영상 · 소리 모두 저장하지 않는다.
+        //   📷 교실 보기: 관리자 화면에서 누군가 이 교실을 보고 있는 동안에만 카메라 사진을 1초에 한 장쯤 서버로 보낸다
+        //   (서버는 메모리에 마지막 한 장만 두고 10초 뒤 버린다). 보는 중이면 화면에 '선생님이 보고 있어요'를 띄운다.
+        //   학생 · 학부모 동의를 받은 뒤 쓰기로 함.
         const FACE_IMG = 'gukchoi-480.webp';
         const QUIET_KINDS = ['문제 풀이', '스마트 어휘'];      // 조용히 혼자 하는 단계(소음 감지 · 순찰 말은 이때만)
         const SCR = { on: false, room: '', v: null, at: 0, sig: '', poll: null, tick: null, alertN: null, checkN: null, checkOn: false,
-                      alertTimer: null, endedAt: 0, nextPatrol: 0, bubble: '', lock: null };
+                      alertTimer: null, endedAt: 0, nextPatrol: 0, bubble: '', lock: null, watch: false, sending: false };
         const ALERT_TXT = {
             quiet: w => ['🤫 조용히!', `${w}조용히 해 주세요. 지금은 집중할 시간이에요.`],
             sleep: w => ['😴 졸지 마세요!', `${w}졸면 안 돼요. 고개 들고 자세를 바로 해요.`],
@@ -8647,7 +8675,7 @@ let lavUid = 0;
         async function scrOpen(room) {
             room = room || (LSA.cur && LSA.cur.room);
             if (!room) return;
-            Object.assign(SCR, { on: true, room, v: null, sig: '', alertN: null, checkN: null, checkOn: false, endedAt: 0, nextPatrol: 0, bubble: '' });
+            Object.assign(SCR, { on: true, room, v: null, sig: '', alertN: null, checkN: null, checkOn: false, endedAt: 0, nextPatrol: 0, bubble: '', watch: false });
             VO.c = {};
             try { localStorage.setItem('ls-screen-room', room); } catch (e) {}
             const el = document.getElementById('ls-screen');
@@ -8684,8 +8712,11 @@ let lavUid = 0;
 
         async function scrFetch(force) {
             if (!SCR.on) return;
-            const r = await adminGet('/api/admin/lesson/live?screen_room=' + encodeURIComponent(SCR.room));
+            const r = await adminGet('/api/admin/lesson/live?screen_room=' + encodeURIComponent(SCR.room) + '&cam=' + (DET.cam && DET.stream ? 1 : 0));
             if (!r.ok || !SCR.on) return;
+            const w = !!r.data.watch;
+            if (w !== SCR.watch) { SCR.watch = w; scrEye(); }
+            if (w) camSendLoop();
             const v = r.data.lessons.find(l => l.room === SCR.room) || null;
             if (SCR.v && !v) {   // 수업이 끝났다
                 SCR.endedAt = Date.now();
@@ -8722,7 +8753,7 @@ let lavUid = 0;
                 body = `<div class="scr-body">
                     <div class="scr-face" id="scr-face">
                         <div class="pic"><img src="${FACE_IMG}" alt="원장님"></div>
-                        <div class="eye"><i></i>${DET.cam ? '카메라로 지켜보고 있어요' : '선생님이 지켜보고 있어요'}</div>
+                        <div class="eye"><i></i>${scrEyeText()}</div>
                         <div class="scr-bubble" id="scr-bubble">${escapeHtml(SCR.bubble || voStepText(v))}</div>
                         <div class="scr-sense" id="scr-sense"></div>
                     </div>
@@ -8844,12 +8875,48 @@ let lavUid = 0;
             if (!box) return;
             const b = (on, k, label) => `<button class="ls-vo ${on ? 'on' : ''}" style="min-height:4.4vmin;font-size:1.9vmin" onclick="detToggle('${k}')">${label} ${on ? '켜짐' : '꺼짐'}</button>`;
             box.innerHTML = `
-                <div>${b(DET.cam, 'cam', '📷 졸음 감지')}<span id="det-cam">${DET.loading ? '준비 중…' : DET.cam ? `얼굴 ${DET.faces}명` : ''}</span></div>
+                <div>${b(DET.cam, 'cam', '📷 카메라')}<span id="det-cam">${DET.loading ? '준비 중…' : DET.cam && DET.fl && DET.camTimer ? `얼굴 ${DET.faces}명` : ''}</span></div>
                 <div>${b(DET.mic, 'mic', '🎤 소음 감지')}${DET.mic ? `<span class="lv"><b id="det-lv"></b><u id="det-th"></u></span>` : ''}</div>
                 <div>민감도 ${[1, 2, 3].map(n => `<button class="ls-vo ${DET.sens === n ? 'on' : ''}" style="min-height:3.6vmin;font-size:1.7vmin;padding:0 1vmin" onclick="detSens(${n})">${['', '낮음', '보통', '높음'][n]}</button>`).join('')}</div>
-                <div style="font-size:1.6vmin">${DET.err ? `⚠️ ${escapeHtml(DET.err)}` : '영상 · 소리는 저장하지도 보내지도 않아요'}</div>`;
+                <div class="nt">${DET.err ? `⚠️ ${escapeHtml(DET.err)}` : '영상 · 소리는 저장하지 않아요 · 영상은 교실 보기 때만 보내요'}</div>`;
+            box.classList.toggle('cam', !!(DET.cam && DET.stream));
+            if (DET.cam && DET.stream) {
+                box.insertAdjacentHTML('afterbegin', '<div class="cv"><video id="scr-cam" muted playsinline autoplay></video><b id="scr-cam-tag"></b></div>');
+                const pv = document.getElementById('scr-cam');
+                pv.srcObject = DET.stream;
+                pv.play().catch(() => {});
+            }
+            scrEye();
+        }
+        function scrEyeText() { return SCR.watch && SCR.sending ? '선생님이 카메라로 교실을 보고 있어요' : DET.cam ? '카메라로 지켜보고 있어요' : '선생님이 지켜보고 있어요'; }
+        function scrEye() {
             const eye = document.querySelector('#scr-face .eye');
-            if (eye) eye.innerHTML = `<i></i>${DET.cam ? '카메라로 지켜보고 있어요' : '선생님이 지켜보고 있어요'}`;
+            if (eye) eye.innerHTML = `<i></i>${scrEyeText()}`;
+            const tag = document.getElementById('scr-cam-tag');
+            if (tag) tag.textContent = SCR.watch && SCR.sending ? '● 보는 중' : 'LIVE';
+        }
+        // 📷 교실 보기: 누가 보고 있는 동안만 사진을 1초에 한 장쯤 올린다(서버는 마지막 한 장만 메모리에)
+        async function camSendLoop() {
+            if (SCR.sending) return;
+            SCR.sending = true; scrEye();
+            const cv = document.createElement('canvas');
+            try {
+                while (SCR.on && SCR.watch && DET.cam && DET.video && DET.video.readyState >= 2) {
+                    const t0 = Date.now(), vid = DET.video;
+                    const vw = vid.videoWidth || 640, vh = vid.videoHeight || 480, w = Math.min(640, vw);
+                    cv.width = w; cv.height = Math.round(vh * w / vw);
+                    cv.getContext('2d').drawImage(vid, 0, 0, cv.width, cv.height);
+                    const blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.6));
+                    if (!blob) break;
+                    let ok = false;
+                    try {
+                        const res = await fetch(`${API_URL}/api/admin/lesson/cam?room=${encodeURIComponent(SCR.room)}`, { method: 'POST', body: blob });
+                        if (res.ok) { SCR.watch = !!(await res.json()).watch; ok = true; }
+                    } catch (e) {}
+                    if (!ok) break;               // 다음 확인(2초)에 다시 시작한다
+                    await new Promise(res => setTimeout(res, Math.max(300, 800 - (Date.now() - t0))));
+                }
+            } finally { SCR.sending = false; scrEye(); }
         }
         function detStop(k) {
             if (k === 'mic') {
@@ -8918,6 +8985,13 @@ let lavUid = 0;
                 vid.srcObject = DET.stream;
                 DET.video = vid;
                 await vid.play();
+                Object.assign(DET, { cam: true, seen: [], closedSince: 0, fewSince: 0 });
+            } catch (e) {
+                detStop('cam'); DET.err = '카메라를 켜지 못했어요. 브라우저에서 카메라 권한을 허용해 주세요.';
+                DET.loading = false; detSave(); detPaint(); return;
+            }
+            detPaint();                       // 카메라 화면은 바로 보이고, 졸음 감지는 준비되는 대로
+            try {
                 if (!DET.fl) {
                     const V = await import(`${MP}/vision_bundle.mjs`);
                     const files = await V.FilesetResolver.forVisionTasks(`${MP}/wasm`);
@@ -8925,10 +8999,8 @@ let lavUid = 0;
                         baseOptions: { modelAssetPath: MP_MODEL, delegate: 'CPU' },
                         runningMode: 'VIDEO', numFaces: 6, outputFaceBlendshapes: true });
                 }
-                Object.assign(DET, { cam: true, seen: [], closedSince: 0, fewSince: 0 });
-                clearInterval(DET.camTimer);
-                DET.camTimer = setInterval(detCamTick, 500);
-            } catch (e) { detStop('cam'); DET.err = '카메라를 켜지 못했어요. 카메라 권한과 인터넷 연결을 확인해 주세요.'; }
+                if (DET.cam) { clearInterval(DET.camTimer); DET.camTimer = setInterval(detCamTick, 500); }
+            } catch (e) { DET.err = '졸음 감지를 준비하지 못했어요(인터넷 확인). 카메라 · 교실 보기는 돼요.'; }
             DET.loading = false;
             detSave(); detPaint();
         }
@@ -8970,6 +9042,87 @@ let lavUid = 0;
             if (!v || !SCR.on) return;
             const r = await adminPost(`/api/admin/lesson/s/${encodeURIComponent(v.id)}/act`, { act: 'alert', kind });
             if (r.ok && SCR.on) { SCR.v = r.data.lesson; SCR.at = performance.now(); scrAlert(SCR.v.alert); }
+        }
+
+        // ── 📷 교실 보기 (관리자 화면 오른쪽 아래 창) ──
+        //   교실 화면 태블릿의 카메라를 1초에 한 번쯤 받아 보여 준다. 창을 열어 둔 동안만 태블릿이 사진을 보낸다.
+        const CAMV = { on: false, room: '', rooms: [], url: '', pull: null, roomsT: null, busy: false, last: 0, err: '', big: false };
+        function camvOpen(room) {
+            CAMV.room = room || CAMV.room || (CAMV.rooms[0] || {}).room || '';
+            CAMV.last = 0; CAMV.err = '';
+            if (!CAMV.on) {
+                CAMV.on = true;
+                let el = document.getElementById('camv');
+                if (!el) { el = document.createElement('div'); el.id = 'camv'; document.body.appendChild(el); }
+                clearInterval(CAMV.pull); clearInterval(CAMV.roomsT);
+                CAMV.pull = setInterval(camvPull, 1000);
+                CAMV.roomsT = setInterval(camvRooms, 10000);
+            }
+            if (CAMV.url) { URL.revokeObjectURL(CAMV.url); CAMV.url = ''; }
+            camvRender(); camvRooms(); camvPull();
+        }
+        function camvClose() {
+            CAMV.on = false;
+            clearInterval(CAMV.pull); clearInterval(CAMV.roomsT);
+            if (CAMV.url) { URL.revokeObjectURL(CAMV.url); CAMV.url = ''; }
+            const el = document.getElementById('camv'); if (el) el.remove();
+        }
+        function camvBig() { CAMV.big = !CAMV.big; camvRender(); }
+        async function camvRooms() {
+            const r = await adminGet('/api/admin/lesson/live');
+            if (!r.ok || !CAMV.on) return;
+            const sig = JSON.stringify(r.data.screens || []);
+            CAMV.rooms = r.data.screens || [];
+            if (!CAMV.room && CAMV.rooms.length) CAMV.room = CAMV.rooms[0].room;
+            if (sig !== CAMV.sig) { CAMV.sig = sig; camvRender(); }
+        }
+        function camvRender() {
+            const el = document.getElementById('camv');
+            if (!el) return;
+            el.className = CAMV.big ? 'big' : '';
+            const rooms = [...new Set([CAMV.room, ...CAMV.rooms.map(x => x.room)].filter(Boolean))].sort();
+            el.innerHTML = `<div class="hd"><strong>📷 교실 보기</strong>
+                    ${rooms.map(r => `<button class="${r === CAMV.room ? 'on' : ''}" onclick="camvOpen('${escAttr(r)}')">${escapeHtml(r)}</button>`).join('')}
+                    <span class="sp"></span><button onclick="camvBig()" title="크게 / 작게">${CAMV.big ? '작게' : '크게'}</button><button onclick="camvClose()" title="닫기">✕</button></div>
+                <div class="pic"><img id="camv-img" alt="" ${CAMV.url ? `src="${CAMV.url}"` : 'hidden'}><div class="msg" id="camv-msg"></div><span class="tag" id="camv-tag" hidden><i></i><span></span></span></div>
+                <div class="ft">이 창을 열어 둔 동안만 교실 태블릿이 사진을 보내요 · 저장하지 않아요 · 소리는 없어요</div>`;
+            camvState();
+        }
+        function camvState() {
+            const msg = document.getElementById('camv-msg'), tag = document.getElementById('camv-tag'), img = document.getElementById('camv-img');
+            if (!msg) return;
+            const scr = CAMV.rooms.find(x => x.room === CAMV.room);
+            const age = CAMV.last ? (Date.now() - CAMV.last) / 1000 : 99;
+            let m = '';
+            if (!CAMV.room) m = '켜진 교실 화면이 없어요.<br>교실 모니터 태블릿에서 📺 교실 화면을 켜고 📷 카메라를 켜 주세요.';
+            else if (!CAMV.url || age > 12) {
+                if (CAMV.err === 'net') m = '서버에 연결하지 못했어요. 인터넷을 확인해 주세요.';
+                else if (!scr) m = `${escapeHtml(CAMV.room)}의 교실 화면이 꺼져 있어요.`;
+                else if (!scr.cam) m = `${escapeHtml(CAMV.room)}의 교실 화면에서 📷 카메라를 켜 주세요.`;
+                else m = '교실 카메라를 불러오는 중…';
+            }
+            msg.innerHTML = m; msg.hidden = !m;
+            img.hidden = !!m || !CAMV.url;
+            tag.hidden = !!m;
+            tag.classList.toggle('old', age > 4);
+            tag.lastElementChild.textContent = `${CAMV.room} · ${age > 4 ? `${Math.round(age)}초 전` : '지금'}`;
+        }
+        async function camvPull() {
+            if (!CAMV.on || CAMV.busy || document.hidden || !CAMV.room) return camvState();
+            CAMV.busy = true;
+            const room = CAMV.room;
+            try {
+                const res = await fetch(`${API_URL}/api/admin/lesson/cam?room=${encodeURIComponent(room)}`, { cache: 'no-store' });
+                if (res.ok && CAMV.on && room === CAMV.room) {
+                    const u = URL.createObjectURL(await res.blob());
+                    const img = document.getElementById('camv-img');
+                    if (img) img.src = u;
+                    if (CAMV.url) URL.revokeObjectURL(CAMV.url);
+                    CAMV.url = u; CAMV.last = Date.now(); CAMV.err = '';
+                } else CAMV.err = res.status === 404 ? 'wait' : 'fail';
+            } catch (e) { CAMV.err = 'net'; }
+            CAMV.busy = false;
+            camvState();
         }
 
         // ── 선생님 화면: 주의 주기 ──
@@ -9218,9 +9371,10 @@ let lavUid = 0;
             }
             const r = await adminGet('/api/admin/lesson/live');
             if (!r.ok) return;
-            const sig = JSON.stringify(r.data.lessons.map(l => [l.id, l.cur, l.paused]));
+            const sig = JSON.stringify([r.data.lessons.map(l => [l.id, l.cur, l.paused]), r.data.screens || []]);
             const changed = sig !== LSA.sig;
-            LSA.sig = sig; LSA.live = r.data.lessons; LSA.at = performance.now();
+            LSA.sig = sig; LSA.live = r.data.lessons; LSA.screens = r.data.screens || []; LSA.at = performance.now();
+            if (CAMV.on) { CAMV.rooms = LSA.screens; camvState(); }
             if (LSA.mode === 'home' && (render || changed)) lsaRender(); else lsaTick();
         }
         function lsaRender() {
@@ -9248,6 +9402,11 @@ let lavUid = 0;
                             <span class="mid"><b>${escapeHtml(l.students.join(' · '))}</b><span>${l.cur + 1}/${l.steps.length} ${escapeHtml(l.steps[l.cur].title)}${l.paused ? ' · ⏸ 멈춤' : ''}${l.teacher ? ' · ' + escapeHtml(l.teacher) : ''}</span></span>
                             <span class="clk" data-live="${i}"></span>
                         </button>`).join('') : '<p class="ls-muted">지금 진행 중인 수업이 없어요.</p>'}</div>
+                </div>
+                <div class="ls-box">
+                    <h3>📷 교실 보기 <small>교실 화면 태블릿의 카메라로 교실 모습을 봐요</small></h3>
+                    ${(LSA.screens || []).length ? `<div class="ls-cams">${LSA.screens.map(x => `<button class="ls-btn ${x.cam ? '' : 'ghost'}" onclick="camvOpen('${escAttr(x.room)}')">📷 ${escapeHtml(x.room)}${x.cam ? '' : ' · 카메라 꺼짐'}</button>`).join('')}</div>`
+                        : '<p class="ls-muted">켜진 교실 화면이 없어요. 교실 모니터 태블릿에서 수업 화면의 📺 교실 화면을 켜고, 왼쪽 아래 📷 카메라를 켜 주세요.</p>'}
                 </div>
                 <div class="ls-box">
                     <h3>▶ 수업 시작</h3>
@@ -9335,6 +9494,7 @@ let lavUid = 0;
                     <span class="ls-muted" style="margin-left:auto">수업 시간 <b id="lsa-total" style="font-family:var(--kv-mono)"></b></span>
                     ${v.screen_on ? '<span class="ls-scr-on">● 교실 화면 켜짐 · 소리는 교실 화면에서 나요</span>' : voBtn('t')}
                     ${v.screen_on ? '' : `<button class="ls-vo" onclick="voSay(voStepText(LSA.cur), true)" title="지금 단계를 다시 읽어 줘요">🔁 다시 말하기</button>`}
+                    <button class="ls-vo" onclick="camvOpen('${escAttr(v.room)}')" title="교실 화면 태블릿 카메라로 교실 모습 보기">📷 교실 보기</button>
                     <button class="ls-vo" onclick="scrOpen()" title="이 기기를 교실 모니터용 큰 화면으로">📺 교실 화면</button>
                 </div>
                 <div class="ls-grid two">
