@@ -771,6 +771,9 @@
         .kv-ask { font-size: 13px; color: var(--kv-muted); margin-bottom: 8px; }
         .kv-prompt { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; margin-bottom: 18px; }
         .kv-prompt.long { font-size: 18px; font-weight: 700; }
+        /* 개념어 문제: 예시 구절을 인용 상자로 (2026-12-19) */
+        .kv-prompt.quote { font-size: 17px; font-weight: 600; line-height: 1.65; padding: 14px 16px; border-left: 4px solid var(--kv-green); background: var(--kv-alt); border-radius: 10px; }
+        .kv-ex-tag { display: inline-block; font-size: 11px; font-weight: 800; color: var(--kv-green); border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; margin-right: 6px; vertical-align: 1px; }
         .kv-prompt small { display: block; font-size: 14px; color: var(--kv-muted); font-weight: 500; letter-spacing: .1em; margin-top: 2px; }
         .kv-choices { display: grid; gap: 8px; }
         .kv-choice { text-align: left; min-height: 54px; padding: 12px 16px; border-radius: 10px; background: var(--kv-surface); border: 1px solid var(--kv-border-strong); color: var(--kv-text); font-size: 15px; font-weight: 600; line-height: 1.45; display: flex; gap: 12px; align-items: center; transition: border-color 150ms var(--kv-ease), background 150ms var(--kv-ease); }
@@ -3803,8 +3806,10 @@
                             <h3 style="margin-bottom:10px">⚙️ 설정 · 단어장</h3>
                             <div class="flex flex-wrap items-end gap-2">
                                 <div style="width:180px"><label>하루 새 단어 수 (<span id="kva-daily-range"></span>)</label><input id="kva-daily" type="number"></div>
+                                <div style="width:180px"><label>하루 새 개념어 수 (<span id="kva-concept-range">0~3</span>)</label><input id="kva-concept" type="number" min="0" max="3" value="1"></div>
                                 <button onclick="kvaSaveDaily()" class="abtn">저장</button>
-                                <p class="text-[12px] text-gray-400 w-full">복습 단어는 이것과 따로 하루 최대 15개까지 나옵니다. 내일부터 바뀐 수로 나와요.</p>
+                                <p class="text-[12px] text-gray-400 w-full">복습 단어는 이것과 따로 하루 최대 15개까지 나옵니다. 내일부터 바뀐 수로 나와요.<br>
+                                개념어(설의법 · 의인법 · 시점 같은 문학 개념)는 학생 단계와 상관없이 쉬운 것부터 나오고, 예시 구절을 보고 개념을 고르는 문제로 확인해요. 0으로 두면 안 나와요.</p>
                             </div>
                             <div id="kva-levels" class="kv-sum" style="margin-top:12px"></div>
                             <div class="flex flex-wrap items-center gap-2" style="margin-top:8px">
@@ -21424,6 +21429,8 @@ let lavUid = 0;
         }
         const kvName = () => encodeURIComponent((currentUser && currentUser.name) || '');
         function kvEx(text) { return escapeHtml(String(text || '')).replace(/\{([^{}]*)\}/, '<mark>$1</mark>'); }
+        // 개념어(설의법 · 의인법 · 시점 …)의 예시 구절은 낱말 표시 없이 '예)'를 붙여 보여 준다 (2026-12-19)
+        function kvCardEx(c) { return c && c.concept ? (c.example ? `<span class="kv-ex-tag">예</span>${escapeHtml(c.example)}` : '') : kvEx(c && c.example); }
         function kvShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
         async function kvOpen(tab) {
@@ -21475,7 +21482,7 @@ let lavUid = 0;
         function kvRenderTodayStart() {
             const d = KV.today, body = document.getElementById('kv-body');
             const left = d.questions.filter(q => !(q.id in d.answered));
-            const nNew = d.cards.length, nRev = d.questions.length - nNew;
+            const nCon = d.cards.filter(c => c.concept).length, nNew = d.cards.length - nCon, nRev = d.questions.length - d.cards.length;
             if (!d.questions.length) {
                 body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">🌿</div><h3>오늘은 쉬어 가요</h3><p>배울 새 단어도, 복습할 단어도 없어요.</p></div>`; return;
             }
@@ -21491,10 +21498,10 @@ let lavUid = 0;
                 <div class="big">📚</div>
                 <h3>${started ? '하던 것 이어서 해요' : '오늘의 어휘'}</h3>
                 <p>${started ? `남은 문제 ${left.length}개` : '새 단어를 카드로 보고, 바로 퀴즈로 확인해요.'}</p>
-                <div class="kv-chips">${nNew ? `<span class="kv-chip g">새 단어 ${nNew}</span>` : ''}${nRev ? `<span class="kv-chip">복습 ${nRev}</span>` : ''}<span class="kv-chip">약 ${Math.max(2, Math.round(d.questions.length * 0.4))}분</span></div>
+                <div class="kv-chips">${nNew ? `<span class="kv-chip g">새 단어 ${nNew}</span>` : ''}${nCon ? `<span class="kv-chip g">개념 ${nCon}</span>` : ''}${nRev ? `<span class="kv-chip">복습 ${nRev}</span>` : ''}<span class="kv-chip">약 ${Math.max(2, Math.round(d.questions.length * 0.4))}분</span></div>
                 <div class="kv-row">${started
                     ? `<button class="kv-btn wide" onclick="kvRunQuiz('daily', KV.today.questions.filter(q => !(q.id in KV.today.answered)))">이어 하기</button>`
-                    : `<button class="kv-btn wide" onclick="${nNew ? 'kvRunCards()' : "kvRunQuiz('daily', KV.today.questions)"}">시작하기</button>`}</div>
+                    : `<button class="kv-btn wide" onclick="${d.cards.length ? 'kvRunCards()' : "kvRunQuiz('daily', KV.today.questions)"}">시작하기</button>`}</div>
                 ${lvUp}
                 <p class="kv-note">하루 한 번, 끝까지 하면 🔥 연속 기록이 이어지고 경험치를 받아요.</p></div>`;
         }
@@ -21507,14 +21514,14 @@ let lavUid = 0;
             const last = i === cards.length - 1;
             const after = KV.today.done ? 'kvRenderTodayStart(); KV.run=null' : "kvRunQuiz('daily', KV.today.questions)";
             document.getElementById('kv-body').innerHTML = `
-                <div class="kv-step"><span>새 단어</span><span>${i + 1} / ${cards.length}</span></div>
+                <div class="kv-step"><span>${c.concept ? '새 개념' : '새 단어'}</span><span>${i + 1} / ${cards.length}</span></div>
                 <div class="kv-progress"><div style="width:${(i + 1) / cards.length * 100}%"></div></div>
                 <div class="kv-card">
                     <div class="kind">${escapeHtml(c.level)} · ${escapeHtml(c.kind)}</div>
                     <div class="word">${escapeHtml(c.word)}</div>
                     ${c.hanja ? `<div class="hanja">${escapeHtml(c.hanja)}</div>` : ''}
                     <div class="mean">${escapeHtml(c.meaning)}</div>
-                    <div class="ex">${kvEx(c.example)}</div>
+                    <div class="ex">${kvCardEx(c)}</div>
                 </div>
                 <div class="kv-row">
                     <button class="kv-btn ghost" ${i ? '' : 'disabled'} onclick="KV.run.i--; kvRenderCard()">이전</button>
@@ -21540,7 +21547,7 @@ let lavUid = 0;
                 <div class="kv-progress"><div style="width:${R.i / R.queue.length * 100}%"></div></div>
                 <div class="kv-panel">
                     <p class="kv-ask">${escapeHtml(q.ask)}</p>
-                    <p class="kv-prompt ${q.type !== 'mw' && q.type !== 'wm' ? 'long' : ''}">${prompt}</p>
+                    <p class="kv-prompt ${q.type !== 'mw' && q.type !== 'wm' ? 'long' : ''} ${q.type === 'ex' ? 'quote' : ''}">${prompt}</p>
                     <div class="kv-choices ${long && q.type === 'wm' ? 'wide' : ''}" id="kv-choices">
                         ${q.choices.map((c, k) => `<button class="kv-choice" data-k="${k}" onclick="kvPick(${k})"><span>${k + 1}</span><span>${escapeHtml(c)}</span></button>`).join('')}
                     </div>
@@ -21578,7 +21585,7 @@ let lavUid = 0;
                 <div class="kv-feedback ${d.correct ? '' : 'bad'}">
                     <h4>${d.correct ? '맞았어요!' : `아쉬워요 · 정답: ${escapeHtml(d.answer)}`}</h4>
                     <p><b>${escapeHtml(c.word)}</b>${c.hanja ? ` <span style="color:var(--kv-muted)">${escapeHtml(c.hanja)}</span>` : ''} — ${escapeHtml(c.meaning)}</p>
-                    <p class="kv-ex">${kvEx(c.example)}</p>
+                    <p class="kv-ex">${kvCardEx(c)}</p>
                 </div>
                 <button class="kv-btn wide" style="margin-top:12px" onclick="kvNext()">${R.i + 1 >= R.queue.length ? '결과 보기' : '다음'}</button>`;
             document.getElementById('kv-fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -21745,7 +21752,9 @@ let lavUid = 0;
                 document.getElementById('kva-daily').value = c.data.daily_new;
                 document.getElementById('kva-daily').min = c.data.min; document.getElementById('kva-daily').max = c.data.max;
                 document.getElementById('kva-daily-range').textContent = `${c.data.min}~${c.data.max}`;
-                const opts = KVA.levels.map(l => `<option value="${l.level}">${l.name} (${l.count}단어)</option>`).join('');
+                const kc = document.getElementById('kva-concept');
+                if (kc) { kc.value = c.data.daily_concept ?? 1; kc.max = c.data.concept_max || 3; document.getElementById('kva-concept-range').textContent = `0~${c.data.concept_max || 3}`; }
+                const opts = KVA.levels.map(l => `<option value="${l.level}">${l.name} (${l.count}${l.level === 'k' ? '개' : '단어'})</option>`).join('');
                 const hl = document.getElementById('kva-hw-level'), wl = document.getElementById('kva-word-level');
                 const hv = hl.value, wv = wl.value;
                 hl.innerHTML = opts; wl.innerHTML = opts;
@@ -21925,10 +21934,11 @@ let lavUid = 0;
             const h = await adminGet('/api/admin/kvocab/hw'); if (h.ok) kvaRenderHw(h.data.homeworks);
         }
         async function kvaSaveDaily() {
-            const r = await adminPost('/api/admin/kvocab/config', { daily_new: +document.getElementById('kva-daily').value });
+            const r = await adminPost('/api/admin/kvocab/config', { daily_new: +document.getElementById('kva-daily').value, daily_concept: +document.getElementById('kva-concept').value });
             if (!r.ok) { alert(r.message); return; }
             document.getElementById('kva-daily').value = r.data.daily_new;
-            showToast(`하루 새 단어 ${r.data.daily_new}개로 저장했어요`);
+            document.getElementById('kva-concept').value = r.data.daily_concept;
+            showToast(`하루 새 단어 ${r.data.daily_new}개 · 개념어 ${r.data.daily_concept}개로 저장했어요`);
         }
         async function kvaLoadWords() {
             const lv = document.getElementById('kva-word-level').value || 'm1';
