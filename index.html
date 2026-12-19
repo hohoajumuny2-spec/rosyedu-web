@@ -1030,6 +1030,10 @@
         .ls-live-card .mid span { font-size: 12px; color: var(--kv-muted); }
         .ls-live-card .clk { font-family: var(--kv-mono); font-weight: 800; font-size: 20px; }
         .ls-live-card .clk.over { color: var(--ls-red); }
+        .ls-live-card.done { background: #F3F4F6; border-style: dashed; }
+        .ls-live-card.done .room { color: var(--kv-muted); }
+        .ls-live-card.done .mid .end { color: var(--ls-red); font-weight: 800; }
+        .lsa-over { margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; background: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B; font-size: 14.5px; font-weight: 700; }
         .ls-pick { display: flex; flex-wrap: wrap; gap: 6px; max-height: 180px; overflow-y: auto; padding: 2px; }
         .ls-pick button { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--kv-border-strong); background: var(--kv-surface); font-size: 13px; font-weight: 700; }
         .ls-pick button.on { background: var(--kv-green); border-color: var(--kv-green); color: var(--kv-green-ink); }
@@ -10221,13 +10225,15 @@ let lavUid = 0;
                 if (!r.ok) return;
                 const old = LSA.cur;
                 LSA.cur = r.data.lesson; LSA.at = performance.now();
-                const sig = x => JSON.stringify([x.cur, x.paused, x.done, x.limits, x.status, x.screen_on, (x.alert || {}).n, x.check, (x.alert_log || []).length, x.scores, x.assign_n, x.questions]);
+                // 수업 시간이 끝나고 30분이 지나 서버가 저절로 끝냈으면 끝 화면으로
+                if (LSA.cur.status === 'ended') { LSA.ended = LSA.cur; LSA.mode = 'end'; LSA.cur = null; VO.t.id = null; return lsaRender(); }
+                const sig = x => JSON.stringify([x.cur, x.paused, x.done, x.limits, x.status, x.screen_on, (x.alert || {}).n, x.check, (x.alert_log || []).length, x.scores, x.assign_n, x.questions, x.over, Math.ceil((x.auto_end_in || 0) / 60)]);
                 if (render || sig(old) !== sig(LSA.cur)) lsaRender(); else lsaTick();
                 return;
             }
             const r = await adminGet('/api/admin/lesson/live');
             if (!r.ok) return;
-            const sig = JSON.stringify([r.data.lessons.map(l => [l.id, l.cur, l.paused]), r.data.screens || []]);
+            const sig = JSON.stringify([r.data.lessons.map(l => [l.id, l.cur, l.paused, l.over, Math.ceil((l.auto_end_in || 0) / 60)]), r.data.screens || []]);
             const changed = sig !== LSA.sig;
             LSA.sig = sig; LSA.live = r.data.lessons; LSA.screens = r.data.screens || []; LSA.at = performance.now();
             if (changed && LSA.cctvs && LSA.cctvs.length) lsaCctvLoad();
@@ -10258,9 +10264,11 @@ let lavUid = 0;
                 <div class="ls-box">
                     <h3>⏱ 진행 중인 수업 <small>누르면 이어서 진행해요</small></h3>
                     <div class="ls-grid two">${LSA.live.length ? LSA.live.map((l, i) => `
-                        <button class="ls-live-card" onclick="lsaOpen('${escAttr(l.id)}')">
+                        <button class="ls-live-card ${l.over ? 'done' : ''}" onclick="lsaOpen('${escAttr(l.id)}')">
                             <span class="room">${escapeHtml(l.room)}</span>
-                            <span class="mid"><b>${escapeHtml(l.students.join(' · '))}</b><span>${l.cur + 1}/${l.steps.length} ${escapeHtml(l.steps[l.cur].title)}${l.paused ? ' · ⏸ 멈춤' : ''}${l.teacher ? ' · ' + escapeHtml(l.teacher) : ''}</span></span>
+                            <span class="mid"><b>${escapeHtml(l.students.join(' · '))}</b>${l.over
+                                ? `<span class="end">⏰ 수업 시간이 끝났어요 · 눌러서 '수업 끝내기'${l.paused ? '' : ` (${Math.max(1, Math.ceil((l.auto_end_in || 0) / 60))}분 뒤 저절로 끝나요)`}</span>`
+                                : `<span>${l.cur + 1}/${l.steps.length} ${escapeHtml(l.steps[l.cur].title)}${l.paused ? ' · ⏸ 멈춤' : ''}${l.teacher ? ' · ' + escapeHtml(l.teacher) : ''}</span>`}</span>
                             <span class="clk" data-live="${i}"></span>
                         </button>`).join('') : ''}</div>
                 </div>`;
@@ -10389,6 +10397,7 @@ let lavUid = 0;
                         ${last ? `<button class="ls-btn red" onclick="lsaEnd()">수업 끝내기</button>` : `<button class="ls-btn nx" onclick="lsaAct('next')">다음 ▶ <small>${escapeHtml(v.steps[v.cur + 1].title)}</small></button>`}
                     </div>
                 </div>
+                ${v.over ? `<div class="lsa-over">⏰ 수업 시간이 다 끝났어요. <b>수업 끝내기</b>를 누르면 학생 태블릿 · 교실 화면도 끝 화면으로 바뀌어요.${v.paused ? '' : ` 안 누르면 ${Math.max(1, Math.ceil((v.auto_end_in || 0) / 60))}분 뒤 저절로 끝나요.`}</div>` : ''}
                 ${st.note || st.tnote ? `<div class="lsa-notes">${st.note ? `<span>학생에게: ${escapeHtml(st.note)}</span>` : ''}${st.tnote ? `<span class="t">🔒 선생님만: ${escapeHtml(st.tnote)}</span>` : ''}</div>` : ''}
                 <div class="lsa-cols">
                     <div>
