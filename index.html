@@ -1152,8 +1152,22 @@
         .scr-sense .cv .sw { position: absolute; right: .6vmin; bottom: .6vmin; width: 4.6vmin; height: 4.6vmin; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 2.2vmin; display: flex; align-items: center; justify-content: center; }
         .scr-sense .cv b { position: absolute; left: .6vmin; top: .6vmin; font-size: 1.4vmin; line-height: 1.3; color: #fff; background: #DC2626; padding: .1vmin .7vmin; border-radius: .6vmin; font-weight: 900; }
         /* 📷 관리자: 교실 보기 */
-        #camv { --cv-bg: #111827; --cv-line: #374151; --cv-text: #F9FAFB; --cv-muted: #9CA3AF; position: fixed; right: 16px; bottom: 16px; z-index: 9970; width: min(440px, calc(100vw - 32px)); background: var(--cv-bg); color: var(--cv-text); border-radius: 14px; box-shadow: 0 14px 44px rgba(0,0,0,.38); overflow: hidden; display: flex; flex-direction: column; font-size: 13px; }
+        #camv { --cv-bg: #111827; --cv-line: #374151; --cv-text: #F9FAFB; --cv-muted: #9CA3AF; position: fixed; right: 16px; bottom: 16px; z-index: 9970; width: min(520px, calc(100vw - 32px)); background: var(--cv-bg); color: var(--cv-text); border-radius: 14px; box-shadow: 0 14px 44px rgba(0,0,0,.38); overflow: hidden; display: flex; flex-direction: column; font-size: 13px; }
         #camv.big { top: 16px; left: 16px; width: auto; }
+        #camv:fullscreen { border-radius: 0; }
+        #camv .pad { display: inline-flex; gap: 4px; }
+        #camv .pad button { width: 38px; padding: 0; font-size: 15px; }
+        .ls-cctv { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--kv-border); display: grid; gap: 8px; }
+        .ls-cctv .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+        .ls-cctv .row b { font-weight: 800; }
+        .ls-cctv .on { color: #16A34A; font-weight: 800; font-size: 12px; }
+        .ls-cctv .off { color: var(--kv-muted, #6B7280); font-size: 12px; }
+        #cctv-key { position: fixed; inset: 0; z-index: 9975; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        #cctv-key .bx { background: var(--kv-surface, #fff); color: var(--kv-text, #111827); border-radius: 16px; max-width: 520px; width: 100%; padding: 20px; display: grid; gap: 10px; }
+        #cctv-key code { display: block; padding: 12px; border-radius: 10px; background: #F3F4F6; color: #111827; font-size: 15px; word-break: break-all; user-select: all; }
+        #cctv-key .kb { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #fff; color: #111827; font-weight: 800; font-size: 14px; text-decoration: none; cursor: pointer; }
+        #cctv-key .kb.pri { background: #F26A21; border-color: #F26A21; color: #fff; }
+        #cctv-key ol { margin: 0; padding-left: 20px; line-height: 1.7; font-size: 14px; }
         #camv .hd { display: flex; align-items: center; gap: 6px; padding: 8px 10px; flex-wrap: wrap; }
         #camv .hd strong { font-size: 14px; font-weight: 800; margin-right: 4px; color: var(--cv-text); }
         #camv button { min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--cv-line); background: transparent; color: var(--cv-text); font-weight: 700; font-size: 13px; cursor: pointer; }
@@ -8917,7 +8931,8 @@ let lavUid = 0;
                     const vw = vid.videoWidth || 640, vh = vid.videoHeight || 480, c = SCR.ctl || {};
                     const z = Math.min(4, Math.max(1, +c.zoom || 1)), cw = vw / z, ch = vh / z;
                     const sx = Math.min(vw - cw, Math.max(0, (+c.x || .5) * vw - cw / 2)), sy = Math.min(vh - ch, Math.max(0, (+c.y || .5) * vh - ch / 2));
-                    cv.width = 640; cv.height = Math.round(ch * 640 / cw);
+                    const ow = c.big ? 1024 : 640;            // 크게 볼 때는 더 큰 사진
+                    cv.width = ow; cv.height = Math.round(ch * ow / cw);
                     cv.getContext('2d').drawImage(vid, sx, sy, cw, ch, 0, 0, cv.width, cv.height);
                     const blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.6));
                     if (!blob) break;
@@ -9101,7 +9116,7 @@ let lavUid = 0;
         // ── 📷 교실 보기 (관리자 화면 오른쪽 아래 창) ──
         //   교실 화면 태블릿의 카메라를 1초에 한 번쯤 받아 보여 준다. 창을 열어 둔 동안만 태블릿이 사진을 보낸다.
         const CAMV = { on: false, room: '', rooms: [], url: '', pull: null, roomsT: null, busy: false, last: 0, err: '', big: false, ctl: null };
-        const CAMV_Z = [1, 1.5, 2, 3, 4];
+        const CAMV_Z = [1, 1.5, 2, 3, 4, 6];
         function camvOpen(room) {
             CAMV.room = room || CAMV.room || (CAMV.rooms[0] || {}).room || '';
             CAMV.last = 0; CAMV.err = '';
@@ -9116,14 +9131,31 @@ let lavUid = 0;
             }
             if (CAMV.url) { URL.revokeObjectURL(CAMV.url); CAMV.url = ''; }
             camvRender(); camvRooms(); camvPull();
+            if (CAMV.big) camvCtl('size', { big: true });
         }
         function camvClose() {
-            CAMV.on = false;
+            if (CAMV.big && CAMV.room) camvCtl('size', { big: false });
+            try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+            CAMV.on = false; CAMV.big = false;
             clearInterval(CAMV.pull); clearInterval(CAMV.roomsT);
             if (CAMV.url) { URL.revokeObjectURL(CAMV.url); CAMV.url = ''; }
             const el = document.getElementById('camv'); if (el) el.remove();
         }
-        function camvBig() { CAMV.big = !CAMV.big; camvRender(); }
+        // 크게 볼 때는 교실 태블릿 · CCTV가 더 큰 사진(1024 · 1280)을 보낸다
+        function camvBig(on) {
+            CAMV.big = on === undefined ? !CAMV.big : !!on;
+            camvRender();
+            camvCtl('size', { big: CAMV.big });
+        }
+        function camvFull() {
+            const el = document.getElementById('camv');
+            if (!el) return;
+            if (document.fullscreenElement) return document.exitFullscreen().catch(() => {});
+            if (el.requestFullscreen) el.requestFullscreen().then(() => { if (!CAMV.big) camvBig(true); }).catch(() => camvBig(true));
+            else camvBig(true);           // 전체 화면이 안 되는 기기(아이폰 등)는 창을 꽉 채운다
+        }
+        document.addEventListener('fullscreenchange', () => { if (CAMV.on) camvRender(); });
+        function camvMove(dx, dy) { camvCtl('move', { dx, dy }); }
         async function camvRooms() {
             const r = await adminGet('/api/admin/lesson/live');
             if (!r.ok || !CAMV.on) return;
@@ -9139,13 +9171,17 @@ let lavUid = 0;
             if (!el) return;
             el.className = CAMV.big ? 'big' : '';
             const rooms = [...new Set([CAMV.room, ...CAMV.rooms.map(x => x.room)].filter(Boolean))].sort();
+            const isC = r => /CCTV/i.test(r), row = CAMV.rooms.find(x => x.room === CAMV.room) || {};
+            const full = document.fullscreenElement === el;
             el.innerHTML = `<div class="hd"><strong>📷 교실 보기</strong>
-                    ${rooms.map(r => `<button class="${r === CAMV.room ? 'on' : ''}" onclick="camvOpen('${escAttr(r)}')">${escapeHtml(r)}</button>`).join('')}
-                    <span class="sp"></span><button onclick="camvBig()" title="크게 / 작게">${CAMV.big ? '작게' : '크게'}</button><button onclick="camvClose()" title="닫기">✕</button></div>
+                    ${rooms.map(r => `<button class="${r === CAMV.room ? 'on' : ''}" onclick="camvOpen('${escAttr(r)}')">${isC(r) ? '📹 ' : ''}${escapeHtml(r)}</button>`).join('')}
+                    <span class="sp"></span>${full ? '' : `<button onclick="camvBig()" title="크게 / 작게">${CAMV.big ? '작게' : '크게'}</button>`}<button onclick="camvFull()" title="전체 화면">${full ? '전체 화면 끝' : '⛶ 전체 화면'}</button><button onclick="camvClose()" title="닫기">✕</button></div>
                 <div class="pic"><img id="camv-img" alt="" onclick="camvClick(event)" ${CAMV.url ? `src="${CAMV.url}"` : 'hidden'}><div class="msg" id="camv-msg"></div><span class="tag" id="camv-tag" hidden><i></i><span></span></span></div>
-                <div class="tb"><button onclick="camvCtl('switch')" title="교실 태블릿의 앞 · 뒤 카메라 바꾸기">🔄 카메라 전환</button><span class="nm" id="camv-nm"></span>
+                <div class="tb">${isC(CAMV.room)
+                    ? (row.ptz ? `<span class="pad" title="CCTV 방향 돌리기"><button onclick="camvMove(-1,0)" title="왼쪽">◀</button><button onclick="camvMove(0,1)" title="위">▲</button><button onclick="camvMove(0,-1)" title="아래">▼</button><button onclick="camvMove(1,0)" title="오른쪽">▶</button></span><span class="nm">방향 돌리기</span>` : '<span class="nm">📹 CCTV</span>')
+                    : `<button onclick="camvCtl('switch')" title="교실 태블릿의 앞 · 뒤 카메라 바꾸기">🔄 카메라 전환</button><span class="nm" id="camv-nm"></span>`}
                     <span class="sp"></span><button class="z" onclick="camvZoom(-1)" title="작게">−</button><b id="camv-z"></b><button class="z" onclick="camvZoom(1)" title="크게">+</button><button onclick="camvCtl('reset')">원래대로</button></div>
-                <div class="ft">사진을 누르면 그 자리를 확대해요 · 이 창을 열어 둔 동안만 교실 태블릿이 사진을 보내요 · 저장하지 않아요 · 소리는 없어요</div>`;
+                <div class="ft">사진을 누르면 그 자리를 확대해요 · 이 창을 열어 둔 동안만 교실 태블릿 · CCTV가 사진을 보내요 · 저장하지 않아요 · 소리는 없어요</div>`;
             camvState();
         }
         function camvState() {
@@ -9157,6 +9193,7 @@ let lavUid = 0;
             if (!CAMV.room) m = '켜진 교실 화면이 없어요.<br>교실 모니터 태블릿에서 📺 교실 화면을 켜고 📷 카메라를 켜 주세요.';
             else if (!CAMV.url || age > 12) {
                 if (CAMV.err === 'net') m = '서버에 연결하지 못했어요. 인터넷을 확인해 주세요.';
+                else if (!scr && /CCTV/i.test(CAMV.room)) m = `${escapeHtml(CAMV.room)} 중계 프로그램이 꺼져 있어요.<br>학원 PC에서 'CCTV중계_켜기'를 켜 주세요.`;
                 else if (!scr) m = `${escapeHtml(CAMV.room)}의 교실 화면이 꺼져 있어요.`;
                 else if (!scr.cam) m = `${escapeHtml(CAMV.room)}의 교실 화면에서 📷 카메라를 켜 주세요.`;
                 else m = '교실 카메라를 불러오는 중…';
@@ -9168,19 +9205,19 @@ let lavUid = 0;
             tag.lastElementChild.textContent = `${CAMV.room} · ${age > 4 ? `${Math.round(age)}초 전` : '지금'}`;
             const z = (CAMV.ctl && +CAMV.ctl.zoom) || 1, zEl = document.getElementById('camv-z'), nm = document.getElementById('camv-nm');
             if (zEl) zEl.textContent = `${z}배`;
-            if (nm) nm.textContent = (scr && scr.name) || '';
+            if (nm) nm.textContent = (scr && scr.kind !== 'cctv' && scr.name) || '';
         }
         async function camvCtl(act, extra) {
             if (!CAMV.room) return;
             const r = await adminPost('/api/admin/lesson/cam/ctl', { room: CAMV.room, act, ...(extra || {}) });
-            if (!r.ok) return showToast(r.message);
+            if (!r.ok) return act === 'size' ? null : showToast(r.message);
             CAMV.ctl = r.data.cam_ctl;
             const row = CAMV.rooms.find(x => x.room === CAMV.room); if (row) row.ctl = CAMV.ctl;
             camvState();
             if (act === 'switch') { showToast('교실 카메라를 바꾸는 중이에요'); setTimeout(camvRooms, 3500); }
         }
         function camvZoomTo(z, x, y) {
-            z = Math.min(4, Math.max(1, z));
+            z = Math.min(6, Math.max(1, z));
             const h = .5 / z;                         // 볼 자리가 사진 밖으로 나가지 않게
             camvCtl('zoom', { zoom: z, x: Math.min(1 - h, Math.max(h, x)), y: Math.min(1 - h, Math.max(h, y)) });
         }
@@ -9197,7 +9234,7 @@ let lavUid = 0;
             const px = (ev.clientX - r.left - (r.width - dw) / 2) / dw, py = (ev.clientY - r.top - (r.height - dh) / 2) / dh;
             if (px < 0 || px > 1 || py < 0 || py > 1) return;
             const z = +c.zoom || 1, x = (+c.x || .5) + (px - .5) / z, y = (+c.y || .5) + (py - .5) / z;
-            const next = CAMV_Z.find(v => v > z + 0.01) || 4;
+            const next = CAMV_Z.find(v => v > z + 0.01) || 6;
             camvZoomTo(next, x, y);
         }
         async function camvPull() {
@@ -9216,6 +9253,52 @@ let lavUid = 0;
             } catch (e) { CAMV.err = 'net'; }
             CAMV.busy = false;
             camvState();
+        }
+
+        // ── 📹 CCTV 연결 키 (원장님) — 학원 PC의 중계 프로그램(cctv/)이 이 키로 교실 보기에 영상을 보낸다 ──
+        function lsaCctvBox() {
+            const rows = LSA.cctvs || [];
+            const owner = !!(currentUser && currentUser.is_owner);
+            return `<div class="ls-cctv">
+                <div class="row"><b>📹 CCTV 연결</b><span class="ls-muted">타포 C200처럼 RTSP 되는 CCTV를 학원 PC로 이어요</span></div>
+                ${rows.map(c => `<div class="row">📹 ${escapeHtml(c.name)} <span class="${c.online ? 'on' : 'off'}">${c.online ? '● 연결됨' + (c.ptz ? ' · 방향 돌리기 됨' : '') : '꺼짐'}</span>
+                    ${owner ? `<button class="ls-btn ghost" onclick="lsaCctvNew('${escAttr(c.name)}')">키 다시 만들기</button><button class="ls-btn ghost" onclick="lsaCctvDel('${escAttr(c.name)}')">지우기</button>` : ''}</div>`).join('')}
+                <div class="row">${owner ? '<button class="ls-btn" onclick="lsaCctvNew()">＋ CCTV 연결하기</button>' : ''}
+                    <a class="ls-btn ghost" href="cctv/logyedu-cctv.zip" download>⬇ 학원 PC 프로그램 받기</a></div>
+            </div>`;
+        }
+        async function lsaCctvLoad() {
+            const r = await adminGet('/api/admin/cctv');
+            if (!r.ok) return;
+            const sig = JSON.stringify(r.data.cctvs);
+            if (sig !== LSA.cctvSig) { LSA.cctvSig = sig; LSA.cctvs = r.data.cctvs; if (LSA.mode === 'home') lsaRender(); }
+        }
+        async function lsaCctvNew(name) {
+            if (name && !confirm(`${name}의 연결 키를 새로 만들까요?\n지금 쓰는 키는 바로 못 쓰게 돼요.`)) return;
+            if (!name) name = prompt('CCTV 이름을 정해 주세요 (예: 교실 1, 복도)', '교실 1');
+            if (!name || !name.trim()) return;
+            const r = await adminPost('/api/admin/cctv', { name: name.trim() });
+            if (!r.ok) return alert(r.message);
+            const box = document.createElement('div');
+            box.id = 'cctv-key';
+            box.innerHTML = `<div class="bx"><h3 style="margin:0">📹 ${escapeHtml(r.data.name)} 연결 키</h3>
+                <code id="cctv-key-v">${escapeHtml(r.data.key)}</code>
+                <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="kb pri" onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('cctv-key-v').textContent).then(() => showToast('키를 복사했어요'))">키 복사</button>
+                    <a class="kb" href="cctv/logyedu-cctv.zip" download>⬇ 학원 PC 프로그램 받기</a></div>
+                <ol><li>학원 PC에서 프로그램을 받아 압축을 풀어요.</li>
+                    <li>타포 앱 → 카메라 설정 → 고급 설정 → <b>카메라 계정</b>을 만들어요.</li>
+                    <li><b>CCTV중계_켜기</b>를 두 번 눌러 켜고, 이 키 · 카메라 IP · 카메라 계정을 넣어요.</li>
+                    <li>이 화면 '📷 교실 보기'에 <b>${escapeHtml(r.data.name)}</b>이 떠요.</li></ol>
+                <p style="margin:0;font-size:13px;color:#6B7280">이 키는 지금 한 번만 보여요. 잃어버리면 '키 다시 만들기'를 누르세요.</p>
+                <button class="kb" onclick="this.closest('#cctv-key').remove()">닫기</button></div>`;
+            document.body.appendChild(box);
+            lsaCctvLoad();
+        }
+        async function lsaCctvDel(name) {
+            if (!confirm(`${name} 연결을 지울까요? 학원 PC의 중계 프로그램도 더는 보낼 수 없어요.`)) return;
+            const res = await fetch(`${API_URL}/api/admin/cctv?name=${encodeURIComponent(name)}`, { method: 'DELETE' });
+            if (!res.ok) return alert(await adminErrText(res));
+            lsaCctvLoad();
         }
 
         // ── 선생님 화면: 주의 주기 ──
@@ -9448,6 +9531,7 @@ let lavUid = 0;
             const t = await adminGet('/api/admin/lesson/templates');
             if (t.ok) LSA.tpls = t.data.templates;
             await lsaRefresh(true);
+            lsaCctvLoad();
             let room = '';   // 교실 모니터용 태블릿: 교실 화면을 켜 둔 채 다시 열리면 바로 교실 화면으로
             try { room = localStorage.getItem('ls-screen-room') || ''; } catch (e) {}
             if (room && !SCR.on) scrOpen(room);
@@ -9467,6 +9551,7 @@ let lavUid = 0;
             const sig = JSON.stringify([r.data.lessons.map(l => [l.id, l.cur, l.paused]), r.data.screens || []]);
             const changed = sig !== LSA.sig;
             LSA.sig = sig; LSA.live = r.data.lessons; LSA.screens = r.data.screens || []; LSA.at = performance.now();
+            if (changed && LSA.cctvs && LSA.cctvs.length) lsaCctvLoad();
             if (CAMV.on) { CAMV.rooms = LSA.screens; camvState(); }
             if (LSA.mode === 'home' && (render || changed)) lsaRender(); else lsaTick();
         }
@@ -9497,9 +9582,10 @@ let lavUid = 0;
                         </button>`).join('') : '<p class="ls-muted">지금 진행 중인 수업이 없어요.</p>'}</div>
                 </div>
                 <div class="ls-box">
-                    <h3>📷 교실 보기 <small>교실 화면 태블릿의 카메라로 교실 모습을 봐요</small></h3>
-                    ${(LSA.screens || []).length ? `<div class="ls-cams">${LSA.screens.map(x => `<button class="ls-btn ${x.cam ? '' : 'ghost'}" onclick="camvOpen('${escAttr(x.room)}')">📷 ${escapeHtml(x.room)}${x.cam ? '' : ' · 카메라 꺼짐'}</button>`).join('')}</div>`
-                        : '<p class="ls-muted">켜진 교실 화면이 없어요. 교실 모니터 태블릿에서 수업 화면의 📺 교실 화면을 켜고, 왼쪽 아래 📷 카메라를 켜 주세요.</p>'}
+                    <h3>📷 교실 보기 <small>교실 화면 태블릿 카메라 · CCTV로 교실 모습을 봐요</small></h3>
+                    ${(LSA.screens || []).length ? `<div class="ls-cams">${LSA.screens.map(x => `<button class="ls-btn ${x.cam ? '' : 'ghost'}" onclick="camvOpen('${escAttr(x.room)}')">${x.kind === 'cctv' ? '📹' : '📷'} ${escapeHtml(x.room)}${x.cam ? '' : ' · 카메라 꺼짐'}</button>`).join('')}</div>`
+                        : '<p class="ls-muted">켜진 카메라가 없어요. 교실 모니터 태블릿에서 수업 화면의 📺 교실 화면을 켜고 왼쪽 아래 📷 카메라를 켜거나, 학원 PC에서 CCTV 중계를 켜 주세요.</p>'}
+                    ${lsaCctvBox()}
                 </div>
                 <div class="ls-box">
                     <h3>▶ 수업 시작</h3>
