@@ -954,6 +954,106 @@
         .kv-admin .kv-sum span { font-size: 12px; background: #111827; border: 1px solid #374151; border-radius: 999px; padding: 3px 10px; color: #d1d5db; }
         .kv-admin .kv-sum b { color: #34d399; }
     </style>
+    <style id="lesson-css">
+        /* ⏱ 수업 진행 순서 · 오늘 할 일 (2026-12-19) — kv- 색 이름을 그대로 쓴다(Tailwind 새로 굽지 않음) */
+        .ls-app, .ls-admin { --ls-red: #DC2626; }
+        #prog-lesson.kv-app { background: var(--kv-surface); border: 1px solid var(--kv-border); border-radius: 14px; padding: 18px; max-width: 760px; margin: 0 auto; }
+        @media (min-width: 768px) { #prog-lesson.kv-app { padding: 28px; } }
+        .ls-now { background: var(--kv-alt); border: 1px solid var(--kv-border); border-radius: 16px; padding: 20px; text-align: center; }
+        .ls-kind { display: inline-block; font-size: 12px; font-weight: 800; color: var(--kv-green); background: var(--kv-green-soft); border: 1px solid var(--kv-green-line); border-radius: 999px; padding: 2px 10px; }
+        .ls-pos { font-size: 12px; color: var(--kv-muted); font-family: var(--kv-mono); margin-left: 6px; }
+        .ls-title { font-size: 24px; font-weight: 900; letter-spacing: -.03em; margin: 10px 0 4px; line-height: 1.3; }
+        .ls-note { font-size: 15px; color: var(--kv-muted); line-height: 1.55; margin-top: 4px; white-space: pre-wrap; }
+        .ls-clock { font-family: var(--kv-mono); font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -.02em; line-height: 1; margin: 18px 0 6px; font-size: 56px; color: var(--kv-text); }
+        .ls-clock.big { font-size: 76px; }
+        .ls-clock.over { color: var(--ls-red); }
+        .ls-clock-cap { font-size: 12px; color: var(--kv-muted); }
+        .ls-clock-cap.over { color: var(--ls-red); font-weight: 800; }
+        .ls-bar { height: 8px; background: var(--kv-surface-2); border-radius: 999px; overflow: hidden; margin: 12px auto 0; max-width: 420px; }
+        .ls-bar > div { height: 100%; background: var(--kv-green); border-radius: 999px; transition: width 900ms linear; }
+        .ls-bar.over > div { background: var(--ls-red); }
+        .ls-paused { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--kv-muted); background: var(--kv-surface-2); border-radius: 999px; padding: 3px 10px; }
+        .ls-done-msg { margin-top: 14px; font-size: 15px; font-weight: 800; color: var(--kv-green); }
+        .ls-done-msg button { font-size: 12px; font-weight: 600; color: var(--kv-muted); text-decoration: underline; margin-left: 6px; }
+        .ls-steps { margin-top: 16px; display: grid; gap: 6px; }
+        .ls-st { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid var(--kv-border); border-radius: 10px; background: var(--kv-surface); font-size: 14px; }
+        .ls-st .n { flex: none; width: 24px; height: 24px; border-radius: 6px; background: var(--kv-surface-2); color: var(--kv-muted); font-size: 12px; font-family: var(--kv-mono); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .ls-st .t { flex: 1; min-width: 0; font-weight: 700; }
+        .ls-st .t small { display: block; font-weight: 500; font-size: 12px; color: var(--kv-muted); }
+        .ls-st .m { flex: none; font-size: 12px; color: var(--kv-muted); font-family: var(--kv-mono); text-align: right; }
+        .ls-st.past { opacity: .6; }
+        .ls-st.past .n { background: var(--kv-green); color: var(--kv-green-ink); }
+        .ls-st.now { border-color: var(--kv-green); background: var(--kv-green-soft); }
+        .ls-st.now .n { background: var(--kv-green); color: var(--kv-green-ink); }
+        button.ls-st { width: 100%; text-align: left; cursor: pointer; }
+        button.ls-st:hover { border-color: var(--kv-green-line); }
+
+        /* 학습실 '지금 수업 중' 단추 */
+        .ls-live { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: #F26A21; color: #fff; border-radius: 18px; padding: 16px 18px; margin-top: 12px; box-shadow: 0 6px 18px -8px rgba(242,106,33,.6); }
+        .ls-live svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; flex: none; }
+        .ls-live b { display: block; font-size: 15px; font-weight: 800; }
+        .ls-live span { font-size: 12px; opacity: .9; }
+        .ls-live .dot { flex: none; width: 10px; height: 10px; border-radius: 999px; background: #fff; animation: lsPulse 1.4s ease-in-out infinite; }
+        @keyframes lsPulse { 50% { opacity: .35; } }
+        .ls-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 6px; border-top: 1px solid var(--kv-border); font-size: 14px; }
+        .ls-item:first-of-type { border-top: 0; }
+        .ls-item .ck { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--kv-border-strong); display: flex; align-items: center; justify-content: center; font-size: 13px; color: transparent; }
+        .ls-item.on .ck { background: var(--kv-green); border-color: var(--kv-green); color: #fff; }
+        .ls-item.on .tx { text-decoration: line-through; color: var(--kv-faint); }
+        .ls-item .tx { flex: 1; min-width: 0; font-weight: 600; }
+        .ls-item .tx small { display: block; font-size: 11.5px; color: var(--kv-muted); font-weight: 500; }
+        .ls-item .go { flex: none; color: var(--kv-faint); font-size: 12px; }
+        .ls-tag { font-size: 10.5px; font-weight: 800; color: var(--kv-green); margin-right: 4px; }
+
+        /* 선생님 화면 */
+        .ls-admin { color: var(--kv-text); }
+        .ls-admin .ls-box { background: var(--kv-surface); border: 1px solid var(--kv-border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+        .ls-admin h3 { font-size: 16px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .ls-admin h3 small { font-size: 12px; color: var(--kv-muted); font-weight: 600; }
+        .ls-admin label { display: block; font-size: 12px; color: var(--kv-muted); margin-bottom: 3px; font-weight: 600; }
+        .ls-admin input, .ls-admin select, .ls-admin textarea { width: 100%; background: #fff; border: 1px solid var(--kv-border-strong); border-radius: 8px; padding: 8px 10px; font-size: 14px; color: var(--kv-text); }
+        .ls-admin input[type=checkbox] { width: auto; }
+        .ls-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 9px; font-weight: 800; font-size: 14px; background: var(--kv-green); color: var(--kv-green-ink); white-space: nowrap; }
+        .ls-btn:hover { background: var(--kv-green-hover); }
+        .ls-btn.ghost { background: var(--kv-surface); color: var(--kv-text); border: 1px solid var(--kv-border-strong); }
+        .ls-btn.ghost:hover { border-color: var(--kv-green-line); }
+        .ls-btn.red { background: var(--kv-surface); color: var(--ls-red); border: 1px solid #FECACA; }
+        .ls-btn.big { min-height: 56px; font-size: 17px; padding: 0 22px; }
+        .ls-btn[disabled] { opacity: .45; pointer-events: none; }
+        .ls-grid { display: grid; gap: 10px; }
+        @media (min-width: 900px) { .ls-grid.two { grid-template-columns: 1fr 1fr; } }
+        .ls-live-card { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 1px solid var(--kv-border); border-radius: 12px; padding: 12px 14px; background: var(--kv-alt); }
+        .ls-live-card:hover { border-color: var(--kv-green-line); }
+        .ls-live-card .room { flex: none; font-weight: 900; font-size: 15px; color: var(--kv-green); min-width: 58px; }
+        .ls-live-card .mid { flex: 1; min-width: 0; }
+        .ls-live-card .mid b { display: block; font-size: 14px; }
+        .ls-live-card .mid span { font-size: 12px; color: var(--kv-muted); }
+        .ls-live-card .clk { font-family: var(--kv-mono); font-weight: 800; font-size: 20px; }
+        .ls-live-card .clk.over { color: var(--ls-red); }
+        .ls-pick { display: flex; flex-wrap: wrap; gap: 6px; max-height: 180px; overflow-y: auto; padding: 2px; }
+        .ls-pick button { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--kv-border-strong); background: var(--kv-surface); font-size: 13px; font-weight: 700; }
+        .ls-pick button.on { background: var(--kv-green); border-color: var(--kv-green); color: var(--kv-green-ink); }
+        .ls-steprow { display: grid; grid-template-columns: 112px 1fr 64px 34px 34px 34px; gap: 6px; align-items: center; }
+        .ls-steprow .notes { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .ls-stepbox { border: 1px solid var(--kv-border); border-radius: 10px; padding: 8px; background: var(--kv-alt); display: grid; gap: 6px; }
+        .ls-ic { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--kv-border-strong); background: var(--kv-surface); color: var(--kv-muted); font-size: 13px; }
+        .ls-ic:hover { color: var(--kv-text); }
+        .ls-run-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+        .ls-run-top .who { font-size: 18px; font-weight: 900; }
+        .ls-run-top .who small { font-size: 13px; color: var(--kv-muted); font-weight: 600; margin-left: 6px; }
+        .ls-ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+        .ls-tnote { margin-top: 12px; text-align: left; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; border-radius: 10px; padding: 10px 12px; font-size: 14px; white-space: pre-wrap; }
+        .ls-who { display: grid; gap: 6px; }
+        .ls-who div { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--kv-border); border-radius: 10px; background: var(--kv-surface); font-size: 15px; }
+        .ls-who b { min-width: 70px; }
+        .ls-who .ok { color: var(--kv-green); font-weight: 800; }
+        .ls-who .wait { color: var(--kv-muted); }
+        .ls-admin table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .ls-admin th { text-align: left; font-size: 11px; color: var(--kv-muted); padding: 6px 8px; border-bottom: 1px solid var(--kv-border); }
+        .ls-admin td { padding: 7px 8px; border-bottom: 1px solid var(--kv-border); }
+        .ls-admin td.over { color: var(--ls-red); font-weight: 700; }
+        .ls-muted { color: var(--kv-muted); font-size: 13px; }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col relative overflow-x-hidden">
 
@@ -2715,6 +2815,7 @@
             <!-- 🎨 학생 바탕화면 A 시안 (2026-12-18). 아래 예전 띠 · 카드는 theme-a 에서 숨기고, 값은 saRender() 가 채운다 -->
             <section id="sa-home" class="sa-home">
                 <div class="sa-hero"><p class="sa-hello" id="sa-hello"></p><h1 class="sa-big" id="sa-big">오늘 할 일을 확인하고 있어요</h1><div class="sa-chips" id="sa-chips"></div></div>
+                <div id="sa-live"></div><!-- ⏱ 지금 수업 중이면(2026-12-19) 수업 화면으로 가는 단추 -->
                 <div class="sa-sec"><h2>오늘 할 일</h2><button type="button" id="sa-todo-all" onclick="openTodoModal()" hidden>전체 보기</button></div>
                 <div class="sa-card sa-todo" id="sa-todo"><p class="sa-empty">불러오는 중…</p></div>
                 <div class="sa-slot" id="sa-slot"></div>
@@ -3247,6 +3348,15 @@
                 <div id="kv-body"><div class="kv-empty">불러오는 중…</div></div>
             </div>
 
+            <!-- ⏱ 수업 진행(2026-12-19): 선생님이 켠 수업의 순서 · 지금 단계 · 남은 시간 (학생 태블릿) -->
+            <div id="prog-lesson" class="prog-content kv-app ls-app">
+                <div class="kv-top">
+                    <h2>⏱ 수업<small id="ls-room"></small></h2>
+                    <button onclick="closeProgram()" class="kv-back"><i class="fa-solid fa-arrow-left mr-1"></i>학습실</button>
+                </div>
+                <div id="ls-body"><div class="kv-empty">불러오는 중…</div></div>
+            </div>
+
             <div id="prog-practice" class="prog-content w-full max-w-3xl mx-auto bg-[#1e2430] p-4 md:p-6 rounded-xl">
                 <div class="flex items-center justify-between mb-2">
                     <h2 class="text-2xl font-black text-violet-300">🎯 오늘의 유형 문제</h2>
@@ -3420,6 +3530,7 @@
                             <p class="admin-nav-title"><i class="fa-solid fa-book-open mr-1.5"></i>수업 · 과제</p>
                             <div class="flex flex-wrap gap-1.5">
                                 <button onclick="switchAdminTab('admin-hw')" id="btn-admin-hw" data-asst class="admin-nav-btn">과제</button>
+                                <button onclick="switchAdminTab('admin-lesson')" id="btn-admin-lesson" data-asst class="admin-nav-btn" title="교실마다 수업 순서 · 남은 시간을 선생님 화면과 학생 태블릿에 함께 띄우기 · 학생별 할 일">수업 진행 ⏱</button>
                                 <button onclick="switchAdminTab('admin-kvocab')" id="btn-admin-kvocab" class="admin-nav-btn" title="중1 ~ 고3 매일 국어 어휘 · 반별 어휘 숙제 · 단어장">스마트 어휘 📚</button>
                                 <button onclick="switchAdminTab('admin-lecture')" id="btn-admin-lecture" class="admin-nav-btn">강의</button>
                                 <button onclick="switchAdminTab('admin-schedule')" id="btn-admin-schedule" data-asst class="admin-nav-btn">시험일정 · 클리닉</button>
@@ -3758,6 +3869,7 @@
                         </div>
                     </div>
 
+                    <div id="admin-lesson" class="admin-tab-content kv-app ls-admin" style="display:none"><div id="lsa-view"><div class="ls-muted">불러오는 중…</div></div></div>
                     <div id="admin-kvocab" class="admin-tab-content kv-admin" style="display:none">
                         <div class="kv-box">
                             <div class="flex flex-wrap items-center gap-2">
@@ -7052,7 +7164,7 @@ let lavUid = 0;
             // 상태. 이제 모든 화면 전환 시 확실히 숨겼다가 필요한 곳에서만 다시 켠다.
             document.querySelectorAll('#home-view, #dashboard-screen, #dashboard-home, #program-view, .prog-content').forEach(el=>el.style.display='none');
             if(!h||h==='home') { document.getElementById('home-view').style.display='flex'; window.scrollTo(0,0); }
-            else if(h==='dashboard') { if(!currentUser) { window.location.hash='home'; return showModal('auth'); } document.getElementById('dashboard-screen').style.display='block'; document.getElementById('dashboard-home').style.display='block'; closeExamRoomStrict(); clearInterval(activeQuizTimer); clearInterval(activeVocabTimer); loadHomeAvatarWidget(); loadTodo(false); loadPracticeCard(); loadStreakCard(); loadKvStrip(); }
+            else if(h==='dashboard') { if(!currentUser) { window.location.hash='home'; return showModal('auth'); } document.getElementById('dashboard-screen').style.display='block'; document.getElementById('dashboard-home').style.display='block'; closeExamRoomStrict(); clearInterval(activeQuizTimer); clearInterval(activeVocabTimer); loadHomeAvatarWidget(); loadTodo(false); loadTodayTasks(); loadPracticeCard(); loadStreakCard(); loadKvStrip(); }
             else {
                 if(!currentUser) { window.location.hash='home'; return showModal('auth'); }
                 if (h === 'prog-admin' && !currentUser.isAdmin) { alert("권한이 없습니다."); window.location.hash = 'dashboard'; return; }
@@ -7066,6 +7178,7 @@ let lavUid = 0;
                 if(h==='prog-qna') loadQna();
                 if(h==='prog-practice') loadPracticeToday();
                 if(h==='prog-kvocab') kvOpen();
+                if(h==='prog-lesson') lsOpen();
                 renderStudyMe();
             }
         });
@@ -8290,6 +8403,388 @@ let lavUid = 0;
             else view.insertBefore(box, view.firstChild);
         }
 
+        // ── ⏱ 수업 진행 순서 · 학생별 오늘 할 일 (2026-12-19, 원장님 요청) ─────────────
+        //   선생님이 교실마다 수업을 켜면(교실 1 · 2 · 3 동시에) 선생님 화면과 학생 태블릿에 같은 순서 ·
+        //   지금 단계 · 남은 시간이 뜬다. 문제 풀이 단계는 학생 화면에 남은 시간이 크게 나오고,
+        //   '다 풀었어요'를 누르면 걸린 시간이 선생님 화면에 학생별로 뜬다.
+        //   시계는 서버 시각으로 센다 — 몇 초마다 서버에 묻고, 그 사이는 화면이 1초씩 센다.
+        const LS = { lesson: null, at: 0, poll: null, tick: null, ended: false, busy: false };
+        const lsFmt = sec => { const neg = sec < 0, s = Math.abs(Math.round(sec)); const t = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; return neg ? '+' + t : t; };
+        const lsMin = sec => { const s = Math.max(0, Math.round(sec)); return s < 60 ? `${s}초` : `${Math.floor(s / 60)}분${s % 60 ? ' ' + (s % 60) + '초' : ''}`; };
+        // 서버에서 받은 뒤 흐른 초를 더한다(멈춤이면 그대로)
+        function lsElapsed(v, at) { return v.paused || v.status !== 'running' ? v.elapsed : v.elapsed + Math.floor((performance.now() - at) / 1000); }
+
+        // ── 학생: 수업 화면 ──
+        function lsOpen() {
+            LS.ended = false;
+            lsFetch();
+            clearInterval(LS.poll); clearInterval(LS.tick);
+            LS.poll = setInterval(() => { if (location.hash !== '#prog-lesson') return lsStop(); if (!document.hidden) lsFetch(); }, 4000);
+            LS.tick = setInterval(lsTick, 1000);
+        }
+        function lsStop() { clearInterval(LS.poll); clearInterval(LS.tick); LS.poll = LS.tick = null; }
+        async function lsFetch() {
+            if (!currentUser) return;
+            let d;
+            try { d = await (await fetch(`${API_URL}/api/student/lesson?student_name=${encodeURIComponent(currentUser.name)}`)).json(); }
+            catch (e) { return; }
+            if (!d || !d.success) return;
+            if (LS.lesson && !d.lesson) LS.ended = true;
+            const changed = !LS.lesson || !d.lesson || LS.lesson.id !== d.lesson.id || LS.lesson.cur !== d.lesson.cur
+                || JSON.stringify(LS.lesson.mine) !== JSON.stringify(d.lesson.mine) || LS.lesson.paused !== d.lesson.paused
+                || JSON.stringify(LS.lesson.limits) !== JSON.stringify(d.lesson.limits);
+            LS.lesson = d.lesson; LS.at = performance.now();
+            if (changed || !document.getElementById('ls-clock')) lsRender(); else lsTick();
+        }
+        function lsRender() {
+            const body = document.getElementById('ls-body');
+            if (!body) return;
+            const v = LS.lesson;
+            document.getElementById('ls-room').textContent = v ? v.room : '';
+            if (!v) {
+                body.innerHTML = LS.ended
+                    ? `<div class="kv-panel kv-hero"><div class="big">👏</div><h3>수업이 끝났어요</h3><p>수고했어요! 선생님이 남긴 할 일은 학습실 '오늘 할 일'에 있어요.</p><div class="kv-row"><button class="kv-btn" onclick="closeProgram()">학습실로</button></div></div>`
+                    : `<div class="kv-panel kv-hero"><div class="big">⏱</div><h3>지금 진행 중인 수업이 없어요</h3><p>선생님이 수업을 시작하면 여기에 오늘 순서가 저절로 나와요.</p></div>`;
+                return;
+            }
+            const st = v.steps[v.cur], key = String(v.cur), mine = v.mine || {}, solve = st.kind === '문제 풀이';
+            const link = st.kind === '스마트 어휘' ? `<button class="kv-btn ghost" onclick="openProgram('kvocab')">스마트 어휘 열기</button>`
+                : st.kind === '숙제 확인' ? `<button class="kv-btn ghost" onclick="openHomeworkTab('class')">과제 열기</button>` : '';
+            const doneBtn = key in mine
+                ? `<p class="ls-done-msg">✓ ${lsMin(mine[key])} 만에 ${solve ? '다 풀었어요' : '다 했어요'}<button onclick="lsDone(true)">취소</button></p>`
+                : `<div class="kv-row" style="max-width:420px;margin:16px auto 0">${link}<button class="kv-btn" onclick="lsDone(false)">${solve ? '다 풀었어요' : '다 했어요'}</button></div>`;
+            body.innerHTML = `
+                <div class="ls-now">
+                    <div><span class="ls-kind">${escapeHtml(st.kind)}</span><span class="ls-pos">${v.cur + 1} / ${v.steps.length}</span></div>
+                    <div class="ls-title">${escapeHtml(st.title)}</div>
+                    ${st.note ? `<div class="ls-note">${escapeHtml(st.note)}</div>` : ''}
+                    <div id="ls-clock" class="ls-clock ${solve ? 'big' : ''}"></div>
+                    <div id="ls-cap" class="ls-clock-cap"></div>
+                    <div id="ls-bar" class="ls-bar"><div></div></div>
+                    ${v.paused ? '<span class="ls-paused">⏸ 선생님이 시계를 잠시 멈췄어요</span>' : ''}
+                    ${doneBtn}
+                </div>
+                <p class="kv-h" style="margin-top:18px;font-size:13px;font-weight:800;color:var(--kv-muted)">${escapeHtml(v.title)} · 오늘 순서</p>
+                <div class="ls-steps">${v.steps.map((s, i) => `
+                    <div class="ls-st ${i < v.cur ? 'past' : i === v.cur ? 'now' : ''}">
+                        <span class="n">${i < v.cur ? '✓' : i + 1}</span>
+                        <span class="t">${escapeHtml(s.title)}<small>${escapeHtml(s.kind)}</small></span>
+                        <span class="m">${String(i) in mine ? `${lsMin(mine[String(i)])} 걸림` : `${Math.round(v.limits[i] / 60)}분`}</span>
+                    </div>`).join('')}</div>`;
+            lsTick();
+        }
+        function lsTick() {
+            const v = LS.lesson, el = document.getElementById('ls-clock');
+            if (!v || !el) return;
+            const e = lsElapsed(v, LS.at), rem = v.limit - e, over = rem < 0;
+            el.textContent = lsFmt(rem);
+            el.classList.toggle('over', over);
+            const cap = document.getElementById('ls-cap');
+            cap.textContent = over ? '시간이 지났어요' : (v.steps[v.cur].kind === '문제 풀이' ? '남은 시간' : '이 단계 남은 시간');
+            cap.classList.toggle('over', over);
+            const bar = document.getElementById('ls-bar');
+            bar.classList.toggle('over', over);
+            bar.firstElementChild.style.width = `${Math.min(100, v.limit ? e / v.limit * 100 : 0)}%`;
+            if (over && !LS.buzzed) { LS.buzzed = v.id + v.cur; try { navigator.vibrate && navigator.vibrate(200); } catch (e2) {} }
+        }
+        async function lsDone(undo) {
+            const v = LS.lesson;
+            if (!v || LS.busy) return;
+            LS.busy = true;
+            let d;
+            try {
+                const r = await fetch(`${API_URL}/api/student/lesson/done`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ student_name: currentUser.name, id: v.id, step: v.cur, undo }) });
+                d = await r.json();
+                if (!r.ok) showToast(d.detail || '저장하지 못했어요.');
+            } catch (e) { showToast('서버에 연결하지 못했어요.'); }
+            LS.busy = false;
+            if (d && d.success && d.lesson) { LS.lesson = d.lesson; LS.at = performance.now(); lsRender(); } else lsFetch();
+        }
+
+        // ── 학생: 학습실 '오늘 할 일' ──
+        const TT = { data: null, poll: null };
+        async function loadTodayTasks() {
+            if (!currentUser || currentUser.isAdmin) return;
+            try {
+                const d = await (await fetch(`${API_URL}/api/student/today_tasks?student_name=${encodeURIComponent(currentUser.name)}`)).json();
+                if (d && d.success) TT.data = d;
+            } catch (e) { /* 서버가 깨는 중이면 다음에 */ }
+            renderTodayCard();
+            if (!TT.poll) TT.poll = setInterval(() => {   // 학습실에 있는 동안 30초마다: 수업이 켜지면 바로 보이게
+                if (location.hash === '#dashboard' && !document.hidden && currentUser && !currentUser.isAdmin) loadTodayTasks();
+            }, 30000);
+        }
+        function ttDue(due) {
+            if (!due) return '';
+            const d = new Date(due + 'T00:00:00'), t = new Date(); t.setHours(0, 0, 0, 0);
+            const n = Math.round((d - t) / 864e5);
+            return `${d.getMonth() + 1}/${d.getDate()}(${'일월화수목금토'[d.getDay()]})까지${n === 0 ? ' · 오늘' : n === 1 ? ' · 내일' : n < 0 ? ' · 지남' : ''}`;
+        }
+        // 학습실 '오늘 할 일'(saRender)에 선생님이 준 할 일 · 지금 수업을 함께 그린다
+        function renderTodayCard() { try { saRender(); } catch (e) {} }
+        async function ttCheck(id, done) {
+            const t = ((TT.data || {}).tasks || []).find(x => x.id === id);
+            if (t) { t.done_at = done ? 'now' : ''; renderTodayCard(); }
+            try {
+                await fetch(`${API_URL}/api/student/task/check`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ student_name: currentUser.name, id, done }) });
+            } catch (e) { showToast('저장하지 못했어요. 다시 눌러 주세요.'); }
+        }
+
+        // ── 선생님: 수업 진행 (관리자 > 수업 진행) ──
+        const LSA = { mode: 'home', roster: null, live: [], at: 0, cur: null, sel: [], cls: '', steps: null, tpls: [], poll: null, tick: null, ended: null };
+        function lsaVisible() { const el = document.getElementById('admin-lesson'); return el && el.style.display !== 'none' && location.hash === '#prog-admin'; }
+        async function lsaLoad() {
+            clearInterval(LSA.poll); clearInterval(LSA.tick);
+            LSA.poll = setInterval(() => { if (!lsaVisible()) { clearInterval(LSA.poll); clearInterval(LSA.tick); return; } if (!document.hidden) lsaRefresh(); }, 3000);
+            LSA.tick = setInterval(lsaTick, 1000);
+            if (!LSA.roster) {
+                const r = await adminGet('/api/admin/lesson/roster');
+                if (!r.ok) { document.getElementById('lsa-view').innerHTML = `<div class="ls-box">${escapeHtml(r.message)}</div>`; return; }
+                LSA.roster = r.data;
+                LSA.steps = LSA.steps || r.data.default_steps.map(s => ({ ...s, note: '', tnote: '' }));
+            }
+            const t = await adminGet('/api/admin/lesson/templates');
+            if (t.ok) LSA.tpls = t.data.templates;
+            await lsaRefresh(true);
+        }
+        async function lsaRefresh(render) {
+            if (LSA.mode === 'run' && LSA.cur) {
+                const r = await adminGet(`/api/admin/lesson/s/${encodeURIComponent(LSA.cur.id)}`);
+                if (!r.ok) return;
+                const old = LSA.cur;
+                LSA.cur = r.data.lesson; LSA.at = performance.now();
+                if (render || old.cur !== LSA.cur.cur || old.paused !== LSA.cur.paused || JSON.stringify(old.done) !== JSON.stringify(LSA.cur.done)
+                    || JSON.stringify(old.limits) !== JSON.stringify(LSA.cur.limits) || old.status !== LSA.cur.status) lsaRender(); else lsaTick();
+                return;
+            }
+            const r = await adminGet('/api/admin/lesson/live');
+            if (!r.ok) return;
+            const sig = JSON.stringify(r.data.lessons.map(l => [l.id, l.cur, l.paused]));
+            const changed = sig !== LSA.sig;
+            LSA.sig = sig; LSA.live = r.data.lessons; LSA.at = performance.now();
+            if (LSA.mode === 'home' && (render || changed)) lsaRender(); else lsaTick();
+        }
+        function lsaRender() {
+            const box = document.getElementById('lsa-view');
+            if (!box) return;
+            if (LSA.mode === 'run' && LSA.cur) return lsaRenderRun(box);
+            if (LSA.mode === 'end' && LSA.ended) return lsaRenderEnd(box);
+            lsaRenderHome(box);
+        }
+        function lsaRenderHome(box) {
+            const R = LSA.roster || { students: [], classes: [], kinds: [] };
+            const busy = new Set(LSA.live.map(l => l.room));
+            const rooms = ['교실 1', '교실 2', '교실 3', '교실 4', '교실 5'];
+            const freeRoom = rooms.find(r => !busy.has(r)) || '';
+            const curRoom = document.getElementById('lsa-room')?.value;
+            const shown = R.students.filter(s => !LSA.cls || s.classes.includes(LSA.cls));
+            const total = (LSA.steps || []).reduce((n, s) => n + (+s.minutes || 0), 0);
+            const taskWho = document.getElementById('lsa-task-who')?.value || '';
+            box.innerHTML = `
+                <div class="ls-box">
+                    <h3>⏱ 진행 중인 수업 <small>교실마다 따로 켜고 끌 수 있어요</small></h3>
+                    <div class="ls-grid two">${LSA.live.length ? LSA.live.map((l, i) => `
+                        <button class="ls-live-card" onclick="lsaOpen('${escAttr(l.id)}')">
+                            <span class="room">${escapeHtml(l.room)}</span>
+                            <span class="mid"><b>${escapeHtml(l.students.join(' · '))}</b><span>${l.cur + 1}/${l.steps.length} ${escapeHtml(l.steps[l.cur].title)}${l.paused ? ' · ⏸ 멈춤' : ''}${l.teacher ? ' · ' + escapeHtml(l.teacher) : ''}</span></span>
+                            <span class="clk" data-live="${i}"></span>
+                        </button>`).join('') : '<p class="ls-muted">지금 진행 중인 수업이 없어요.</p>'}</div>
+                </div>
+                <div class="ls-box">
+                    <h3>▶ 수업 시작</h3>
+                    <div class="ls-grid two">
+                        <div><label>교실</label><input id="lsa-room" list="lsa-rooms" value="${escAttr(curRoom || freeRoom)}" placeholder="예: 교실 1"><datalist id="lsa-rooms">${rooms.map(r => `<option value="${r}">${busy.has(r) ? '수업 중' : ''}</option>`).join('')}</datalist></div>
+                        <div><label>수업 이름</label><input id="lsa-title" value="${escAttr(document.getElementById('lsa-title')?.value || '')}" placeholder="예: 고1 독해 1:1"></div>
+                    </div>
+                    <div style="margin-top:10px"><label>학생 (${LSA.sel.length}명 · 1인 · 2인 수업 모두 돼요)</label>
+                        <div style="display:flex;gap:6px;margin-bottom:6px"><select id="lsa-cls" onchange="LSA.cls=this.value; lsaRender()" style="max-width:200px"><option value="">모든 반</option>${R.classes.map(c => `<option ${c === LSA.cls ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}</select>
+                        ${LSA.sel.length ? `<button class="ls-btn ghost" onclick="LSA.sel=[]; lsaRender()">고른 학생 비우기</button>` : ''}</div>
+                        <div class="ls-pick">${[...LSA.sel.filter(n => !shown.some(s => s.name === n)).map(n => ({ name: n })), ...shown].map(s => `<button class="${LSA.sel.includes(s.name) ? 'on' : ''}" onclick="lsaPick('${escAttr(s.name)}')">${escapeHtml(s.name)}</button>`).join('') || '<span class="ls-muted">학생이 없어요</span>'}</div>
+                    </div>
+                    <div style="margin-top:14px;display:flex;align-items:end;gap:6px;flex-wrap:wrap">
+                        <div style="flex:1;min-width:160px"><label>수업 순서 (모두 ${total}분)</label>
+                            <select onchange="lsaUseTpl(this.value)"><option value="">순서 불러오기…</option><option value="__default">기본 순서</option>${LSA.tpls.map(t => `<option value="${escAttr(t.id)}">${escapeHtml(t.name)}</option>`).join('')}</select></div>
+                        <button class="ls-btn ghost" onclick="lsaSaveTpl()">이 순서 저장</button>
+                    </div>
+                    <div class="ls-grid" style="margin-top:8px">${(LSA.steps || []).map((s, i) => `
+                        <div class="ls-stepbox"><div class="ls-steprow">
+                            <select onchange="LSA.steps[${i}].kind=this.value">${R.kinds.map(k => `<option ${k === s.kind ? 'selected' : ''}>${k}</option>`).join('')}</select>
+                            <input value="${escAttr(s.title)}" oninput="LSA.steps[${i}].title=this.value" placeholder="${i + 1}단계 이름">
+                            <input type="number" min="1" max="180" value="${+s.minutes}" oninput="LSA.steps[${i}].minutes=+this.value" title="분">
+                            <button class="ls-ic" title="위로" onclick="lsaMove(${i},-1)">↑</button>
+                            <button class="ls-ic" title="아래로" onclick="lsaMove(${i},1)">↓</button>
+                            <button class="ls-ic" title="빼기" onclick="LSA.steps.splice(${i},1); lsaRender()">✕</button>
+                            <div class="notes"><input value="${escAttr(s.note || '')}" oninput="LSA.steps[${i}].note=this.value" placeholder="학생에게 보일 말 (예: 3번까지 풀기)">
+                            <input value="${escAttr(s.tnote || '')}" oninput="LSA.steps[${i}].tnote=this.value" placeholder="선생님만 볼 메모 (정답 · 확인할 점)"></div>
+                        </div></div>`).join('')}</div>
+                    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                        <button class="ls-btn ghost" onclick="LSA.steps.push({kind:'활동',title:'',minutes:10,note:'',tnote:''}); lsaRender()">+ 단계 추가</button>
+                        <button class="ls-btn big" style="margin-left:auto" onclick="lsaStart()">▶ 수업 시작</button>
+                    </div>
+                    <p class="ls-muted" style="margin-top:8px">학생 태블릿에서 로그인하면 학습실 맨 위에 '지금 수업 중'이 떠요. 선생님만 볼 메모는 학생에게 보내지 않아요.</p>
+                </div>
+                <div class="ls-box">
+                    <h3>✅ 학생별 할 일 <small>학생 학습실 '오늘 할 일'에 떠요</small></h3>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:end">
+                        <div style="flex:1;min-width:140px"><label>학생</label><select id="lsa-task-who" onchange="lsaTasks()"><option value="">학생 고르기</option>${R.students.map(s => `<option>${escapeHtml(s.name)}</option>`).join('')}</select></div>
+                    </div>
+                    <div id="lsa-tasks" style="margin-top:8px"></div>
+                </div>`;
+            if (taskWho) { document.getElementById('lsa-task-who').value = taskWho; lsaTasks(); }   // 다시 그려도 보던 학생 그대로
+            lsaTick();
+        }
+        function lsaPick(n) { const i = LSA.sel.indexOf(n); if (i >= 0) LSA.sel.splice(i, 1); else LSA.sel.push(n); lsaRender(); }
+        function lsaMove(i, d) { const j = i + d; if (j < 0 || j >= LSA.steps.length) return; [LSA.steps[i], LSA.steps[j]] = [LSA.steps[j], LSA.steps[i]]; lsaRender(); }
+        function lsaUseTpl(id) {
+            if (!id) return;
+            const src = id === '__default' ? LSA.roster.default_steps : (LSA.tpls.find(t => t.id === id) || {}).steps;
+            if (src) LSA.steps = src.map(s => ({ note: '', tnote: '', ...s }));
+            lsaRender();
+        }
+        async function lsaSaveTpl() {
+            const name = prompt('이 순서를 무엇이라고 저장할까요? (예: 고1 독해 1:1)');
+            if (!name) return;
+            const r = await adminPost('/api/admin/lesson/templates', { name, steps: LSA.steps });
+            if (!r.ok) return alert(r.message);
+            const t = await adminGet('/api/admin/lesson/templates'); if (t.ok) LSA.tpls = t.data.templates;
+            showToast('순서를 저장했어요'); lsaRender();
+        }
+        async function lsaStart() {
+            const body = { room: document.getElementById('lsa-room').value, title: document.getElementById('lsa-title').value, students: LSA.sel, steps: LSA.steps };
+            const r = await adminPost('/api/admin/lesson/start', body);
+            if (!r.ok) return alert(r.message);
+            LSA.sel = []; LSA.mode = 'run'; LSA.cur = r.data.lesson; LSA.at = performance.now();
+            lsaRender();
+        }
+        async function lsaOpen(id) {
+            const r = await adminGet(`/api/admin/lesson/s/${encodeURIComponent(id)}`);
+            if (!r.ok) return alert(r.message);
+            LSA.mode = 'run'; LSA.cur = r.data.lesson; LSA.at = performance.now(); lsaRender();
+        }
+        function lsaHome() { LSA.mode = 'home'; LSA.cur = null; LSA.ended = null; lsaRefresh(true); }
+        function lsaRenderRun(box) {
+            const v = LSA.cur, st = v.steps[v.cur], last = v.cur >= v.steps.length - 1;
+            const who = v.students.map(n => {
+                const t = (v.done[n] || {})[String(v.cur)];
+                return `<div><b>${escapeHtml(n)}</b>${t !== undefined ? `<span class="ok">✓ ${lsMin(t)} 만에 ${st.kind === '문제 풀이' ? '다 풀었어요' : '다 했어요'}</span>` : `<span class="wait">하는 중…</span>`}</div>`;
+            }).join('');
+            box.innerHTML = `
+                <div class="ls-run-top">
+                    <button class="ls-btn ghost" onclick="lsaHome()">← 수업 목록</button>
+                    <span class="who">${escapeHtml(v.room)}<small>${escapeHtml(v.students.join(' · '))} · ${escapeHtml(v.title)}</small></span>
+                    <span class="ls-muted" style="margin-left:auto">수업 시간 <b id="lsa-total" style="font-family:var(--kv-mono)"></b></span>
+                </div>
+                <div class="ls-grid two">
+                    <div class="ls-box ls-now" style="margin:0">
+                        <div><span class="ls-kind">${escapeHtml(st.kind)}</span><span class="ls-pos">${v.cur + 1} / ${v.steps.length}</span></div>
+                        <div class="ls-title">${escapeHtml(st.title)}</div>
+                        ${st.note ? `<div class="ls-note">학생에게: ${escapeHtml(st.note)}</div>` : ''}
+                        <div id="lsa-clock" class="ls-clock big"></div>
+                        <div id="lsa-cap" class="ls-clock-cap"></div>
+                        <div id="lsa-bar" class="ls-bar"><div></div></div>
+                        <div class="ls-ctrl">
+                            <button class="ls-btn ghost" ${v.cur ? '' : 'disabled'} onclick="lsaAct('prev')">◀ 이전</button>
+                            <button class="ls-btn ghost" onclick="lsaAct('${v.paused ? 'resume' : 'pause'}')">${v.paused ? '▶ 다시 시작' : '⏸ 잠깐 멈춤'}</button>
+                            <button class="ls-btn ghost" onclick="lsaAct('add',1)">+1분</button>
+                            <button class="ls-btn ghost" onclick="lsaAct('add',5)">+5분</button>
+                            ${last ? `<button class="ls-btn big" onclick="lsaEnd()">수업 끝내기</button>` : `<button class="ls-btn big" onclick="lsaAct('next')">다음 단계 ▶</button>`}
+                        </div>
+                        ${st.tnote ? `<div class="ls-tnote">🔒 선생님만: ${escapeHtml(st.tnote)}</div>` : ''}
+                    </div>
+                    <div>
+                        <div class="ls-box"><h3>학생 <small>이 단계에서 '다 했어요'를 누르면 여기 떠요</small></h3><div class="ls-who">${who}</div></div>
+                        <div class="ls-box"><h3>순서 <small>누르면 그 단계로</small></h3><div class="ls-steps" style="margin:0">${v.steps.map((s, i) => `
+                            <button class="ls-st ${i < v.cur ? 'past' : i === v.cur ? 'now' : ''}" onclick="lsaAct('go',${i})">
+                                <span class="n">${i < v.cur ? '✓' : i + 1}</span>
+                                <span class="t">${escapeHtml(s.title)}<small>${escapeHtml(s.kind)}${v.students.map(n => (v.done[n] || {})[String(i)] !== undefined ? ` · ${escapeHtml(n)} ${lsMin(v.done[n][String(i)])}` : '').join('')}</small></span>
+                                <span class="m">${i < v.cur ? `${lsFmt(v.spent[i])} / ` : ''}${Math.round(v.limits[i] / 60)}분</span>
+                            </button>`).join('')}</div>
+                            <div style="margin-top:10px;text-align:right">${last ? '' : `<button class="ls-btn red" onclick="lsaEnd()">수업 끝내기</button>`}</div></div>
+                    </div>
+                </div>`;
+            lsaTick();
+        }
+        function lsaTick() {
+            if (LSA.mode === 'run' && LSA.cur) {
+                const v = LSA.cur, el = document.getElementById('lsa-clock');
+                if (!el) return;
+                const e = lsElapsed(v, LSA.at), rem = v.limit - e, over = rem < 0;
+                el.textContent = lsFmt(rem); el.classList.toggle('over', over);
+                const cap = document.getElementById('lsa-cap');
+                cap.textContent = v.paused ? '⏸ 멈춤' : over ? '시간이 지났어요' : `남은 시간 · ${Math.round(v.limit / 60)}분 중`;
+                cap.classList.toggle('over', over);
+                const bar = document.getElementById('lsa-bar'); bar.classList.toggle('over', over);
+                bar.firstElementChild.style.width = `${Math.min(100, v.limit ? e / v.limit * 100 : 0)}%`;
+                const tot = document.getElementById('lsa-total'); if (tot) tot.textContent = lsFmt(v.total - v.elapsed + e);
+                return;
+            }
+            document.querySelectorAll('#lsa-view [data-live]').forEach(el => {
+                const v = LSA.live[+el.dataset.live]; if (!v) return;
+                const rem = v.limit - lsElapsed(v, LSA.at);
+                el.textContent = lsFmt(rem); el.classList.toggle('over', rem < 0);
+            });
+        }
+        async function lsaAct(act, x) {
+            const v = LSA.cur; if (!v) return;
+            const r = await adminPost(`/api/admin/lesson/s/${encodeURIComponent(v.id)}/act`, { act, to: act === 'go' ? x : 0, n: act === 'add' ? x : 0 });
+            if (!r.ok) return alert(r.message);
+            LSA.cur = r.data.lesson; LSA.at = performance.now();
+            if (act === 'end') { LSA.ended = r.data.lesson; LSA.mode = 'end'; LSA.cur = null; }
+            lsaRender();
+        }
+        function lsaEnd() { if (confirm('수업을 끝낼까요? 학생 태블릿에서도 수업이 닫혀요.')) lsaAct('end'); }
+        function lsaRenderEnd(box) {
+            const v = LSA.ended;
+            const due = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+            box.innerHTML = `
+                <div class="ls-box">
+                    <h3>👏 ${escapeHtml(v.room)} 수업이 끝났어요 <small>${escapeHtml(v.students.join(' · '))} · 모두 ${lsMin(v.total)}</small></h3>
+                    <table><tr><th>단계</th><th>정한 시간</th><th>쓴 시간</th>${v.students.map(n => `<th>${escapeHtml(n)}</th>`).join('')}</tr>
+                    ${v.steps.map((s, i) => `<tr><td>${escapeHtml(s.title)}</td><td>${Math.round(v.limits[i] / 60)}분</td><td class="${v.spent[i] > v.limits[i] ? 'over' : ''}">${lsFmt(v.spent[i])}</td>${v.students.map(n => `<td>${(v.done[n] || {})[String(i)] !== undefined ? lsMin(v.done[n][String(i)]) : '-'}</td>`).join('')}</tr>`).join('')}</table>
+                </div>
+                <div class="ls-box">
+                    <h3>✅ 다음 수업까지 할 일 <small>학생 학습실 '오늘 할 일'에 떠요 · 비워 두면 안 남겨요</small></h3>
+                    <div class="ls-grid">${v.students.map((n, i) => `<div><label>${escapeHtml(n)}</label><input id="lsa-end-task-${i}" placeholder="예: 비문학 지문 2개 풀고 근거 문장 표시하기"></div>`).join('')}
+                        <div style="max-width:200px"><label>기한</label><input type="date" id="lsa-end-due" value="${due}"></div></div>
+                    <div style="display:flex;gap:8px;margin-top:12px"><button class="ls-btn" onclick="lsaEndTasks()">할 일 남기기</button><button class="ls-btn ghost" onclick="lsaHome()">수업 목록으로</button></div>
+                </div>`;
+        }
+        async function lsaEndTasks() {
+            const v = LSA.ended, due = document.getElementById('lsa-end-due').value;
+            let n = 0;
+            for (let i = 0; i < v.students.length; i++) {
+                const text = document.getElementById(`lsa-end-task-${i}`).value.trim();
+                if (!text) continue;
+                const r = await adminPost('/api/admin/lesson/tasks', { students: [v.students[i]], text, due });
+                if (!r.ok) return alert(r.message);
+                n++;
+            }
+            showToast(n ? `할 일 ${n}개를 남겼어요` : '남긴 할 일이 없어요');
+            if (n) lsaHome();
+        }
+        async function lsaTasks() {
+            const who = document.getElementById('lsa-task-who').value, box = document.getElementById('lsa-tasks');
+            if (!who) { box.innerHTML = ''; return; }
+            const r = await adminGet(`/api/admin/lesson/tasks?student=${encodeURIComponent(who)}`);
+            if (!r.ok) { box.innerHTML = escapeHtml(r.message); return; }
+            box.innerHTML = `${r.data.tasks.map(t => `<div class="ls-item ${t.done_at ? 'on' : ''}" style="cursor:default"><span class="ck">✓</span><span class="tx">${escapeHtml(t.text)}<small>${t.due ? escapeHtml(ttDue(t.due)) : '기한 없음'}${t.done_at ? ' · 학생이 했다고 표시' : ''}</small></span><button class="ls-ic" title="지우기" onclick="lsaTaskDel('${escAttr(t.id)}')">✕</button></div>`).join('') || '<p class="ls-muted">남긴 할 일이 없어요.</p>'}
+                <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><input id="lsa-task-text" style="flex:1;min-width:180px" placeholder="할 일 (예: 문법 개념어 5개 외우기)"><input type="date" id="lsa-task-due" style="width:150px"><button class="ls-btn" onclick="lsaTaskAdd()">남기기</button></div>`;
+        }
+        async function lsaTaskAdd() {
+            const who = document.getElementById('lsa-task-who').value, text = document.getElementById('lsa-task-text').value.trim();
+            if (!who || !text) return;
+            const r = await adminPost('/api/admin/lesson/tasks', { students: [who], text, due: document.getElementById('lsa-task-due').value });
+            if (!r.ok) return alert(r.message);
+            lsaTasks();
+        }
+        async function lsaTaskDel(id) {
+            if (!confirm('이 할 일을 지울까요?')) return;
+            try { await fetch(`${API_URL}/api/admin/lesson/tasks/${encodeURIComponent(id)}`, { method: 'DELETE' }); } catch (e) {}
+            lsaTasks();
+        }
+
         function openProgram(id) { window.location.hash='prog-'+id; }
         function closeExamRoomStrict() { clearInterval(examTimerInterval); isDrawing=false; document.getElementById('pdf-inner-container').innerHTML=''; document.getElementById('exam-prep-overlay').style.display='none'; if(wsLive) wsLive.close(); }
         function closeProgram() { window.location.hash='dashboard'; clearInterval(activeQuizTimer); clearInterval(activeVocabTimer); }
@@ -8824,6 +9319,7 @@ let lavUid = 0;
             if(id==='admin-qna'){ QNA_FILTER = 'teacher'; loadQna(); }   // 열 때마다 '답할 질문'부터
             if(id==='admin-nudge'){loadNudge(); if (!document.getElementById('nd-cl-day').value) ndClinicDay(0); else loadNudgeClinics();}
             if(id==='admin-kvocab'){kvaLoad();}
+            if(id==='admin-lesson'){lsaLoad();}
             if(id==='admin-assist'){asLoad();}
             if(id==='admin-photo'){phInit();}
             if(id==='admin-schedule'){initScheduleTab();}
@@ -22416,6 +22912,18 @@ let lavUid = 0;
         const T = (typeof TODO_DATA !== 'undefined' && TODO_DATA) || null;
         const rows = [];
         let n = 0;
+        // ⏱ 선생님이 준 할 일 · 지금 수업(2026-12-19, lesson_api) — 체크하면 '했어요'
+        const TTd = (typeof TT !== 'undefined' && TT.data) || null;
+        const today = new Date().toISOString().slice(0, 10);
+        (TTd ? TTd.tasks || [] : []).forEach(t => {
+            const done = !!t.done_at, late = !done && t.due && t.due < today;
+            rows.push(`<button type="button" class="sa-t${done ? ' done' : ''}" onclick="ttCheck('${escAttr(t.id)}', ${!done})"><span class="sa-ic">${done ? SA_IC.check : SA_IC.pen}</span>
+                <span class="tx"><span class="k" style="display:block">선생님이 준 할 일</span><span class="n" style="display:block">${escapeHtml(t.text)}</span>${t.due ? `<span class="d${late ? ' hot' : ''}" style="display:block">${escapeHtml(ttDue(t.due))}</span>` : ''}</span>
+                ${done ? '<span class="sa-done">했어요</span>' : '<span class="sa-go soft">했어요</span>'}</button>`);
+            if (!done) n++;
+        });
+        const live = TTd && TTd.lesson, liveBox = document.getElementById('sa-live');
+        if (liveBox) liveBox.innerHTML = live ? `<button type="button" class="ls-live" onclick="openProgram('lesson')"><span class="dot"></span><span style="flex:1;min-width:0"><b>지금 수업 중 · ${escapeHtml(live.room)}</b><span>${live.cur + 1}/${live.steps} ${escapeHtml(live.step)} — 눌러서 수업 화면 열기</span></span>${SA_IC.chev}</button>` : '';
         if (T) {
             (T.homeworks || []).forEach(h => {
                 const clinic = h.kind === 'clinic';
@@ -22444,7 +22952,7 @@ let lavUid = 0;
             n++;
         }
         const box = document.getElementById('sa-todo');
-        const loaded = !!T || !!kv;
+        const loaded = !!T || !!kv || !!TTd;
         const failed = !loaded && SA.tried;   // 서버가 깨는 중이거나 끊겼을 때 '불러오는 중'에 멈춰 있지 않게
         box.innerHTML = rows.length ? rows.slice(0, 6).join('')
             : `<p class="sa-empty">${loaded ? '오늘 해야 할 것이 없어요. 스마트 어휘나 타임어택 퀴즈로 가볍게 시작해 볼까요?'
