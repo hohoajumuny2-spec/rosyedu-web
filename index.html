@@ -1056,6 +1056,99 @@
         .ls-admin td { padding: 7px 8px; border-bottom: 1px solid var(--kv-border); }
         .ls-admin td.over { color: var(--ls-red); font-weight: 700; }
         .ls-muted { color: var(--kv-muted); font-size: 13px; }
+        /* ── 📺 교실 화면 (태블릿을 모니터에 연결해 크게 띄움) · 주의 주기 ── */
+        #ls-screen { --kv-surface: #fff; --kv-border-strong: #E5DCD2; --kv-muted: #6B7280; position: fixed; inset: 0; z-index: 9990; display: none; background: #FBF7F2; color: #1A2332; font-family: 'Pretendard', system-ui, sans-serif; overflow: hidden; letter-spacing: -.02em; }
+        #ls-screen.on { display: flex; flex-direction: column; }
+        .scr-top { display: flex; align-items: center; gap: 1.6vmin; padding: 1.8vmin 2.6vmin; background: #fff; border-bottom: 1px solid #EEE4DA; }
+        .scr-top .room { background: #F26A21; color: #fff; font-weight: 900; font-size: 2.8vmin; padding: .7vmin 1.8vmin; border-radius: 1.2vmin; }
+        .scr-top .ttl { font-size: 2.6vmin; font-weight: 800; }
+        .scr-top .ttl small { font-weight: 600; color: #6B7280; margin-left: 1vmin; }
+        .scr-top .now { margin-left: auto; font-size: 3.4vmin; font-weight: 800; font-variant-numeric: tabular-nums; }
+        .scr-top button { font-size: 2vmin; color: #9CA3AF; padding: .8vmin 1.2vmin; border-radius: 1vmin; }
+        .scr-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); gap: 2.2vmin; padding: 2.2vmin 2.6vmin 1.2vmin; }
+        .scr-face { background: #fff; border: 1px solid #EEE4DA; border-radius: 2.4vmin; display: flex; flex-direction: column; align-items: center; padding: 2.4vmin; gap: 1.4vmin; min-height: 0; overflow: hidden; }
+        .scr-face .pic { flex: none; width: min(100%, 30vmin); height: min(100%, 30vmin); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: .8vmin solid #F26A21; box-shadow: 0 0 0 .6vmin #FFE3D1; background: #fff; animation: scrBreath 4s ease-in-out infinite; }
+        .scr-face .pic img { width: 100%; height: 100%; object-fit: cover; }
+        .scr-face.talk .pic { animation: scrTalk .35s ease-in-out infinite alternate; }
+        .scr-face .eye { flex: none; font-size: 2.4vmin; font-weight: 800; color: #C2410C; display: flex; align-items: center; gap: .8vmin; }
+        .scr-face .eye i { width: 1.4vmin; height: 1.4vmin; border-radius: 50%; background: #DC2626; animation: lsPulse 1.4s infinite; }
+        .scr-bubble { position: relative; width: 100%; background: #FFF1E8; border: 2px solid #F9C9A9; border-radius: 1.8vmin; padding: 1.6vmin 1.8vmin; font-size: 2.3vmin; font-weight: 700; line-height: 1.45; color: #7C2D12; flex: none; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+        .scr-bubble::before { content: ''; position: absolute; top: -1.4vmin; left: 50%; margin-left: -1.2vmin; border: 1.2vmin solid transparent; border-top: 0; border-bottom-color: #F9C9A9; }
+        .scr-sense { width: 100%; margin-top: auto; display: grid; gap: .8vmin; }
+        .scr-sense div { display: flex; align-items: center; gap: 1vmin; font-size: 1.9vmin; font-weight: 700; color: #6B7280; }
+        .scr-sense .lv { flex: 1; height: 1vmin; border-radius: 1vmin; background: #F1ECE6; overflow: hidden; position: relative; }
+        .scr-sense .lv b { position: absolute; inset: 0 auto 0 0; background: #22C55E; border-radius: 1vmin; transition: width .2s; }
+        .scr-sense .lv b.hot { background: #DC2626; }
+        .scr-sense .lv u { position: absolute; top: 0; bottom: 0; width: 2px; background: #1A2332; }
+        .scr-main { background: #fff; border: 1px solid #EEE4DA; border-radius: 2.4vmin; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2vmin 3vmin; min-height: 0; }
+        .scr-main .kind { display: inline-flex; gap: 1.2vmin; align-items: center; font-size: 2.8vmin; font-weight: 800; }
+        .scr-main .kind span { background: #FFF1E8; color: #C2410C; border: 1px solid #F9C9A9; padding: .5vmin 1.6vmin; border-radius: 999px; }
+        .scr-main .kind em { font-style: normal; color: #9CA3AF; }
+        .scr-main .title { color: #1A2332; font-size: 7vmin; font-weight: 900; line-height: 1.15; margin-top: 1.2vmin; word-break: keep-all; }
+        .scr-main .note { font-size: 3vmin; font-weight: 600; color: #4B5563; margin-top: 1vmin; word-break: keep-all; }
+        .scr-main .clock { font-size: 25vmin; font-weight: 900; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; margin-top: 1.6vmin; }
+        .scr-main .clock.last { color: #DC2626; animation: lsPulse 1s infinite; }
+        .scr-main .clock.over { color: #DC2626; }
+        .scr-main .cap { font-size: 2.6vmin; font-weight: 700; color: #6B7280; }
+        .scr-main .cap.over { color: #DC2626; }
+        .scr-main .bar { width: 80%; height: 1.6vmin; border-radius: 2vmin; background: #F1ECE6; overflow: hidden; margin-top: 1.6vmin; }
+        .scr-main .bar div { height: 100%; background: #F26A21; transition: width 1s linear; }
+        .scr-main .bar.over div { background: #DC2626; }
+        .scr-main .paused { margin-top: 1.4vmin; font-size: 2.6vmin; font-weight: 800; color: #B45309; background: #FEF3C7; padding: .6vmin 1.8vmin; border-radius: 999px; }
+        .scr-foot { display: grid; gap: 1.2vmin; padding: 0 2.6vmin 2.2vmin; }
+        .scr-steps { display: flex; gap: 1vmin; overflow: hidden; }
+        .scr-steps div { flex: 1; min-width: 0; display: flex; align-items: center; gap: .8vmin; padding: 1vmin 1.2vmin; border-radius: 1.4vmin; background: #fff; border: 1px solid #EEE4DA; font-size: 2vmin; font-weight: 700; color: #6B7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .scr-steps div b { flex: none; width: 3vmin; height: 3vmin; border-radius: 50%; display: grid; place-items: center; background: #F1ECE6; font-size: 1.7vmin; }
+        .scr-steps div.past { opacity: .55; }
+        .scr-steps div.past b { background: #F9C9A9; color: #fff; }
+        .scr-steps div.now { border-color: #F26A21; background: #FFF1E8; color: #1A2332; }
+        .scr-steps div.now b { background: #F26A21; color: #fff; }
+        .scr-kids { display: flex; gap: 1.2vmin; flex-wrap: wrap; }
+        .scr-kids div { flex: 1; min-width: 24vmin; display: flex; align-items: center; gap: 1.2vmin; padding: 1.2vmin 1.6vmin; border-radius: 1.4vmin; background: #fff; border: 1px solid #EEE4DA; font-size: 2.6vmin; font-weight: 800; }
+        .scr-kids div span { font-size: 2.2vmin; font-weight: 700; color: #9CA3AF; margin-left: auto; }
+        .scr-kids div.ok { border-color: #F26A21; }
+        .scr-kids div.ok span { color: #C2410C; }
+        .scr-wait { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vmin; text-align: center; }
+        .scr-wait img { width: 30vmin; height: 30vmin; border-radius: 50%; object-fit: cover; border: .8vmin solid #F26A21; }
+        .scr-wait h2 { font-size: 6vmin; font-weight: 900; color: #1A2332; }
+        .scr-wait p { font-size: 3vmin; color: #6B7280; font-weight: 600; }
+        /* 경고 · 집중 체크: 화면 전체를 덮는다 */
+        .scr-alert { position: absolute; inset: 0; z-index: 3; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 2.4vmin; text-align: center; color: #fff; background: #DC2626; padding: 4vmin; }
+        .scr-alert.on { display: flex; animation: scrIn .25s ease-out; }
+        .scr-alert.k-quiet, .scr-alert.k-noise { background: #7C3AED; }
+        .scr-alert.k-sleep, .scr-alert.k-drowsy { background: #DC2626; }
+        .scr-alert.k-focus { background: #EA580C; }
+        .scr-alert.k-good { background: #16A34A; }
+        .scr-alert.k-say, .scr-alert.k-check { background: #1A2332; }
+        .scr-alert img { width: 38vmin; height: 38vmin; border-radius: 50%; object-fit: cover; border: 1vmin solid #fff; background: #fff; animation: scrShake .5s ease-in-out 3; }
+        #ls-screen .scr-alert h2 { font-size: 9vmin; font-weight: 900; line-height: 1.1; word-break: keep-all; color: #fff !important; }
+        .scr-alert p { font-size: 4vmin; font-weight: 700; opacity: .95; word-break: keep-all; max-width: 90%; color: #fff !important; }
+        .scr-alert .kids { display: flex; gap: 2vmin; flex-wrap: wrap; justify-content: center; }
+        .scr-alert .kids span { font-size: 4vmin; font-weight: 900; padding: 1vmin 2.4vmin; border-radius: 999px; background: rgba(255,255,255,.15); }
+        .scr-alert .kids span.ok { background: #fff; color: #16A34A; }
+        @keyframes scrBreath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+        @keyframes scrTalk { from { transform: scale(1); } to { transform: scale(1.05) translateY(-.4vmin); } }
+        @keyframes scrShake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+        @keyframes scrIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+        @media (max-aspect-ratio: 5/4) { .scr-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .scr-face { flex-direction: row; } .scr-face .pic { width: 18vmin; } .scr-sense { margin-top: 0; } }
+        /* 선생님 화면: 주의 주기 */
+        .ls-warn { display: grid; gap: 8px; }
+        .ls-warn .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+        .ls-warn .row > button { flex: 1; min-width: 92px; }
+        .ls-warn select, .ls-warn input { min-height: 40px; }
+        .ls-warn .chk { display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+        .ls-warn .chk span { padding: 4px 10px; border-radius: 999px; background: var(--kv-surface); border: 1px solid var(--kv-border); }
+        .ls-warn .chk span.ok { border-color: var(--kv-green); color: var(--kv-green); font-weight: 800; }
+        .ls-warn .chk span.no { border-color: var(--ls-red); color: var(--ls-red); font-weight: 800; }
+        .ls-scr-on { font-size: 12px; font-weight: 800; color: #16A34A; }
+        /* 학생 태블릿: 경고 · 집중 체크 */
+        .ls-pop { position: fixed; inset: 0; z-index: 9980; display: none; align-items: center; justify-content: center; background: rgba(15,23,42,.55); padding: 20px; }
+        .ls-pop.on { display: flex; }
+        .ls-pop > div { width: min(440px, 100%); border-radius: 20px; background: #fff; padding: 22px; text-align: center; animation: scrIn .2s ease-out; border-top: 8px solid #DC2626; }
+        .ls-pop img { display: block; margin: 0 auto; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 4px solid #F26A21; animation: scrShake .5s ease-in-out 2; }
+        .ls-pop h3 { font-size: 24px; font-weight: 900; margin-top: 10px; color: #1A2332; }
+        .ls-pop p { font-size: 15px; color: #4B5563; margin-top: 6px; font-weight: 600; }
+        .ls-pop button { margin-top: 16px; width: 100%; min-height: 56px; border-radius: 14px; background: #F26A21; color: #fff; font-size: 20px; font-weight: 900; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col relative overflow-x-hidden">
@@ -8420,10 +8513,10 @@ let lavUid = 0;
 
         // ── 🔊 음성 안내 (2026-12-19, 원장님 요청: 'AI가 말로도 알려 주기') ──
         //   기기에 들어 있는 한국어 음성(브라우저 speechSynthesis)으로 읽는다 — 돈이 들지 않고 서버를 거치지 않는다.
-        //   선생님 화면(교실 스피커)은 처음부터 켜짐, 학생 태블릿은 처음엔 꺼짐(여러 대가 같이 말하면 울려서) — 기기마다 기억한다.
+        //   선생님 화면 · 교실 화면은 처음부터 켜짐, 학생 태블릿은 처음엔 꺼짐(여러 대가 같이 말하면 울려서) — 기기마다 기억한다.
         //   선생님만 볼 메모(tnote)는 절대 읽지 않는다: 교실 스피커로 학생에게 들리니까.
         //   화면을 다시 그릴 때마다 지난번과 견줘 바뀐 것만 말한다 — 다른 기기(원장님 폰)에서 넘겨도 교실 화면이 똑같이 말한다.
-        const VO = { ok: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window, voice: null, t: {}, s: {} };
+        const VO = { ok: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window, voice: null, t: {}, s: {}, c: {} };
         function voPick() {
             const vs = speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang));
             VO.voice = vs.find(v => /google|yuna|heami|sunhi|female/i.test(v.name)) || vs[0] || null;
@@ -8438,7 +8531,7 @@ let lavUid = 0;
         }
         function voOn(who) {
             if (!VO.ok) return false;
-            try { const v = localStorage.getItem('ls-voice-' + who); return v === null ? who === 't' : v === '1'; } catch (e) { return who === 't'; }
+            try { const v = localStorage.getItem('ls-voice-' + who); return v === null ? who !== 's' : v === '1'; } catch (e) { return who !== 's'; }   // 학생 태블릿만 처음엔 꺼짐
         }
         function voSay(text, cut) {
             if (!VO.ok || !text) return;
@@ -8446,6 +8539,9 @@ let lavUid = 0;
                 if (cut) speechSynthesis.cancel();
                 const u = new SpeechSynthesisUtterance(text);
                 u.lang = 'ko-KR'; if (VO.voice) u.voice = VO.voice; u.rate = 0.95;
+                const face = () => document.getElementById('scr-face');
+                u.onstart = () => { const f = face(); if (f) f.classList.add('talk'); };
+                u.onend = u.onerror = () => { const f = face(); if (f && !speechSynthesis.speaking) f.classList.remove('talk'); };
                 speechSynthesis.speak(u);
             } catch (e) {}
         }
@@ -8461,7 +8557,7 @@ let lavUid = 0;
             voPaint(who);
             if (!on) { try { speechSynthesis.cancel(); } catch (e) {} return; }
             voSay('음성 안내를 켰어요.', true);
-            const v = who === 't' ? LSA.cur : LS.lesson;
+            const v = who === 't' ? LSA.cur : who === 'c' ? SCR.v : LS.lesson;
             if (v) voSay(voStepText(v));
         }
         function voStepText(v) {
@@ -8478,34 +8574,493 @@ let lavUid = 0;
         function voAllDone(v) {   // 선생님 화면에서만: 이 단계를 모든 학생이 끝냈나
             return !!(v.done && v.students && v.students.length && v.students.every(n => (v.done[n] || {})[String(v.cur)] !== undefined));
         }
+        // 지금 이 기기가 말해도 되나: 교실 화면이 켜져 있으면 선생님 화면(폰 · PC)은 조용히 — 소리는 교실 화면 한 곳에서
+        function voCan(who) {
+            if (!voOn(who)) return false;
+            if (who === 't' && (SCR.on || (LSA.cur && LSA.cur.screen_on))) return false;
+            return true;
+        }
+        function voOut(who, text, cut) {
+            if (who === 'c') scrBubble(text);          // 교실 화면은 소리를 꺼도 말풍선에는 띄운다
+            if (voCan(who)) voSay(text, cut);
+        }
         function voWatch(who, v) {
-            const S = VO[who], on = voOn(who);
+            const S = VO[who];
             if (!v || v.status !== 'running') { S.id = null; return; }
             if (S.id !== v.id) {   // 처음 보는 수업: 방금 켠 수업이면 인사, 하던 수업을 연 거면 조용히
                 Object.assign(S, { id: v.id, cur: v.cur, paused: v.paused, all: voAllDone(v), warn: '', over: '' });
-                if (on && v.cur === 0 && v.elapsed < 15) voSay(`수업을 시작합니다. 오늘은 ${v.steps.length}단계예요. ` + voStepText(v), true);
+                if (v.cur === 0 && v.elapsed < 15) voOut(who, `수업을 시작합니다. 오늘은 ${v.steps.length}단계예요. ` + voStepText(v), true);
+                else if (who === 'c') scrBubble(voStepText(v));
                 return;
             }
             if (S.cur !== v.cur) {
                 Object.assign(S, { cur: v.cur, paused: v.paused, all: voAllDone(v) });
-                if (on) voSay(voStepText(v), true);
+                voOut(who, voStepText(v), true);
                 return;
             }
-            if (S.paused !== v.paused) { S.paused = v.paused; if (on) voSay(v.paused ? '잠깐 멈출게요.' : '다시 시작할게요.', true); }
+            if (S.paused !== v.paused) { S.paused = v.paused; voOut(who, v.paused ? '잠깐 멈출게요.' : '다시 시작할게요.', true); }
             const all = voAllDone(v);
-            if (all && !S.all && on) voSay(v.steps[v.cur].kind === '문제 풀이' ? '모두 다 풀었어요.' : '모두 다 했어요.');
+            if (all && !S.all) voOut(who, v.steps[v.cur].kind === '문제 풀이' ? '모두 다 풀었어요.' : '모두 다 했어요.');
             S.all = all;
         }
         // 1초마다: 1분 남았을 때 · 시간이 다 됐을 때 한 번씩 (지나간 뒤에 연 화면은 말하지 않게 몇 초 안쪽일 때만)
         function voTick(who, v, rem) {
             const S = VO[who];
-            if (!v || S.id !== v.id || v.paused || !voOn(who)) return;
+            if (!v || S.id !== v.id || v.paused) return;
             const key = v.id + ':' + v.cur + ':' + v.limit;
-            if (v.limit >= 180 && rem <= 60 && rem > 50 && S.warn !== key) { S.warn = key; voSay('1분 남았어요.'); }
+            if (v.limit >= 180 && rem <= 60 && rem > 50 && S.warn !== key) { S.warn = key; voOut(who, '1분 남았어요.'); }
             if (rem <= 0 && rem > -10 && S.over !== key) {
                 S.over = key;
-                voSay(v.steps[v.cur].kind === '문제 풀이' ? '시간이 다 됐어요. 풀던 문제까지만 마무리해 주세요.' : '이 단계 시간이 다 됐어요.');
+                voOut(who, v.steps[v.cur].kind === '문제 풀이' ? '시간이 다 됐어요. 풀던 문제까지만 마무리해 주세요.' : '이 단계 시간이 다 됐어요.');
             }
+        }
+
+        // ── 📺 교실 화면 · 주의 주기 · 졸음/소음 감지 (2026-12-19, 원장님 요청) ─────────────
+        //   태블릿을 교실 모니터에 연결해 띄우는 큰 화면. 교실 하나에 묶인다: 그 교실에서 수업이 켜지면 저절로 따라가고,
+        //   끝나면 다음 수업을 기다린다. 음성 안내는 이 화면이 낸다(켜져 있으면 선생님 화면은 조용해진다).
+        //   원장님 캐릭터가 지켜보며 말하고, 선생님이 '주의 주기'를 누르면 화면 전체로 크게 띄운다.
+        //   카메라 · 마이크(켜면): 졸음 · 소음을 이 태블릿 안에서만 판단한다. 영상 · 소리는 저장하지도 보내지도 않는다
+        //   (서버로 가는 것은 '소음 경고 · 졸음 경고가 났다'는 사실 하나뿐). 학생 · 학부모 동의를 받은 뒤 쓰기로 함.
+        const FACE_IMG = 'gukchoi-480.webp';
+        const QUIET_KINDS = ['문제 풀이', '스마트 어휘'];      // 조용히 혼자 하는 단계(소음 감지 · 순찰 말은 이때만)
+        const SCR = { on: false, room: '', v: null, at: 0, sig: '', poll: null, tick: null, alertN: null, checkN: null, checkOn: false,
+                      alertTimer: null, endedAt: 0, nextPatrol: 0, bubble: '', lock: null };
+        const ALERT_TXT = {
+            quiet: w => ['🤫 조용히!', `${w}조용히 해 주세요. 지금은 집중할 시간이에요.`],
+            sleep: w => ['😴 졸지 마세요!', `${w}졸면 안 돼요. 고개 들고 자세를 바로 해요.`],
+            focus: w => ['👀 집중!', `${w}집중하세요. 선생님이 보고 있어요.`],
+            good: w => ['👍 잘하고 있어요!', `${w}아주 잘하고 있어요. 그대로 계속해요.`],
+            noise: () => ['🤫 소리가 너무 커요', '지금은 조용히 문제를 풀 시간이에요.'],
+            drowsy: () => ['😴 졸고 있는 사람이 보여요', '모두 고개 들고 집중해요.'],
+        };
+        function lsAlertText(a) {
+            if (a.kind === 'say') return ['💬 선생님 말씀', a.text || ''];
+            return (ALERT_TXT[a.kind] || ALERT_TXT.focus)(a.who ? `${a.who} 학생, ` : '모두 ');
+        }
+        const PATROL = [
+            () => '선생님이 보고 있어요. 끝까지 집중!',
+            (v, rem) => `남은 시간은 ${Math.ceil(rem / 60)}분이에요. 서두르지 말고 꼼꼼하게.`,
+            () => '모르는 문제는 표시해 두고 다음 문제로 넘어가요.',
+            () => '허리 펴고 바른 자세로 앉아 볼까요?',
+        ];
+
+        async function scrOpen(room) {
+            room = room || (LSA.cur && LSA.cur.room);
+            if (!room) return;
+            Object.assign(SCR, { on: true, room, v: null, sig: '', alertN: null, checkN: null, checkOn: false, endedAt: 0, nextPatrol: 0, bubble: '' });
+            VO.c = {};
+            try { localStorage.setItem('ls-screen-room', room); } catch (e) {}
+            const el = document.getElementById('ls-screen');
+            el.classList.add('on');
+            el.innerHTML = '<div class="scr-wait"><h2>교실 화면을 여는 중…</h2></div>';
+            try { if (document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
+            scrWake();
+            clearInterval(SCR.poll); clearInterval(SCR.tick);
+            SCR.poll = setInterval(() => { if (!document.hidden) scrFetch(); }, 2000);
+            SCR.tick = setInterval(scrTick, 1000);
+            await scrFetch(true);
+            const saved = detLoad();       // 지난번에 켜 둔 감지는 다시 켠다(권한을 이미 줬으면 바로 켜진다)
+            DET.sens = saved.sens || 2;
+            if (saved.mic) detMicStart();
+            if (saved.cam) detCamStart();
+        }
+        function scrClose() {
+            if (!confirm('교실 화면을 닫을까요?')) return;
+            SCR.on = false;
+            clearInterval(SCR.poll); clearInterval(SCR.tick); clearTimeout(SCR.alertTimer);
+            detStop('cam'); detStop('mic');
+            try { localStorage.removeItem('ls-screen-room'); } catch (e) {}
+            try { speechSynthesis.cancel(); } catch (e) {}
+            try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+            try { SCR.lock && SCR.lock.release(); } catch (e) {}
+            const el = document.getElementById('ls-screen');
+            el.classList.remove('on'); el.innerHTML = '';
+            if (typeof lsaRefresh === 'function') lsaRefresh(true);
+        }
+        async function scrWake() {   // 모니터가 꺼지지 않게
+            try { if (SCR.on && navigator.wakeLock && (!SCR.lock || SCR.lock.released)) SCR.lock = await navigator.wakeLock.request('screen'); } catch (e) {}
+        }
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) scrWake(); });
+
+        async function scrFetch(force) {
+            if (!SCR.on) return;
+            const r = await adminGet('/api/admin/lesson/live?screen_room=' + encodeURIComponent(SCR.room));
+            if (!r.ok || !SCR.on) return;
+            const v = r.data.lessons.find(l => l.room === SCR.room) || null;
+            if (SCR.v && !v) {   // 수업이 끝났다
+                SCR.endedAt = Date.now();
+                voOut('c', '오늘 수업을 마칩니다. 모두 수고했어요.', true);
+            }
+            SCR.v = v; SCR.at = performance.now();
+            const sig = v ? JSON.stringify([v.id, v.cur, v.paused, v.done, v.limits, v.students]) : 'none';
+            if (force || sig !== SCR.sig) { SCR.sig = sig; scrRender(); }
+            voWatch('c', v);
+            if (v) { scrAlert(v.alert); scrCheck(v.check, v); }
+            scrTick();
+        }
+        function scrBubble(text) {
+            if (!text) return;
+            SCR.bubble = text;
+            const b = document.getElementById('scr-bubble');
+            if (b) b.textContent = text;
+        }
+        function scrRender() {
+            const el = document.getElementById('ls-screen');
+            if (!el || !SCR.on) return;
+            const v = SCR.v;
+            const top = `<div class="scr-top"><span class="room">${escapeHtml(SCR.room)}</span>
+                <span class="ttl">${v ? `${escapeHtml(v.title)}<small>${escapeHtml(v.students.join(' · '))}</small>` : '로지에듀'}</span>
+                <span class="now" id="scr-now"></span>${voBtn('c')}<button onclick="scrClose()">✕ 닫기</button></div>`;
+            let body;
+            if (!v) {
+                const just = SCR.endedAt && Date.now() - SCR.endedAt < 10 * 60000;
+                body = `<div class="scr-body"><div class="scr-wait"><img src="${FACE_IMG}" alt="원장님">
+                    <h2>${just ? '수업 끝! 모두 수고했어요 👏' : '곧 수업을 시작해요'}</h2>
+                    <p>${just ? '선생님이 남긴 할 일은 학습실 \'오늘 할 일\'에 있어요.' : '선생님이 수업을 켜면 이 화면에 오늘 순서와 남은 시간이 나와요.'}</p></div></div>`;
+            } else {
+                const st = v.steps[v.cur], solve = st.kind === '문제 풀이';
+                body = `<div class="scr-body">
+                    <div class="scr-face" id="scr-face">
+                        <div class="pic"><img src="${FACE_IMG}" alt="원장님"></div>
+                        <div class="eye"><i></i>${DET.cam ? '카메라로 지켜보고 있어요' : '선생님이 지켜보고 있어요'}</div>
+                        <div class="scr-bubble" id="scr-bubble">${escapeHtml(SCR.bubble || voStepText(v))}</div>
+                        <div class="scr-sense" id="scr-sense"></div>
+                    </div>
+                    <div class="scr-main">
+                        <div class="kind"><span>${escapeHtml(st.kind)}</span><em>${v.cur + 1} / ${v.steps.length}</em></div>
+                        <div class="title">${escapeHtml(st.title)}</div>
+                        ${st.note ? `<div class="note">${escapeHtml(st.note)}</div>` : ''}
+                        <div class="clock" id="scr-clock"></div>
+                        <div class="cap" id="scr-cap"></div>
+                        <div class="bar" id="scr-bar"><div></div></div>
+                        ${v.paused ? '<div class="paused">⏸ 잠깐 멈춤</div>' : ''}
+                    </div>
+                </div>
+                <div class="scr-foot">
+                    <div class="scr-steps">${v.steps.map((s, i) => `<div class="${i < v.cur ? 'past' : i === v.cur ? 'now' : ''}"><b>${i < v.cur ? '✓' : i + 1}</b>${escapeHtml(s.title)}</div>`).join('')}</div>
+                    <div class="scr-kids">${v.students.map(n => {
+                        const t = (v.done[n] || {})[String(v.cur)];
+                        return `<div class="${t !== undefined ? 'ok' : ''}">${escapeHtml(n)}<span>${t !== undefined ? `✓ ${lsMin(t)} 만에 ${solve ? '다 풀었어요' : '다 했어요'}` : '하는 중…'}</span></div>`;
+                    }).join('')}</div>
+                </div>`;
+            }
+            let ov = document.getElementById('scr-alert');   // 경고 덮개는 그대로 두고 나머지만 다시 그린다
+            if (ov) ov.remove(); else { ov = document.createElement('div'); ov.id = 'scr-alert'; ov.className = 'scr-alert'; }
+            el.innerHTML = top + body;
+            el.appendChild(ov);
+            detPaint();
+            scrTick();
+        }
+        function scrTick() {
+            if (!SCR.on) return;
+            const nowEl = document.getElementById('scr-now');
+            if (nowEl) { const d = new Date(); nowEl.textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; }
+            const v = SCR.v, el = document.getElementById('scr-clock');
+            DET.quiet = !!(v && !v.paused && QUIET_KINDS.includes(v.steps[v.cur].kind));
+            if (!v || !el) return;
+            const e = lsElapsed(v, SCR.at), rem = v.limit - e, over = rem < 0;
+            voTick('c', v, rem);
+            el.textContent = lsFmt(rem);
+            el.classList.toggle('over', over);
+            el.classList.toggle('last', !over && rem <= 60 && !v.paused);
+            const cap = document.getElementById('scr-cap');
+            cap.textContent = v.paused ? '멈춤' : over ? '시간이 지났어요' : '남은 시간';
+            cap.classList.toggle('over', over);
+            const bar = document.getElementById('scr-bar');
+            bar.classList.toggle('over', over);
+            bar.firstElementChild.style.width = `${Math.min(100, v.limit ? e / v.limit * 100 : 0)}%`;
+            // 순찰 말: 조용히 푸는 단계에서 3~5분마다 한 번, 원장님이 한마디(시간이 넉넉할 때만)
+            const now = Date.now();
+            if (DET.quiet && rem > 90 && !SCR.checkOn) {
+                if (!SCR.nextPatrol) SCR.nextPatrol = now + 150000;
+                else if (now > SCR.nextPatrol) {
+                    SCR.nextPatrol = now + 180000 + Math.random() * 120000;
+                    voOut('c', PATROL[Math.floor(Math.random() * PATROL.length)](v, rem));
+                }
+            } else SCR.nextPatrol = 0;
+        }
+        function scrAlert(a) {
+            const n = a ? a.n : 0;
+            if (SCR.alertN === null) { SCR.alertN = n; return; }   // 화면을 열기 전에 난 경고는 띄우지 않는다
+            if (!a || n === SCR.alertN) return;
+            SCR.alertN = n;
+            const ov = document.getElementById('scr-alert');
+            if (!ov) return;
+            const [h, p] = lsAlertText(a);
+            ov.className = 'scr-alert on k-' + a.kind;
+            ov.innerHTML = `<img src="${FACE_IMG}" alt="원장님">${a.who ? `<p style="font-size:6vmin;font-weight:900">${escapeHtml(a.who)} 학생!</p>` : ''}<h2>${escapeHtml(h)}</h2><p>${escapeHtml(p)}</p>`;
+            voOut('c', p, true);
+            clearTimeout(SCR.alertTimer);
+            SCR.alertTimer = setTimeout(() => { if (!SCR.checkOn) ov.className = 'scr-alert'; }, 8000);
+        }
+        function scrCheck(c, v) {
+            const n = c ? c.n : 0;
+            if (SCR.checkN === null) { SCR.checkN = n; return; }   // 열기 전 체크는 넘어간다
+            const ov = document.getElementById('scr-alert');
+            if (!c || !ov || (n === SCR.checkN && !SCR.checkOn)) return;
+            if (n !== SCR.checkN) {
+                if (c.left <= 0) { SCR.checkN = n; return; }
+                SCR.checkN = n; SCR.checkOn = true;
+                voOut('c', '집중 체크! 태블릿에 뜬 버튼을 30초 안에 눌러 주세요.', true);
+            }
+            const here = c.here || {}, all = v.students.every(s => s in here);
+            const doneNow = c.left <= 0 || all;
+            ov.className = 'scr-alert on k-check';
+            ov.innerHTML = `<img src="${FACE_IMG}" alt="원장님"><h2>✋ 집중 체크!</h2>
+                <p>${doneNow ? '확인 끝!' : `태블릿에서 '여기 있어요'를 눌러 주세요 · ${Math.max(0, c.left)}초`}</p>
+                <div class="kids">${v.students.map(s => `<span class="${s in here ? 'ok' : ''}">${s in here ? '✓ ' : ''}${escapeHtml(s)}</span>`).join('')}</div>`;
+            if (doneNow) {
+                SCR.checkOn = false;
+                const miss = v.students.filter(s => !(s in here));
+                voOut('c', miss.length ? `${miss.join(', ')} 학생, 대답이 없네요. 졸면 안 돼요!` : '모두 잘 대답했어요. 계속 집중해요!', true);
+                clearTimeout(SCR.alertTimer);
+                SCR.alertTimer = setTimeout(() => { ov.className = 'scr-alert'; }, 5000);
+            }
+        }
+
+        // ── 졸음 · 소음 감지 (교실 화면 태블릿 안에서만) ──
+        //   소음: 마이크 소리 크기를 0.2초마다 재서, 처음 5초로 '평소 소리'를 잡고 그보다 크게(민감도) 4초 중 2.6초 넘게 이어지면 경고.
+        //         조용히 푸는 단계(문제 풀이 · 스마트 어휘)에서만, 이 화면이 말하는 동안은 세지 않는다. 경고는 1분에 한 번까지.
+        //   졸음: 카메라로 0.5초마다 얼굴을 찾아(MediaPipe, 기기 안에서 계산) 눈 감은 정도를 본다.
+        //         눈 감은 얼굴이 정한 시간 넘게 이어지거나, 조용히 푸는 단계에서 보이던 얼굴 수가 15초 넘게 줄면(엎드림) 경고.
+        //         고개를 숙여 문제를 읽을 때도 눈을 감은 것처럼 보일 수 있어서 시간을 넉넉히 둔다 — 교실에서 민감도를 맞춰 쓴다.
+        const DET = { cam: false, mic: false, quiet: false, sens: 2, loading: false, err: '',
+                      astream: null, ac: null, an: null, buf: null, micTimer: null, lvl: -100, base: null, calib: [], loud: [], lastNoise: 0, muteUntil: 0, th: 0,
+                      stream: null, video: null, fl: null, camTimer: null, faces: 0, seen: [], closedSince: 0, fewSince: 0, lastDrowsy: 0 };
+        const DET_DB = [0, 20, 14, 9];              // 소음: 평소보다 몇 dB 크면 시끄럽다 (1 낮음 · 2 보통 · 3 높음)
+        const DET_EYE = [0, .85, .75, .65];         // 눈 감음으로 보는 점수
+        const DET_EYE_SEC = [0, 20, 12, 8];         // 눈 감음이 몇 초 이어지면 졸음
+        const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+        const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+        function detLoad() { try { return JSON.parse(localStorage.getItem('ls-det') || '{}') || {}; } catch (e) { return {}; } }
+        function detSave() { try { localStorage.setItem('ls-det', JSON.stringify({ cam: DET.cam, mic: DET.mic, sens: DET.sens })); } catch (e) {} }
+        function detToggle(k) {
+            if (k === 'cam') DET.cam ? (detStop('cam'), detSave(), detPaint()) : detCamStart();
+            else DET.mic ? (detStop('mic'), detSave(), detPaint()) : detMicStart();
+        }
+        function detSens(n) { DET.sens = n; detSave(); detPaint(); }
+        function detPaint() {
+            const box = document.getElementById('scr-sense');
+            if (!box) return;
+            const b = (on, k, label) => `<button class="ls-vo ${on ? 'on' : ''}" style="min-height:4.4vmin;font-size:1.9vmin" onclick="detToggle('${k}')">${label} ${on ? '켜짐' : '꺼짐'}</button>`;
+            box.innerHTML = `
+                <div>${b(DET.cam, 'cam', '📷 졸음 감지')}<span id="det-cam">${DET.loading ? '준비 중…' : DET.cam ? `얼굴 ${DET.faces}명` : ''}</span></div>
+                <div>${b(DET.mic, 'mic', '🎤 소음 감지')}${DET.mic ? `<span class="lv"><b id="det-lv"></b><u id="det-th"></u></span>` : ''}</div>
+                <div>민감도 ${[1, 2, 3].map(n => `<button class="ls-vo ${DET.sens === n ? 'on' : ''}" style="min-height:3.6vmin;font-size:1.7vmin;padding:0 1vmin" onclick="detSens(${n})">${['', '낮음', '보통', '높음'][n]}</button>`).join('')}</div>
+                <div style="font-size:1.6vmin">${DET.err ? `⚠️ ${escapeHtml(DET.err)}` : '영상 · 소리는 저장하지도 보내지도 않아요'}</div>`;
+            const eye = document.querySelector('#scr-face .eye');
+            if (eye) eye.innerHTML = `<i></i>${DET.cam ? '카메라로 지켜보고 있어요' : '선생님이 지켜보고 있어요'}`;
+        }
+        function detStop(k) {
+            if (k === 'mic') {
+                clearInterval(DET.micTimer); DET.micTimer = null; DET.mic = false;
+                try { DET.astream && DET.astream.getTracks().forEach(t => t.stop()); } catch (e) {}
+                try { DET.ac && DET.ac.close(); } catch (e) {}
+                DET.astream = DET.ac = DET.an = null;
+            } else {
+                clearInterval(DET.camTimer); DET.camTimer = null; DET.cam = false; DET.faces = 0;
+                try { DET.stream && DET.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+                DET.stream = null;
+                if (DET.video) { DET.video.srcObject = null; DET.video = null; }
+            }
+        }
+        async function detMicStart() {
+            DET.err = '';
+            try {
+                DET.astream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false });
+                const AC = window.AudioContext || window.webkitAudioContext;
+                DET.ac = new AC();
+                try { await DET.ac.resume(); } catch (e) {}
+                const src = DET.ac.createMediaStreamSource(DET.astream);
+                DET.an = DET.ac.createAnalyser(); DET.an.fftSize = 2048;
+                src.connect(DET.an);
+                DET.buf = new Float32Array(DET.an.fftSize);
+                Object.assign(DET, { base: null, calib: [], loud: [], mic: true });
+                clearInterval(DET.micTimer);
+                DET.micTimer = setInterval(detMicTick, 200);
+            } catch (e) { detStop('mic'); DET.err = '마이크를 켜지 못했어요. 브라우저에서 마이크 권한을 허용해 주세요.'; }
+            detSave(); detPaint();
+        }
+        function detLevel(db) { return Math.max(0, Math.min(100, (db + 80) / 70 * 100)); }
+        function detMicTick() {
+            if (!DET.an) return;
+            DET.an.getFloatTimeDomainData(DET.buf);
+            let sum = 0;
+            for (let i = 0; i < DET.buf.length; i++) sum += DET.buf[i] * DET.buf[i];
+            const db = 10 * Math.log10(sum / DET.buf.length + 1e-12), now = Date.now();
+            DET.lvl = db;
+            if (VO.ok && speechSynthesis.speaking) DET.muteUntil = now + 1500;   // 이 화면 목소리는 세지 않는다
+            const muted = now < DET.muteUntil;
+            if (DET.base === null) {                // 처음 5초: 평소 소리 잡기
+                if (!muted) DET.calib.push(db);
+                if (DET.calib.length >= 25) { const c = DET.calib.slice().sort((a, b) => a - b); DET.base = c[Math.floor(c.length / 2)]; }
+            } else {
+                const th = DET.th = Math.max(DET.base + DET_DB[DET.sens], -55);
+                const loud = db > th;
+                if (!loud && !muted) DET.base = DET.base * 0.995 + db * 0.005;     // 조용할 때 평소 소리를 천천히 따라간다
+                DET.loud.push(loud && !muted && DET.quiet && SCR.on && !SCR.checkOn ? 1 : 0);
+                if (DET.loud.length > 20) DET.loud.shift();                       // 최근 4초
+                if (DET.loud.reduce((a, b) => a + b, 0) >= 13 && now - DET.lastNoise > 60000) {
+                    DET.lastNoise = now; DET.loud = []; detFire('noise');
+                }
+            }
+            const lv = document.getElementById('det-lv'), thEl = document.getElementById('det-th');
+            if (lv) { lv.style.width = detLevel(db) + '%'; lv.classList.toggle('hot', DET.base !== null && db > DET.th); }
+            if (thEl) thEl.style.left = (DET.base === null ? 100 : detLevel(DET.th)) + '%';
+        }
+        async function detCamStart() {
+            if (DET.loading) return;
+            DET.loading = true; DET.err = ''; detPaint();
+            try {
+                DET.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+                const vid = document.createElement('video');
+                vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.autoplay = true;
+                vid.srcObject = DET.stream;
+                DET.video = vid;
+                await vid.play();
+                if (!DET.fl) {
+                    const V = await import(`${MP}/vision_bundle.mjs`);
+                    const files = await V.FilesetResolver.forVisionTasks(`${MP}/wasm`);
+                    DET.fl = await V.FaceLandmarker.createFromOptions(files, {
+                        baseOptions: { modelAssetPath: MP_MODEL, delegate: 'CPU' },
+                        runningMode: 'VIDEO', numFaces: 6, outputFaceBlendshapes: true });
+                }
+                Object.assign(DET, { cam: true, seen: [], closedSince: 0, fewSince: 0 });
+                clearInterval(DET.camTimer);
+                DET.camTimer = setInterval(detCamTick, 500);
+            } catch (e) { detStop('cam'); DET.err = '카메라를 켜지 못했어요. 카메라 권한과 인터넷 연결을 확인해 주세요.'; }
+            DET.loading = false;
+            detSave(); detPaint();
+        }
+        // 얼굴 하나의 눈 감은 정도(0~1)
+        function detBlink(b) {
+            const g = k => ((b.categories || []).find(c => c.categoryName === k) || {}).score || 0;
+            return (g('eyeBlinkLeft') + g('eyeBlinkRight')) / 2;
+        }
+        // 한 번 본 결과로 졸음 판단 — 따로 시험할 수 있게 계산만
+        function detJudge(blinks, now) {
+            const n = blinks.length;
+            DET.faces = n;
+            DET.seen.push([now, n]);
+            DET.seen = DET.seen.filter(x => now - x[0] < 60000);
+            const crowd = Math.max(0, ...DET.seen.map(x => x[1]));               // 최근 1분 동안 가장 많이 보인 얼굴 수
+            DET.closedSince = blinks.some(x => x > DET_EYE[DET.sens]) ? (DET.closedSince || now) : 0;
+            DET.fewSince = DET.quiet && n < crowd ? (DET.fewSince || now) : 0;
+            const v = SCR.v;
+            if (!v || v.paused || SCR.checkOn) return false;
+            const eyes = DET.closedSince && now - DET.closedSince >= DET_EYE_SEC[DET.sens] * 1000;
+            const gone = DET.fewSince && now - DET.fewSince >= 15000;
+            if ((eyes || gone) && now - DET.lastDrowsy > 60000) {
+                DET.lastDrowsy = now; DET.closedSince = 0; DET.fewSince = 0;
+                DET.seen = DET.seen.map(x => [x[0], Math.min(x[1], n)]);         // 한 번 알렸으면 지금 인원부터 다시 센다
+                return true;
+            }
+            return false;
+        }
+        function detCamTick() {
+            if (!DET.fl || !DET.video || DET.video.readyState < 2) return;
+            let r;
+            try { r = DET.fl.detectForVideo(DET.video, performance.now()); } catch (e) { return; }
+            if (detJudge((r.faceBlendshapes || []).map(detBlink), Date.now())) detFire('drowsy');
+            const s = document.getElementById('det-cam');
+            if (s) s.textContent = `얼굴 ${DET.faces}명`;
+        }
+        async function detFire(kind) {
+            const v = SCR.v;
+            if (!v || !SCR.on) return;
+            const r = await adminPost(`/api/admin/lesson/s/${encodeURIComponent(v.id)}/act`, { act: 'alert', kind });
+            if (r.ok && SCR.on) { SCR.v = r.data.lesson; SCR.at = performance.now(); scrAlert(SCR.v.alert); }
+        }
+
+        // ── 선생님 화면: 주의 주기 ──
+        function lsaWarnBox(v) {
+            const who = document.getElementById('lsa-warn-who')?.value || '';
+            const text = document.getElementById('lsa-warn-text')?.value || '';
+            const c = v.check, here = (c && c.here) || {};
+            const cnt = {};
+            (v.alert_log || []).forEach(a => { cnt[a.kind] = (cnt[a.kind] || 0) + 1; });
+            const names = { quiet: '🤫 조용히', sleep: '😴 졸지 마', focus: '👀 집중', good: '👍 칭찬', say: '💬 말', noise: '🎤 소음(자동)', drowsy: '📷 졸음(자동)' };
+            const log = Object.keys(names).filter(k => cnt[k]).map(k => `${names[k]} ${cnt[k]}`).join(' · ');
+            return `<div class="ls-box"><h3>📢 주의 주기 <small>교실 화면 · 학생 태블릿에 크게 뜨고 말로도 해요</small></h3>
+                <div class="ls-warn">
+                    <div class="row"><select id="lsa-warn-who"><option value="">모두에게</option>${v.students.map(n => `<option ${n === who ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select></div>
+                    <div class="row">
+                        <button class="ls-btn ghost" onclick="lsaWarn('quiet')">🤫 조용히</button>
+                        <button class="ls-btn ghost" onclick="lsaWarn('sleep')">😴 졸지 마</button>
+                        <button class="ls-btn ghost" onclick="lsaWarn('focus')">👀 집중</button>
+                        <button class="ls-btn ghost" onclick="lsaWarn('good')">👍 칭찬</button>
+                    </div>
+                    <div class="row"><input id="lsa-warn-text" maxlength="60" style="flex:1;min-width:160px" value="${escAttr(text)}" placeholder="직접 할 말 (예: 3번 문제 다시 읽어 보세요)"><button class="ls-btn" style="flex:none" onclick="lsaWarn('say')">💬 말하기</button></div>
+                    <div class="row"><button class="ls-btn ghost" onclick="lsaAct('check')">✋ 집중 체크 (30초)</button></div>
+                    ${c ? `<div class="chk">${c.left > 0 ? `<span>기다리는 중 ${c.left}초</span>` : ''}${v.students.map(n => n in here ? `<span class="ok">✓ ${escapeHtml(n)} ${here[n]}초</span>` : `<span class="${c.left > 0 ? '' : 'no'}">${escapeHtml(n)} ${c.left > 0 ? '…' : '응답 없음'}</span>`).join('')}</div>` : ''}
+                    ${log ? `<p class="ls-muted">오늘 이 수업: ${log}</p>` : ''}
+                </div></div>`;
+        }
+        async function lsaWarn(kind) {
+            const v = LSA.cur;
+            if (!v) return;
+            const who = document.getElementById('lsa-warn-who')?.value || '';
+            const box = document.getElementById('lsa-warn-text'), text = box ? box.value.trim() : '';
+            if (kind === 'say' && !text) return showToast('할 말을 적어 주세요.');
+            const r = await adminPost(`/api/admin/lesson/s/${encodeURIComponent(v.id)}/act`, { act: 'alert', kind, who, text: kind === 'say' ? text : '' });
+            if (!r.ok) return alert(r.message);
+            if (kind === 'say' && box) box.value = '';
+            LSA.cur = r.data.lesson; LSA.at = performance.now();
+            showToast(v.screen_on ? '교실 화면에 띄웠어요' : '학생 태블릿에 보냈어요');
+            lsaRender();
+        }
+
+        // ── 학생 태블릿: 경고 · 집중 체크 (수업 화면이 아닌 곳 — 스마트 어휘 등 — 에서도 뜬다) ──
+        const LP = { alertN: null, timer: null, bg: null, mode: '' };
+        function lsPopShow(head, text, btn, mode) {
+            const el = document.getElementById('ls-pop');
+            if (!el) return;
+            LP.mode = mode;
+            el.innerHTML = `<div><img src="${FACE_IMG}" alt="원장님"><h3>${escapeHtml(head)}</h3><p>${escapeHtml(text)}</p>${btn || '<button onclick="lsPopHide()">알겠어요</button>'}</div>`;
+            el.classList.add('on');
+            clearTimeout(LP.timer);
+            if (mode === 'alert') LP.timer = setTimeout(lsPopHide, 8000);
+        }
+        function lsPopHide() { const el = document.getElementById('ls-pop'); if (el) el.classList.remove('on'); LP.mode = ''; }
+        function lsPop(v) {
+            const a = v && v.alert, c = v && v.check;
+            if (LP.alertN === null) LP.alertN = a ? a.n : 0;          // 처음 본 경고(이미 지난 것)는 띄우지 않는다
+            else if (a && a.n !== LP.alertN) {
+                LP.alertN = a.n;
+                const [h, p] = lsAlertText(a);
+                lsPopShow(h, p, null, 'alert');
+                if (voOn('s')) voSay(p, true);
+                try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+            }
+            if (c && !c.done && c.left > 0) {
+                const first = LP.mode !== 'check';
+                lsPopShow('✋ 집중 체크!', `${c.left}초 안에 아래 버튼을 눌러 주세요.`, `<button onclick="lsHere(${+c.n})">여기 있어요!</button>`, 'check');
+                if (first) { try { navigator.vibrate && navigator.vibrate(400); } catch (e) {} if (voOn('s')) voSay('집중 체크! 버튼을 눌러 주세요.', true); }
+            } else if (LP.mode === 'check') lsPopHide();
+        }
+        async function lsHere(n) {
+            const v = LS.lesson || LP.v;
+            if (!v || !currentUser) return lsPopHide();
+            try {
+                const r = await fetch(`${API_URL}/api/student/lesson/here`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ student_name: currentUser.name, id: v.id, n }) });
+                const d = await r.json();
+                lsPopHide();
+                showToast(r.ok ? '확인했어요 👍 계속 집중!' : (d.detail || '시간이 지났어요.'));
+            } catch (e) { showToast('서버에 연결하지 못했어요. 다시 눌러 주세요.'); }
+        }
+        function lsBgStart() {
+            if (LP.bg) return;
+            LP.bg = setInterval(async () => {
+                if (!currentUser || currentUser.isAdmin) { clearInterval(LP.bg); LP.bg = null; return; }
+                if (document.hidden || location.hash === '#prog-lesson') return;     // 수업 화면에서는 그쪽이 묻는다
+                let d;
+                try { d = await (await fetch(`${API_URL}/api/student/lesson?student_name=${encodeURIComponent(currentUser.name)}`)).json(); } catch (e) { return; }
+                const v = d && d.success ? d.lesson : null;
+                LP.v = v;
+                if (!v) { clearInterval(LP.bg); LP.bg = null; lsPopHide(); return; }
+                lsPop(v);
+            }, 5000);
         }
 
         // ── 학생: 수업 화면 ──
@@ -8525,6 +9080,8 @@ let lavUid = 0;
             catch (e) { return; }
             if (!d || !d.success) return;
             if (LS.lesson && !d.lesson) { LS.ended = true; if (voOn('s')) voSay('수업이 끝났어요. 수고했어요.', true); }
+            lsPop(d.lesson);
+            if (d.lesson) lsBgStart();
             const changed = !LS.lesson || !d.lesson || LS.lesson.id !== d.lesson.id || LS.lesson.cur !== d.lesson.cur
                 || JSON.stringify(LS.lesson.mine) !== JSON.stringify(d.lesson.mine) || LS.lesson.paused !== d.lesson.paused
                 || JSON.stringify(LS.lesson.limits) !== JSON.stringify(d.lesson.limits);
@@ -8605,7 +9162,7 @@ let lavUid = 0;
             if (!currentUser || currentUser.isAdmin) return;
             try {
                 const d = await (await fetch(`${API_URL}/api/student/today_tasks?student_name=${encodeURIComponent(currentUser.name)}`)).json();
-                if (d && d.success) TT.data = d;
+                if (d && d.success) { TT.data = d; if (d.lesson) lsBgStart(); }
             } catch (e) { /* 서버가 깨는 중이면 다음에 */ }
             renderTodayCard();
             if (!TT.poll) TT.poll = setInterval(() => {   // 학습실에 있는 동안 30초마다: 수업이 켜지면 바로 보이게
@@ -8634,7 +9191,7 @@ let lavUid = 0;
         function lsaVisible() { const el = document.getElementById('admin-lesson'); return el && el.style.display !== 'none' && location.hash === '#prog-admin'; }
         async function lsaLoad() {
             clearInterval(LSA.poll); clearInterval(LSA.tick);
-            LSA.poll = setInterval(() => { if (!lsaVisible()) { clearInterval(LSA.poll); clearInterval(LSA.tick); return; } if (!document.hidden) lsaRefresh(); }, 3000);
+            LSA.poll = setInterval(() => { if (!lsaVisible()) { clearInterval(LSA.poll); clearInterval(LSA.tick); return; } if (!document.hidden && !SCR.on) lsaRefresh(); }, 3000);
             LSA.tick = setInterval(lsaTick, 1000);
             if (!LSA.roster) {
                 const r = await adminGet('/api/admin/lesson/roster');
@@ -8645,6 +9202,9 @@ let lavUid = 0;
             const t = await adminGet('/api/admin/lesson/templates');
             if (t.ok) LSA.tpls = t.data.templates;
             await lsaRefresh(true);
+            let room = '';   // 교실 모니터용 태블릿: 교실 화면을 켜 둔 채 다시 열리면 바로 교실 화면으로
+            try { room = localStorage.getItem('ls-screen-room') || ''; } catch (e) {}
+            if (room && !SCR.on) scrOpen(room);
         }
         async function lsaRefresh(render) {
             if (LSA.mode === 'run' && LSA.cur) {
@@ -8652,8 +9212,8 @@ let lavUid = 0;
                 if (!r.ok) return;
                 const old = LSA.cur;
                 LSA.cur = r.data.lesson; LSA.at = performance.now();
-                if (render || old.cur !== LSA.cur.cur || old.paused !== LSA.cur.paused || JSON.stringify(old.done) !== JSON.stringify(LSA.cur.done)
-                    || JSON.stringify(old.limits) !== JSON.stringify(LSA.cur.limits) || old.status !== LSA.cur.status) lsaRender(); else lsaTick();
+                const sig = x => JSON.stringify([x.cur, x.paused, x.done, x.limits, x.status, x.screen_on, (x.alert || {}).n, x.check, (x.alert_log || []).length]);
+                if (render || sig(old) !== sig(LSA.cur)) lsaRender(); else lsaTick();
                 return;
             }
             const r = await adminGet('/api/admin/lesson/live');
@@ -8773,8 +9333,9 @@ let lavUid = 0;
                     <button class="ls-btn ghost" onclick="lsaHome()">← 수업 목록</button>
                     <span class="who">${escapeHtml(v.room)}<small>${escapeHtml(v.students.join(' · '))} · ${escapeHtml(v.title)}</small></span>
                     <span class="ls-muted" style="margin-left:auto">수업 시간 <b id="lsa-total" style="font-family:var(--kv-mono)"></b></span>
-                    ${voBtn('t')}
-                    <button class="ls-vo" onclick="voSay(voStepText(LSA.cur), true)" title="지금 단계를 다시 읽어 줘요">🔁 다시 말하기</button>
+                    ${v.screen_on ? '<span class="ls-scr-on">● 교실 화면 켜짐 · 소리는 교실 화면에서 나요</span>' : voBtn('t')}
+                    ${v.screen_on ? '' : `<button class="ls-vo" onclick="voSay(voStepText(LSA.cur), true)" title="지금 단계를 다시 읽어 줘요">🔁 다시 말하기</button>`}
+                    <button class="ls-vo" onclick="scrOpen()" title="이 기기를 교실 모니터용 큰 화면으로">📺 교실 화면</button>
                 </div>
                 <div class="ls-grid two">
                     <div class="ls-box ls-now" style="margin:0">
@@ -8795,6 +9356,7 @@ let lavUid = 0;
                     </div>
                     <div>
                         <div class="ls-box"><h3>학생 <small>이 단계에서 '다 했어요'를 누르면 여기 떠요</small></h3><div class="ls-who">${who}</div></div>
+                        ${lsaWarnBox(v)}
                         <div class="ls-box"><h3>순서 <small>누르면 그 단계로</small></h3><div class="ls-steps" style="margin:0">${v.steps.map((s, i) => `
                             <button class="ls-st ${i < v.cur ? 'past' : i === v.cur ? 'now' : ''}" onclick="lsaAct('go',${i})">
                                 <span class="n">${i < v.cur ? '✓' : i + 1}</span>
@@ -8832,7 +9394,7 @@ let lavUid = 0;
             const r = await adminPost(`/api/admin/lesson/s/${encodeURIComponent(v.id)}/act`, { act, to: act === 'go' ? x : 0, n: act === 'add' ? x : 0 });
             if (!r.ok) return alert(r.message);
             LSA.cur = r.data.lesson; LSA.at = performance.now();
-            if (act === 'end') { LSA.ended = r.data.lesson; LSA.mode = 'end'; LSA.cur = null; VO.t.id = null; if (voOn('t')) voSay('오늘 수업을 마칩니다. 모두 수고했어요.', true); }
+            if (act === 'end') { const scr = LSA.cur.screen_on; LSA.ended = r.data.lesson; LSA.mode = 'end'; LSA.cur = null; VO.t.id = null; if (!scr && voCan('t')) voSay('오늘 수업을 마칩니다. 모두 수고했어요.', true); }
             lsaRender();
         }
         function lsaEnd() { if (confirm('수업을 끝낼까요? 학생 태블릿에서도 수업이 닫혀요.')) lsaAct('end'); }
@@ -23102,5 +23664,7 @@ let lavUid = 0;
     window.addEventListener('DOMContentLoaded', () => setTimeout(() => { saSyncRole(); saSyncTabs(); saRender(); }, 0));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') saCloseSheet(); });
     </script>
+    <div id="ls-screen"></div>
+    <div id="ls-pop" class="ls-pop"></div>
 </body>
 </html>
