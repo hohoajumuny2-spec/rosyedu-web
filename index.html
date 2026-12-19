@@ -814,6 +814,16 @@
         html.role-assistant #prog-admin .admin-nav-group:not(:has([data-asst])) { display: none !important; }
         .as-nav-n { display: inline-block; margin-left: 4px; min-width: 18px; padding: 0 5px; border-radius: 999px; background: #f59e0b; color: #111; font-size: 11px; font-weight: 900; line-height: 18px; text-align: center; }
         .as-nav-n.hidden { display: none; }
+        #prog-admin .admin-nav-btn.adm-child { display: none !important; }   /* 큰 메뉴 안의 작은 탭으로 옮김 */
+        .adm-sub { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 6px; border-radius: 14px; background: #151922; border: 1px solid #2a3142; }
+        .adm-sub button { font-size: 14px; font-weight: 800; padding: 8px 14px; border-radius: 10px; color: #c3cad6; background: transparent; border: 1px solid transparent; white-space: nowrap; }
+        .adm-sub button:hover { background: #1d2230; }
+        .adm-sub button.on { background: #F26A21; color: #fff; }
+        html.theme-a .adm-sub { background: #F3F4F6; border-color: #E5E7EB; }
+        html.theme-a .adm-sub button { color: #4B5260; }
+        html.theme-a .adm-sub button:hover { background: #fff; }
+        html.theme-a .adm-sub button.on { background: #F26A21; color: #fff; }
+        html.lsa-run .adm-sub, html.tool-mode .adm-sub { display: none !important; }
         .as-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
         .as-counts div { background: #111827; border: 1px solid #374151; border-radius: 10px; padding: 10px 12px; }
         .as-counts b { display: block; font-size: 24px; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
@@ -3872,17 +3882,10 @@
                     </style>
                     <nav aria-label="관리자 메뉴" class="admin-nav">
                         <div class="admin-nav-group">
-                            <p class="admin-nav-title"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>수업 운영</p>
-                            <div class="flex flex-wrap gap-1.5">
-                                <button onclick="switchAdminTab('admin-assist')" id="btn-admin-assist" data-asst class="admin-nav-btn" title="조교가 받은 질문 · 원장님 답변 · 해설 제작 목록 · 학부모 리포트">수업 질문<span id="as-nav-n" class="as-nav-n hidden"></span></button>
-                                <button onclick="switchAdminTab('admin-photo')" id="btn-admin-photo" data-asst class="admin-nav-btn" title="학원 태블릿으로 시험지를 찍으면 그 학생 기록에 바로 저장">시험지 촬영 📷</button>
-                            </div>
-                        </div>
-                        <div class="admin-nav-group">
                             <p class="admin-nav-title"><i class="fa-solid fa-user-group mr-1.5"></i>학생 관리</p>
                             <div class="flex flex-wrap gap-1.5">
                                 <button onclick="switchAdminTab('admin-overview')" id="btn-admin-overview" data-asst class="admin-nav-btn" title="키오스크 출결과 성적을 학생마다 한 줄로">한눈에 보기</button>
-                                <button onclick="switchAdminTab('admin-weak')" id="btn-admin-weak" class="admin-nav-btn" title="채점 결과로 학생마다 약한 유형 · 정답률 · 틀린 이유">약점 분석 🎯</button>
+                                <button onclick="switchAdminTab('admin-weak')" id="btn-admin-weak" class="admin-nav-btn adm-child" title="채점 결과로 학생마다 약한 유형 · 정답률 · 틀린 이유">약점 분석 🎯</button>
                                 <button onclick="switchAdminTab('admin-qna')" id="btn-admin-qna" class="admin-nav-btn" title="학생이 남긴 질문에 답하고, 답을 다른 학생에게도 보여 주기">학생 질문 🙋<span id="admin-qna-badge" class="hidden ml-1 text-[10px] font-black bg-rose-600 text-white rounded-full px-1.5 py-0.5"></span></button>
                                 <button onclick="switchAdminTab('admin-users')" id="btn-admin-users" data-asst class="admin-nav-btn">학생 명단</button>
                                 <a href="https://logyedu.com/admin/study/nudge" target="_blank" rel="noopener" class="admin-nav-btn admin-nav-link" title="재촉 · 클리닉 카톡은 홈페이지 관리자로 옮겼습니다">재촉 · 클리닉 카톡 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5"></i></a>
@@ -3892,12 +3895,13 @@
                         <div class="admin-nav-group">
                             <p class="admin-nav-title"><i class="fa-solid fa-book-open mr-1.5"></i>수업 · 과제</p>
                             <div class="flex flex-wrap gap-1.5">
-                                <button onclick="switchAdminTab('admin-hw')" id="btn-admin-hw" data-asst class="admin-nav-btn">과제</button>
-                                <button onclick="switchAdminTab('admin-lesson')" id="btn-admin-lesson" data-asst class="admin-nav-btn" title="교실마다 수업 순서 · 남은 시간을 선생님 화면과 학생 태블릿에 함께 띄우기 · 학생별 할 일">수업 진행 ⏱</button>
+                                <button onclick="switchAdminTab('admin-hw')" id="btn-admin-hw" data-asst class="admin-nav-btn" title="과제 · 강의">과제 · 강의</button>
+                                <button onclick="switchAdminTab('admin-lesson')" id="btn-admin-lesson" data-asst class="admin-nav-btn" title="수업 진행 · 수업 질문 · 시험지 촬영">수업 진행 ⏱<span id="as-nav-n" class="as-nav-n hidden" title="수업 질문 대기"></span></button>
+                                <button onclick="switchAdminTab('admin-assist')" id="btn-admin-assist" data-asst class="admin-nav-btn adm-child">수업 질문</button>
+                                <button onclick="switchAdminTab('admin-photo')" id="btn-admin-photo" data-asst class="admin-nav-btn adm-child">시험지 촬영 📷</button>
                                 <button onclick="switchAdminTab('admin-kvocab')" id="btn-admin-kvocab" class="admin-nav-btn" title="중1 ~ 고3 매일 국어 어휘 · 반별 어휘 숙제 · 단어장">스마트 어휘 📚</button>
-                                <button onclick="switchAdminTab('admin-lecture')" id="btn-admin-lecture" class="admin-nav-btn">강의</button>
-                                <button onclick="switchAdminTab('admin-schedule')" id="btn-admin-schedule" data-asst class="admin-nav-btn">시험일정 · 클리닉</button>
-                                <button onclick="switchAdminTab('admin-clinic')" id="btn-admin-clinic" data-asst class="admin-nav-btn">클리닉 운영 🩺</button>
+                                <button onclick="switchAdminTab('admin-lecture')" id="btn-admin-lecture" class="admin-nav-btn adm-child">강의</button>
+                                <button onclick="switchAdminTab('admin-clinic')" id="btn-admin-clinic" data-asst class="admin-nav-btn" title="클리닉 운영 · 시험 일정 · 클리닉 일정 · 클리닉 신청">클리닉 🩺</button>
                                 <button onclick="switchAdminTab('admin-survey')" id="btn-admin-survey" class="admin-nav-btn">설문조사 📝</button>
                             </div>
                         </div>
@@ -3916,6 +3920,8 @@
                             </div>
                         </div>
                     </nav>
+                    <!-- 한 메뉴 안의 작은 탭(수업 진행 · 수업 질문 · 시험지 촬영 / 과제 · 강의 / 한눈에 보기 · 약점 분석) -->
+                    <div id="adm-sub" class="adm-sub" style="display:none"></div>
 
                     <!-- 원장님이 학생 대신 채점하기 -->
                     <!-- 💡 기록은 학생이 직접 낸 것과 똑같이 남는다 (같은 제출 경로를 쓴다). -->
@@ -4010,101 +4016,6 @@
                     <!-- 명단 관리 -->
                     <!-- 💡 학생이 제일 자주 묻는 두 가지를 원장님이 여기서 적어둔다.
                          적어두면 학생 바탕화면 맨 위와 마이페이지에 바로 뜬다. -->
-                    <div id="admin-schedule" class="admin-tab-content grid grid-cols-1 lg:grid-cols-2 gap-4" style="display:none;">
-                        <div class="bg-[#151922] p-5 rounded-xl border border-gray-700">
-                            <h3 class="text-lg font-bold text-amber-300 mb-1"><i class="fa-regular fa-calendar-days mr-2"></i>시험 일정</h3>
-                            <p class="text-[11px] text-gray-500 mb-4">학교와 학년을 적으면 그 학생들에게만 D-day가 뜹니다. 둘 다 비우면 학원 전체에 뜹니다.</p>
-                            <div class="grid grid-cols-2 gap-2 mb-2">
-                                <input id="ed-school" placeholder="학교 (예: 대치고)" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                                <input id="ed-grade" placeholder="학년 (예: 2)" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                            </div>
-                            <div class="grid grid-cols-2 gap-2 mb-2">
-                                <input id="ed-title" value="중간고사" placeholder="시험 이름" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                                <input id="ed-date" type="date" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                            </div>
-                            <input id="ed-memo" placeholder="메모 (선택) — 예: 국어는 1교시" class="w-full p-2 mb-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                            <button onclick="saveExamDate()" class="w-full bg-amber-600 hover:bg-amber-700 py-2.5 text-white font-bold rounded transition text-sm">시험 일정 추가</button>
-                            <div id="ed-list" class="mt-4 space-y-2 max-h-80 overflow-y-auto"></div>
-                        </div>
-
-                        <div class="bg-[#151922] p-5 rounded-xl border border-gray-700">
-                            <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
-                                <h3 class="text-lg font-bold text-sky-300"><i class="fa-solid fa-user-clock mr-2"></i>클리닉 일정</h3>
-                                <div class="flex gap-1">
-                                    <button onclick="setClinicView('week')" id="cl-view-week" class="px-3 py-1.5 rounded text-xs font-bold bg-sky-600 text-white">매주</button>
-                                    <button onclick="setClinicView('once')" id="cl-view-once" class="px-3 py-1.5 rounded text-xs font-bold bg-gray-700 text-gray-300">날짜별 보강</button>
-                                    <button onclick="setClinicView('check')" id="cl-view-check" class="px-3 py-1.5 rounded text-xs font-bold bg-gray-700 text-gray-300">출석 · 메모</button>
-                                </div>
-                            </div>
-
-                            <!-- 매주 고정 클리닉 — 요일 × 시간 격자.
-                                 빈 칸을 누르면 그 자리에 학생을 넣는 창이 뜨고,
-                                 이름표를 누르면 그 클리닉을 고치거나 지운다. -->
-                            <div id="cl-week-view">
-                                <p class="text-[11px] text-gray-500 mb-3">빈 칸을 누르면 그 요일·시간에 학생을 넣습니다. 이름을 누르면 고치거나 지웁니다.</p>
-                                <div class="overflow-x-auto rounded-lg border border-gray-700">
-                                    <table id="cl-grid" class="w-full text-xs border-collapse"></table>
-                                </div>
-                                <button onclick="addClinicTimeRow()" class="mt-2 text-[11px] text-sky-300 hover:text-sky-200 font-bold">+ 다른 시간 추가</button>
-                            </div>
-
-                            <!-- 날짜를 따로 잡은 보강 — 날짜별로 묶어서 보여준다. -->
-                            <div id="cl-once-view" class="hidden">
-                                <p class="text-[11px] text-gray-500 mb-3">날짜를 정해 한 번만 하는 보강입니다.</p>
-                                <button onclick="openClinicPick({kind:'once'})" class="w-full bg-sky-600 hover:bg-sky-700 py-2.5 text-white font-bold rounded transition text-sm mb-3">+ 보강 잡기</button>
-                                <button id="cl-once-del-past" onclick="deletePastClinics()" class="hidden w-full bg-red-800/70 hover:bg-red-700 py-2 text-white font-bold rounded transition text-sm mb-3"><i class="fa-solid fa-trash mr-1"></i>지난 보강 모두 지우기 <span id="cl-once-past-count"></span></button>
-                                <div id="cl-once-list" class="space-y-3 max-h-96 overflow-y-auto"></div>
-                            </div>
-
-                            <!-- 💡 2026-11-19: 그날 클리닉에 온 학생 체크 + 메모. 그 요일 · 날짜에 잡힌 학생이 저절로 나온다 -->
-                            <div id="cl-check-view" class="hidden">
-                                <div class="flex flex-wrap items-center gap-2 mb-2">
-                                    <input type="date" id="cl-check-date" onchange="renderClinicCheck()" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                                    <button onclick="shiftClinicCheckDate(-1)" class="px-2 py-1.5 rounded bg-gray-700 text-gray-200 text-xs">◀ 전날</button>
-                                    <button onclick="shiftClinicCheckDate(0)" class="px-2 py-1.5 rounded bg-gray-700 text-gray-200 text-xs">오늘</button>
-                                    <button onclick="shiftClinicCheckDate(1)" class="px-2 py-1.5 rounded bg-gray-700 text-gray-200 text-xs">다음날 ▶</button>
-                                    <span id="cl-check-sum" class="text-[12px] text-sky-300 font-bold ml-auto"></span>
-                                </div>
-                                <p class="text-[11px] text-gray-500 mb-2">그날 잡힌 클리닉 학생이 나옵니다. <b class="text-gray-300">참여</b>를 체크하고 메모를 적으면 바로 저장됩니다. 이름을 누르면 그 학생의 지난 기록을 봅니다.</p>
-                                <div id="cl-check-list" class="space-y-2 max-h-[28rem] overflow-y-auto"></div>
-                                <div class="flex gap-2 mt-2">
-                                    <input id="cl-check-add" list="cl-check-names" placeholder="일정에 없던 학생 추가 (이름)" class="flex-1 p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                                    <datalist id="cl-check-names"></datalist>
-                                    <button onclick="addClinicCheckStudent()" class="px-3 py-2 rounded bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold">추가</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 클리닉 시간 신청 — 원장님이 매주 시간들을 열면 학생이 가능한 시간을 모두 체크하고,
-                             원장님이 학생마다 하나를 확정한다. 확정하면 위 '클리닉 일정' 격자에 들어간다. -->
-                        <div class="bg-[#151922] p-5 rounded-xl border border-gray-700 lg:col-span-2">
-                            <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
-                                <h3 class="text-lg font-bold text-violet-300"><i class="fa-solid fa-list-check mr-2"></i>클리닉 시간 신청 받기</h3>
-                                <button onclick="refreshClinicPolls()" class="text-[11px] text-gray-400 hover:text-white"><i class="fa-solid fa-rotate mr-1"></i>새로고침</button>
-                            </div>
-                            <p class="text-[11px] text-gray-500 mb-3">가능한 클리닉 시간들을 열어 두면, 학생 화면 맨 위에 '클리닉 시간을 골라 주세요'가 뜹니다. 학생은 되는 시간을 모두 체크하고, 원장님이 학생마다 하나를 확정하면 매주 클리닉으로 들어갑니다.</p>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <input id="cp-title" value="클리닉 시간 신청" placeholder="제목" class="w-full p-2 mb-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                                    <input id="cp-note" placeholder="학생에게 보일 안내 (선택) — 예: 되는 시간을 모두 골라 주세요" class="w-full p-2 mb-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                                    <p class="text-[11px] text-gray-400 mb-1">열어 둘 시간 (요일을 누르고 시각을 고르세요)</p>
-                                    <div id="cp-days" class="flex gap-1 mb-2"></div>
-                                    <div class="flex gap-2 mb-2">
-                                        <input id="cp-time" type="time" value="17:00" class="flex-1 p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                                        <button onclick="addPollSlots()" class="px-3 bg-violet-700 hover:bg-violet-600 text-white rounded text-xs font-bold">+ 시간 넣기</button>
-                                    </div>
-                                    <div id="cp-slots" class="flex flex-wrap gap-1.5 mb-3 min-h-[28px]"></div>
-                                    <p class="text-[11px] text-gray-400 mb-1">대상 반</p>
-                                    <div class="w-full mb-2"><div id="cp-target-class" class="class-picker bg-gray-800 rounded border border-gray-600 p-2"></div><p id="cp-target-class-label" class="text-[11px] mt-1 px-0.5"></p></div>
-                                    <label class="text-[11px] text-gray-400">신청 마감 (선택)</label>
-                                    <input id="cp-deadline" type="datetime-local" class="w-full p-2 mb-3 bg-gray-800 text-white rounded border border-gray-600 text-sm">
-                                    <button onclick="saveClinicPoll()" class="w-full bg-violet-600 hover:bg-violet-700 py-2.5 text-white font-bold rounded transition text-sm">신청 열기 (학생에게 알림)</button>
-                                    <div id="cp-list" class="mt-4 space-y-2 max-h-72 overflow-y-auto"></div>
-                                </div>
-                                <div id="cp-detail" class="text-sm text-gray-400"><p class="text-[12px] text-gray-500 p-3 border border-dashed border-gray-700 rounded">왼쪽 아래 목록에서 신청을 누르면 학생들이 고른 시간이 여기에 나옵니다.</p></div>
-                            </div>
-                        </div>
-                    </div>
                     </div>
 
                     <div id="admin-overview" class="admin-tab-content" style="display:none">
@@ -5121,6 +5032,7 @@
                             <button onclick="clinicAdminTab('today')" data-tab="today" class="clinic-subtab px-3 py-1.5 rounded-lg text-xs font-bold bg-lime-600 text-white">오늘 현황</button>
                             <button onclick="clinicAdminTab('programs')" data-tab="programs" class="clinic-subtab px-3 py-1.5 rounded-lg text-xs font-bold bg-[#151922] border border-gray-700 text-gray-300">📄 클리닉 프로그램 (문제 올리기)</button>
                             <button onclick="clinicAdminTab('setup')" data-tab="setup" class="clinic-subtab px-3 py-1.5 rounded-lg text-xs font-bold bg-[#151922] border border-gray-700 text-gray-300">키오스크 · 출력 설정</button>
+                            <button onclick="clinicAdminTab('schedule')" data-tab="schedule" class="clinic-subtab px-3 py-1.5 rounded-lg text-xs font-bold bg-[#151922] border border-gray-700 text-gray-300">📅 시험 일정 · 클리닉 일정 · 신청</button>
                             <button onclick="clinicAdminTab('parent')" data-tab="parent" class="clinic-subtab px-3 py-1.5 rounded-lg text-xs font-bold bg-[#151922] border border-gray-700 text-gray-300">학부모 문구</button>
                         </div>
                         <div class="bg-[#151922] border border-gray-700 rounded-xl p-3 mb-4 text-[12px] text-gray-400 leading-relaxed word-break-keep-all">
@@ -5132,6 +5044,101 @@
                         <div id="clinic-admin-programs" class="clinic-admin-pane hidden"></div>
                         <div id="clinic-admin-setup" class="clinic-admin-pane hidden"></div>
                         <div id="clinic-admin-parent" class="clinic-admin-pane hidden"></div>
+                    <div id="clinic-admin-schedule" class="clinic-admin-pane hidden"><div id="admin-schedule" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="bg-[#151922] p-5 rounded-xl border border-gray-700">
+                            <h3 class="text-lg font-bold text-amber-300 mb-1"><i class="fa-regular fa-calendar-days mr-2"></i>시험 일정</h3>
+                            <p class="text-[11px] text-gray-500 mb-4">학교와 학년을 적으면 그 학생들에게만 D-day가 뜹니다. 둘 다 비우면 학원 전체에 뜹니다.</p>
+                            <div class="grid grid-cols-2 gap-2 mb-2">
+                                <input id="ed-school" placeholder="학교 (예: 대치고)" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                                <input id="ed-grade" placeholder="학년 (예: 2)" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 mb-2">
+                                <input id="ed-title" value="중간고사" placeholder="시험 이름" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                                <input id="ed-date" type="date" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                            </div>
+                            <input id="ed-memo" placeholder="메모 (선택) — 예: 국어는 1교시" class="w-full p-2 mb-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                            <button onclick="saveExamDate()" class="w-full bg-amber-600 hover:bg-amber-700 py-2.5 text-white font-bold rounded transition text-sm">시험 일정 추가</button>
+                            <div id="ed-list" class="mt-4 space-y-2 max-h-80 overflow-y-auto"></div>
+                        </div>
+
+                        <div class="bg-[#151922] p-5 rounded-xl border border-gray-700">
+                            <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+                                <h3 class="text-lg font-bold text-sky-300"><i class="fa-solid fa-user-clock mr-2"></i>클리닉 일정</h3>
+                                <div class="flex gap-1">
+                                    <button onclick="setClinicView('week')" id="cl-view-week" class="px-3 py-1.5 rounded text-xs font-bold bg-sky-600 text-white">매주</button>
+                                    <button onclick="setClinicView('once')" id="cl-view-once" class="px-3 py-1.5 rounded text-xs font-bold bg-gray-700 text-gray-300">날짜별 보강</button>
+                                    <button onclick="setClinicView('check')" id="cl-view-check" class="px-3 py-1.5 rounded text-xs font-bold bg-gray-700 text-gray-300">출석 · 메모</button>
+                                </div>
+                            </div>
+
+                            <!-- 매주 고정 클리닉 — 요일 × 시간 격자.
+                                 빈 칸을 누르면 그 자리에 학생을 넣는 창이 뜨고,
+                                 이름표를 누르면 그 클리닉을 고치거나 지운다. -->
+                            <div id="cl-week-view">
+                                <p class="text-[11px] text-gray-500 mb-3">빈 칸을 누르면 그 요일·시간에 학생을 넣습니다. 이름을 누르면 고치거나 지웁니다.</p>
+                                <div class="overflow-x-auto rounded-lg border border-gray-700">
+                                    <table id="cl-grid" class="w-full text-xs border-collapse"></table>
+                                </div>
+                                <button onclick="addClinicTimeRow()" class="mt-2 text-[11px] text-sky-300 hover:text-sky-200 font-bold">+ 다른 시간 추가</button>
+                            </div>
+
+                            <!-- 날짜를 따로 잡은 보강 — 날짜별로 묶어서 보여준다. -->
+                            <div id="cl-once-view" class="hidden">
+                                <p class="text-[11px] text-gray-500 mb-3">날짜를 정해 한 번만 하는 보강입니다.</p>
+                                <button onclick="openClinicPick({kind:'once'})" class="w-full bg-sky-600 hover:bg-sky-700 py-2.5 text-white font-bold rounded transition text-sm mb-3">+ 보강 잡기</button>
+                                <button id="cl-once-del-past" onclick="deletePastClinics()" class="hidden w-full bg-red-800/70 hover:bg-red-700 py-2 text-white font-bold rounded transition text-sm mb-3"><i class="fa-solid fa-trash mr-1"></i>지난 보강 모두 지우기 <span id="cl-once-past-count"></span></button>
+                                <div id="cl-once-list" class="space-y-3 max-h-96 overflow-y-auto"></div>
+                            </div>
+
+                            <!-- 💡 2026-11-19: 그날 클리닉에 온 학생 체크 + 메모. 그 요일 · 날짜에 잡힌 학생이 저절로 나온다 -->
+                            <div id="cl-check-view" class="hidden">
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <input type="date" id="cl-check-date" onchange="renderClinicCheck()" class="p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                                    <button onclick="shiftClinicCheckDate(-1)" class="px-2 py-1.5 rounded bg-gray-700 text-gray-200 text-xs">◀ 전날</button>
+                                    <button onclick="shiftClinicCheckDate(0)" class="px-2 py-1.5 rounded bg-gray-700 text-gray-200 text-xs">오늘</button>
+                                    <button onclick="shiftClinicCheckDate(1)" class="px-2 py-1.5 rounded bg-gray-700 text-gray-200 text-xs">다음날 ▶</button>
+                                    <span id="cl-check-sum" class="text-[12px] text-sky-300 font-bold ml-auto"></span>
+                                </div>
+                                <p class="text-[11px] text-gray-500 mb-2">그날 잡힌 클리닉 학생이 나옵니다. <b class="text-gray-300">참여</b>를 체크하고 메모를 적으면 바로 저장됩니다. 이름을 누르면 그 학생의 지난 기록을 봅니다.</p>
+                                <div id="cl-check-list" class="space-y-2 max-h-[28rem] overflow-y-auto"></div>
+                                <div class="flex gap-2 mt-2">
+                                    <input id="cl-check-add" list="cl-check-names" placeholder="일정에 없던 학생 추가 (이름)" class="flex-1 p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                                    <datalist id="cl-check-names"></datalist>
+                                    <button onclick="addClinicCheckStudent()" class="px-3 py-2 rounded bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold">추가</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 클리닉 시간 신청 — 원장님이 매주 시간들을 열면 학생이 가능한 시간을 모두 체크하고,
+                             원장님이 학생마다 하나를 확정한다. 확정하면 위 '클리닉 일정' 격자에 들어간다. -->
+                        <div class="bg-[#151922] p-5 rounded-xl border border-gray-700 lg:col-span-2">
+                            <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+                                <h3 class="text-lg font-bold text-violet-300"><i class="fa-solid fa-list-check mr-2"></i>클리닉 시간 신청 받기</h3>
+                                <button onclick="refreshClinicPolls()" class="text-[11px] text-gray-400 hover:text-white"><i class="fa-solid fa-rotate mr-1"></i>새로고침</button>
+                            </div>
+                            <p class="text-[11px] text-gray-500 mb-3">가능한 클리닉 시간들을 열어 두면, 학생 화면 맨 위에 '클리닉 시간을 골라 주세요'가 뜹니다. 학생은 되는 시간을 모두 체크하고, 원장님이 학생마다 하나를 확정하면 매주 클리닉으로 들어갑니다.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <input id="cp-title" value="클리닉 시간 신청" placeholder="제목" class="w-full p-2 mb-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                                    <input id="cp-note" placeholder="학생에게 보일 안내 (선택) — 예: 되는 시간을 모두 골라 주세요" class="w-full p-2 mb-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                                    <p class="text-[11px] text-gray-400 mb-1">열어 둘 시간 (요일을 누르고 시각을 고르세요)</p>
+                                    <div id="cp-days" class="flex gap-1 mb-2"></div>
+                                    <div class="flex gap-2 mb-2">
+                                        <input id="cp-time" type="time" value="17:00" class="flex-1 p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                                        <button onclick="addPollSlots()" class="px-3 bg-violet-700 hover:bg-violet-600 text-white rounded text-xs font-bold">+ 시간 넣기</button>
+                                    </div>
+                                    <div id="cp-slots" class="flex flex-wrap gap-1.5 mb-3 min-h-[28px]"></div>
+                                    <p class="text-[11px] text-gray-400 mb-1">대상 반</p>
+                                    <div class="w-full mb-2"><div id="cp-target-class" class="class-picker bg-gray-800 rounded border border-gray-600 p-2"></div><p id="cp-target-class-label" class="text-[11px] mt-1 px-0.5"></p></div>
+                                    <label class="text-[11px] text-gray-400">신청 마감 (선택)</label>
+                                    <input id="cp-deadline" type="datetime-local" class="w-full p-2 mb-3 bg-gray-800 text-white rounded border border-gray-600 text-sm">
+                                    <button onclick="saveClinicPoll()" class="w-full bg-violet-600 hover:bg-violet-700 py-2.5 text-white font-bold rounded transition text-sm">신청 열기 (학생에게 알림)</button>
+                                    <div id="cp-list" class="mt-4 space-y-2 max-h-72 overflow-y-auto"></div>
+                                </div>
+                                <div id="cp-detail" class="text-sm text-gray-400"><p class="text-[12px] text-gray-500 p-3 border border-dashed border-gray-700 rounded">왼쪽 아래 목록에서 신청을 누르면 학생들이 고른 시간이 여기에 나옵니다.</p></div>
+                            </div>
+                        </div>
+                    </div></div>
                     </div>
                     <!-- 키오스크 클리닉 관리자 탭 끝 -->
                     <div id="admin-vocab" class="admin-tab-content grid grid-cols-1 lg:grid-cols-2 gap-4" style="display:none">
@@ -10985,8 +10992,11 @@ let lavUid = 0;
                 const times = [a.checkIn && `등원 ${a.checkIn}`, a.checkOut && `하원 ${a.checkOut}`, a.lateToday && `지각 ${a.lateToday}분`, a.clinic && `클리닉 ${a.clinic}`].filter(Boolean).join(' · ');
                 const recent = (x.recent || []).map(t => `<span class="inline-block mr-2 whitespace-nowrap" title="${escAttr(t.type + ' · ' + t.date)}"><span class="text-gray-400">${escapeHtml((t.title || '').slice(0, 14))}</span> <b class="${pctColor(t.pct)}">${escapeHtml(t.score)}</b></span>`).join('');
                 const hwItems = (w.homework.items || []);
+                // 🎯 이번 주에 과제를 냈거나 클리닉을 했으면 약점 분석을 바로 볼 수 있게 (원장님 요청 2026-12-19)
+                const did = ((w.homework.submitted || 0) + (w.homework.late || 0)) > 0 || (w.clinic || 0) > 0;
+                const wkBtn = did && !ovAsst() ? `<button type="button" class="ml-1 px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-orange-600 hover:bg-orange-500 text-white" title="이번 주 과제 · 클리닉 결과까지 넣은 약점 분석" onclick="event.stopPropagation(); ovWeakOpen('${escAttr(x.name)}')">🎯 약점</button>` : '';
                 const main = `<tr class="border-b border-gray-800 hover:bg-[#151922] cursor-pointer ${open ? 'bg-[#151922]' : ''}" onclick="toggleOverviewRow('${escAttr(x.name)}')" title="눌러서 지난 주 기록 ${open ? '접기' : '펼치기'}">
-                    <td class="p-2 whitespace-nowrap"><span class="text-gray-500 text-[10px] mr-1">${open ? '▼' : '▶'}</span><button class="text-white font-bold hover:text-emerald-300 underline-offset-2 hover:underline" onclick="event.stopPropagation(); openOverviewStudent('${escAttr(x.name)}')">${escapeHtml(x.name)}</button>
+                    <td class="p-2 whitespace-nowrap"><span class="text-gray-500 text-[10px] mr-1">${open ? '▼' : '▶'}</span><button class="text-white font-bold hover:text-emerald-300 underline-offset-2 hover:underline" onclick="event.stopPropagation(); openOverviewStudent('${escAttr(x.name)}')">${escapeHtml(x.name)}</button>${wkBtn}
                         <span class="block text-[10px] text-gray-500 ml-3">${escapeHtml([x.school, x.grade].filter(Boolean).join(' '))}</span></td>
                     <td class="p-2 text-xs text-gray-300 whitespace-nowrap">${escapeHtml(x.class_name || '-')}</td>
                     <td class="p-2 whitespace-nowrap">${x.attendance ? badge(a.status) : '<span class="text-gray-600 text-xs">키오스크 기록 없음</span>'}<span class="block text-[10px] text-gray-500">${escapeHtml(times)}</span></td>
@@ -11012,8 +11022,47 @@ let lavUid = 0;
                     <p class="text-[11px] text-gray-400 mb-1.5"><b class="text-white">${escapeHtml(x.name)}</b> 주별 기록 (최근 ${weeks.length}주) — 합계: 출석 ${tot('present')} · 지각 ${tot('late')} · 결석 ${tot('absent')} · 클리닉 ${tot('clinic')} · 숙제 낸 것 ${hwTot('submitted') + hwTot('late')} / 안 낸 것 ${hwTot('missing')}</p>
                     <div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><thead class="text-[10.5px] text-gray-500"><tr>
                         <th class="p-1.5 text-left">주</th><th class="p-1.5">출석</th><th class="p-1.5">지각</th><th class="p-1.5">결석</th><th class="p-1.5">클리닉</th><th class="p-1.5 text-left">숙제</th></tr></thead>
-                        <tbody>${weekRows}</tbody></table></div></td></tr>`;
+                        <tbody>${weekRows}</tbody></table></div>${ovAsst() ? '' : ovWeakHtml(x.name)}</td></tr>`;
             }).join('') : '<tr><td colspan="10" class="p-6 text-center text-gray-500">조건에 맞는 학생이 없습니다.</td></tr>';
+        }
+
+        // ── 🎯 한눈에 보기 안의 약점 분석: 줄을 펼치면 그 학생 약점이 같이 나온다 ──
+        const OV_WK = {};   // 학생 → 분석 결과(또는 'loading' · {error})
+        function ovAsst() { return typeof isAssistant === 'function' && isAssistant(); }
+        function ovWeakOpen(name) {
+            OV_OPEN.add(name);
+            delete OV_WK[name];          // 방금 낸 과제까지 넣어 다시 분석
+            renderOverview();
+        }
+        async function ovWeakLoad(name) {
+            OV_WK[name] = 'loading';
+            const r = await adminGet(`/api/admin/weakness/student?student_name=${encodeURIComponent(name)}`);
+            OV_WK[name] = r.ok ? r.data : { error: r.message || '불러오지 못했습니다.' };
+            if (OV_OPEN.has(name)) renderOverview();
+        }
+        function ovWeakHtml(name) {
+            const d = OV_WK[name];
+            const head = `<div class="mt-3 rounded-lg border border-orange-800 bg-orange-950/30 p-3">
+                <div class="flex flex-wrap items-center gap-2 mb-1"><b class="text-orange-200">🎯 약점 분석</b>
+                <span class="text-[11px] text-gray-400">과제 · 퀴즈 · 모의고사 채점 결과와 문항 유형으로 봅니다</span>
+                <button type="button" class="ml-auto px-2 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-100 text-[11px] font-bold" data-n="${escAttr(name)}" onclick="event.stopPropagation(); ovWeakFull(this.dataset.n)">전체 분석 보기 →</button></div>`;
+            if (d === undefined) { setTimeout(() => ovWeakLoad(name), 0); OV_WK[name] = 'loading'; }
+            if (d === undefined || d === 'loading') return head + '<p class="text-xs text-gray-400">분석하는 중…</p></div>';
+            if (d.error) return head + `<p class="text-xs text-red-300">${escapeHtml(d.error)}</p></div>`;
+            const weak = (d.weak || []).slice(0, 3).map((x, i) => `<div class="flex items-center gap-2 text-xs py-0.5">
+                    <span class="w-5 text-gray-400">${i + 1}.</span><b class="text-white min-w-[7em]">${escapeHtml(x.tag)}</b>
+                    <span class="w-32">${wkBar(x.correct_rate)}</span><span class="${x.correct_rate < 50 ? 'text-red-300' : 'text-amber-300'} font-bold">${x.correct_rate}%</span>
+                    <span class="text-gray-500">${x.solved}문항 중 ${x.wrong}개 틀림</span>
+                    ${x.trend && WK_TREND[x.trend] ? `<span class="${WK_TREND[x.trend][1]}">${WK_TREND[x.trend][0]}</span>` : ''}</div>`).join('');
+            return head + `<p class="text-sm text-orange-100 mb-1.5">${escapeHtml(d.summary || '')}</p>
+                ${weak || '<p class="text-xs text-emerald-300">아직 약점으로 볼 만한 유형이 없습니다 👏</p>'}
+                ${d.untagged_wrong ? `<p class="text-[11px] text-gray-500 mt-1">유형이 안 붙은 문항 ${d.untagged_wrong}개는 빠져 있어요(전체 분석에서 유형 넣기).</p>` : ''}</div>`;
+        }
+        function ovWeakFull(name) {
+            const row = (OV.rows || []).find(x => x.name === name);
+            if (row && row.class_name) WK.open = row.class_name;
+            switchAdminTab('admin-weak');
+            loadWeakStudent(name);
         }
 
         // 이름을 누르면 '학생 명단'의 그 학생 기록으로 간다
@@ -11026,22 +11075,48 @@ let lavUid = 0;
             if (TOOL) return TOOL_TABS[TOOL];
             let id = '';
             try { id = localStorage.getItem('logyedu_admin_tab') || ''; } catch (e) {}
+            if (id === 'admin-schedule') id = 'admin-clinic';
             const asst = !!(currentUser && currentUser.isAdmin && currentUser.role === 'assistant');
             const okTab = id && document.getElementById(id) && document.getElementById('btn-' + id) && (!asst || document.getElementById('btn-' + id).hasAttribute('data-asst'));
             return okTab ? id : (asst ? 'admin-assist' : 'admin-users');
         }
 
+        // 💡 2026-12-19 원장님 요청: 메뉴를 줄였다. 작은 메뉴는 큰 메뉴 안의 탭으로 들어간다.
+        //    (탭 내용과 id 는 그대로라 예전 바로가기 · 버튼도 그대로 동작한다)
+        const ADMIN_TAB_HOST = { 'admin-assist': 'admin-lesson', 'admin-photo': 'admin-lesson',
+                                 'admin-lecture': 'admin-hw', 'admin-weak': 'admin-overview' };
+        const ADMIN_SUBTABS = {
+            'admin-lesson': [['admin-lesson', '⏱ 수업 진행', 1], ['admin-assist', '🙋 수업 질문', 1], ['admin-photo', '📷 시험지 촬영', 1]],
+            'admin-hw': [['admin-hw', '📒 과제', 1], ['admin-lecture', '🎬 강의', 0]],
+            'admin-overview': [['admin-overview', '📋 한눈에 보기', 1], ['admin-weak', '🎯 약점 분석', 0]],
+        };
+        let CUR_ADMIN_TAB = '';
+        function drawAdminSub(id) {
+            const box = document.getElementById('adm-sub');
+            if (!box) return;
+            const host = ADMIN_TAB_HOST[id] || id;
+            const asst = typeof isAssistant === 'function' && isAssistant();
+            const tabs = (ADMIN_SUBTABS[host] || []).filter(t => t[2] || !asst);
+            box.style.display = tabs.length > 1 ? '' : 'none';
+            box.innerHTML = tabs.length > 1 ? tabs.map(t => `<button type="button" class="${t[0] === id ? 'on' : ''}" aria-current="${t[0] === id ? 'page' : 'false'}" onclick="switchAdminTab('${t[0]}')">${t[1]}${t[0] === 'admin-assist' ? '<span id="as-sub-n" class="as-nav-n hidden"></span>' : ''}</button>`).join('') : '';
+            try { asNavCount(); } catch (e) {}
+        }
         function switchAdminTab(id) {
+            // 시험일정 · 클리닉은 '클리닉' 안의 탭으로 합쳤다
+            if (id === 'admin-schedule') { try { CLA.tab = 'schedule'; } catch (e) {} id = 'admin-clinic'; }
+            CUR_ADMIN_TAB = id;
+            const navId = ADMIN_TAB_HOST[id] || id;
             if (id !== 'admin-lesson') document.documentElement.classList.remove('lsa-run');
             // 💡 관리자 화면에 들어오면 맡겨둔 작업이 어떻게 되어가는지 계속 지켜본다 —
             //    출제를 맡겨놓고 다른 탭으로 옮겨도 끝나면 알려주기 위함.
             if (!JOB_TIMER) startJobPolling();
             if (typeof applyAdminRole === 'function') applyAdminRole();   // 조교 계정이면 열린 메뉴만 보이게
-            document.querySelectorAll('.admin-tab-content').forEach(el=>el.style.display='none'); document.querySelectorAll('#prog-admin .admin-nav-btn').forEach(b => { const on = b.id === 'btn-' + id; b.classList.toggle('admin-nav-active', on); if (b.id) b.setAttribute('aria-current', on ? 'page' : 'false'); });
+            document.querySelectorAll('.admin-tab-content').forEach(el=>el.style.display='none'); document.querySelectorAll('#prog-admin .admin-nav-btn').forEach(b => { const on = b.id === 'btn-' + navId; b.classList.toggle('admin-nav-active', on); if (b.id) b.setAttribute('aria-current', on ? 'page' : 'false'); });
             // 💡 탭 내용은 대부분 grid 레이아웃인데 display:'block'으로 덮어써서
             //    칸이 옆으로 나뉘지 않고 전부 위아래로 쌓여버리던 문제 수정
             const tabEl = document.getElementById(id);
             tabEl.style.display = tabEl.classList.contains('grid') ? 'grid' : 'block';
+            drawAdminSub(id);
             // 다음에 관리자 화면을 열면 마지막으로 쓰던 메뉴로 연다
             if (!TOOL) { try { localStorage.setItem('logyedu_admin_tab', id); } catch (e) {} }
             if(id==='admin-users'){fetchReports(); loadAdminStudents(); loadAdminAccounts();}
@@ -11057,7 +11132,6 @@ let lavUid = 0;
             if(id==='admin-lesson'){lsaLoad();}
             if(id==='admin-assist'){asLoad();}
             if(id==='admin-photo'){phInit();}
-            if(id==='admin-schedule'){initScheduleTab();}
             if(id==='admin-exam'){loadAdminExams();}
             if(id==='admin-lecture'){loadAdminLectures();}
             if(id==='admin-hw'){loadAdminHWList();}
@@ -11082,7 +11156,7 @@ let lavUid = 0;
             const retryCount = (adminTabRetries[id] || 0);
             if (retryCount < 2) {
                 setTimeout(() => {
-                    if (!document.getElementById('btn-'+id)?.classList.contains('admin-nav-active')) return; // 이미 다른 탭으로 옮김
+                    if (CUR_ADMIN_TAB !== id) return; // 이미 다른 탭으로 옮김
                     if (getComputedStyle(tabEl).display === 'none') {
                         adminTabRetries[id] = retryCount + 1;
                         switchAdminTab(id);
@@ -23404,6 +23478,7 @@ let lavUid = 0;
             if (tab === 'programs') loadClinicPrograms();
             if (tab === 'setup') loadClinicSetup();
             if (tab === 'parent') loadClinicParent();
+            if (tab === 'schedule') initScheduleTab();
         }
         function loadClinicAdmin() { clinicAdminTab(CLA.tab || 'today'); }
 
@@ -24287,6 +24362,11 @@ let lavUid = 0;
         try { applyAdminRole(); } catch (e) {}
         const AS = { tasks: [], board: null, sol: {}, ask: {}, role: '' };
         const AS_TOPIC = { quiz: '퀴즈', exam: '모의고사', homework: '과제' };
+        // 수업 질문 대기 수: 메뉴 '수업 진행' 옆과 안쪽 '수업 질문' 탭에 같이 띄운다
+        function asNavCount() {
+            const open = AS.navOpen || 0;
+            ['as-nav-n', 'as-sub-n'].forEach(k => { const el = document.getElementById(k); if (el) { el.textContent = open; el.classList.toggle('hidden', !open); } });
+        }
         function asTaskKey(t) { return t.topic + '|' + t.title; }
         async function asLoad() {
             applyAdminRole();
@@ -24358,8 +24438,8 @@ let lavUid = 0;
             const c = r.data.counts;
             document.getElementById('as-counts').innerHTML = `<div><b>${c.wait || 0}</b><span>조교 확인 대기</span></div>
                 <div class="p"><b>${c.principal || 0}</b><span>원장 답변 대기</span></div><div><b>${r.data.today_done}</b><span>오늘 완료</span></div>`;
-            const nn = document.getElementById('as-nav-n'), open = (c.wait || 0) + (c.principal || 0);
-            nn.textContent = open; nn.classList.toggle('hidden', !open);
+            AS.navOpen = (c.wait || 0) + (c.principal || 0);
+            asNavCount();
             document.getElementById('as-dups').innerHTML = r.data.dups.length
                 ? `<div class="as-alert">같은 문항에 3명 이상 물었어요. 다음 수업에서 전체 설명하거나 해설 영상을 만들어 주세요: ${r.data.dups.map(d => `${escapeHtml(d.item)} (${d.count}명)`).join(', ')}</div>` : '';
             const sel = document.getElementById('as-class'), cur = sel.value;
