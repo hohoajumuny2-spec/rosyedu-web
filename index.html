@@ -1152,8 +1152,22 @@
         .scr-sense .cv .sw { position: absolute; right: .6vmin; bottom: .6vmin; width: 4.6vmin; height: 4.6vmin; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 2.2vmin; display: flex; align-items: center; justify-content: center; }
         .scr-sense .cv b { position: absolute; left: .6vmin; top: .6vmin; font-size: 1.4vmin; line-height: 1.3; color: #fff; background: #DC2626; padding: .1vmin .7vmin; border-radius: .6vmin; font-weight: 900; }
         /* 📷 관리자: 교실 보기 */
-        #camv { --cv-bg: #111827; --cv-line: #374151; --cv-text: #F9FAFB; --cv-muted: #9CA3AF; position: fixed; right: 16px; bottom: 16px; z-index: 9970; width: min(440px, calc(100vw - 32px)); background: var(--cv-bg); color: var(--cv-text); border-radius: 14px; box-shadow: 0 14px 44px rgba(0,0,0,.38); overflow: hidden; display: flex; flex-direction: column; font-size: 13px; }
+        #camv { --cv-bg: #111827; --cv-line: #374151; --cv-text: #F9FAFB; --cv-muted: #9CA3AF; position: fixed; right: 16px; bottom: 16px; z-index: 9970; width: min(520px, calc(100vw - 32px)); background: var(--cv-bg); color: var(--cv-text); border-radius: 14px; box-shadow: 0 14px 44px rgba(0,0,0,.38); overflow: hidden; display: flex; flex-direction: column; font-size: 13px; }
         #camv.big { top: 16px; left: 16px; width: auto; }
+        #camv:fullscreen { border-radius: 0; }
+        #camv .pad { display: inline-flex; gap: 4px; }
+        #camv .pad button { width: 38px; padding: 0; font-size: 15px; }
+        .ls-cctv { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--kv-border); display: grid; gap: 8px; }
+        .ls-cctv .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+        .ls-cctv .row b { font-weight: 800; }
+        .ls-cctv .on { color: #16A34A; font-weight: 800; font-size: 12px; }
+        .ls-cctv .off { color: var(--kv-muted, #6B7280); font-size: 12px; }
+        #cctv-key { position: fixed; inset: 0; z-index: 9975; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        #cctv-key .bx { background: var(--kv-surface, #fff); color: var(--kv-text, #111827); border-radius: 16px; max-width: 520px; width: 100%; padding: 20px; display: grid; gap: 10px; }
+        #cctv-key code { display: block; padding: 12px; border-radius: 10px; background: #F3F4F6; color: #111827; font-size: 15px; word-break: break-all; user-select: all; }
+        #cctv-key .kb { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #fff; color: #111827; font-weight: 800; font-size: 14px; text-decoration: none; cursor: pointer; }
+        #cctv-key .kb.pri { background: #F26A21; border-color: #F26A21; color: #fff; }
+        #cctv-key ol { margin: 0; padding-left: 20px; line-height: 1.7; font-size: 14px; }
         #camv .hd { display: flex; align-items: center; gap: 6px; padding: 8px 10px; flex-wrap: wrap; }
         #camv .hd strong { font-size: 14px; font-weight: 800; margin-right: 4px; color: var(--cv-text); }
         #camv button { min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--cv-line); background: transparent; color: var(--cv-text); font-weight: 700; font-size: 13px; cursor: pointer; }
@@ -1182,6 +1196,43 @@
         .ls-pop h3 { font-size: 24px; font-weight: 900; margin-top: 10px; color: #1A2332; }
         .ls-pop p { font-size: 15px; color: #4B5563; margin-top: 6px; font-weight: 600; }
         .ls-pop button { margin-top: 16px; width: 100%; min-height: 56px; border-radius: 14px; background: #F26A21; color: #fff; font-size: 20px; font-weight: 900; }
+        /* ⏰ 시간 정해 문제 풀기 · 채점 · 시간 끝 알람 (2026-12-19) */
+        .ls-hw { margin-top: 14px; background: var(--kv-alt); border: 1px solid var(--kv-border); border-radius: 16px; padding: 14px; }
+        .ls-hw-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .ls-hw-top b { font-size: 16px; font-weight: 900; flex: 1; min-width: 0; }
+        .ls-hw-top .cnt { font-size: 12px; color: var(--kv-muted); font-family: var(--kv-mono); }
+        .ls-hw-note { font-size: 12.5px; color: var(--kv-muted); margin-bottom: 10px; }
+        .ls-hw-paper { display: block; width: 100%; height: 68vh; border: 1px solid var(--kv-border); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+        .ls-omr { display: grid; gap: 6px; }
+        .ls-omr .r { display: grid; grid-template-columns: 38px repeat(5, 1fr); gap: 5px; align-items: center; background: var(--kv-surface); border: 1px solid var(--kv-border); border-radius: 10px; padding: 5px; }
+        .ls-omr .r .q { font-family: var(--kv-mono); font-weight: 800; font-size: 15px; color: var(--kv-muted); text-align: center; line-height: 1.1; }
+        .ls-omr .r .q small { display: block; font-size: 9.5px; color: var(--kv-green); font-family: inherit; }
+        .ls-omr .r button { min-height: 44px; border-radius: 8px; border: 1px solid var(--kv-border-strong); background: var(--kv-surface); font-weight: 800; font-size: 17px; color: var(--kv-text); touch-action: manipulation; }
+        .ls-omr .r button.on { background: var(--kv-green); border-color: var(--kv-green); color: var(--kv-green-ink); }
+        .ls-omr .r input { grid-column: 2 / -1; min-height: 44px; border: 1px solid var(--kv-border-strong); border-radius: 8px; padding: 0 12px; font-size: 16px; background: #fff; color: var(--kv-text); }
+        .ls-omr .r .na { grid-column: 2 / -1; font-size: 12px; color: var(--kv-faint); padding-left: 4px; }
+        .ls-hw-go { margin-top: 12px; }
+        .ls-hw-go .kv-btn { width: 100%; }
+        .ls-hw-go .kv-btn[disabled] { opacity: .5; }
+        .ls-score { margin-top: 14px; background: var(--kv-surface); border: 1px solid var(--kv-green-line); border-radius: 16px; padding: 18px; text-align: center; }
+        .ls-score .pt { font-size: 46px; font-weight: 900; font-family: var(--kv-mono); color: var(--kv-green); line-height: 1.1; }
+        .ls-score .pt small { font-size: 20px; color: var(--kv-muted); }
+        .ls-score .wr { margin-top: 8px; font-size: 15px; font-weight: 800; }
+        .ls-score .wr i { font-style: normal; display: inline-block; min-width: 30px; padding: 2px 8px; margin: 2px; border-radius: 999px; background: #FEE2E2; color: var(--ls-red); }
+        .ls-score p { font-size: 12.5px; color: var(--kv-muted); margin-top: 8px; }
+        .ls-who .sc { font-weight: 900; font-family: var(--kv-mono); color: var(--kv-text); }
+        .ls-who .sc.lo { color: var(--ls-red); }
+        .ls-who .wr { font-size: 12px; color: var(--kv-muted); }
+        .ls-assign { display: grid; grid-template-columns: 1fr 76px auto; gap: 6px; align-items: end; }
+        .ls-steprow .notes .hwin { grid-column: 1 / -1; }
+        #ls-ring { position: fixed; inset: 0; z-index: 9995; display: none; align-items: center; justify-content: center; flex-direction: column; background: rgba(220,38,38,.93); color: #fff; text-align: center; padding: 20px; cursor: pointer; }
+        #ls-ring.on { display: flex; animation: scrIn .2s ease-out, lsRingBg .5s steps(1) 6; }
+        #ls-ring .bell { font-size: min(34vmin, 230px); line-height: 1; animation: lsRing .16s ease-in-out infinite alternate; filter: drop-shadow(0 8px 24px rgba(0,0,0,.25)); }
+        html #ls-ring h2 { font-size: min(12vmin, 76px); font-weight: 900; margin-top: 2vmin; letter-spacing: -.03em; color: #fff !important; }
+        #ls-ring p { font-size: min(4.8vmin, 26px); font-weight: 700; margin-top: 1.2vmin; color: #fff; }
+        #ls-ring small { margin-top: 3vmin; font-size: 13px; color: rgba(255,255,255,.8); }
+        @keyframes lsRing { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+        @keyframes lsRingBg { 50% { background: rgba(153,27,27,.96); } }
     </style>
 </head>
 <body class="min-h-screen flex flex-col relative overflow-x-hidden">
@@ -3485,6 +3536,8 @@
                     <button onclick="closeProgram()" class="kv-back"><i class="fa-solid fa-arrow-left mr-1"></i>학습실</button>
                 </div>
                 <div id="ls-body"><div class="kv-empty">불러오는 중…</div></div>
+                <div id="ls-hw"></div>
+                <div id="ls-list"></div>
             </div>
 
             <div id="prog-practice" class="prog-content w-full max-w-3xl mx-auto bg-[#1e2430] p-4 md:p-6 rounded-xl">
@@ -8597,7 +8650,8 @@ let lavUid = 0;
             const st = v.steps[v.cur]; if (!st) return '';
             const m = Math.max(1, Math.round(((v.limits || [])[v.cur] || st.minutes * 60) / 60));
             const how = {
-                '문제 풀이': `${m}분 동안 문제를 풀어 보세요. 다 풀면 태블릿에서 다 풀었어요를 눌러 주세요.`,
+                '문제 풀이': st.hw ? `${m}분 동안 문제를 풀고 태블릿에서 답을 골라 제출해 주세요. 시간이 다 되면 고른 답으로 저절로 내요.`
+                    : `${m}분 동안 문제를 풀어 보세요. 다 풀면 태블릿에서 다 풀었어요를 눌러 주세요.`,
                 '스마트 어휘': `태블릿에서 스마트 어휘를 열어 주세요. 시간은 ${m}분이에요.`,
                 '숙제 확인': `지난 숙제를 꺼내 주세요. 시간은 ${m}분이에요.`,
                 '정리': `오늘 배운 내용을 정리할게요. 시간은 ${m}분이에요.`,
@@ -8621,13 +8675,13 @@ let lavUid = 0;
             const S = VO[who];
             if (!v || v.status !== 'running') { S.id = null; return; }
             if (S.id !== v.id) {   // 처음 보는 수업: 방금 켠 수업이면 인사, 하던 수업을 연 거면 조용히
-                Object.assign(S, { id: v.id, cur: v.cur, paused: v.paused, all: voAllDone(v), warn: '', over: '' });
+                Object.assign(S, { id: v.id, cur: v.cur, paused: v.paused, all: voAllDone(v), warn: '', over: '', an: v.assign_n || 0 });
                 if (v.cur === 0 && v.elapsed < 15) voOut(who, `수업을 시작합니다. 오늘은 ${v.steps.length}단계예요. ` + voStepText(v), true);
                 else if (who === 'c') scrBubble(voStepText(v));
                 return;
             }
-            if (S.cur !== v.cur) {
-                Object.assign(S, { cur: v.cur, paused: v.paused, all: voAllDone(v) });
+            if (S.cur !== v.cur || S.an !== (v.assign_n || 0)) {   // 다음 단계 · 선생님이 '시간 정해 풀기'로 새로 시작
+                Object.assign(S, { cur: v.cur, paused: v.paused, all: voAllDone(v), an: v.assign_n || 0 });
                 voOut(who, voStepText(v), true);
                 return;
             }
@@ -8640,12 +8694,66 @@ let lavUid = 0;
         function voTick(who, v, rem) {
             const S = VO[who];
             if (!v || S.id !== v.id || v.paused) return;
-            const key = v.id + ':' + v.cur + ':' + v.limit;
-            if (v.limit >= 180 && rem <= 60 && rem > 50 && S.warn !== key) { S.warn = key; voOut(who, '1분 남았어요.'); }
+            const key = v.id + ':' + v.cur + ':' + v.limit + ':' + (v.assign_n || 0);
+            const solve = v.steps[v.cur].kind === '문제 풀이';
+            if (v.limit >= 180 && rem <= 60 && rem > 50 && S.warn !== key) {
+                S.warn = key;
+                if (solve && ringLoud(who, v)) ringSound('warn');
+                voOut(who, '1분 남았어요.');
+            }
             if (rem <= 0 && rem > -10 && S.over !== key) {
                 S.over = key;
-                voOut(who, v.steps[v.cur].kind === '문제 풀이' ? '시간이 다 됐어요. 풀던 문제까지만 마무리해 주세요.' : '이 단계 시간이 다 됐어요.');
+                lsRing(who, v);
+                const say = solve ? (v.steps[v.cur].hw ? '시간이 다 됐어요. 고른 답으로 제출할게요.' : '시간이 다 됐어요. 풀던 문제까지만 마무리해 주세요.') : '이 단계 시간이 다 됐어요.';
+                setTimeout(() => voOut(who, say), solve ? 2600 : 0);   // 자명종이 울린 뒤에 말한다
             }
+        }
+
+        // ── ⏰ 시간 끝 알람 (2026-12-19, 원장님 요청: '시간이 되면 소리로 알람 · 모양도 표시') ──
+        //   소리는 기기 안에서 만든다(WebAudio — 파일 · 서버 없음). 문제 풀이 단계는 자명종 소리 + 화면 가득 ⏰,
+        //   다른 단계는 '딩' 한 번. 1분 남으면 '띵동'. 교실 화면이 켜져 있으면 선생님 기기는 소리 없이 모양만.
+        const RING = { ctx: null, t: null };
+        function ringCtx() {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            if (!RING.ctx) { try { RING.ctx = new AC(); } catch (e) { return null; } }
+            if (RING.ctx.state === 'suspended') { try { RING.ctx.resume(); } catch (e) {} }
+            return RING.ctx;
+        }
+        // iPad · 아이폰은 화면을 한 번 눌러야 소리를 낼 수 있다 — 첫 터치 때 소리 없는 음으로 풀어 둔다
+        document.addEventListener('pointerdown', function ringUnlock() {
+            document.removeEventListener('pointerdown', ringUnlock, true);
+            const c = ringCtx();
+            if (c) { try { const o = c.createOscillator(), g = c.createGain(); g.gain.value = 0; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .02); } catch (e) {} }
+        }, true);
+        function ringTone(c, t, f, dur, vol) {
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+            o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + .03);
+        }
+        function ringSound(kind) {
+            const c = ringCtx(); if (!c) return;
+            const t0 = c.currentTime + .03;
+            try {
+                if (kind === 'warn') { ringTone(c, t0, 880, .45, .3); ringTone(c, t0 + .28, 1319, .7, .25); return; }   // 띵동
+                if (kind === 'soft') { ringTone(c, t0, 1047, 1.1, .3); ringTone(c, t0, 2093, .6, .08); return; }         // 딩
+                for (let k = 0; k < 3; k++) for (let j = 0; j < 10; j++)                                                  // 따르르릉 × 3
+                    ringTone(c, t0 + k * .95 + j * .06, j % 2 ? 1568 : 1319, .06, .4);
+            } catch (e) {}
+        }
+        function ringLoud(who, v) { return who !== 't' || !(SCR.on || (v && v.screen_on)); }
+        function lsRing(who, v) {
+            const st = v.steps[v.cur] || {};
+            if (st.kind !== '문제 풀이') { if (ringLoud(who, v)) ringSound('soft'); return; }
+            if (ringLoud(who, v)) ringSound('over');
+            let el = document.getElementById('ls-ring');
+            if (!el) { el = document.createElement('div'); el.id = 'ls-ring'; el.onclick = () => el.classList.remove('on'); document.body.appendChild(el); }
+            const msg = who === 't' ? `${v.room} · ${st.title}` : st.hw ? '지금까지 고른 답으로 제출할게요.' : '펜을 내려놓고 선생님을 봐 주세요.';
+            el.innerHTML = `<div class="bell">⏰</div><h2>시간 종료!</h2><p>${escapeHtml(msg)}</p><small>화면을 누르면 닫혀요</small>`;
+            el.classList.add('on');
+            clearTimeout(RING.t); RING.t = setTimeout(() => el.classList.remove('on'), 7000);
+            if (who === 's') { try { navigator.vibrate && navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) {} }
         }
 
         // ── 📺 교실 화면 · 주의 주기 · 졸음/소음 감지 (2026-12-19, 원장님 요청) ─────────────
@@ -8732,7 +8840,7 @@ let lavUid = 0;
                 voOut('c', '오늘 수업을 마칩니다. 모두 수고했어요.', true);
             }
             SCR.v = v; SCR.at = performance.now();
-            const sig = v ? JSON.stringify([v.id, v.cur, v.paused, v.done, v.limits, v.students]) : 'none';
+            const sig = v ? JSON.stringify([v.id, v.cur, v.paused, v.done, v.limits, v.students, v.assign_n]) : 'none';
             if (force || sig !== SCR.sig) { SCR.sig = sig; scrRender(); }
             voWatch('c', v);
             if (v) { scrAlert(v.alert); scrCheck(v.check, v); }
@@ -8917,7 +9025,8 @@ let lavUid = 0;
                     const vw = vid.videoWidth || 640, vh = vid.videoHeight || 480, c = SCR.ctl || {};
                     const z = Math.min(4, Math.max(1, +c.zoom || 1)), cw = vw / z, ch = vh / z;
                     const sx = Math.min(vw - cw, Math.max(0, (+c.x || .5) * vw - cw / 2)), sy = Math.min(vh - ch, Math.max(0, (+c.y || .5) * vh - ch / 2));
-                    cv.width = 640; cv.height = Math.round(ch * 640 / cw);
+                    const ow = c.big ? 1024 : 640;            // 크게 볼 때는 더 큰 사진
+                    cv.width = ow; cv.height = Math.round(ch * ow / cw);
                     cv.getContext('2d').drawImage(vid, sx, sy, cw, ch, 0, 0, cv.width, cv.height);
                     const blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.6));
                     if (!blob) break;
@@ -9101,7 +9210,7 @@ let lavUid = 0;
         // ── 📷 교실 보기 (관리자 화면 오른쪽 아래 창) ──
         //   교실 화면 태블릿의 카메라를 1초에 한 번쯤 받아 보여 준다. 창을 열어 둔 동안만 태블릿이 사진을 보낸다.
         const CAMV = { on: false, room: '', rooms: [], url: '', pull: null, roomsT: null, busy: false, last: 0, err: '', big: false, ctl: null };
-        const CAMV_Z = [1, 1.5, 2, 3, 4];
+        const CAMV_Z = [1, 1.5, 2, 3, 4, 6];
         function camvOpen(room) {
             CAMV.room = room || CAMV.room || (CAMV.rooms[0] || {}).room || '';
             CAMV.last = 0; CAMV.err = '';
@@ -9116,14 +9225,31 @@ let lavUid = 0;
             }
             if (CAMV.url) { URL.revokeObjectURL(CAMV.url); CAMV.url = ''; }
             camvRender(); camvRooms(); camvPull();
+            if (CAMV.big) camvCtl('size', { big: true });
         }
         function camvClose() {
-            CAMV.on = false;
+            if (CAMV.big && CAMV.room) camvCtl('size', { big: false });
+            try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+            CAMV.on = false; CAMV.big = false;
             clearInterval(CAMV.pull); clearInterval(CAMV.roomsT);
             if (CAMV.url) { URL.revokeObjectURL(CAMV.url); CAMV.url = ''; }
             const el = document.getElementById('camv'); if (el) el.remove();
         }
-        function camvBig() { CAMV.big = !CAMV.big; camvRender(); }
+        // 크게 볼 때는 교실 태블릿 · CCTV가 더 큰 사진(1024 · 1280)을 보낸다
+        function camvBig(on) {
+            CAMV.big = on === undefined ? !CAMV.big : !!on;
+            camvRender();
+            camvCtl('size', { big: CAMV.big });
+        }
+        function camvFull() {
+            const el = document.getElementById('camv');
+            if (!el) return;
+            if (document.fullscreenElement) return document.exitFullscreen().catch(() => {});
+            if (el.requestFullscreen) el.requestFullscreen().then(() => { if (!CAMV.big) camvBig(true); }).catch(() => camvBig(true));
+            else camvBig(true);           // 전체 화면이 안 되는 기기(아이폰 등)는 창을 꽉 채운다
+        }
+        document.addEventListener('fullscreenchange', () => { if (CAMV.on) camvRender(); });
+        function camvMove(dx, dy) { camvCtl('move', { dx, dy }); }
         async function camvRooms() {
             const r = await adminGet('/api/admin/lesson/live');
             if (!r.ok || !CAMV.on) return;
@@ -9139,13 +9265,17 @@ let lavUid = 0;
             if (!el) return;
             el.className = CAMV.big ? 'big' : '';
             const rooms = [...new Set([CAMV.room, ...CAMV.rooms.map(x => x.room)].filter(Boolean))].sort();
+            const isC = r => /CCTV/i.test(r), row = CAMV.rooms.find(x => x.room === CAMV.room) || {};
+            const full = document.fullscreenElement === el;
             el.innerHTML = `<div class="hd"><strong>📷 교실 보기</strong>
-                    ${rooms.map(r => `<button class="${r === CAMV.room ? 'on' : ''}" onclick="camvOpen('${escAttr(r)}')">${escapeHtml(r)}</button>`).join('')}
-                    <span class="sp"></span><button onclick="camvBig()" title="크게 / 작게">${CAMV.big ? '작게' : '크게'}</button><button onclick="camvClose()" title="닫기">✕</button></div>
+                    ${rooms.map(r => `<button class="${r === CAMV.room ? 'on' : ''}" onclick="camvOpen('${escAttr(r)}')">${isC(r) ? '📹 ' : ''}${escapeHtml(r)}</button>`).join('')}
+                    <span class="sp"></span>${full ? '' : `<button onclick="camvBig()" title="크게 / 작게">${CAMV.big ? '작게' : '크게'}</button>`}<button onclick="camvFull()" title="전체 화면">${full ? '전체 화면 끝' : '⛶ 전체 화면'}</button><button onclick="camvClose()" title="닫기">✕</button></div>
                 <div class="pic"><img id="camv-img" alt="" onclick="camvClick(event)" ${CAMV.url ? `src="${CAMV.url}"` : 'hidden'}><div class="msg" id="camv-msg"></div><span class="tag" id="camv-tag" hidden><i></i><span></span></span></div>
-                <div class="tb"><button onclick="camvCtl('switch')" title="교실 태블릿의 앞 · 뒤 카메라 바꾸기">🔄 카메라 전환</button><span class="nm" id="camv-nm"></span>
+                <div class="tb">${isC(CAMV.room)
+                    ? (row.ptz ? `<span class="pad" title="CCTV 방향 돌리기"><button onclick="camvMove(-1,0)" title="왼쪽">◀</button><button onclick="camvMove(0,1)" title="위">▲</button><button onclick="camvMove(0,-1)" title="아래">▼</button><button onclick="camvMove(1,0)" title="오른쪽">▶</button></span><span class="nm">방향 돌리기</span>` : '<span class="nm">📹 CCTV</span>')
+                    : `<button onclick="camvCtl('switch')" title="교실 태블릿의 앞 · 뒤 카메라 바꾸기">🔄 카메라 전환</button><span class="nm" id="camv-nm"></span>`}
                     <span class="sp"></span><button class="z" onclick="camvZoom(-1)" title="작게">−</button><b id="camv-z"></b><button class="z" onclick="camvZoom(1)" title="크게">+</button><button onclick="camvCtl('reset')">원래대로</button></div>
-                <div class="ft">사진을 누르면 그 자리를 확대해요 · 이 창을 열어 둔 동안만 교실 태블릿이 사진을 보내요 · 저장하지 않아요 · 소리는 없어요</div>`;
+                <div class="ft">사진을 누르면 그 자리를 확대해요 · 이 창을 열어 둔 동안만 교실 태블릿 · CCTV가 사진을 보내요 · 저장하지 않아요 · 소리는 없어요</div>`;
             camvState();
         }
         function camvState() {
@@ -9157,6 +9287,7 @@ let lavUid = 0;
             if (!CAMV.room) m = '켜진 교실 화면이 없어요.<br>교실 모니터 태블릿에서 📺 교실 화면을 켜고 📷 카메라를 켜 주세요.';
             else if (!CAMV.url || age > 12) {
                 if (CAMV.err === 'net') m = '서버에 연결하지 못했어요. 인터넷을 확인해 주세요.';
+                else if (!scr && /CCTV/i.test(CAMV.room)) m = `${escapeHtml(CAMV.room)} 중계 프로그램이 꺼져 있어요.<br>학원 PC에서 'CCTV중계_켜기'를 켜 주세요.`;
                 else if (!scr) m = `${escapeHtml(CAMV.room)}의 교실 화면이 꺼져 있어요.`;
                 else if (!scr.cam) m = `${escapeHtml(CAMV.room)}의 교실 화면에서 📷 카메라를 켜 주세요.`;
                 else m = '교실 카메라를 불러오는 중…';
@@ -9168,19 +9299,19 @@ let lavUid = 0;
             tag.lastElementChild.textContent = `${CAMV.room} · ${age > 4 ? `${Math.round(age)}초 전` : '지금'}`;
             const z = (CAMV.ctl && +CAMV.ctl.zoom) || 1, zEl = document.getElementById('camv-z'), nm = document.getElementById('camv-nm');
             if (zEl) zEl.textContent = `${z}배`;
-            if (nm) nm.textContent = (scr && scr.name) || '';
+            if (nm) nm.textContent = (scr && scr.kind !== 'cctv' && scr.name) || '';
         }
         async function camvCtl(act, extra) {
             if (!CAMV.room) return;
             const r = await adminPost('/api/admin/lesson/cam/ctl', { room: CAMV.room, act, ...(extra || {}) });
-            if (!r.ok) return showToast(r.message);
+            if (!r.ok) return act === 'size' ? null : showToast(r.message);
             CAMV.ctl = r.data.cam_ctl;
             const row = CAMV.rooms.find(x => x.room === CAMV.room); if (row) row.ctl = CAMV.ctl;
             camvState();
             if (act === 'switch') { showToast('교실 카메라를 바꾸는 중이에요'); setTimeout(camvRooms, 3500); }
         }
         function camvZoomTo(z, x, y) {
-            z = Math.min(4, Math.max(1, z));
+            z = Math.min(6, Math.max(1, z));
             const h = .5 / z;                         // 볼 자리가 사진 밖으로 나가지 않게
             camvCtl('zoom', { zoom: z, x: Math.min(1 - h, Math.max(h, x)), y: Math.min(1 - h, Math.max(h, y)) });
         }
@@ -9197,7 +9328,7 @@ let lavUid = 0;
             const px = (ev.clientX - r.left - (r.width - dw) / 2) / dw, py = (ev.clientY - r.top - (r.height - dh) / 2) / dh;
             if (px < 0 || px > 1 || py < 0 || py > 1) return;
             const z = +c.zoom || 1, x = (+c.x || .5) + (px - .5) / z, y = (+c.y || .5) + (py - .5) / z;
-            const next = CAMV_Z.find(v => v > z + 0.01) || 4;
+            const next = CAMV_Z.find(v => v > z + 0.01) || 6;
             camvZoomTo(next, x, y);
         }
         async function camvPull() {
@@ -9216,6 +9347,52 @@ let lavUid = 0;
             } catch (e) { CAMV.err = 'net'; }
             CAMV.busy = false;
             camvState();
+        }
+
+        // ── 📹 CCTV 연결 키 (원장님) — 학원 PC의 중계 프로그램(cctv/)이 이 키로 교실 보기에 영상을 보낸다 ──
+        function lsaCctvBox() {
+            const rows = LSA.cctvs || [];
+            const owner = !!(currentUser && currentUser.is_owner);
+            return `<div class="ls-cctv">
+                <div class="row"><b>📹 CCTV 연결</b><span class="ls-muted">타포 C200처럼 RTSP 되는 CCTV를 학원 PC로 이어요</span></div>
+                ${rows.map(c => `<div class="row">📹 ${escapeHtml(c.name)} <span class="${c.online ? 'on' : 'off'}">${c.online ? '● 연결됨' + (c.ptz ? ' · 방향 돌리기 됨' : '') : '꺼짐'}</span>
+                    ${owner ? `<button class="ls-btn ghost" onclick="lsaCctvNew('${escAttr(c.name)}')">키 다시 만들기</button><button class="ls-btn ghost" onclick="lsaCctvDel('${escAttr(c.name)}')">지우기</button>` : ''}</div>`).join('')}
+                <div class="row">${owner ? '<button class="ls-btn" onclick="lsaCctvNew()">＋ CCTV 연결하기</button>' : ''}
+                    <a class="ls-btn ghost" href="cctv/logyedu-cctv.zip" download>⬇ 학원 PC 프로그램 받기</a></div>
+            </div>`;
+        }
+        async function lsaCctvLoad() {
+            const r = await adminGet('/api/admin/cctv');
+            if (!r.ok) return;
+            const sig = JSON.stringify(r.data.cctvs);
+            if (sig !== LSA.cctvSig) { LSA.cctvSig = sig; LSA.cctvs = r.data.cctvs; if (LSA.mode === 'home') lsaRender(); }
+        }
+        async function lsaCctvNew(name) {
+            if (name && !confirm(`${name}의 연결 키를 새로 만들까요?\n지금 쓰는 키는 바로 못 쓰게 돼요.`)) return;
+            if (!name) name = prompt('CCTV 이름을 정해 주세요 (예: 교실 1, 복도)', '교실 1');
+            if (!name || !name.trim()) return;
+            const r = await adminPost('/api/admin/cctv', { name: name.trim() });
+            if (!r.ok) return alert(r.message);
+            const box = document.createElement('div');
+            box.id = 'cctv-key';
+            box.innerHTML = `<div class="bx"><h3 style="margin:0">📹 ${escapeHtml(r.data.name)} 연결 키</h3>
+                <code id="cctv-key-v">${escapeHtml(r.data.key)}</code>
+                <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="kb pri" onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('cctv-key-v').textContent).then(() => showToast('키를 복사했어요'))">키 복사</button>
+                    <a class="kb" href="cctv/logyedu-cctv.zip" download>⬇ 학원 PC 프로그램 받기</a></div>
+                <ol><li>학원 PC에서 프로그램을 받아 압축을 풀어요.</li>
+                    <li>타포 앱 → 카메라 설정 → 고급 설정 → <b>카메라 계정</b>을 만들어요.</li>
+                    <li><b>CCTV중계_켜기</b>를 두 번 눌러 켜고, 이 키 · 카메라 IP · 카메라 계정을 넣어요.</li>
+                    <li>이 화면 '📷 교실 보기'에 <b>${escapeHtml(r.data.name)}</b>이 떠요.</li></ol>
+                <p style="margin:0;font-size:13px;color:#6B7280">이 키는 지금 한 번만 보여요. 잃어버리면 '키 다시 만들기'를 누르세요.</p>
+                <button class="kb" onclick="this.closest('#cctv-key').remove()">닫기</button></div>`;
+            document.body.appendChild(box);
+            lsaCctvLoad();
+        }
+        async function lsaCctvDel(name) {
+            if (!confirm(`${name} 연결을 지울까요? 학원 PC의 중계 프로그램도 더는 보낼 수 없어요.`)) return;
+            const res = await fetch(`${API_URL}/api/admin/cctv?name=${encodeURIComponent(name)}`, { method: 'DELETE' });
+            if (!res.ok) return alert(await adminErrText(res));
+            lsaCctvLoad();
         }
 
         // ── 선생님 화면: 주의 주기 ──
@@ -9330,7 +9507,11 @@ let lavUid = 0;
             if (d.lesson) lsBgStart();
             const changed = !LS.lesson || !d.lesson || LS.lesson.id !== d.lesson.id || LS.lesson.cur !== d.lesson.cur
                 || JSON.stringify(LS.lesson.mine) !== JSON.stringify(d.lesson.mine) || LS.lesson.paused !== d.lesson.paused
-                || JSON.stringify(LS.lesson.limits) !== JSON.stringify(d.lesson.limits);
+                || JSON.stringify(LS.lesson.limits) !== JSON.stringify(d.lesson.limits)
+                || JSON.stringify(LS.lesson.scores) !== JSON.stringify(d.lesson.scores) || LS.lesson.assign_n !== d.lesson.assign_n;
+            // 선생님이 다음 단계로 넘겼는데 고르던 답을 아직 안 냈으면 지금 낸다(서버가 1분 안에는 받아 준다)
+            const h = LS.hw;
+            if (h && !h.sent && d.lesson && h.id === d.lesson.id && (h.step !== d.lesson.cur || h.an !== (d.lesson.assign_n || 0)) && h.ans.some(a => a)) lsHwSend(true);
             LS.lesson = d.lesson; LS.at = performance.now();
             if (changed || !document.getElementById('ls-clock')) lsRender(); else lsTick();
         }
@@ -9341,6 +9522,7 @@ let lavUid = 0;
             voWatch('s', v);
             document.getElementById('ls-room').textContent = v ? v.room : '';
             if (!v) {
+                document.getElementById('ls-hw').innerHTML = ''; document.getElementById('ls-list').innerHTML = ''; LS.hwSig = '';
                 body.innerHTML = LS.ended
                     ? `<div class="kv-panel kv-hero"><div class="big">👏</div><h3>수업이 끝났어요</h3><p>수고했어요! 선생님이 남긴 할 일은 학습실 '오늘 할 일'에 있어요.</p><div class="kv-row"><button class="kv-btn" onclick="closeProgram()">학습실로</button></div></div>`
                     : `<div class="kv-panel kv-hero"><div class="big">⏱</div><h3>지금 진행 중인 수업이 없어요</h3><p>선생님이 수업을 시작하면 여기에 오늘 순서가 저절로 나와요.</p></div>`;
@@ -9349,7 +9531,8 @@ let lavUid = 0;
             const st = v.steps[v.cur], key = String(v.cur), mine = v.mine || {}, solve = st.kind === '문제 풀이';
             const link = st.kind === '스마트 어휘' ? `<button class="kv-btn ghost" onclick="openProgram('kvocab')">스마트 어휘 열기</button>`
                 : st.kind === '숙제 확인' ? `<button class="kv-btn ghost" onclick="openHomeworkTab('class')">과제 열기</button>` : '';
-            const doneBtn = key in mine
+            const doneBtn = st.hw ? ''
+                : key in mine
                 ? `<p class="ls-done-msg">✓ ${lsMin(mine[key])} 만에 ${solve ? '다 풀었어요' : '다 했어요'}<button onclick="lsDone(true)">취소</button></p>`
                 : `<div class="kv-row" style="max-width:420px;margin:16px auto 0">${link}<button class="kv-btn" onclick="lsDone(false)">${solve ? '다 풀었어요' : '다 했어요'}</button></div>`;
             body.innerHTML = `
@@ -9362,15 +9545,110 @@ let lavUid = 0;
                     <div id="ls-bar" class="ls-bar"><div></div></div>
                     ${v.paused ? '<span class="ls-paused">⏸ 선생님이 시계를 잠시 멈췄어요</span>' : ''}
                     ${doneBtn}
-                </div>
+                </div>`;
+            document.getElementById('ls-list').innerHTML = `
                 <p class="kv-h" style="margin-top:18px;font-size:13px;font-weight:800;color:var(--kv-muted)">${escapeHtml(v.title)} · 오늘 순서</p>
                 <div class="ls-steps">${v.steps.map((s, i) => `
                     <div class="ls-st ${i < v.cur ? 'past' : i === v.cur ? 'now' : ''}">
                         <span class="n">${i < v.cur ? '✓' : i + 1}</span>
                         <span class="t">${escapeHtml(s.title)}<small>${escapeHtml(s.kind)}</small></span>
-                        <span class="m">${String(i) in mine ? `${lsMin(mine[String(i)])} 걸림` : `${Math.round(v.limits[i] / 60)}분`}</span>
+                        <span class="m">${(v.scores || {})[String(i)] ? `${v.scores[String(i)].c}/${v.scores[String(i)].t}` : String(i) in mine ? `${lsMin(mine[String(i)])} 걸림` : `${Math.round(v.limits[i] / 60)}분`}</span>
                     </div>`).join('')}</div>`;
+            lsHwRender();
             lsTick();
+        }
+
+        // ── ⏰ 문제 풀이: 선생님이 붙인 문제(과제)의 답 고르기 → 제출하면 바로 채점 (2026-12-19) ──
+        //   답 칸은 따로 그린다(#ls-hw) — 시계가 바뀔 때마다 다시 그리면 펴 둔 문제지가 처음으로 돌아가니까.
+        //   고르는 중인 답은 이 기기에만 잠시 둔다(새로 고침해도 남게). 시간이 다 되면 고른 답으로 저절로 낸다.
+        const LS_PICKS = [1, 2, 3, 4, 5];
+        function lsHwKey(v) { return `${v.id}:${v.cur}:${v.assign_n || 0}`; }
+        function lsHwState(v) {
+            const st = v.steps[v.cur], k = lsHwKey(v);
+            if (!LS.hw || LS.hw.key !== k) {
+                const qk = st.qk || [];
+                let ans = new Array(qk.length).fill('');
+                try { const saved = JSON.parse(sessionStorage.getItem('ls-hw-' + k) || 'null'); if (Array.isArray(saved) && saved.length === qk.length) ans = saved.map(String); } catch (e) {}
+                LS.hw = { key: k, id: v.id, step: v.cur, an: v.assign_n || 0, qk, ans, busy: false, sent: false, tries: 0, at: 0, paper: false };
+            }
+            return LS.hw;
+        }
+        function lsHwSave(h) { try { sessionStorage.setItem('ls-hw-' + h.key, JSON.stringify(h.ans)); } catch (e) {} }
+        function lsHwCount(h) { return [h.ans.filter((a, i) => a && h.qk[i] !== 'none').length, h.qk.filter(k => k !== 'none').length]; }
+        function lsScoreHtml(sc) {
+            return `<div class="ls-score"><div class="pt">${sc.c}<small> / ${sc.t}</small></div>
+                <div class="wr">${sc.wrongs.length ? '틀린 문항 ' + sc.wrongs.map(n => `<i>${n}</i>`).join('') : '모두 맞았어요 🎉'}</div>
+                <p>${lsMin(sc.sec)} 걸림${sc.auto ? ' · 시간이 다 돼 고른 답으로 냈어요' : ''} · 틀린 문항은 수업에서 같이 봐요</p></div>`;
+        }
+        function lsHwRender() {
+            const box = document.getElementById('ls-hw');
+            if (!box) return;
+            const v = LS.lesson, st = v && v.steps[v.cur];
+            if (!st || !st.hw) { box.innerHTML = ''; LS.hwSig = ''; return; }
+            const h = lsHwState(v), sc = (v.scores || {})[String(v.cur)];
+            const sig = h.key + (sc ? ':done' : '') + (h.paper ? ':p' : '');
+            if (sig === LS.hwSig && box.firstElementChild) return lsHwPaint();
+            LS.hwSig = sig;
+            if (sc) { box.innerHTML = lsScoreHtml(sc); return; }
+            const pick = k => String(k).startsWith('multi') ? (Number(String(k).slice(5)) || 2) : 1;
+            box.innerHTML = `<div class="ls-hw">
+                <div class="ls-hw-top"><b>📝 ${escapeHtml(st.hw)}</b><span class="cnt" id="ls-hw-cnt"></span>
+                    ${st.paper ? `<button class="kv-btn ghost" style="min-height:40px;padding:0 14px;font-size:13px" onclick="LS.hw.paper=!LS.hw.paper; lsHwRender()">${h.paper ? '📄 문제지 접기' : '📄 문제지 펴기'}</button>` : ''}</div>
+                ${h.paper ? `<iframe class="ls-hw-paper" src="${API_URL}/api/homework/paper?title=${encodeURIComponent(st.hw)}" title="문제지"></iframe>`
+                    : `<p class="ls-hw-note">${st.paper ? '문제지를 펴서 보거나, 선생님이 나눠 준 종이를 보고' : '선생님이 나눠 준 문제를 보고'} 답을 골라요. 시간이 다 되면 고른 답으로 저절로 내요.</p>`}
+                <div class="ls-omr">${h.qk.map((k, i) => `<div class="r" id="ls-hw-r-${i}"><span class="q">${i + 1}${pick(k) > 1 ? `<small>${pick(k)}개</small>` : ''}</span>${
+                    k === 'none' ? '<span class="na">답을 안 내도 되는 문항</span>'
+                    : k === 'short' ? `<input value="${escAttr(h.ans[i])}" oninput="lsHwType(${i}, this.value)" placeholder="답을 적어요" autocomplete="off">`
+                    : LS_PICKS.map(n => `<button data-n="${n}" onclick="lsHwPick(${i}, '${n}')">${n}</button>`).join('')}</div>`).join('')}</div>
+                <div class="ls-hw-go"><button class="kv-btn" id="ls-hw-send" onclick="lsHwSend(false)">제출하고 채점받기</button></div>
+            </div>`;
+            lsHwPaint();
+        }
+        function lsHwPaint() {
+            const h = LS.hw; if (!h) return;
+            h.qk.forEach((k, i) => {
+                const row = document.getElementById('ls-hw-r-' + i); if (!row) return;
+                const on = answerPicksOf(h.ans[i]).map(String);
+                row.querySelectorAll('button[data-n]').forEach(b => b.classList.toggle('on', on.includes(b.dataset.n)));
+            });
+            const [n, t] = lsHwCount(h), cnt = document.getElementById('ls-hw-cnt');
+            if (cnt) cnt.textContent = `${n} / ${t} 문항 골랐어요`;
+            const b = document.getElementById('ls-hw-send');
+            if (b) { b.disabled = h.busy; b.textContent = h.busy ? '채점하는 중…' : '제출하고 채점받기'; }
+        }
+        function lsHwPick(i, n) {
+            const h = LS.hw; if (!h || h.sent || h.busy) return;
+            const k = String(h.qk[i]), pick = k.startsWith('multi') ? (Number(k.slice(5)) || 2) : 1;
+            h.ans[i] = pick > 1 ? toggleOmrPick(h.ans[i], n, pick) : (h.ans[i] === n ? '' : n);
+            lsHwSave(h); lsHwPaint();
+            try { navigator.vibrate && navigator.vibrate(8); } catch (e) {}
+        }
+        function lsHwType(i, val) { const h = LS.hw; if (!h || h.sent) return; h.ans[i] = String(val).slice(0, 50); lsHwSave(h); lsHwPaint(); }
+        async function lsHwSend(auto) {
+            const h = LS.hw;
+            if (!h || h.busy || h.sent || !currentUser) return;
+            if (!auto) {
+                const [n, t] = lsHwCount(h);
+                if (n < t && !confirm(`${t - n}문항이 비어 있어요. 그대로 낼까요?`)) return;
+            }
+            h.busy = true; h.tries++; h.at = Date.now(); lsHwPaint();
+            try {
+                const r = await fetch(`${API_URL}/api/student/lesson/answer`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ student_name: currentUser.name, id: h.id, step: h.step, answers: h.ans, auto }) });
+                const d = await r.json().catch(() => ({}));
+                if (r.ok && d.success) {
+                    h.sent = true;
+                    try { sessionStorage.removeItem('ls-hw-' + h.key); } catch (e) {}
+                    showToast(auto ? `⏰ 시간이 다 돼서 고른 답으로 냈어요 · ${d.result.c}/${d.result.t}` : `채점했어요 · ${d.result.c}/${d.result.t}`);
+                    if (d.lesson && LS.lesson && d.lesson.id === LS.lesson.id) { LS.lesson = d.lesson; LS.at = performance.now(); lsRender(); }
+                } else {
+                    if (r.status === 409) h.sent = true;     // 이미 냈거나 넘어간 지 오래 — 다시 보내지 않는다
+                    showToast(d.detail || '내지 못했어요. 다시 눌러 주세요.');
+                    if (r.status === 409) lsFetch();
+                }
+            } catch (e) { showToast('서버에 연결하지 못했어요. 다시 눌러 주세요.'); }
+            h.busy = false;
+            if (h === LS.hw) lsHwPaint();
         }
         function lsTick() {
             const v = LS.lesson, el = document.getElementById('ls-clock');
@@ -9386,6 +9664,10 @@ let lavUid = 0;
             bar.classList.toggle('over', over);
             bar.firstElementChild.style.width = `${Math.min(100, v.limit ? e / v.limit * 100 : 0)}%`;
             if (over && !LS.buzzed) { LS.buzzed = v.id + v.cur; try { navigator.vibrate && navigator.vibrate(200); } catch (e2) {} }
+            // 시간이 다 되면 고른 답으로 저절로 낸다(안 되면 4초 뒤 다시, 세 번까지)
+            const h = LS.hw, st = v.steps[v.cur];
+            if (rem <= 0 && !v.paused && st.hw && h && h.key === lsHwKey(v) && !h.sent && !h.busy && h.tries < 3
+                && !(v.scores || {})[String(v.cur)] && Date.now() - h.at > 4000) lsHwSend(true);
         }
         async function lsDone(undo) {
             const v = LS.lesson;
@@ -9447,7 +9729,9 @@ let lavUid = 0;
             }
             const t = await adminGet('/api/admin/lesson/templates');
             if (t.ok) LSA.tpls = t.data.templates;
+            lsaHwLoad();
             await lsaRefresh(true);
+            lsaCctvLoad();
             let room = '';   // 교실 모니터용 태블릿: 교실 화면을 켜 둔 채 다시 열리면 바로 교실 화면으로
             try { room = localStorage.getItem('ls-screen-room') || ''; } catch (e) {}
             if (room && !SCR.on) scrOpen(room);
@@ -9458,7 +9742,7 @@ let lavUid = 0;
                 if (!r.ok) return;
                 const old = LSA.cur;
                 LSA.cur = r.data.lesson; LSA.at = performance.now();
-                const sig = x => JSON.stringify([x.cur, x.paused, x.done, x.limits, x.status, x.screen_on, (x.alert || {}).n, x.check, (x.alert_log || []).length]);
+                const sig = x => JSON.stringify([x.cur, x.paused, x.done, x.limits, x.status, x.screen_on, (x.alert || {}).n, x.check, (x.alert_log || []).length, x.scores, x.assign_n]);
                 if (render || sig(old) !== sig(LSA.cur)) lsaRender(); else lsaTick();
                 return;
             }
@@ -9467,6 +9751,7 @@ let lavUid = 0;
             const sig = JSON.stringify([r.data.lessons.map(l => [l.id, l.cur, l.paused]), r.data.screens || []]);
             const changed = sig !== LSA.sig;
             LSA.sig = sig; LSA.live = r.data.lessons; LSA.screens = r.data.screens || []; LSA.at = performance.now();
+            if (changed && LSA.cctvs && LSA.cctvs.length) lsaCctvLoad();
             if (CAMV.on) { CAMV.rooms = LSA.screens; camvState(); }
             if (LSA.mode === 'home' && (render || changed)) lsaRender(); else lsaTick();
         }
@@ -9497,9 +9782,10 @@ let lavUid = 0;
                         </button>`).join('') : '<p class="ls-muted">지금 진행 중인 수업이 없어요.</p>'}</div>
                 </div>
                 <div class="ls-box">
-                    <h3>📷 교실 보기 <small>교실 화면 태블릿의 카메라로 교실 모습을 봐요</small></h3>
-                    ${(LSA.screens || []).length ? `<div class="ls-cams">${LSA.screens.map(x => `<button class="ls-btn ${x.cam ? '' : 'ghost'}" onclick="camvOpen('${escAttr(x.room)}')">📷 ${escapeHtml(x.room)}${x.cam ? '' : ' · 카메라 꺼짐'}</button>`).join('')}</div>`
-                        : '<p class="ls-muted">켜진 교실 화면이 없어요. 교실 모니터 태블릿에서 수업 화면의 📺 교실 화면을 켜고, 왼쪽 아래 📷 카메라를 켜 주세요.</p>'}
+                    <h3>📷 교실 보기 <small>교실 화면 태블릿 카메라 · CCTV로 교실 모습을 봐요</small></h3>
+                    ${(LSA.screens || []).length ? `<div class="ls-cams">${LSA.screens.map(x => `<button class="ls-btn ${x.cam ? '' : 'ghost'}" onclick="camvOpen('${escAttr(x.room)}')">${x.kind === 'cctv' ? '📹' : '📷'} ${escapeHtml(x.room)}${x.cam ? '' : ' · 카메라 꺼짐'}</button>`).join('')}</div>`
+                        : '<p class="ls-muted">켜진 카메라가 없어요. 교실 모니터 태블릿에서 수업 화면의 📺 교실 화면을 켜고 왼쪽 아래 📷 카메라를 켜거나, 학원 PC에서 CCTV 중계를 켜 주세요.</p>'}
+                    ${lsaCctvBox()}
                 </div>
                 <div class="ls-box">
                     <h3>▶ 수업 시작</h3>
@@ -9519,15 +9805,16 @@ let lavUid = 0;
                     </div>
                     <div class="ls-grid" style="margin-top:8px">${(LSA.steps || []).map((s, i) => `
                         <div class="ls-stepbox"><div class="ls-steprow">
-                            <select onchange="LSA.steps[${i}].kind=this.value">${R.kinds.map(k => `<option ${k === s.kind ? 'selected' : ''}>${k}</option>`).join('')}</select>
+                            <select onchange="LSA.steps[${i}].kind=this.value; lsaRender()">${R.kinds.map(k => `<option ${k === s.kind ? 'selected' : ''}>${k}</option>`).join('')}</select>
                             <input value="${escAttr(s.title)}" oninput="LSA.steps[${i}].title=this.value" placeholder="${i + 1}단계 이름">
                             <input type="number" min="1" max="180" value="${+s.minutes}" oninput="LSA.steps[${i}].minutes=+this.value" title="분">
                             <button class="ls-ic" title="위로" onclick="lsaMove(${i},-1)">↑</button>
                             <button class="ls-ic" title="아래로" onclick="lsaMove(${i},1)">↓</button>
                             <button class="ls-ic" title="빼기" onclick="LSA.steps.splice(${i},1); lsaRender()">✕</button>
                             <div class="notes"><input value="${escAttr(s.note || '')}" oninput="LSA.steps[${i}].note=this.value" placeholder="학생에게 보일 말 (예: 3번까지 풀기)">
-                            <input value="${escAttr(s.tnote || '')}" oninput="LSA.steps[${i}].tnote=this.value" placeholder="선생님만 볼 메모 (정답 · 확인할 점)"></div>
-                        </div></div>`).join('')}</div>
+                            <input value="${escAttr(s.tnote || '')}" oninput="LSA.steps[${i}].tnote=this.value" placeholder="선생님만 볼 메모 (정답 · 확인할 점)">
+                            ${s.kind === '문제 풀이' ? `<input class="hwin" list="lsa-hws" value="${escAttr(s.hw || '')}" oninput="LSA.steps[${i}].hw=this.value" placeholder="📝 채점할 문제(정답 든 과제 제목) — 비우면 '다 풀었어요'만">` : ''}</div>
+                        </div></div>`).join('')}</div>${lsaHwList()}
                     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
                         <button class="ls-btn ghost" onclick="LSA.steps.push({kind:'활동',title:'',minutes:10,note:'',tnote:''}); lsaRender()">+ 단계 추가</button>
                         <button class="ls-btn big" style="margin-left:auto" onclick="lsaStart()">▶ 수업 시작</button>
@@ -9543,6 +9830,14 @@ let lavUid = 0;
                 </div>`;
             if (taskWho) { document.getElementById('lsa-task-who').value = taskWho; lsaTasks(); }   // 다시 그려도 보던 학생 그대로
             lsaTick();
+        }
+        // 문제 풀이 단계에 붙일 문제(정답이 든 과제) 목록 — 제목을 치면 골라진다
+        async function lsaHwLoad() {
+            const r = await adminGet('/api/admin/lesson/homeworks');
+            if (r.ok) { LSA.hws = r.data.homeworks || []; const d = document.getElementById('lsa-hws'); if (d) d.outerHTML = lsaHwList(); }
+        }
+        function lsaHwList() {
+            return `<datalist id="lsa-hws">${(LSA.hws || []).map(h => `<option value="${escAttr(h.title)}">${h.n}문항${h.paper ? ' · 문제지 있음' : ''}${h.created ? ' · ' + h.created : ''}</option>`).join('')}</datalist>`;
         }
         function lsaPick(n) { const i = LSA.sel.indexOf(n); if (i >= 0) LSA.sel.splice(i, 1); else LSA.sel.push(n); lsaRender(); }
         function lsaMove(i, d) { const j = i + d; if (j < 0 || j >= LSA.steps.length) return; [LSA.steps[i], LSA.steps[j]] = [LSA.steps[j], LSA.steps[i]]; lsaRender(); }
@@ -9577,9 +9872,12 @@ let lavUid = 0;
             const v = LSA.cur, st = v.steps[v.cur], last = v.cur >= v.steps.length - 1;
             voWatch('t', v);
             const who = v.students.map(n => {
-                const t = (v.done[n] || {})[String(v.cur)];
+                const t = (v.done[n] || {})[String(v.cur)], sc = ((v.scores || {})[n] || {})[String(v.cur)];
+                if (st.hw) return `<div><b>${escapeHtml(n)}</b>${sc ? lsaScoreCell(sc) : '<span class="wait">푸는 중…</span>'}</div>`;
                 return `<div><b>${escapeHtml(n)}</b>${t !== undefined ? `<span class="ok">✓ ${lsMin(t)} 만에 ${st.kind === '문제 풀이' ? '다 풀었어요' : '다 했어요'}</span>` : `<span class="wait">하는 중…</span>`}</div>`;
             }).join('');
+            const asHw = document.getElementById('lsa-as-hw')?.value ?? (st.hw || '');
+            const asMin = document.getElementById('lsa-as-min')?.value || st.minutes;
             box.innerHTML = `
                 <div class="ls-run-top">
                     <button class="ls-btn ghost" onclick="lsaHome()">← 수업 목록</button>
@@ -9608,18 +9906,39 @@ let lavUid = 0;
                         ${st.tnote ? `<div class="ls-tnote">🔒 선생님만: ${escapeHtml(st.tnote)}</div>` : ''}
                     </div>
                     <div>
-                        <div class="ls-box"><h3>학생 <small>이 단계에서 '다 했어요'를 누르면 여기 떠요</small></h3><div class="ls-who">${who}</div></div>
+                        <div class="ls-box"><h3>학생 <small>${st.hw ? `📝 ${escapeHtml(st.hw)} · 내면 바로 채점돼요` : "이 단계에서 '다 했어요'를 누르면 여기 떠요"}</small></h3><div class="ls-who">${who}</div></div>
+                        <div class="ls-box"><h3>⏰ 시간 정해 풀기 <small>지금 단계를 이 문제로 바꾸고 시계를 0부터 다시 시작해요</small></h3>
+                            <div class="ls-assign">
+                                <div><label>풀 문제 (정답 든 과제 · 비우면 채점 없이 시간만)</label><input id="lsa-as-hw" list="lsa-hws" value="${escAttr(asHw)}" placeholder="과제 제목을 쳐서 고르기"></div>
+                                <div><label>몇 분</label><input id="lsa-as-min" type="number" min="1" max="180" value="${escAttr(asMin)}"></div>
+                                <button class="ls-btn" onclick="lsaAssign()">▶ 시작</button>
+                            </div>${lsaHwList()}
+                            <p class="ls-muted" style="margin-top:6px">학생 태블릿에 답 칸이 뜨고, 시간이 다 되면 ⏰ 소리 · 화면 알람과 함께 고른 답으로 저절로 내요.</p></div>
                         ${lsaWarnBox(v)}
                         <div class="ls-box"><h3>순서 <small>누르면 그 단계로</small></h3><div class="ls-steps" style="margin:0">${v.steps.map((s, i) => `
                             <button class="ls-st ${i < v.cur ? 'past' : i === v.cur ? 'now' : ''}" onclick="lsaAct('go',${i})">
                                 <span class="n">${i < v.cur ? '✓' : i + 1}</span>
-                                <span class="t">${escapeHtml(s.title)}<small>${escapeHtml(s.kind)}${v.students.map(n => (v.done[n] || {})[String(i)] !== undefined ? ` · ${escapeHtml(n)} ${lsMin(v.done[n][String(i)])}` : '').join('')}</small></span>
+                                <span class="t">${escapeHtml(s.title)}<small>${escapeHtml(s.kind)}${v.students.map(n => { const sc = ((v.scores || {})[n] || {})[String(i)]; return sc ? ` · ${escapeHtml(n)} ${sc.c}/${sc.t}` : (v.done[n] || {})[String(i)] !== undefined ? ` · ${escapeHtml(n)} ${lsMin(v.done[n][String(i)])}` : ''; }).join('')}</small></span>
                                 <span class="m">${i < v.cur ? `${lsFmt(v.spent[i])} / ` : ''}${Math.round(v.limits[i] / 60)}분</span>
                             </button>`).join('')}</div>
                             <div style="margin-top:10px;text-align:right">${last ? '' : `<button class="ls-btn red" onclick="lsaEnd()">수업 끝내기</button>`}</div></div>
                     </div>
                 </div>`;
             lsaTick();
+        }
+        function lsaScoreCell(sc) {
+            return `<span class="sc ${sc.t && sc.c / sc.t < .6 ? 'lo' : ''}">${sc.c}/${sc.t}</span><span class="wr">${sc.wrongs.length ? '틀림 ' + sc.wrongs.join(', ') : '다 맞음'}${sc.unsure && sc.unsure.length ? ' · 모름 ' + sc.unsure.join(', ') : ''} · ${lsMin(sc.sec)}${sc.auto ? ' · 시간 끝 자동 제출' : sc.late ? ' · 시간 넘김' : ''}</span>`;
+        }
+        async function lsaAssign() {
+            const v = LSA.cur; if (!v) return;
+            const hw = document.getElementById('lsa-as-hw').value.trim(), n = Math.round(+document.getElementById('lsa-as-min').value || 0);
+            if (n < 1 || n > 180) return alert('몇 분 동안 풀지 1~180 사이로 적어 주세요.');
+            if (v.students.some(x => ((v.scores || {})[x] || {})[String(v.cur)]) && !confirm('이 단계에서 이미 낸 답이 있어요. 새로 시작하면 수업 화면 점수는 지워져요(과제 제출 기록은 남아요). 시작할까요?')) return;
+            const r = await adminPost(`/api/admin/lesson/s/${encodeURIComponent(v.id)}/act`, { act: 'assign', hw, n });
+            if (!r.ok) return alert(r.message);
+            LSA.cur = r.data.lesson; LSA.at = performance.now();
+            lsaRender();
+            showToast(hw ? `'${hw}' ${n}분 시작! 학생 태블릿에 답 칸이 떠요` : `${n}분 시계를 새로 시작했어요`);
         }
         function lsaTick() {
             if (LSA.mode === 'run' && LSA.cur) {
@@ -9658,7 +9977,7 @@ let lavUid = 0;
                 <div class="ls-box">
                     <h3>👏 ${escapeHtml(v.room)} 수업이 끝났어요 <small>${escapeHtml(v.students.join(' · '))} · 모두 ${lsMin(v.total)}</small></h3>
                     <table><tr><th>단계</th><th>정한 시간</th><th>쓴 시간</th>${v.students.map(n => `<th>${escapeHtml(n)}</th>`).join('')}</tr>
-                    ${v.steps.map((s, i) => `<tr><td>${escapeHtml(s.title)}</td><td>${Math.round(v.limits[i] / 60)}분</td><td class="${v.spent[i] > v.limits[i] ? 'over' : ''}">${lsFmt(v.spent[i])}</td>${v.students.map(n => `<td>${(v.done[n] || {})[String(i)] !== undefined ? lsMin(v.done[n][String(i)]) : '-'}</td>`).join('')}</tr>`).join('')}</table>
+                    ${v.steps.map((s, i) => `<tr><td>${escapeHtml(s.title)}</td><td>${Math.round(v.limits[i] / 60)}분</td><td class="${v.spent[i] > v.limits[i] ? 'over' : ''}">${lsFmt(v.spent[i])}</td>${v.students.map(n => { const sc = ((v.scores || {})[n] || {})[String(i)]; return `<td>${sc ? `<b>${sc.c}/${sc.t}</b> ${sc.wrongs.length ? '(틀림 ' + sc.wrongs.join(', ') + ')' : ''} · ` : ''}${(v.done[n] || {})[String(i)] !== undefined ? lsMin(v.done[n][String(i)]) : '-'}</td>`; }).join('')}</tr>`).join('')}</table>
                 </div>
                 <div class="ls-box">
                     <h3>✅ 다음 수업까지 할 일 <small>학생 학습실 '오늘 할 일'에 떠요 · 비워 두면 안 남겨요</small></h3>
