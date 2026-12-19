@@ -1147,7 +1147,9 @@
         @media (max-aspect-ratio: 3/2) { .scr-sense.cam { grid-template-columns: minmax(0, 1fr); } .scr-sense .cv { display: none; } }
         @media (min-aspect-ratio: 5/4) and (max-aspect-ratio: 3/2) { .scr-face .pic { width: min(100%, 26vmin); height: min(100%, 26vmin); } }
         .scr-sense .nt { grid-column: 1 / -1; font-size: 1.6vmin !important; }
-        .scr-sense .cv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+        .scr-sense .cv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .scr-sense .cv.flip video { transform: scaleX(-1); }
+        .scr-sense .cv .sw { position: absolute; right: .6vmin; bottom: .6vmin; width: 4.6vmin; height: 4.6vmin; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 2.2vmin; display: flex; align-items: center; justify-content: center; }
         .scr-sense .cv b { position: absolute; left: .6vmin; top: .6vmin; font-size: 1.4vmin; line-height: 1.3; color: #fff; background: #DC2626; padding: .1vmin .7vmin; border-radius: .6vmin; font-weight: 900; }
         /* 📷 관리자: 교실 보기 */
         #camv { --cv-bg: #111827; --cv-line: #374151; --cv-text: #F9FAFB; --cv-muted: #9CA3AF; position: fixed; right: 16px; bottom: 16px; z-index: 9970; width: min(440px, calc(100vw - 32px)); background: var(--cv-bg); color: var(--cv-text); border-radius: 14px; box-shadow: 0 14px 44px rgba(0,0,0,.38); overflow: hidden; display: flex; flex-direction: column; font-size: 13px; }
@@ -1157,7 +1159,7 @@
         #camv button { min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--cv-line); background: transparent; color: var(--cv-text); font-weight: 700; font-size: 13px; cursor: pointer; }
         #camv button.on { background: #F26A21; border-color: #F26A21; color: #fff; }
         #camv .sp { margin-left: auto; }
-        #camv .pic { position: relative; aspect-ratio: 4 / 3; background: #000; }
+        #camv .pic { position: relative; aspect-ratio: 16 / 9; background: #000; }
         #camv.big .pic { flex: 1; aspect-ratio: auto; min-height: 0; }
         #camv .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
         #camv .msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; color: var(--cv-muted); font-weight: 700; line-height: 1.5; }
@@ -1166,6 +1168,11 @@
         #camv .tag.old i { background: var(--cv-muted); animation: none; }
         #camv [hidden] { display: none !important; }
         #camv .ft { padding: 6px 10px; color: var(--cv-muted); font-size: 11.5px; }
+        #camv .tb { display: flex; align-items: center; gap: 6px; padding: 8px 10px 0; flex-wrap: wrap; }
+        #camv .tb .nm { color: var(--cv-muted); font-size: 12px; font-weight: 700; }
+        #camv .tb b { min-width: 44px; text-align: center; font-size: 14px; font-weight: 900; color: var(--cv-text); }
+        #camv .tb button.z { width: 38px; padding: 0; font-size: 18px; }
+        #camv .pic img { cursor: zoom-in; }
         .ls-cams { display: flex; gap: 8px; flex-wrap: wrap; }
         /* 학생 태블릿: 경고 · 집중 체크 */
         .ls-pop { position: fixed; inset: 0; z-index: 9980; display: none; align-items: center; justify-content: center; background: rgba(15,23,42,.55); padding: 20px; }
@@ -8652,7 +8659,7 @@ let lavUid = 0;
         const FACE_IMG = 'gukchoi-480.webp';
         const QUIET_KINDS = ['문제 풀이', '스마트 어휘'];      // 조용히 혼자 하는 단계(소음 감지 · 순찰 말은 이때만)
         const SCR = { on: false, room: '', v: null, at: 0, sig: '', poll: null, tick: null, alertN: null, checkN: null, checkOn: false,
-                      alertTimer: null, endedAt: 0, nextPatrol: 0, bubble: '', lock: null, watch: false, sending: false };
+                      alertTimer: null, endedAt: 0, nextPatrol: 0, bubble: '', lock: null, watch: false, sending: false, ctl: { sw: 0, zoom: 1, x: .5, y: .5 }, sw: null };
         const ALERT_TXT = {
             quiet: w => ['🤫 조용히!', `${w}조용히 해 주세요. 지금은 집중할 시간이에요.`],
             sleep: w => ['😴 졸지 마세요!', `${w}졸면 안 돼요. 고개 들고 자세를 바로 해요.`],
@@ -8675,7 +8682,7 @@ let lavUid = 0;
         async function scrOpen(room) {
             room = room || (LSA.cur && LSA.cur.room);
             if (!room) return;
-            Object.assign(SCR, { on: true, room, v: null, sig: '', alertN: null, checkN: null, checkOn: false, endedAt: 0, nextPatrol: 0, bubble: '', watch: false });
+            Object.assign(SCR, { on: true, room, v: null, sig: '', alertN: null, checkN: null, checkOn: false, endedAt: 0, nextPatrol: 0, bubble: '', watch: false, ctl: { sw: 0, zoom: 1, x: .5, y: .5 }, sw: null });
             VO.c = {};
             try { localStorage.setItem('ls-screen-room', room); } catch (e) {}
             const el = document.getElementById('ls-screen');
@@ -8689,6 +8696,7 @@ let lavUid = 0;
             await scrFetch(true);
             const saved = detLoad();       // 지난번에 켜 둔 감지는 다시 켠다(권한을 이미 줬으면 바로 켜진다)
             DET.sens = saved.sens || 2;
+            DET.camId = saved.camId || '';
             if (saved.mic) detMicStart();
             if (saved.cam) detCamStart();
         }
@@ -8712,10 +8720,11 @@ let lavUid = 0;
 
         async function scrFetch(force) {
             if (!SCR.on) return;
-            const r = await adminGet('/api/admin/lesson/live?screen_room=' + encodeURIComponent(SCR.room) + '&cam=' + (DET.cam && DET.stream ? 1 : 0));
+            const r = await adminGet('/api/admin/lesson/live?screen_room=' + encodeURIComponent(SCR.room) + '&cam=' + (DET.cam && DET.stream ? 1 : 0) + '&camname=' + encodeURIComponent(DET.cam ? detCamName() : ''));
             if (!r.ok || !SCR.on) return;
             const w = !!r.data.watch;
             if (w !== SCR.watch) { SCR.watch = w; scrEye(); }
+            camApplyCtl(r.data.cam_ctl);
             if (w) camSendLoop();
             const v = r.data.lessons.find(l => l.room === SCR.room) || null;
             if (SCR.v && !v) {   // 수업이 끝났다
@@ -8864,7 +8873,7 @@ let lavUid = 0;
         const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
         const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
         function detLoad() { try { return JSON.parse(localStorage.getItem('ls-det') || '{}') || {}; } catch (e) { return {}; } }
-        function detSave() { try { localStorage.setItem('ls-det', JSON.stringify({ cam: DET.cam, mic: DET.mic, sens: DET.sens })); } catch (e) {} }
+        function detSave() { try { localStorage.setItem('ls-det', JSON.stringify({ cam: DET.cam, mic: DET.mic, sens: DET.sens, camId: DET.camId || '' })); } catch (e) {} }
         function detToggle(k) {
             if (k === 'cam') DET.cam ? (detStop('cam'), detSave(), detPaint()) : detCamStart();
             else DET.mic ? (detStop('mic'), detSave(), detPaint()) : detMicStart();
@@ -8881,7 +8890,7 @@ let lavUid = 0;
                 <div class="nt">${DET.err ? `⚠️ ${escapeHtml(DET.err)}` : '영상 · 소리는 저장하지 않아요 · 영상은 교실 보기 때만 보내요'}</div>`;
             box.classList.toggle('cam', !!(DET.cam && DET.stream));
             if (DET.cam && DET.stream) {
-                box.insertAdjacentHTML('afterbegin', '<div class="cv"><video id="scr-cam" muted playsinline autoplay></video><b id="scr-cam-tag"></b></div>');
+                box.insertAdjacentHTML('afterbegin', `<div class="cv ${detCamBack() ? '' : 'flip'}"><video id="scr-cam" muted playsinline autoplay></video><b id="scr-cam-tag"></b><button class="sw" onclick="detCamSwitch()" title="카메라 전환">🔄</button></div>`);
                 const pv = document.getElementById('scr-cam');
                 pv.srcObject = DET.stream;
                 pv.play().catch(() => {});
@@ -8901,22 +8910,66 @@ let lavUid = 0;
             SCR.sending = true; scrEye();
             const cv = document.createElement('canvas');
             try {
-                while (SCR.on && SCR.watch && DET.cam && DET.video && DET.video.readyState >= 2) {
+                while (SCR.on && SCR.watch && DET.cam && DET.video) {
                     const t0 = Date.now(), vid = DET.video;
-                    const vw = vid.videoWidth || 640, vh = vid.videoHeight || 480, w = Math.min(640, vw);
-                    cv.width = w; cv.height = Math.round(vh * w / vw);
-                    cv.getContext('2d').drawImage(vid, 0, 0, cv.width, cv.height);
+                    if (DET.switching || vid.readyState < 2) { await new Promise(res => setTimeout(res, 300)); continue; }
+                    // 확대: 고화질(1280)로 찍은 것에서 볼 자리만 잘라 보낸다 → 확대해도 선명하다
+                    const vw = vid.videoWidth || 640, vh = vid.videoHeight || 480, c = SCR.ctl || {};
+                    const z = Math.min(4, Math.max(1, +c.zoom || 1)), cw = vw / z, ch = vh / z;
+                    const sx = Math.min(vw - cw, Math.max(0, (+c.x || .5) * vw - cw / 2)), sy = Math.min(vh - ch, Math.max(0, (+c.y || .5) * vh - ch / 2));
+                    cv.width = 640; cv.height = Math.round(ch * 640 / cw);
+                    cv.getContext('2d').drawImage(vid, sx, sy, cw, ch, 0, 0, cv.width, cv.height);
                     const blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.6));
                     if (!blob) break;
                     let ok = false;
                     try {
                         const res = await fetch(`${API_URL}/api/admin/lesson/cam?room=${encodeURIComponent(SCR.room)}`, { method: 'POST', body: blob });
-                        if (res.ok) { SCR.watch = !!(await res.json()).watch; ok = true; }
+                        if (res.ok) { const j = await res.json(); SCR.watch = !!j.watch; camApplyCtl(j.cam_ctl); ok = true; }
                     } catch (e) {}
                     if (!ok) break;               // 다음 확인(2초)에 다시 시작한다
                     await new Promise(res => setTimeout(res, Math.max(300, 800 - (Date.now() - t0))));
                 }
             } finally { SCR.sending = false; scrEye(); }
+        }
+        // 교실 보기에서 고른 전환 · 확대를 따른다(전환은 횟수가 바뀌면 한 번)
+        function camApplyCtl(c) {
+            if (!c) return;
+            SCR.ctl = c;
+            if (SCR.sw === null) SCR.sw = c.sw;
+            else if (c.sw !== SCR.sw) { SCR.sw = c.sw; detCamSwitch(); }
+        }
+        function detCamLabel() { try { return (DET.stream && DET.stream.getVideoTracks()[0].label) || ''; } catch (e) { return ''; } }
+        function detCamBack() {
+            try { const f = DET.stream.getVideoTracks()[0].getSettings().facingMode; if (f) return f === 'environment'; } catch (e) {}
+            return /back|rear|후면|environment/i.test(detCamLabel());
+        }
+        function detCamName() {
+            const l = detCamLabel();
+            if (detCamBack()) return /wide|광각/i.test(l) ? '뒤 카메라(광각)' : '뒤 카메라';
+            if (/front|전면|facetime|user/i.test(l)) return '앞 카메라';
+            return l.replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)/i, '').slice(0, 20) || '카메라';
+        }
+        // 카메라 전환: 이 기기의 카메라를 차례로(앞 → 뒤 → …). 한 번에 카메라 하나만 열 수 있는 기기가 많아 먼저 끈다.
+        async function detCamSwitch() {
+            if (!DET.cam || !DET.stream || DET.switching) return;
+            DET.switching = true; DET.err = '';
+            const want = { width: { ideal: 1280 }, height: { ideal: 720 } };
+            try {
+                const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && d.deviceId);
+                if (devs.length < 2) { DET.err = '이 기기에는 다른 카메라가 없어요.'; return; }
+                let curId = '';
+                try { curId = DET.stream.getVideoTracks()[0].getSettings().deviceId || ''; } catch (e) {}
+                const next = devs[(devs.findIndex(d => d.deviceId === curId) + 1) % devs.length];
+                DET.stream.getTracks().forEach(t => t.stop());
+                try { DET.stream = await navigator.mediaDevices.getUserMedia({ video: { deviceId: { exact: next.deviceId }, ...want }, audio: false }); }
+                catch (e) { DET.stream = await navigator.mediaDevices.getUserMedia({ video: want, audio: false }); DET.err = '그 카메라는 켜지 못했어요.'; }
+                DET.video.srcObject = DET.stream;
+                await DET.video.play().catch(() => {});
+                try { DET.camId = DET.stream.getVideoTracks()[0].getSettings().deviceId || next.deviceId; } catch (e) { DET.camId = next.deviceId; }
+                Object.assign(DET, { seen: [], closedSince: 0, fewSince: 0 });
+                detSave();
+            } catch (e) { detStop('cam'); DET.err = '카메라를 바꾸지 못했어요. 📷 카메라를 다시 켜 주세요.'; detSave(); }
+            finally { DET.switching = false; detPaint(); }
         }
         function detStop(k) {
             if (k === 'mic') {
@@ -8979,7 +9032,8 @@ let lavUid = 0;
             if (DET.loading) return;
             DET.loading = true; DET.err = ''; detPaint();
             try {
-                DET.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+                const want = { width: { ideal: 1280 }, height: { ideal: 720 } };   // 확대해도 선명하게(감지는 작게 줄여서 본다)
+                DET.stream = await navigator.mediaDevices.getUserMedia({ video: DET.camId ? { deviceId: { ideal: DET.camId }, ...want } : { facingMode: 'user', ...want }, audio: false });
                 const vid = document.createElement('video');
                 vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.autoplay = true;
                 vid.srcObject = DET.stream;
@@ -9046,10 +9100,12 @@ let lavUid = 0;
 
         // ── 📷 교실 보기 (관리자 화면 오른쪽 아래 창) ──
         //   교실 화면 태블릿의 카메라를 1초에 한 번쯤 받아 보여 준다. 창을 열어 둔 동안만 태블릿이 사진을 보낸다.
-        const CAMV = { on: false, room: '', rooms: [], url: '', pull: null, roomsT: null, busy: false, last: 0, err: '', big: false };
+        const CAMV = { on: false, room: '', rooms: [], url: '', pull: null, roomsT: null, busy: false, last: 0, err: '', big: false, ctl: null };
+        const CAMV_Z = [1, 1.5, 2, 3, 4];
         function camvOpen(room) {
             CAMV.room = room || CAMV.room || (CAMV.rooms[0] || {}).room || '';
             CAMV.last = 0; CAMV.err = '';
+            CAMV.ctl = (CAMV.rooms.find(x => x.room === CAMV.room) || {}).ctl || null;
             if (!CAMV.on) {
                 CAMV.on = true;
                 let el = document.getElementById('camv');
@@ -9074,6 +9130,8 @@ let lavUid = 0;
             const sig = JSON.stringify(r.data.screens || []);
             CAMV.rooms = r.data.screens || [];
             if (!CAMV.room && CAMV.rooms.length) CAMV.room = CAMV.rooms[0].room;
+            const row = CAMV.rooms.find(x => x.room === CAMV.room);
+            if (row && row.ctl) CAMV.ctl = row.ctl;
             if (sig !== CAMV.sig) { CAMV.sig = sig; camvRender(); }
         }
         function camvRender() {
@@ -9084,8 +9142,10 @@ let lavUid = 0;
             el.innerHTML = `<div class="hd"><strong>📷 교실 보기</strong>
                     ${rooms.map(r => `<button class="${r === CAMV.room ? 'on' : ''}" onclick="camvOpen('${escAttr(r)}')">${escapeHtml(r)}</button>`).join('')}
                     <span class="sp"></span><button onclick="camvBig()" title="크게 / 작게">${CAMV.big ? '작게' : '크게'}</button><button onclick="camvClose()" title="닫기">✕</button></div>
-                <div class="pic"><img id="camv-img" alt="" ${CAMV.url ? `src="${CAMV.url}"` : 'hidden'}><div class="msg" id="camv-msg"></div><span class="tag" id="camv-tag" hidden><i></i><span></span></span></div>
-                <div class="ft">이 창을 열어 둔 동안만 교실 태블릿이 사진을 보내요 · 저장하지 않아요 · 소리는 없어요</div>`;
+                <div class="pic"><img id="camv-img" alt="" onclick="camvClick(event)" ${CAMV.url ? `src="${CAMV.url}"` : 'hidden'}><div class="msg" id="camv-msg"></div><span class="tag" id="camv-tag" hidden><i></i><span></span></span></div>
+                <div class="tb"><button onclick="camvCtl('switch')" title="교실 태블릿의 앞 · 뒤 카메라 바꾸기">🔄 카메라 전환</button><span class="nm" id="camv-nm"></span>
+                    <span class="sp"></span><button class="z" onclick="camvZoom(-1)" title="작게">−</button><b id="camv-z"></b><button class="z" onclick="camvZoom(1)" title="크게">+</button><button onclick="camvCtl('reset')">원래대로</button></div>
+                <div class="ft">사진을 누르면 그 자리를 확대해요 · 이 창을 열어 둔 동안만 교실 태블릿이 사진을 보내요 · 저장하지 않아요 · 소리는 없어요</div>`;
             camvState();
         }
         function camvState() {
@@ -9106,6 +9166,39 @@ let lavUid = 0;
             tag.hidden = !!m;
             tag.classList.toggle('old', age > 4);
             tag.lastElementChild.textContent = `${CAMV.room} · ${age > 4 ? `${Math.round(age)}초 전` : '지금'}`;
+            const z = (CAMV.ctl && +CAMV.ctl.zoom) || 1, zEl = document.getElementById('camv-z'), nm = document.getElementById('camv-nm');
+            if (zEl) zEl.textContent = `${z}배`;
+            if (nm) nm.textContent = (scr && scr.name) || '';
+        }
+        async function camvCtl(act, extra) {
+            if (!CAMV.room) return;
+            const r = await adminPost('/api/admin/lesson/cam/ctl', { room: CAMV.room, act, ...(extra || {}) });
+            if (!r.ok) return showToast(r.message);
+            CAMV.ctl = r.data.cam_ctl;
+            const row = CAMV.rooms.find(x => x.room === CAMV.room); if (row) row.ctl = CAMV.ctl;
+            camvState();
+            if (act === 'switch') { showToast('교실 카메라를 바꾸는 중이에요'); setTimeout(camvRooms, 3500); }
+        }
+        function camvZoomTo(z, x, y) {
+            z = Math.min(4, Math.max(1, z));
+            const h = .5 / z;                         // 볼 자리가 사진 밖으로 나가지 않게
+            camvCtl('zoom', { zoom: z, x: Math.min(1 - h, Math.max(h, x)), y: Math.min(1 - h, Math.max(h, y)) });
+        }
+        function camvZoom(d) {
+            const c = CAMV.ctl || { zoom: 1, x: .5, y: .5 };
+            let i = CAMV_Z.findIndex(v => v >= (+c.zoom || 1) - 0.01); if (i < 0) i = CAMV_Z.length - 1;
+            camvZoomTo(CAMV_Z[Math.min(CAMV_Z.length - 1, Math.max(0, i + d))], +c.x || .5, +c.y || .5);
+        }
+        // 사진을 누르면 그 자리를 가운데로 한 단계 더 크게
+        function camvClick(ev) {
+            const img = ev.currentTarget, c = CAMV.ctl || { zoom: 1, x: .5, y: .5 };
+            const r = img.getBoundingClientRect(), nw = img.naturalWidth || 4, nh = img.naturalHeight || 3;
+            const s = Math.min(r.width / nw, r.height / nh), dw = nw * s, dh = nh * s;
+            const px = (ev.clientX - r.left - (r.width - dw) / 2) / dw, py = (ev.clientY - r.top - (r.height - dh) / 2) / dh;
+            if (px < 0 || px > 1 || py < 0 || py > 1) return;
+            const z = +c.zoom || 1, x = (+c.x || .5) + (px - .5) / z, y = (+c.y || .5) + (py - .5) / z;
+            const next = CAMV_Z.find(v => v > z + 0.01) || 4;
+            camvZoomTo(next, x, y);
         }
         async function camvPull() {
             if (!CAMV.on || CAMV.busy || document.hidden || !CAMV.room) return camvState();
