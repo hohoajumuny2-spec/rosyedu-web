@@ -1844,8 +1844,10 @@
             </div>
             <p id="makerpick-sub" class="text-[11px] text-gray-400 px-4 pt-2"></p>
             <div class="px-4 pt-1 text-right"><button type="button" onclick="document.querySelectorAll('.makerpick-cb').forEach(c => c.checked = true)" class="text-[11px] font-bold text-sky-300 hover:text-sky-200">모두 고르기</button></div>
-            <div id="makerpick-list" class="flex-grow overflow-y-auto p-3 space-y-1"></div>
-            <div id="makerpick-opts" class="px-4 pb-2 space-y-2 text-[12px] text-gray-200"></div>
+            <div class="flex-grow overflow-y-auto">
+                <div id="makerpick-list" class="p-3 space-y-1"></div>
+                <div id="makerpick-opts" class="px-4 pb-3 space-y-2 text-[12px] text-gray-200"></div>
+            </div>
             <div class="px-4 py-3 border-t border-gray-700 flex gap-2">
                 <button onclick="closeModal('makerpick-modal')" class="flex-1 py-2 rounded-lg bg-gray-700 text-white text-sm font-bold">닫기</button>
                 <button onclick="useMakerSections()" class="flex-[2] py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold">고른 부분으로 채우기</button>
@@ -17216,20 +17218,30 @@ let lavUid = 0;
             hideLoader();
             if (!data || !data.success) return alert((data && data.detail) || '읽지 못했습니다.');
             MAKER = data;
+            MAKER.orig = data.sections || [];
+            const one = MAKER.orig.length === 1 && MAKER.orig[0];
+            // 10문항 이하 한 덩어리면 바로 채운다. 그보다 많으면 회차로 나눌 수 있게 고르는 창을 연다.
+            if (one && !Number(data.ebs_explanations || 0) && !one.renumbered && one.count <= 10) return useMakerSections([0]);
+            renderMakerPick();
+            showModal('makerpick');
+        }
+        function renderMakerPick() {
+            const data = MAKER;
             const secs = data.sections || [];
             const ebs = Number(data.ebs_explanations || 0);
             const anyExpl = secs.some(x => Object.keys(x.explanations || {}).length);
-            if (secs.length === 1 && !ebs && !secs[0].renumbered) return useMakerSections([0]);
             document.getElementById('makerpick-sub').innerText =
-                `'${data.title || '문제지'}' — ${secs.length}부분 · 모두 ${data.total}문항. 낼 부분을 고르세요. 여러 개 고르면 Day마다 과제가 따로(같은 묶음으로) 나가서, 학생은 날마다 그날 문항만 입력합니다.`;
+                `'${data.title || '문제지'}' — ${secs.length}부분 · 모두 ${data.total}문항. 낼 부분을 고르세요. 여러 개 고르면 부분마다 과제가 따로(같은 묶음으로) 나가서, 학생은 그날 부분만 입력합니다. 다르게 나누려면 아래 ✂️를 쓰세요.`;
             const dated = secs.some(x => x.date);
+            const cut = secs.some(x => x.due !== undefined);
             const renum = secs.some(x => x.renumbered);
             document.getElementById('makerpick-opts').innerHTML = [
+                makerCutBox(cut),
                 dated ? `<label class="flex items-center gap-2 flex-wrap"><input type="checkbox" id="makerpick-due" checked class="w-4 h-4 accent-sky-500">
                     <span>Day마다 <b>학습 계획표 날짜</b>까지 마감</span>
                     <input type="time" id="makerpick-due-time" value="23:59" class="p-1 bg-gray-800 text-white rounded border border-gray-600 text-xs"></label>` : '',
                 renum ? `<div><span class="block text-[11px] text-gray-400 mb-0.5">학생 OMR의 문항 번호</span>
-                    <label class="flex items-center gap-2"><input type="radio" name="makerpick-num" value="paper" checked class="accent-sky-500"> 종이 문제지 번호 그대로 <span class="text-[11px] text-gray-400">(DAY 2면 11~20번)</span></label>
+                    <label class="flex items-center gap-2"><input type="radio" name="makerpick-num" value="paper" checked class="accent-sky-500"> 종이 문제지 번호 그대로 <span class="text-[11px] text-gray-400">${(() => { const x = secs.find(y => y.renumbered); return x ? `(${escapeHtml(x.title || '')}면 ${x.first}~${x.last}번)` : ''; })()}</span></label>
                     <label class="flex items-center gap-2"><input type="radio" name="makerpick-num" value="one" class="accent-sky-500"> 1번부터 다시</label></div>` : '',
                 anyExpl ? `<label class="flex items-start gap-2"><input type="checkbox" id="makerpick-expl" ${ebs ? '' : 'checked'} class="w-4 h-4 mt-0.5 accent-sky-500">
                     <span>해설도 넣기 <span class="text-[11px] text-gray-400">(학생이 마감 뒤 앱에서 봅니다)</span>
@@ -17240,11 +17252,118 @@ let lavUid = 0;
                     <input type="checkbox" class="makerpick-cb mt-1 w-4 h-4 accent-sky-500" value="${i}" ${secs.length === 1 ? 'checked' : ''}>
                     <span class="min-w-0">
                         <span class="block text-white text-sm font-bold">${escapeHtml(x.title || (i + 1) + '부분')}</span>
-                        <span class="block text-[11px] text-gray-400">${x.count}문항 (${x.first}~${x.last}번)
+                        <span class="block text-[11px] text-gray-400">${x.count}문항 (${x.first}~${x.last}번)${x.due ? ' · 마감 ' + escapeHtml(x.due.slice(5).replace('-', '/').replace('T', ' ')) : ''}
                             · 해설 ${Object.keys(x.explanations || {}).length}개${(x.missing || []).length ? ` · <b class="text-amber-300">해설 없음 ${x.missing.length}</b>` : ''}${(x.no_answer || []).length ? ` · <b class="text-rose-300">정답 없음 ${x.no_answer.length}</b>` : ''}</span>
                     </span>
                 </label>`).join('');
-            showModal('makerpick');
+            makerCutHint();
+        }
+        // ── ✂️ 문항 번호로 직접 나누기 (2026-12-20 원장님: 100문제를 주더라도 1~20번은 1회차, 21~40번은 2회차…) ──
+        function makerCutBox(cut) {
+            const total = (MAKER.orig || []).reduce((m, x) => Math.max(m, x.last || 0), 0);
+            const today = new Date(); const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const keep = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+            return `<details id="makercut" class="rounded-lg border border-sky-700 bg-sky-900/10 px-3 py-2" ${cut ? 'open' : ''}>
+                <summary class="cursor-pointer text-sky-300 font-bold text-[12px]">✂️ 문항 번호로 직접 나누기 (예: 1~20번 1회차, 21~40번 2회차)</summary>
+                <div class="mt-2 space-y-2">
+                    <label class="block"><span class="block text-[11px] text-gray-400">나눌 범위 — 범위를 쉼표로 적거나, 숫자 하나면 그 문항 수씩 (전체 ${total}문항)</span>
+                        <input id="makercut-ranges" oninput="makerCutHint()" value="${escAttr(keep('makercut-ranges'))}" placeholder="예) 1-20, 21-40, 41-60, 61-80, 81-100   또는   20"
+                            class="w-full p-2 bg-gray-800 text-white rounded border border-gray-600 text-sm"></label>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[11px] text-gray-400">이름</span>
+                        <input id="makercut-name" value="${escAttr(keep('makercut-name') || '회차')}" maxlength="10" class="w-24 p-1 bg-gray-800 text-white rounded border border-gray-600 text-xs">
+                        <span class="text-[11px] text-gray-400">→ 1<span id="makercut-name-eg">회차</span>, 2…</span>
+                    </div>
+                    <label class="flex items-center gap-2 flex-wrap"><input type="checkbox" id="makercut-due" ${(document.getElementById('makercut-due') || { checked: true }).checked ? 'checked' : ''} class="w-4 h-4 accent-sky-500">
+                        <span>첫 회차 마감</span>
+                        <input type="date" id="makercut-day" value="${escAttr(keep('makercut-day') || ymd(new Date(today.getTime() + 86400000)))}" class="p-1 bg-gray-800 text-white rounded border border-gray-600 text-xs">
+                        <input type="time" id="makercut-time" value="${escAttr(keep('makercut-time') || '23:59')}" class="p-1 bg-gray-800 text-white rounded border border-gray-600 text-xs">
+                        <span>그 뒤로</span>
+                        <input type="number" id="makercut-every" min="1" max="31" value="${escAttr(keep('makercut-every') || '1')}" class="w-14 p-1 bg-gray-800 text-white rounded border border-gray-600 text-xs">
+                        <span>일마다</span></label>
+                    <p id="makercut-hint" class="text-[11px] text-gray-400"></p>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="makerCut()" class="flex-1 py-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold">이대로 나누기</button>
+                        ${cut ? `<button type="button" onclick="makerCutReset()" class="py-2 px-3 rounded-lg bg-gray-700 text-white text-xs font-bold">처음대로</button>` : ''}
+                    </div>
+                </div></details>`;
+        }
+        // '1-20, 21-40' · '1~20 21~40' · '20'(20문항씩) → [[1,20],[21,40]…]. 잘못되면 {error}
+        function makerParseRanges(text, total) {
+            const t = String(text || '').trim();
+            if (!t) return { error: '나눌 범위를 적어 주세요.' };
+            if (/^\d+$/.test(t)) {
+                const n = +t; if (n < 1) return { error: '1 이상으로 적어 주세요.' };
+                const out = []; for (let a = 1; a <= total; a += n) out.push([a, Math.min(total, a + n - 1)]); return { ranges: out };
+            }
+            const out = [];
+            for (const part of t.split(/[,\s/]+/).filter(Boolean)) {
+                const m = /^(\d+)\s*(?:[-~–]\s*(\d+))?$/.exec(part);
+                if (!m) return { error: `'${part}'를 읽지 못했어요. 1-20처럼 적어 주세요.` };
+                const a = +m[1], b = m[2] ? +m[2] : a;
+                if (a < 1 || b < a) return { error: `'${part}' 범위가 이상해요.` };
+                if (b > total) return { error: `'${part}' — 이 문제지는 ${total}번까지예요.` };
+                out.push([a, b]);
+            }
+            for (let i = 1; i < out.length; i++) if (out[i][0] <= out[i - 1][1]) return { error: `${out[i][0]}번이 앞 범위와 겹쳐요.` };
+            return { ranges: out };
+        }
+        function makerCutHint() {
+            const el = document.getElementById('makercut-hint'); if (!el) return;
+            const eg = document.getElementById('makercut-name-eg'); if (eg) eg.innerText = (document.getElementById('makercut-name').value || '회차').trim();
+            const total = (MAKER.orig || []).reduce((m, x) => Math.max(m, x.last || 0), 0);
+            const v = document.getElementById('makercut-ranges').value;
+            if (!v.trim()) { el.innerText = ''; return; }
+            const r = makerParseRanges(v, total);
+            if (r.error) { el.innerHTML = `<b class="text-rose-300">${escapeHtml(r.error)}</b>`; return; }
+            const used = r.ranges.reduce((a, [x, y]) => a + y - x + 1, 0);
+            el.innerText = `${r.ranges.length}개로 나눕니다: ` + r.ranges.map(([x, y]) => x === y ? `${x}번` : `${x}~${y}번`).join(' · ')
+                + (used < total ? ` (안 넣는 문항 ${total - used}개)` : '');
+        }
+        // 서버가 나눈 부분들을 문제지 번호 하나하나로 펴서, 원장님이 적은 범위대로 다시 묶는다
+        function makerCut() {
+            const total = (MAKER.orig || []).reduce((m, x) => Math.max(m, x.last || 0), 0);
+            const r = makerParseRanges(document.getElementById('makercut-ranges').value, total);
+            if (r.error) return alert(r.error);
+            const ans = {}, expl = {}, meta = {}, miss = {};
+            (MAKER.orig || []).forEach(x => {
+                const g = k => x.first + (+k) - 1;
+                (x.answer_list || []).forEach((v, i) => { ans[x.first + i] = v; });
+                Object.entries(x.explanations || {}).forEach(([k, v]) => { expl[g(k)] = v; });
+                Object.entries(x.qmeta || {}).forEach(([k, v]) => { meta[g(k)] = v; });
+                (x.missing || []).forEach(q => { miss[g(q.no)] = q; });
+            });
+            const name = (document.getElementById('makercut-name').value || '회차').trim();
+            const dueOn = document.getElementById('makercut-due').checked;
+            const day0 = document.getElementById('makercut-day').value, time = document.getElementById('makercut-time').value || '23:59';
+            const every = Math.max(1, +document.getElementById('makercut-every').value || 1);
+            if (dueOn && !day0) return alert('첫 회차 마감 날짜를 골라 주세요.');
+            const dueAt = k => {
+                if (!dueOn) return '';
+                const d = new Date(day0 + 'T00:00'); d.setDate(d.getDate() + k * every);
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${time}`;
+            };
+            MAKER.sections = r.ranges.map(([a, b], k) => {
+                const rel = {}, relMeta = {}, relMiss = [], answers = [], noAns = [];
+                for (let n = a; n <= b; n++) {
+                    const i = n - a + 1;
+                    const v = ans[n]; answers.push(v === undefined || v === '' ? '-' : v);
+                    if (v === undefined || v === '') noAns.push(i);
+                    if (expl[n]) rel[i] = expl[n];
+                    if (meta[n]) relMeta[i] = meta[n];
+                    if (miss[n]) relMiss.push(Object.assign({}, miss[n], { no: i }));
+                }
+                return { title: `${k + 1}${name}`, first: a, last: b, count: b - a + 1, renumbered: a !== 1, answer_list: answers,
+                         explanations: rel, qmeta: relMeta, missing: relMiss, written: [], no_answer: noAns, date: '', due: dueAt(k) };
+            });
+            renderMakerPick();
+            document.querySelectorAll('.makerpick-cb').forEach(c => c.checked = true);
+            showToast(`${MAKER.sections.length}개로 나눴습니다. 확인하고 [고른 부분으로 채우기]를 누르세요.`);
+        }
+        function makerCutReset() {
+            MAKER.sections = MAKER.orig;
+            const el = document.getElementById('makercut-ranges'); if (el) el.value = '';
+            renderMakerPick();
         }
         // 학습 계획표의 '12/21' → 'YYYY-12-21THH:MM' (연말에 받은 1월 계획표는 다음 해)
         function makerDueOf(md, time) {
@@ -17263,7 +17382,7 @@ let lavUid = 0;
                 explanations: withExpl ? mv(x.explanations) : {},
                 qmeta: mv(x.qmeta),
                 missing: withExpl ? (x.missing || []).map(q => Object.assign({}, q, { no: +q.no + shift })) : [],
-                deadline: makerDueOf(x.date, dueTime),
+                deadline: x.due !== undefined ? x.due : makerDueOf(x.date, dueTime),
             });
         }
         function useMakerSections(pick) {
