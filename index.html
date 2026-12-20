@@ -1434,6 +1434,14 @@
   /* 🔧 오답 고치기 힌트 — 밝은 화면 · 어두운 화면 모두 잘 보이게 직접 색을 준다 */
   .fix-hint { background:#1e3a5f; border-color:#3b82f6; color:#e0f2fe; }
   html.theme-a .fix-hint { background:#EFF6FF; border-color:#93C5FD; color:#1E3A8A; }
+  /* 오답 고치기의 '문제 보기' · 해설 상자 — 밝은 화면에서 어두운 글씨가 어두운 바탕에 묻히던 것 (2026-12-20) */
+  .fix-prob { background:#1f2937; border-color:#374151; color:#e5e7eb; }
+  .fix-prob summary { color:#d1d5db; }
+  html.theme-a .fix-prob { background:#F8FAFC; border-color:#CBD5E1; color:#1F2937; }
+  html.theme-a .fix-prob summary { color:#334155; }
+  .fix-expl { background:rgba(6,78,59,.25); border-color:#047857; color:#f3f4f6; }
+  html.theme-a .fix-expl { background:#ECFDF5; border-color:#6EE7B7; color:#064E3B; }
+  html.theme-a .fix-expl .fix-expl-h { color:#047857; }
 </style>
 </head>
 <body class="min-h-screen flex flex-col relative overflow-x-hidden">
@@ -19188,8 +19196,8 @@ let lavUid = 0;
                 return;
             }
             const hint = (n, t) => t ? `<div class="fix-hint mb-2 rounded-lg border px-3 py-2 text-[14px] leading-relaxed">💡 <b>힌트 ${n}</b> · ${escapeHtml(t)}</div>` : '';
-            const prob = it.problem ? `<details class="mb-3 rounded-lg border border-gray-700 bg-gray-800/70" ${it.stage === 'reason' ? '' : 'open'}><summary class="px-3 py-2 text-[12px] font-bold text-gray-300 cursor-pointer">${it.no}번 문제 보기</summary>
-                <div class="px-3 pb-3 text-[13px] text-gray-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">${escapeHtml(it.problem)}</div></details>` : '';
+            const prob = it.problem ? `<details class="fix-prob mb-3 rounded-lg border" ${it.stage === 'reason' ? '' : 'open'}><summary class="px-3 py-2 text-[12px] font-bold cursor-pointer">${it.no}번 문제 보기</summary>
+                <div class="px-3 pb-3 text-[13px] whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">${escapeHtml(it.problem)}</div></details>` : '';
             const mine = it.mine ? (it.kind === 'short' ? it.mine : (it.mine === '?' ? '모름' : it.mine + '번')) : '안 냄';
             let main = '';
             const flash = FIX.flash === 'no' ? `<p class="mb-2 text-center text-[13px] font-bold text-rose-300">❌ 아직 아니에요. ${it.stage === 'hint2' ? '힌트를 하나 더 줄게요.' : '해설을 같이 봐요.'}</p>` : '';
@@ -19201,7 +19209,7 @@ let lavUid = 0;
                     + `<p class="text-sm font-bold text-white mb-2">힌트를 보고 다시 풀어 봐요 (${it.stage === 'hint1' ? '1' : '2'}/2)</p>` + fixAnswerBox(it);
             } else if (it.stage === 'explain') {
                 main = flash + hint(1, it.hint1) + hint(2, it.hint2)
-                    + (it.has_explanation ? `<div class="mb-3 rounded-lg border border-emerald-700 bg-emerald-900/20 px-3 py-2"><p class="text-[12px] font-bold text-emerald-300 mb-1">📖 해설</p><div class="text-[14px] text-gray-100 whitespace-pre-wrap leading-relaxed">${escapeHtml(it.explanation || '')}</div></div>
+                    + (it.has_explanation ? `<div class="fix-expl mb-3 rounded-lg border px-3 py-2"><p class="fix-expl-h text-[12px] font-bold text-emerald-300 mb-1">📖 해설</p><div class="text-[14px] whitespace-pre-wrap leading-relaxed">${escapeHtml(it.explanation || '')}</div></div>
                         <p class="text-sm font-bold text-white mb-1">해설을 읽고, 왜 그게 답인지 한 줄로 써요</p>
                         <textarea id="fix-why" rows="2" placeholder="예) 3문단에서 ~라고 했기 때문에" class="w-full p-2.5 rounded-lg bg-gray-800 text-white border border-gray-600 outline-none focus:border-emerald-500 text-sm"></textarea>
                         <button onclick="fixDo('why', document.getElementById('fix-why').value)" class="w-full mt-2 py-3 rounded-lg bg-emerald-600 text-white font-black">이해했어요</button>`
@@ -19212,7 +19220,7 @@ let lavUid = 0;
             } else {
                 const okMsg = { hint1: '✅ 힌트 1로 고쳤어요!', hint2: '✅ 힌트 2로 고쳤어요!', explain: '✅ 해설을 보고 이해했어요', ask: '🙋 선생님께 질문을 보냈어요' }[it.result] || '✅ 끝';
                 main = `<p class="mb-3 text-center text-base font-black ${it.result === 'ask' ? 'text-amber-300' : 'text-emerald-300'}">${okMsg}</p>`
-                    + (it.explanation && it.result !== 'explain' && it.result !== 'ask' ? `<div class="mb-3 rounded-lg border border-emerald-700 bg-emerald-900/20 px-3 py-2"><p class="text-[12px] font-bold text-emerald-300 mb-1">📖 해설로 한 번 더 확인</p><div class="text-[13px] text-gray-100 whitespace-pre-wrap leading-relaxed">${escapeHtml(it.explanation)}</div></div>` : '')
+                    + (it.explanation && it.result !== 'explain' && it.result !== 'ask' ? `<div class="fix-expl mb-3 rounded-lg border px-3 py-2"><p class="fix-expl-h text-[12px] font-bold text-emerald-300 mb-1">📖 해설로 한 번 더 확인</p><div class="text-[13px] whitespace-pre-wrap leading-relaxed">${escapeHtml(it.explanation)}</div></div>` : '')
                     + `<button onclick="fixNext()" class="w-full py-3 rounded-lg bg-rose-600 text-white font-black">${d.current ? `다음 문제 (${d.current}번) →` : '결과 보기'}</button>`;
             }
             body.innerHTML = `<div class="flex items-center justify-between mb-2"><p class="text-lg font-black text-white">${it.no}번</p><p class="text-[12px] text-gray-400">처음 낸 답: ${escapeHtml(String(mine))} · ${d.done}/${d.total} 끝</p></div>${prob}${main}`;
