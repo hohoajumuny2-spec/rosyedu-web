@@ -1430,6 +1430,11 @@
         @keyframes lsRing { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
         @keyframes lsRingBg { 50% { background: rgba(153,27,27,.96); } }
     </style>
+<style>
+  /* 🔧 오답 고치기 힌트 — 밝은 화면 · 어두운 화면 모두 잘 보이게 직접 색을 준다 */
+  .fix-hint { background:#1e3a5f; border-color:#3b82f6; color:#e0f2fe; }
+  html.theme-a .fix-hint { background:#EFF6FF; border-color:#93C5FD; color:#1E3A8A; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col relative overflow-x-hidden">
 
@@ -1803,6 +1808,30 @@
             </div>
             <p class="text-[11px] text-gray-500 px-4 pt-2">고르면 문항별 정답과 해설을 한꺼번에 가져옵니다. (AI 사용료 없음)</p>
             <div id="bankpick-list" class="flex-grow overflow-y-auto p-3 space-y-1"></div>
+        </div>
+    </div>
+
+    <!-- 🔧 오답 순서대로 고치기 (2026-12-19 원장님): 이유 → 힌트 1 → 힌트 2 → 해설 + 한 줄 쓰기 -->
+    <div id="fix-modal" style="z-index:230" class="hidden fixed inset-0 modal-bg flex items-stretch md:items-center justify-center md:p-4">
+        <div class="bg-[#1e2430] w-full md:max-w-lg md:rounded-2xl border border-gray-700 shadow-2xl flex flex-col max-h-full md:max-h-[92vh]">
+            <div class="px-4 py-3 border-b border-gray-700 flex justify-between items-center gap-2">
+                <div class="min-w-0">
+                    <h2 class="text-base font-black text-white truncate">🔧 오답 고치기 <span id="fix-title" class="text-gray-400 font-bold text-sm"></span></h2>
+                    <div id="fix-dots" class="flex flex-wrap gap-1 mt-1"></div>
+                </div>
+                <button onclick="closeFix()" class="text-gray-400 hover:text-white shrink-0"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div id="fix-body" class="flex-grow overflow-y-auto p-4"></div>
+        </div>
+    </div>
+
+    <div id="fixstat-modal" class="hidden fixed inset-0 z-[200] modal-bg flex items-center justify-center p-3">
+        <div class="bg-[#1e2430] rounded-2xl w-full max-w-2xl max-h-[85vh] shadow-2xl border border-rose-700 flex flex-col">
+            <div class="px-4 py-3 border-b border-gray-700 flex justify-between items-center">
+                <h2 class="text-base font-black text-white">🔧 오답 고치기 현황 <span id="fixstat-title" class="text-gray-400 text-sm"></span></h2>
+                <button onclick="closeModal('fixstat-modal')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div id="fixstat-body" class="flex-grow overflow-y-auto p-3"></div>
         </div>
     </div>
 
@@ -5335,7 +5364,7 @@
                                 <span id="hw-expl-count" class="block text-[11px] text-gray-500 mt-1"></span>
                                 <input type="file" id="hw-ans-capture" accept="image/*,.pdf" multiple class="hidden" onchange="extractHomeworkAnswers(this.files); this.value='';">
                             </div>
-                            <details id="hw-expl-edit" class="hidden mb-2 rounded border border-gray-700 bg-gray-800/40">
+                            <details id="hw-expl-edit" class="hidden mb-2 rounded border border-gray-700 bg-gray-800/70">
                                 <summary class="cursor-pointer px-2 py-1.5 text-[11px] font-bold text-sky-300">해설 보기 · 고치기 <span id="hw-expl-ai-n" class="text-amber-300"></span></summary>
                                 <div id="hw-expl-edit-list" class="p-2 space-y-2 max-h-80 overflow-y-auto"></div>
                             </details>
@@ -7442,6 +7471,7 @@ let lavUid = 0;
                         <span class="shrink-0 text-xs font-bold ${perfect ? 'text-emerald-300' : 'text-red-300'}">${perfect ? '전부 맞힘' : t.wrong_count + '문항'} <i class="fa-solid fa-chevron-down ml-1 text-[10px]"></i></span>
                     </div>
                     <div id="wrongbox-${ti}" class="${keepOpen === ti ? '' : 'hidden'} mt-1">
+                        ${(t.type === '과제 제출' && t.wrong_count) ? fixEntryHtml(t.title, t.wrong_count, true) : ''}
                         ${retryBtn}
                         ${(!perfect && t.all_items && t.all_items.length) ? `<button onclick="toggleMyTaskScope(${ti})" class="w-full py-1.5 mb-1 rounded bg-[#151922] border border-gray-600 text-[11px] font-bold ${showAll ? 'text-sky-300' : 'text-gray-400'}">
                             ${showAll ? '틀린 문제만 보기' : `맞은 문제까지 전부 보기 (${t.question_count}문항)`}
@@ -18137,6 +18167,7 @@ let lavUid = 0;
                     <div class="flex gap-1 shrink-0 ml-auto text-[11px]">
                         ${btn('bg-emerald-900/40 text-emerald-200 hover:bg-emerald-900/70', `editHomework(${i})`, '✏ 고치기', '이 과제 내용 고치기')}
                         ${h.question_count ? btn('bg-amber-900/40 text-amber-200 hover:bg-amber-900/70', `openPaperOmr('homework', '${t}')`, '📝 종이 OMR', '종이 OMR 답안지 뽑기 · 칠한 답안지 찍어서 채점') : ''}
+                        ${h.question_count ? btn('bg-rose-900/40 text-rose-200 hover:bg-rose-900/70', `openFixStatus('${t}')`, '🔧 오답 고치기', '학생별 오답 고치기 현황 (힌트로 고침 · 해설 보고 이해 · 선생님께 질문)') : ''}
                         ${btn(more ? 'bg-gray-500 text-white' : 'bg-gray-700 text-gray-200 hover:bg-gray-600', `toggleHwMore(${i})`, more ? '접기' : '⋯ 더보기', '숨기기 · QR · 해설 · 카톡 · 삭제')}
                     </div>
                 </div>${actions}
@@ -18890,6 +18921,7 @@ let lavUid = 0;
                     <p class="text-emerald-300 font-black text-lg text-center mb-1">${d.correct} / ${total}문항 맞음 (${d.score}점)</p>
                     ${gradeFbHtml(d.feedback, 'showOmrExplain')}
                     ${omrWeakHtml(d, total)}
+                    ${fixEntryHtml(HW_OMR.title, [...wrongs].filter(n => ((d.omr_kinds || [])[n - 1] || '') !== 'none').length)}
                     ${twinGuide}${twinButtonsHtml(d.twin_set, twinWrongs, HW_OMR.title)}
                     ${unsureNote}
                     <p class="text-[11px] text-gray-500 text-center mb-2">문항을 누르면 해설을 볼 수 있어요. 틀린 답은 위에서 고쳐 다시 낼 수 있어요.</p>
@@ -18897,6 +18929,150 @@ let lavUid = 0;
                     <div id="hw-omr-explain" class="hidden mt-2 bg-[#1e2430] border border-gray-600 rounded-lg p-3"></div>
                 </div>`;
             loadMyWeakness('hw-omr-weak-all');
+        }
+
+        // ── 🔧 오답 순서대로 고치기 (2026-12-19 원장님) ─────────────────────────────
+        //   틀린 문항을 번호 순서대로: 틀린 이유 → 힌트 1 보고 다시 풀기 → 힌트 2 보고 다시 풀기
+        //   → 해설 보고 '왜 그게 답인지' 한 줄 쓰기 (모르면 선생님께 질문). 정답은 서버에서만 맞춰 본다.
+        let FIX = null;   // {title, data, show, flash, pick:Set}
+        function fixEntryHtml(title, n, small) {
+            if (!title || !n) return '';
+            return `<button onclick="event.stopPropagation(); openFix('${escAttr(title)}')" style="touch-action:manipulation"
+                class="w-full ${small ? 'py-2 mb-1 text-[12px]' : 'py-3 my-2 text-[15px]'} rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-black">
+                🔧 틀린 문제 순서대로 고치기 (${n}문항)</button>`;
+        }
+        async function openFix(title) {
+            if (!currentUser) return;
+            FIX = { title, data: null, show: null, flash: null, pick: new Set() };
+            document.getElementById('fix-title').innerText = title;
+            document.getElementById('fix-body').innerHTML = '<p class="text-center text-gray-400 py-10">불러오는 중…</p>';
+            document.getElementById('fix-dots').innerHTML = '';
+            showModal('fix');
+            const r = await adminPostPublic('/api/homework/fix', { student_name: currentUser.name, title });
+            if (!r.ok) { document.getElementById('fix-body').innerHTML = `<p class="text-center text-rose-300 py-10">${escapeHtml(r.message)}</p>`; return; }
+            FIX.data = r.data; FIX.show = r.data.current; renderFix();
+        }
+        function closeFix() { closeModal('fix-modal'); }
+        async function fixDo(action, value) {
+            const no = FIX && FIX.show;
+            if (!no) return;
+            const btns = document.querySelectorAll('#fix-body button'); btns.forEach(b => b.disabled = true);
+            const r = await adminPostPublic('/api/homework/fix/step', { student_name: currentUser.name, title: FIX.title, no, action, value: String(value || '') });
+            btns.forEach(b => b.disabled = false);
+            if (!r.ok) return showToast(r.message);
+            FIX.data = r.data; FIX.pick = new Set();
+            const last = r.data.last || {};
+            FIX.flash = action === 'answer' ? (last.ok ? 'ok' : 'no') : null;
+            // 맞혔거나 한 문항을 끝냈으면 그 문항을 잠깐 더 보여 주고 [다음 문제]로 넘어간다
+            const it = r.data.items.find(x => x.no === no);
+            FIX.show = (it && it.stage === 'done') ? no : r.data.current;
+            renderFix();
+        }
+        function fixNext() { FIX.flash = null; FIX.show = FIX.data.current; renderFix(); }
+        function fixAnswerBox(it) {
+            const k = it.kind || 'choice';
+            if (k === 'short') return `<div class="flex gap-2"><input id="fix-short" type="text" placeholder="답을 써요" class="flex-1 p-2.5 rounded-lg bg-gray-800 text-white border border-gray-600 outline-none focus:border-rose-500">
+                <button onclick="fixDo('answer', document.getElementById('fix-short').value)" class="px-4 rounded-lg bg-rose-600 text-white font-bold">내기</button></div>`;
+            const need = k.startsWith('multi') ? +k.slice(5) : 1;
+            const nums = [1, 2, 3, 4, 5].map(n => `<button onclick="${need > 1 ? `fixPick(${n}, ${need})` : `fixDo('answer', '${n}')`}" style="touch-action:manipulation"
+                class="fix-opt h-14 rounded-xl border-2 text-2xl font-black ${FIX.pick.has(n) ? 'border-rose-500 bg-rose-600 text-white' : 'border-gray-600 bg-gray-800 text-white'}">${'①②③④⑤'[n - 1]}</button>`).join('');
+            return `<div class="grid grid-cols-5 gap-2">${nums}</div>
+                ${need > 1 ? `<p class="text-[11px] text-gray-400 mt-1">${need}개를 골라요.</p><button onclick="fixDo('answer', [...FIX.pick].sort().join('+'))" ${FIX.pick.size === need ? '' : 'disabled'} class="w-full mt-2 py-2.5 rounded-lg bg-rose-600 text-white font-bold disabled:opacity-40">이 답으로 내기</button>` : ''}
+                <button onclick="fixDo('answer', '?')" class="w-full mt-2 py-2 rounded-lg bg-gray-700 text-gray-200 text-sm font-bold">그래도 모르겠어요</button>`;
+        }
+        function fixPick(n, need) { FIX.pick.has(n) ? FIX.pick.delete(n) : (FIX.pick.size < need && FIX.pick.add(n)); renderFix(); }
+        function renderFix() {
+            const d = FIX && FIX.data;
+            if (!d) return;
+            const body = document.getElementById('fix-body');
+            document.getElementById('fix-dots').innerHTML = d.items.map(x => {
+                const tone = x.stage === 'done' ? (x.result === 'ask' ? 'bg-amber-500 text-black' : 'bg-emerald-600 text-white') : (x.no === FIX.show ? 'bg-rose-600 text-white' : 'bg-gray-700 text-gray-300');
+                return `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold ${tone}">${x.no}</span>`;
+            }).join('');
+            if (!d.items.length) { body.innerHTML = '<p class="text-center text-emerald-300 py-10 font-bold">고칠 문제가 없어요. 다 맞았어요! 🎉</p>'; return; }
+            const it = d.items.find(x => x.no === FIX.show);
+            if (!it) {
+                const c = {}; d.items.forEach(x => { c[x.result] = (c[x.result] || 0) + 1; });
+                const lab = { hint1: '힌트 1로 고침', hint2: '힌트 2로 고침', explain: '해설 보고 이해', ask: '선생님께 질문' };
+                body.innerHTML = `<div class="text-center py-6">
+                    <p class="text-3xl mb-2">🎉</p><p class="text-lg font-black text-white mb-1">틀린 ${d.total}문항을 다 고쳤어요!</p>
+                    <p class="text-sm text-gray-300">${Object.keys(lab).filter(k => c[k]).map(k => `${lab[k]} ${c[k]}`).join(' · ')}</p>
+                    ${c.ask ? '<p class="text-[12px] text-amber-300 mt-2">선생님께 물어본 문항은 수업 시간에 같이 봐요.</p>' : ''}
+                    <button onclick="closeFix()" class="mt-4 px-6 py-2.5 rounded-lg bg-emerald-600 text-white font-bold">닫기</button></div>`;
+                return;
+            }
+            const hint = (n, t) => t ? `<div class="fix-hint mb-2 rounded-lg border px-3 py-2 text-[14px] leading-relaxed">💡 <b>힌트 ${n}</b> · ${escapeHtml(t)}</div>` : '';
+            const prob = it.problem ? `<details class="mb-3 rounded-lg border border-gray-700 bg-gray-800/70" ${it.stage === 'reason' ? '' : 'open'}><summary class="px-3 py-2 text-[12px] font-bold text-gray-300 cursor-pointer">${it.no}번 문제 보기</summary>
+                <div class="px-3 pb-3 text-[13px] text-gray-200 whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">${escapeHtml(it.problem)}</div></details>` : '';
+            const mine = it.mine ? (it.kind === 'short' ? it.mine : (it.mine === '?' ? '모름' : it.mine + '번')) : '안 냄';
+            let main = '';
+            const flash = FIX.flash === 'no' ? `<p class="mb-2 text-center text-[13px] font-bold text-rose-300">❌ 아직 아니에요. ${it.stage === 'hint2' ? '힌트를 하나 더 줄게요.' : '해설을 같이 봐요.'}</p>` : '';
+            if (it.stage === 'reason') {
+                main = `<p class="text-sm font-bold text-white mb-2">먼저, 왜 틀렸을까요?</p>
+                    <div class="space-y-2">${Object.entries(d.reasons || {}).map(([k, v]) => `<button onclick="fixDo('reason', '${k}')" class="w-full py-3 rounded-lg bg-gray-800 border border-gray-600 hover:border-sky-500 text-white font-bold text-sm">${escapeHtml(v)}</button>`).join('')}</div>`;
+            } else if (it.stage === 'hint1' || it.stage === 'hint2') {
+                main = flash + hint(1, it.hint1) + (it.stage === 'hint2' ? hint(2, it.hint2) : '')
+                    + `<p class="text-sm font-bold text-white mb-2">힌트를 보고 다시 풀어 봐요 (${it.stage === 'hint1' ? '1' : '2'}/2)</p>` + fixAnswerBox(it);
+            } else if (it.stage === 'explain') {
+                main = flash + hint(1, it.hint1) + hint(2, it.hint2)
+                    + (it.has_explanation ? `<div class="mb-3 rounded-lg border border-emerald-700 bg-emerald-900/20 px-3 py-2"><p class="text-[12px] font-bold text-emerald-300 mb-1">📖 해설</p><div class="text-[14px] text-gray-100 whitespace-pre-wrap leading-relaxed">${escapeHtml(it.explanation || '')}</div></div>
+                        <p class="text-sm font-bold text-white mb-1">해설을 읽고, 왜 그게 답인지 한 줄로 써요</p>
+                        <textarea id="fix-why" rows="2" placeholder="예) 3문단에서 ~라고 했기 때문에" class="w-full p-2.5 rounded-lg bg-gray-800 text-white border border-gray-600 outline-none focus:border-emerald-500 text-sm"></textarea>
+                        <button onclick="fixDo('why', document.getElementById('fix-why').value)" class="w-full mt-2 py-3 rounded-lg bg-emerald-600 text-white font-black">이해했어요</button>`
+                        : '<p class="mb-3 text-[13px] text-amber-200">이 문항은 아직 해설이 없어요. 선생님께 물어봐요.</p>')
+                    + `<details class="mt-3"><summary class="text-[12px] font-bold text-amber-300 cursor-pointer">${it.has_explanation ? '해설을 봐도 모르겠어요' : '선생님께 질문하기'}</summary>
+                        <div class="mt-2"><input id="fix-blk" type="text" placeholder="${it.has_explanation ? '해설에서 이해가 안 되는 문장을 적어요' : '무엇이 궁금한지 적어요'}" class="w-full p-2.5 rounded-lg bg-gray-800 text-white border border-gray-600 outline-none focus:border-amber-500 text-sm">
+                        <button onclick="fixAsk()" class="w-full mt-2 py-2.5 rounded-lg bg-amber-500 text-black font-black">선생님께 질문 보내기</button></div></details>`;
+            } else {
+                const okMsg = { hint1: '✅ 힌트 1로 고쳤어요!', hint2: '✅ 힌트 2로 고쳤어요!', explain: '✅ 해설을 보고 이해했어요', ask: '🙋 선생님께 질문을 보냈어요' }[it.result] || '✅ 끝';
+                main = `<p class="mb-3 text-center text-base font-black ${it.result === 'ask' ? 'text-amber-300' : 'text-emerald-300'}">${okMsg}</p>`
+                    + (it.explanation && it.result !== 'explain' && it.result !== 'ask' ? `<div class="mb-3 rounded-lg border border-emerald-700 bg-emerald-900/20 px-3 py-2"><p class="text-[12px] font-bold text-emerald-300 mb-1">📖 해설로 한 번 더 확인</p><div class="text-[13px] text-gray-100 whitespace-pre-wrap leading-relaxed">${escapeHtml(it.explanation)}</div></div>` : '')
+                    + `<button onclick="fixNext()" class="w-full py-3 rounded-lg bg-rose-600 text-white font-black">${d.current ? `다음 문제 (${d.current}번) →` : '결과 보기'}</button>`;
+            }
+            body.innerHTML = `<div class="flex items-center justify-between mb-2"><p class="text-lg font-black text-white">${it.no}번</p><p class="text-[12px] text-gray-400">처음 낸 답: ${escapeHtml(String(mine))} · ${d.done}/${d.total} 끝</p></div>${prob}${main}`;
+        }
+        async function fixAsk() {
+            const it = FIX && FIX.data && FIX.data.items.find(x => x.no === FIX.show);
+            const blk = (document.getElementById('fix-blk') || {}).value || '';
+            if (!it) return;
+            if (blk.trim().length < 2) return showToast('무엇이 궁금한지 적어 주세요.');
+            const fd = new FormData();
+            fd.append('student_name', currentUser.name); fd.append('school', currentUser.school || ''); fd.append('grade', currentUser.grade || '');
+            fd.append('subject', '국어'); fd.append('text', '');
+            fd.append('topic', 'homework'); fd.append('task_title', FIX.title); fd.append('qnum', String(it.no)); fd.append('qnums', String(it.no));
+            fd.append('private', '1'); fd.append('kind', '내용');
+            const mine = it.mine ? (it.mine === '?' ? '모름' : it.mine) : '안 냄';
+            fd.append('student_answer', mine);
+            fd.append('student_reason', ((FIX.data.reasons || {})[it.reason] || '') + ' (오답 고치기: 힌트 2개를 보고도 못 고침)');
+            fd.append('blocked_line', blk.trim());
+            showLoader('질문을 보내는 중...');
+            let q;
+            try { q = await qnaSend(`${API_URL}/api/qna`, fd); } catch (e) { q = { detail: e.message }; }
+            hideLoader();
+            if (!q || !q.success) return alert('질문을 보내지 못했어요. ' + ((q && q.detail) || ''));
+            fixDo('ask', blk.trim());
+        }
+        async function openFixStatus(title) {
+            document.getElementById('fixstat-title').innerText = title;
+            const body = document.getElementById('fixstat-body');
+            body.innerHTML = '<p class="text-center text-gray-400 py-8">불러오는 중…</p>';
+            showModal('fixstat');
+            const r = await adminGet('/api/admin/homework/fix_status?title=' + encodeURIComponent(title));
+            if (!r.ok) { body.innerHTML = `<p class="text-center text-rose-300 py-8">${escapeHtml(r.message)}</p>`; return; }
+            const rows = (r.data.rows || []).filter(x => x.wrong);
+            if (!rows.length) { body.innerHTML = '<p class="text-center text-gray-400 py-8">틀린 문항이 있는 학생이 아직 없어요.</p>'; return; }
+            const fin = rows.filter(x => x.finished).length;
+            body.innerHTML = `<p class="text-[12px] text-gray-400 mb-2">다 고친 학생 ${fin}/${rows.length}명 · 점수는 처음 낸 그대로이고, 고친 과정만 보여요.</p>
+                <table class="w-full text-[12.5px]"><thead><tr class="text-gray-400 text-left border-b border-gray-700">
+                    <th class="py-1.5">학생</th><th>고침</th><th title="힌트 1 · 힌트 2로 스스로 고친 문항">힌트로</th><th title="해설을 보고 한 줄 써서 끝낸 문항">해설로</th><th>질문</th><th>남은 문항</th></tr></thead><tbody>
+                ${rows.map(x => `<tr class="border-b border-gray-800">
+                    <td class="py-1.5 font-bold text-white">${escapeHtml(x.name)}</td>
+                    <td class="${x.finished ? 'text-emerald-300 font-bold' : 'text-gray-200'}">${x.finished ? '✅ ' : ''}${x.done}/${x.wrong}</td>
+                    <td class="text-sky-300">${(x.counts.hint1 || 0) + (x.counts.hint2 || 0)}</td>
+                    <td class="text-gray-200">${x.counts.explain || 0}</td>
+                    <td class="${(x.asked || []).length ? 'text-amber-300 font-bold' : 'text-gray-500'}">${(x.asked || []).length ? x.asked.join(', ') + '번' : '-'}</td>
+                    <td class="text-gray-400">${x.started ? ((x.pending || []).join(', ') || '-') : '<span class="text-rose-300">시작 안 함</span>'}</td></tr>`).join('')}
+                </tbody></table>`;
         }
 
         function showOmrExplain(no) {
