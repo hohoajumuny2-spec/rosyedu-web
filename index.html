@@ -5369,7 +5369,7 @@
                                 <input type="file" id="hw-ans-capture" accept="image/*,.pdf" multiple class="hidden" onchange="extractHomeworkAnswers(this.files); this.value='';">
                             </div>
                             <details id="hw-expl-edit" class="hidden mb-2 rounded border border-gray-700 bg-gray-800/70">
-                                <summary class="cursor-pointer px-2 py-1.5 text-[11px] font-bold text-sky-300">해설 보기 · 고치기 <span id="hw-expl-ai-n" class="text-amber-300"></span></summary>
+                                <summary class="cursor-pointer px-2 py-1.5 text-[11px] font-bold text-sky-300">해설 보기 · 고치기 · 더하기 <span id="hw-expl-ai-n" class="text-amber-300"></span></summary>
                                 <div id="hw-expl-edit-list" class="p-2 space-y-2 max-h-80 overflow-y-auto"></div>
                             </details>
                             <!-- 💡 2026-12-19 원장님: 워크북(문제지 만들기로 만든 자체 교재)은 날마다 정답 · 해설을 다는 게 힘들다.
@@ -17441,7 +17441,7 @@ let lavUid = 0;
             if (!box || !list) return;
             const nums = Object.keys(HW_EXPLANATIONS || {}).map(Number).filter(n => n >= 1).sort((a, b) => a - b);
             const miss = (HW_EXPL_MISSING || []).filter(q => !(HW_EXPLANATIONS || {})[q.no]);
-            box.classList.toggle('hidden', !nums.length && !miss.length);
+            box.classList.remove('hidden');   // 💡 해설이 없는 과제도 한 문항씩 해설을 더할 수 있게 늘 보인다
             const aiN = nums.filter(n => HW_EXPL_AI.has(String(n))).length;
             document.getElementById('hw-expl-ai-n').innerText = aiN ? `· 🤖 확인 필요 ${aiN}` : '';
             list.innerHTML = (miss.length ? `<button type="button" onclick="draftMissingExplanations()" class="w-full py-2 rounded border border-amber-600 text-amber-300 hover:bg-amber-900/20 text-xs font-bold">
@@ -17450,9 +17450,21 @@ let lavUid = 0;
                     <div class="text-[11px] font-bold ${HW_EXPL_AI.has(String(n)) ? 'text-amber-300' : 'text-gray-300'}">${n}번${HW_EXPL_AI.has(String(n)) ? ' 🤖 AI 초안 · 확인 필요' : ''}</div>
                     <textarea rows="2" data-n="${n}" oninput="HW_EXPLANATIONS[this.dataset.n] = this.value; HW_EXPL_AI.delete(this.dataset.n);"
                         class="w-full p-1.5 bg-gray-800 text-white text-xs rounded outline-none border border-gray-600 focus:border-sky-500 resize-y"></textarea></div>`).join('');
+            list.insertAdjacentHTML('beforeend', `<div class="flex items-center gap-2 pt-1 border-t border-gray-700">
+                    <input id="hw-expl-add-no" type="number" min="1" max="300" placeholder="번호" class="w-20 p-1.5 bg-gray-800 text-white text-xs rounded border border-gray-600">
+                    <button type="button" onclick="addHwExpl()" class="flex-1 py-1.5 rounded border border-sky-600 text-sky-300 hover:bg-sky-900/20 text-xs font-bold">＋ 이 번호 해설 쓰기</button></div>`);
             list.querySelectorAll('textarea').forEach(t => { t.value = HW_EXPLANATIONS[t.dataset.n] || ''; });
         }
 
+        function addHwExpl() {
+            const n = parseInt(document.getElementById('hw-expl-add-no').value, 10);
+            if (!(n >= 1 && n <= 300)) return alert('해설을 쓸 문항 번호를 적어 주세요.');
+            if (!HW_EXPLANATIONS[n]) HW_EXPLANATIONS[n] = '';
+            renderHwExplEditor();
+            document.getElementById('hw-expl-edit').open = true;
+            const t = document.querySelector(`#hw-expl-edit-list textarea[data-n="${n}"]`);
+            if (t) { t.scrollIntoView({ block: 'center' }); t.focus(); }
+        }
         function updateHwExplCount() {
             const el = document.getElementById('hw-expl-count');
             if (!el) return;
