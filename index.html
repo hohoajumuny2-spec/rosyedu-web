@@ -1843,7 +1843,9 @@
                 <button onclick="closeModal('makerpick-modal')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
             <p id="makerpick-sub" class="text-[11px] text-gray-400 px-4 pt-2"></p>
+            <div class="px-4 pt-1 text-right"><button type="button" onclick="document.querySelectorAll('.makerpick-cb').forEach(c => c.checked = true)" class="text-[11px] font-bold text-sky-300 hover:text-sky-200">모두 고르기</button></div>
             <div id="makerpick-list" class="flex-grow overflow-y-auto p-3 space-y-1"></div>
+            <div id="makerpick-opts" class="px-4 pb-2 space-y-2 text-[12px] text-gray-200"></div>
             <div class="px-4 py-3 border-t border-gray-700 flex gap-2">
                 <button onclick="closeModal('makerpick-modal')" class="flex-1 py-2 rounded-lg bg-gray-700 text-white text-sm font-bold">닫기</button>
                 <button onclick="useMakerSections()" class="flex-[2] py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold">고른 부분으로 채우기</button>
@@ -5372,11 +5374,11 @@
                                  문제지 만들기 파일(.json)에는 이미 정답 · 해설이 들어 있으니 그대로 읽는다 (AI 안 씀, 0원). -->
                             <div onclick="document.getElementById('hw-maker-file').click()"
                                  class="mb-2 p-3 rounded-lg border-2 border-dashed border-sky-700 bg-sky-900/10 hover:bg-sky-900/20 cursor-pointer text-center transition">
-                                <p class="text-xs font-bold text-sky-300"><i class="fa-solid fa-book-open mr-1"></i>문제지 만들기 파일(.json)로 정답 · 해설 한 번에</p>
-                                <p class="text-[11px] text-gray-400 mt-0.5">문제지 만들기의 <b class="text-gray-300">💾 파일로 내보내기</b>로 받은 파일을 고르세요. Day가 여러 개면 오늘 낼 부분만 고릅니다.</p>
+                                <p class="text-xs font-bold text-sky-300"><i class="fa-solid fa-book-open mr-1"></i>문제지 만들기 파일(.json · PDF)로 정답 · 해설 한 번에</p>
+                                <p class="text-[11px] text-gray-400 mt-0.5">문제지 만들기의 <b class="text-gray-300">💾 파일로 내보내기</b> 파일이나 <b class="text-gray-300">PDF로 저장한 워크북</b>을 고르세요. Day가 여러 개면 Day마다 과제를 따로 만들고 마감도 그날로 겁니다.</p>
                                 <p class="text-[10px] text-gray-500 mt-0.5">AI 사용료 없음 · 해설이 빈 문항만 원하면 AI가 초안을 씁니다</p>
                             </div>
-                            <input type="file" id="hw-maker-file" accept=".json,.txt,application/json,text/plain" class="hidden" onchange="readMakerFile(this.files && this.files[0]); this.value='';">
+                            <input type="file" id="hw-maker-file" accept=".json,.txt,.pdf,application/json,text/plain,application/pdf" class="hidden" onchange="readMakerFile(this.files && this.files[0]); this.value='';">
                             <!-- 💡 정답을 손으로 옮겨 적는 게 번거롭다는 이야기 — 해답지를 찍거나
                                  화면을 캡처해 붙여넣으면 AI가 문항별 정답과 해설을 함께 읽어준다. -->
                             <div id="hw-ans-drop" onclick="document.getElementById('hw-ans-capture').click()"
@@ -10941,7 +10943,8 @@ let lavUid = 0;
                     <td class="p-1.5 text-[11px] ${x.trend && WK_TREND[x.trend] ? WK_TREND[x.trend][1] : 'text-gray-600'}">${x.trend && WK_TREND[x.trend] ? WK_TREND[x.trend][0] : '-'}</td></tr>`).join('');
             const untagged = (d.untagged_tasks || []).map((t, i) => `<div class="flex items-center gap-2 text-xs py-1">
                     <span class="text-gray-300">${escapeHtml(WK_KIND[t.kind] || t.kind)} '${escapeHtml(t.title)}'</span><span class="text-gray-500">틀린 ${t.wrong}개</span>
-                    ${t.kind !== '출제 문제' ? `<button type="button" data-ui="${i}" onclick="const t=WK.last.untagged_tasks[+this.dataset.ui];openExplEditor(t.title,t.kind)" class="ml-auto px-2 py-1 rounded bg-sky-700 hover:bg-sky-600 text-white font-bold">유형 넣기 (AI로 붙이기 가능)</button>` : ''}</div>`).join('');
+                    ${t.kind === '클리닉' ? '<span class="ml-auto text-[11px] text-gray-400">클리닉 문제지 유형은 AI가 저절로 붙여요 (못 붙인 문항은 하루 뒤 다시)</span>' : ''}
+                    ${(t.kind !== '출제 문제' && t.kind !== '클리닉') ? `<button type="button" data-ui="${i}" onclick="const t=WK.last.untagged_tasks[+this.dataset.ui];openExplEditor(t.title,t.kind)" class="ml-auto px-2 py-1 rounded bg-sky-700 hover:bg-sky-600 text-white font-bold">유형 넣기 (AI로 붙이기 가능)</button>` : ''}</div>`).join('');
             const reasons = Object.entries(d.reasons || {}).map(([k, v]) => `${escapeHtml(k)} ${v}`).join(' · ');
             box.innerHTML = `
                 <div class="bg-[#1a1e29] p-4 rounded-xl border border-gray-700 mb-4">
@@ -17214,43 +17217,84 @@ let lavUid = 0;
             if (!data || !data.success) return alert((data && data.detail) || '읽지 못했습니다.');
             MAKER = data;
             const secs = data.sections || [];
-            if (secs.length === 1) return useMakerSections([0]);
+            const ebs = Number(data.ebs_explanations || 0);
+            const anyExpl = secs.some(x => Object.keys(x.explanations || {}).length);
+            if (secs.length === 1 && !ebs && !secs[0].renumbered) return useMakerSections([0]);
             document.getElementById('makerpick-sub').innerText =
-                `'${data.title || '문제지'}' — ${secs.length}부분 · 모두 ${data.total}문항. 오늘 낼 부분을 고르세요. 여러 개 고르면 과제가 여러 개(같은 묶음)로 나갑니다.`;
+                `'${data.title || '문제지'}' — ${secs.length}부분 · 모두 ${data.total}문항. 낼 부분을 고르세요. 여러 개 고르면 Day마다 과제가 따로(같은 묶음으로) 나가서, 학생은 날마다 그날 문항만 입력합니다.`;
+            const dated = secs.some(x => x.date);
+            const renum = secs.some(x => x.renumbered);
+            document.getElementById('makerpick-opts').innerHTML = [
+                dated ? `<label class="flex items-center gap-2 flex-wrap"><input type="checkbox" id="makerpick-due" checked class="w-4 h-4 accent-sky-500">
+                    <span>Day마다 <b>학습 계획표 날짜</b>까지 마감</span>
+                    <input type="time" id="makerpick-due-time" value="23:59" class="p-1 bg-gray-800 text-white rounded border border-gray-600 text-xs"></label>` : '',
+                renum ? `<div><span class="block text-[11px] text-gray-400 mb-0.5">학생 OMR의 문항 번호</span>
+                    <label class="flex items-center gap-2"><input type="radio" name="makerpick-num" value="paper" checked class="accent-sky-500"> 종이 문제지 번호 그대로 <span class="text-[11px] text-gray-400">(DAY 2면 11~20번)</span></label>
+                    <label class="flex items-center gap-2"><input type="radio" name="makerpick-num" value="one" class="accent-sky-500"> 1번부터 다시</label></div>` : '',
+                anyExpl ? `<label class="flex items-start gap-2"><input type="checkbox" id="makerpick-expl" ${ebs ? '' : 'checked'} class="w-4 h-4 mt-0.5 accent-sky-500">
+                    <span>해설도 넣기 <span class="text-[11px] text-gray-400">(학생이 마감 뒤 앱에서 봅니다)</span>
+                    ${ebs ? `<span class="block text-[11px] text-amber-300 mt-0.5">⚠️ 해설 ${ebs}개에 '(원본) EBS…'가 적혀 있습니다. EBS 교재 해설은 인터넷으로 공유할 수 없어 학생 앱에 넣지 않는 것을 권합니다. 정답 · 유형만 넣어도 채점 · 오답 고치기 · 약점 분석은 됩니다.</span>` : ''}</span></label>` : '',
+            ].join('');
             document.getElementById('makerpick-list').innerHTML = secs.map((x, i) => `
                 <label class="flex items-start gap-2 px-3 py-2 rounded-lg bg-[#151922] border border-gray-700 hover:border-sky-500 cursor-pointer">
-                    <input type="checkbox" class="makerpick-cb mt-1 w-4 h-4 accent-sky-500" value="${i}">
+                    <input type="checkbox" class="makerpick-cb mt-1 w-4 h-4 accent-sky-500" value="${i}" ${secs.length === 1 ? 'checked' : ''}>
                     <span class="min-w-0">
                         <span class="block text-white text-sm font-bold">${escapeHtml(x.title || (i + 1) + '부분')}</span>
-                        <span class="block text-[11px] text-gray-400">${x.count}문항 (${x.first}~${x.last}번${x.renumbered ? ' → 과제에서는 1~' + x.count + '번' : ''})
+                        <span class="block text-[11px] text-gray-400">${x.count}문항 (${x.first}~${x.last}번)
                             · 해설 ${Object.keys(x.explanations || {}).length}개${(x.missing || []).length ? ` · <b class="text-amber-300">해설 없음 ${x.missing.length}</b>` : ''}${(x.no_answer || []).length ? ` · <b class="text-rose-300">정답 없음 ${x.no_answer.length}</b>` : ''}</span>
                     </span>
                 </label>`).join('');
             showModal('makerpick');
         }
+        // 학습 계획표의 '12/21' → 'YYYY-12-21THH:MM' (연말에 받은 1월 계획표는 다음 해)
+        function makerDueOf(md, time) {
+            const m = /^(\d{1,2})\/(\d{1,2})$/.exec(md || ''); if (!m || !time) return '';
+            const now = new Date(); let y = now.getFullYear();
+            if (+m[1] < now.getMonth() + 1 - 6) y += 1; else if (+m[1] > now.getMonth() + 1 + 6) y -= 1;
+            return `${y}-${String(m[1]).padStart(2, '0')}-${String(m[2]).padStart(2, '0')}T${time}`;
+        }
+        // 종이 번호 그대로면 앞 번호를 '-'(안 내도 되는 문항)로 채우고 해설 · 유형 번호도 옮긴다
+        function makerShape(x, keepPaper, withExpl, dueTime) {
+            if (!x) return null;
+            const shift = keepPaper && x.first > 1 ? x.first - 1 : 0;
+            const mv = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [String(+k + shift), v]));
+            return Object.assign({}, x, {
+                answer_list: Array(shift).fill('-').concat(x.answer_list || []),
+                explanations: withExpl ? mv(x.explanations) : {},
+                qmeta: mv(x.qmeta),
+                missing: withExpl ? (x.missing || []).map(q => Object.assign({}, q, { no: +q.no + shift })) : [],
+                deadline: makerDueOf(x.date, dueTime),
+            });
+        }
         function useMakerSections(pick) {
             if (!MAKER) return;
             if (!pick) pick = [...document.querySelectorAll('.makerpick-cb:checked')].map(c => +c.value);
             if (!pick.length) return alert('과제로 낼 부분을 하나 이상 골라 주세요.');
+            const opt = id => document.getElementById(id);
+            const keepPaper = !!document.querySelector('input[name="makerpick-num"][value="paper"]:checked');
+            const withExpl = opt('makerpick-expl') ? opt('makerpick-expl').checked : true;
+            const dueOn = opt('makerpick-due') && opt('makerpick-due').checked;
+            const dueTime = (opt('makerpick-due-time') && opt('makerpick-due-time').value) || '23:59';
             closeModal('makerpick-modal');
-            const secs = pick.map(i => MAKER.sections[i]).filter(Boolean);
+            const secs = pick.map(i => makerShape(MAKER.sections[i], keepPaper, withExpl, dueOn ? dueTime : '')).filter(Boolean);
             const name = x => [MAKER.title, x.title].filter(Boolean).join(' ').trim();
             const first = secs[0];
             document.getElementById('hw-answers').value = makerAnswerText(first.answer_list || []);
-            HW_EXPLANATIONS = Object.assign({}, first.explanations || {}); HW_QMETA = {};
+            HW_EXPLANATIONS = Object.assign({}, first.explanations || {}); HW_QMETA = Object.assign({}, first.qmeta || {});
             HW_EXPL_AI = new Set(); HW_EXPL_MISSING = first.missing || [];
+            if (first.deadline) document.getElementById('hw-deadline').value = first.deadline;
             const titleEl = document.getElementById('hw-title');
             if (!titleEl.value.trim() || secs.length > 1) titleEl.value = name(first);
             updateHomeworkAnswerCount();
             if (!EDITING_HW_TITLE) {
                 clearHwExtras();
-                secs.slice(1).forEach(x => addHwExtra(name(x), makerAnswerText(x.answer_list || []), x.explanations || {}));
+                secs.slice(1).forEach(x => addHwExtra(name(x), makerAnswerText(x.answer_list || []), x.explanations || {}, { qmeta: x.qmeta, deadline: x.deadline }));
             }
             updateHwExplCount();
             const noAns = secs.reduce((a, x) => a + (x.no_answer || []).length, 0);
             const miss = secs.reduce((a, x) => a + (x.missing || []).length, 0);
             const ed = document.getElementById('hw-expl-edit'); if (ed && (first.missing || []).length) ed.open = true;
-            showToast(`정답 · 해설을 채웠습니다 (과제 ${secs.length}개).`
+            showToast(`정답${withExpl ? ' · 해설' : ''}을 채웠습니다 (과제 ${secs.length}개${secs.some(x => x.deadline) ? ' · Day마다 마감 날짜 따로' : ''}).`
                 + (noAns ? ` 정답이 없는 ${noAns}문항은 '-'(채점 안 함)로 두었어요.` : '')
                 + ((first.missing || []).length ? ` 해설이 빈 ${first.missing.length}문항은 아래 [해설 보기 · 고치기]에서 AI 초안을 쓸 수 있어요.` : '')
                 + (miss - (first.missing || []).length > 0 ? ` (과제 2부터의 빈 해설은 비워 둡니다)` : ''));
@@ -17409,7 +17453,7 @@ let lavUid = 0;
 
         // ── 같은 묶음에 과제 여러 개 (제목 · 정답표 따로) ──
         let HW_EXTRA_SEQ = 0;
-        function addHwExtra(title, answers, expl) {
+        function addHwExtra(title, answers, expl, more) {
             const id = ++HW_EXTRA_SEQ;
             const n = document.querySelectorAll('#hw-extra-list > div').length + 2;
             document.getElementById('hw-extra-list').insertAdjacentHTML('beforeend', `
@@ -17420,12 +17464,17 @@ let lavUid = 0;
                         <button type="button" onclick="removeHwExtra(${id})" title="이 과제 빼기" class="shrink-0 text-gray-400 hover:text-red-400 px-1"><i class="fa-solid fa-xmark"></i></button>
                     </div>
                     <textarea rows="2" class="hw-extra-answers w-full p-1.5 bg-gray-800 text-white text-sm rounded outline-none border border-gray-600 focus:border-amber-500 resize-y" placeholder="정답표 — 예) 1,3,5,2,4 (단답형은 한 줄에 하나씩)" oninput="hwExtraCount(this)"></textarea>
-                    <span class="hw-extra-count text-[10px] text-gray-500"></span>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="hw-extra-count text-[10px] text-gray-500"></span>
+                        <label class="ml-auto text-[11px] text-gray-400">마감 <input type="datetime-local" class="hw-extra-due p-1 bg-gray-800 text-white text-xs rounded border border-gray-600" title="비우면 과제 1과 같은 마감"></label>
+                    </div>
                 </div>`);
             const box = document.getElementById('hw-extra-' + id);
             box.querySelector('.hw-extra-title').value = title || '';
             box.querySelector('.hw-extra-answers').value = answers || '';
             box._expl = expl || {};   // 📘 문제지 만들기에서 가져온 해설 (과제 2부터)
+            box._qmeta = (more && more.qmeta) || {};
+            box.querySelector('.hw-extra-due').value = (more && more.deadline) || '';
             hwExtraCount(box.querySelector('.hw-extra-answers'));
             if (!document.getElementById('hw-group').value.trim()) fillTodayHwGroup();   // 여러 개를 올리면 묶음이 필요하다
             hwExtraRefresh();
@@ -17452,6 +17501,8 @@ let lavUid = 0;
                 title: r.querySelector('.hw-extra-title').value.trim(),
                 answers: mathifyAnswers(r.querySelector('.hw-extra-answers').value.trim()),
                 explanations: r._expl || {},
+                qmeta: r._qmeta || {},
+                deadline: r.querySelector('.hw-extra-due').value || '',
             })).filter(r => r.title || r.answers);
         }
         function clearHwExtras() {
@@ -17528,7 +17579,7 @@ let lavUid = 0;
                 group,
             };
             const items = [{ title: t, answers, explanations: HW_EXPLANATIONS || {}, qmeta: HW_QMETA || {}, file: hwFilesAdmin[0] }]
-                .concat(extras.map(r => ({ title: r.title, answers: r.answers, explanations: r.explanations || {} })));
+                .concat(extras.map(r => ({ title: r.title, answers: r.answers, explanations: r.explanations || {}, qmeta: r.qmeta || {}, deadline: r.deadline || '' })));
             const done = [], failed = [];
             for (let k = 0; k < items.length; k++) {
                 const it = items[k];
@@ -17540,7 +17591,7 @@ let lavUid = 0;
                 if (it.qmeta) fd.append("qmeta", JSON.stringify(it.qmeta));
                 if (k === 0 && HW_TWIN) { try { const tw = await uploadHwTwin(it.title); if (tw) fd.append("twin_set", tw); } catch (e) { failed.push(it.title + ' (유사 문제 세트)'); } }
                 fd.append("old_title", "");
-                Object.entries(common).forEach(([key, v]) => fd.append(key, v));
+                Object.entries(common).forEach(([key, v]) => fd.append(key, key === 'deadline' && it.deadline ? it.deadline : v));
                 if (it.file) fd.append("answer_file", it.file);
                 try {
                     const data = await uploadFormData(`${API_URL}/api/admin/homework`, fd);
@@ -17558,7 +17609,7 @@ let lavUid = 0;
                 const left = extras.filter(r => failed.some(f => f.startsWith(r.title + ':')));
                 const firstFailed = failed.some(f => f.startsWith(t + ':'));
                 if (!firstFailed) cancelEditHomework(true);
-                clearHwExtras(); left.forEach(r => addHwExtra(r.title, r.answers, r.explanations));
+                clearHwExtras(); left.forEach(r => addHwExtra(r.title, r.answers, r.explanations, { qmeta: r.qmeta, deadline: r.deadline }));
                 return;
             }
             clearHwExtras();
@@ -18660,9 +18711,13 @@ let lavUid = 0;
             const usedOf = i => Number((HW_OMR.qEdits || {})[String(i + 1)] || 0);
             const editNote = HW_OMR.editing
                 ? `<p class="text-[11.5px] text-amber-200 bg-amber-900/25 border border-amber-800/60 rounded-lg px-3 py-2 mb-1">✏️ 낸 뒤에는 <b>한 문항을 ${OMR_MAX_EDITS}번까지만</b> 고칠 수 있어요. 그 뒤로는 수업 시간이나 질문 게시판에서 해결해요.</p>` : '';
+            // 📘 워크북 Day 2처럼 종이 번호(11~20번)를 그대로 쓰면 앞 번호는 '-'다 — 한 줄로 접는다
+            let lead = 0; while (lead < HW_OMR.answers.length && (HW_OMR.kinds || [])[lead] === 'none') lead++;
+            if (lead < 3 || lead === HW_OMR.answers.length) lead = 0;
             box.innerHTML = editNote + HW_OMR.answers.map((v, i) => {
                 const kind = (HW_OMR.kinds || [])[i];
                 const used = usedOf(i);
+                if (i < lead) return i ? '' : `<p class="text-[12px] text-gray-400 border border-dashed border-gray-700 rounded-xl px-3 py-2">1~${lead}번은 이 과제가 아니에요. <b class="text-white">${lead + 1}번</b>부터 입력해요.</p>`;
                 if (HW_OMR.editing && kind !== 'none' && used >= OMR_MAX_EDITS) {
                     return `
                 <div id="hwomr-row-${i}" class="bg-[#12161d] border border-gray-700 rounded-xl px-2.5 py-2">
