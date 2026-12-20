@@ -17229,14 +17229,13 @@ let lavUid = 0;
             MAKER.orig = data.sections || [];
             const one = MAKER.orig.length === 1 && MAKER.orig[0];
             // 10문항 이하 한 덩어리면 바로 채운다. 그보다 많으면 회차로 나눌 수 있게 고르는 창을 연다.
-            if (one && !Number(data.ebs_explanations || 0) && !one.renumbered && one.count <= 10) return useMakerSections([0]);
+            if (one && !one.renumbered && one.count <= 10) return useMakerSections([0]);
             renderMakerPick();
             showModal('makerpick');
         }
         function renderMakerPick() {
             const data = MAKER;
             const secs = data.sections || [];
-            const ebs = Number(data.ebs_explanations || 0);
             const anyExpl = secs.some(x => Object.keys(x.explanations || {}).length);
             document.getElementById('makerpick-sub').innerText =
                 `'${data.title || '문제지'}' — ${secs.length}부분 · 모두 ${data.total}문항. 낼 부분을 고르세요. 여러 개 고르면 부분마다 과제가 따로(같은 묶음으로) 나가서, 학생은 그날 부분만 입력합니다. 다르게 나누려면 아래 ✂️를 쓰세요.`;
@@ -17251,9 +17250,8 @@ let lavUid = 0;
                 renum ? `<div><span class="block text-[11px] text-gray-400 mb-0.5">학생 OMR의 문항 번호</span>
                     <label class="flex items-center gap-2"><input type="radio" name="makerpick-num" value="paper" checked class="accent-sky-500"> 종이 문제지 번호 그대로 <span class="text-[11px] text-gray-400">${(() => { const x = secs.find(y => y.renumbered); return x ? `(${escapeHtml(x.title || '')}면 ${x.first}~${x.last}번)` : ''; })()}</span></label>
                     <label class="flex items-center gap-2"><input type="radio" name="makerpick-num" value="one" class="accent-sky-500"> 1번부터 다시</label></div>` : '',
-                anyExpl ? `<label class="flex items-start gap-2"><input type="checkbox" id="makerpick-expl" ${ebs ? '' : 'checked'} class="w-4 h-4 mt-0.5 accent-sky-500">
-                    <span>해설도 넣기 <span class="text-[11px] text-gray-400">(학생이 마감 뒤 앱에서 봅니다)</span>
-                    ${ebs ? `<span class="block text-[11px] text-amber-300 mt-0.5">⚠️ 해설 ${ebs}개에 '(원본) EBS…'가 적혀 있습니다. EBS 교재 해설은 인터넷으로 공유할 수 없어 학생 앱에 넣지 않는 것을 권합니다. 정답 · 유형만 넣어도 채점 · 오답 고치기 · 약점 분석은 됩니다.</span>` : ''}</span></label>` : '',
+                anyExpl ? `<label class="flex items-start gap-2"><input type="checkbox" id="makerpick-expl" checked class="w-4 h-4 mt-0.5 accent-sky-500">
+                    <span>해설도 넣기 <span class="text-[11px] text-gray-400">(학생이 마감 뒤 앱에서 봅니다)</span></span></label>` : '',
             ].join('');
             document.getElementById('makerpick-list').innerHTML = secs.map((x, i) => `
                 <label class="flex items-start gap-2 px-3 py-2 rounded-lg bg-[#151922] border border-gray-700 hover:border-sky-500 cursor-pointer">
