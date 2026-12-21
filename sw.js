@@ -32,14 +32,23 @@ self.addEventListener('activate', event => {
   );
 });
 
+// 알림 종류(tag) → 원장님 이모티콘
+const PUSH_EMO = {
+  homework: 'homework', clinic: 'homework', exam: 'exam', quiz: 'exam', 'quiz-retry': 'believe',
+  grade_result: 'believe', grade: 'believe', board: 'eyes', survey: 'ask', 'clinic-poll': 'where',
+  qna: 'good', dm: 'believe', kvocab: 'believe', lesson: 'start', test: 'good',
+};
 // 💡 학생 휴대폰으로 새 과제·모의고사·퀴즈·공지·채점 결과를 바로 알려준다.
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data ? event.data.text() : '' }; }
   const title = data.title || '로지에듀';
+  // 😆 원장님 이모티콘을 알림 그림으로 (2026-12-21 원장님 요청). 안드로이드 · 컴퓨터에서 보인다
+  //    (아이폰은 알림 그림을 바꿀 수 없어 앱 아이콘 그대로).
+  const emo = PUSH_EMO[data.tag] || PUSH_EMO[String(data.tag || '').split(/[-_]/)[0]];
   const options = {
     body: data.body || '',
-    icon: './icon-192.png',
+    icon: emo ? `./emo/${emo}.webp` : './icon-192.png',
     badge: './badge-96.png',
     tag: data.tag || 'logyedu',
     data: { url: data.url || './' },
