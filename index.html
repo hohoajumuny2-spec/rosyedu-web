@@ -1255,6 +1255,12 @@
         #ls-ring p { font-size: min(4.8vmin, 26px); font-weight: 700; margin-top: 1.2vmin; color: #fff; }
         #ls-ring small { margin-top: 3vmin; font-size: 13px; color: rgba(255,255,255,.8); }
         /* 😆 원장님 이모티콘 (2026-12-19) */
+        .emo-say { display: flex; align-items: flex-end; gap: 8px; margin: 0 0 8px; }
+        .emo-say > img { flex: none; width: 64px; height: 64px; object-fit: contain; animation: scrEmoPop .55s cubic-bezier(.3,1.6,.5,1); }
+        .emo-say > .bub { flex: 1; min-width: 0; position: relative; border-radius: 14px 14px 14px 4px; word-break: keep-all; }
+        .emo-say > .bub.gf-hint { margin-top: 0; }
+        .emo-big { display: block; width: 120px; height: 120px; object-fit: contain; margin: 0 auto 8px; animation: scrEmoPop .55s cubic-bezier(.3,1.6,.5,1); }
+        @media (min-width: 600px) { .emo-say > img { width: 76px; height: 76px; } }
         .scr-main { position: relative; }
         .scr-main .kind, .scr-main .title, .scr-main .note { max-width: calc(100% - 40vmin); }
         .scr-emo { position: absolute; top: 1.6vmin; right: 1.6vmin; width: 19vmin; height: 19vmin; object-fit: contain; animation: scrBob 3s ease-in-out infinite; pointer-events: none; }
@@ -9062,6 +9068,11 @@ let lavUid = 0;
         const emoOfAlert = a => { if (a.kind === 'emo') return a.text; const l = EMO_ALERT[a.kind]; return l ? l[(+a.n || 0) % l.length] : ''; };
         const emoOfStep = v => { const st = v.steps[v.cur] || {}; return st.kind === '문제 풀이' ? EMO_SOLVE[(v.cur + (v.assign_n || 0)) % EMO_SOLVE.length] : (EMO_STEP[st.kind] || 'believe'); };
         const emoOfScore = sc => !sc.wrongs.length ? 'good' : sc.t && sc.c / sc.t < .6 ? 'believe' : 'wrong';
+        // 😆 원장님 말풍선 — 이모티콘 + 한마디. 힌트 · 채점 결과 · 어휘 피드백에 쓴다 (2026-12-21 원장님 요청)
+        const emoSay = (k, html, bubCls = '') => `<div class="emo-say"><img src="${EMO(k)}" alt="${escAttr(EMO_CAP[k] || '원장님')}" title="${escAttr(EMO_CAP[k] || '')}" loading="lazy"><div class="bub ${bubCls}">${html}</div></div>`;
+        const emoBig = k => `<img class="emo-big" src="${EMO(k)}" alt="${escAttr(EMO_CAP[k] || '원장님')}">`;
+        // 맞힌 비율(0~100) → 표정: 다 맞음 '바로 그거야!' · 80 이상 '쌤 감동이야…' · 60 이상 '근거는 지문에!' · 그 아래 '쌤은 널 믿어!'
+        const emoOfPct = p => p >= 100 ? 'good' : p >= 80 ? 'moved' : p >= 60 ? 'evidence' : 'believe';
         const QUIET_KINDS = ['문제 풀이', '스마트 어휘'];      // 조용히 혼자 하는 단계(소음 감지 · 순찰 말은 이때만)
         const SCR = { on: false, room: '', v: null, at: 0, sig: '', poll: null, tick: null, alertN: null, checkN: null, checkOn: false,
                       alertTimer: null, endedAt: 0, nextPatrol: 0, bubble: '', lock: null, watch: false, sending: false, ctl: { sw: 0, zoom: 1, x: .5, y: .5 }, sw: null };
@@ -19112,6 +19123,7 @@ let lavUid = 0;
 
             document.getElementById('hw-omr-result').innerHTML = `
                 <div class="bg-[#151922] border border-emerald-700 rounded-xl p-3">
+                    ${emoBig(emoOfPct(total ? d.correct / total * 100 : 0))}
                     <p class="text-emerald-300 font-black text-lg text-center mb-1">${d.correct} / ${total}문항 맞음 (${d.score}점)</p>
                     ${gradeFbHtml(d.feedback, 'showOmrExplain')}
                     ${omrWeakHtml(d, total)}
@@ -19211,26 +19223,27 @@ let lavUid = 0;
                 const tone = x.stage === 'done' ? ((x.result === 'ask' || x.result === 'video_ask') ? 'bg-amber-500 text-black' : 'bg-emerald-600 text-white') : (x.no === FIX.show ? 'bg-rose-600 text-white' : 'bg-gray-700 text-gray-300');
                 return `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold ${tone}">${x.no}</span>`;
             }).join('');
-            if (!d.items.length) { body.innerHTML = '<p class="text-center text-emerald-300 py-10 font-bold">고칠 문제가 없어요. 다 맞았어요! 🎉</p>'; return; }
+            if (!d.items.length) { body.innerHTML = `<div class="py-8 text-center">${emoBig('good')}<p class="text-emerald-300 font-bold">고칠 문제가 없어요. 다 맞았어요! 🎉</p></div>`; return; }
             const it = d.items.find(x => x.no === FIX.show);
             if (!it) {
                 const c = {}; d.items.forEach(x => { c[x.result] = (c[x.result] || 0) + 1; });
                 const lab = { hint1: '힌트 1로 고침', hint2: '힌트 2로 고침', explain: '해설 보고 이해', video: '영상 보고 이해', ask: '선생님께 질문', video_ask: '영상 해설 부탁' };
                 body.innerHTML = `<div class="text-center py-6">
-                    <p class="text-3xl mb-2">🎉</p><p class="text-lg font-black text-white mb-1">틀린 ${d.total}문항을 다 고쳤어요!</p>
+                    ${emoBig('moved')}<p class="text-lg font-black text-white mb-1">틀린 ${d.total}문항을 다 고쳤어요! 🎉</p>
                     <p class="text-sm text-gray-300">${Object.keys(lab).filter(k => c[k]).map(k => `${lab[k]} ${c[k]}`).join(' · ')}</p>
                     ${c.ask || c.video_ask ? '<p class="text-[12px] text-amber-300 mt-2">선생님께 물어본 문항은 답이나 영상이 오면 알려 드리고, 수업 시간에도 같이 봐요.</p>' : ''}
                     <button onclick="closeFix()" class="mt-4 px-6 py-2.5 rounded-lg bg-emerald-600 text-white font-bold">닫기</button></div>`;
                 return;
             }
-            const hint = (n, t) => t ? `<div class="fix-hint mb-2 rounded-lg border px-3 py-2 text-[14px] leading-relaxed">💡 <b>힌트 ${n}</b> · ${escapeHtml(t)}</div>` : '';
+            const hint = (n, t) => t ? emoSay(n === 1 ? 'evidence' : 'readall', `💡 <b>힌트 ${n}</b> · ${escapeHtml(t)}`, 'fix-hint border px-3 py-2 text-[14px] leading-relaxed') : '';
             const prob = it.problem ? `<details class="fix-prob mb-3 rounded-lg border" ${it.stage === 'reason' ? '' : 'open'}><summary class="px-3 py-2 text-[12px] font-bold cursor-pointer">${it.no}번 문제 보기</summary>
                 <div class="px-3 pb-3 text-[13px] whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">${escapeHtml(it.problem)}</div></details>` : '';
             const mine = it.mine ? (it.kind === 'short' ? it.mine : (it.mine === '?' ? '모름' : it.mine + '번')) : '안 냄';
             let main = '';
-            const flash = FIX.flash === 'no' ? `<p class="mb-2 text-center text-[13px] font-bold text-rose-300">❌ 아직 아니에요. ${it.stage === 'hint2' ? '힌트를 하나 더 줄게요.' : '해설을 같이 봐요.'}</p>` : '';
+            const flash = FIX.flash === 'no' ? emoSay('believe', `❌ 아직 아니에요. ${it.stage === 'hint2' ? '힌트를 하나 더 줄게요.' : '해설을 같이 봐요.'}`, 'fix-prob border px-3 py-2 text-[13px] font-bold') : '';
             if (it.stage === 'reason') {
-                main = `<p class="text-sm font-bold text-white mb-2">먼저, 왜 틀렸을까요?</p>
+                main = emoSay('where', '먼저, 왜 틀렸을까요?', 'fix-prob border px-3 py-2 text-sm font-bold')
+                    + `
                     <div class="space-y-2">${Object.entries(d.reasons || {}).map(([k, v]) => `<button onclick="fixDo('reason', '${k}')" class="w-full py-3 rounded-lg bg-gray-800 border border-gray-600 hover:border-sky-500 text-white font-bold text-sm">${escapeHtml(v)}</button>`).join('')}</div>`;
             } else if (it.stage === 'hint1' || it.stage === 'hint2') {
                 main = flash + hint(1, it.hint1) + (it.stage === 'hint2' ? hint(2, it.hint2) : '')
@@ -19247,7 +19260,7 @@ let lavUid = 0;
                 const okMsg = { hint1: '✅ 힌트 1로 고쳤어요!', hint2: '✅ 힌트 2로 고쳤어요!', explain: '✅ 해설을 보고 이해했어요', ask: '🙋 선생님께 질문을 보냈어요',
                     video: '✅ 영상을 보고 이해했어요', video_ask: '🎬 선생님께 영상 해설을 부탁했어요' }[it.result] || '✅ 끝';
                 const asked = it.result === 'ask' || it.result === 'video_ask';
-                main = `<p class="mb-3 text-center text-base font-black ${asked ? 'text-amber-300' : 'text-emerald-300'}">${okMsg}</p>`
+                main = emoBig(asked ? 'ask' : 'good') + `<p class="mb-3 text-center text-base font-black ${asked ? 'text-amber-300' : 'text-emerald-300'}">${okMsg}</p>`
                     + (it.result === 'video_ask' ? '<p class="mb-3 text-center text-[12px] text-gray-300">영상이 올라오면 알려 드릴게요. 다음 문제로 넘어가요.</p>' : '')
                     + (it.explanation && !['explain', 'ask', 'video', 'video_ask'].includes(it.result) ? `<div class="fix-expl mb-3 rounded-lg border px-3 py-2"><p class="fix-expl-h text-[12px] font-bold text-emerald-300 mb-1">📖 해설로 한 번 더 확인</p><div class="text-[13px] whitespace-pre-wrap leading-relaxed">${escapeHtml(it.explanation)}</div></div>` : '')
                     + `<button onclick="fixNext()" class="w-full py-3 rounded-lg bg-rose-600 text-white font-black">${d.current ? `다음 문제 (${d.current}번) →` : '결과 보기'}</button>`;
@@ -19338,18 +19351,18 @@ let lavUid = 0;
         async function hwHint(no, photo) {
             const out = document.getElementById('hw-hint-' + no);
             if (!out || !currentUser) return;
-            out.innerHTML = '<div class="gf-hint">🤖 힌트를 만드는 중이에요…</div>';
+            out.innerHTML = emoSay('hurry', '힌트를 만드는 중이에요…', 'gf-hint');
             const r = await adminPostPublic('/api/homework/hint', { student_name: currentUser.name, title: HW_OMR.title, n: no, photo: photo || '' });
             if (!document.body.contains(out)) return;
             if (!r.ok) { out.innerHTML = `<div class="gf-hint">${escapeHtml(r.message)}</div>`; return; }
             const d = r.data || {};
             if (d.need_photo) {
-                out.innerHTML = `<div class="gf-hint">${escapeHtml(d.detail || '문제를 사진으로 찍어 보내 줘.')}</div>
+                out.innerHTML = `${emoSay('where', escapeHtml(d.detail || '문제를 사진으로 찍어 보내 줘.'), 'gf-hint')}
                     <label class="gf-hint-btn" style="display:flex;align-items:center;justify-content:center">📷 ${no}번 문제 사진 찍기
                     <input type="file" accept="image/*" capture="environment" style="display:none" onchange="hwHintPhoto(${no}, this)"></label>`;
                 return;
             }
-            out.innerHTML = `<div class="gf-hint">🤖 ${escapeHtml(d.hint || '')}<span class="note">정답은 알려 주지 않아요. 다시 풀어 보고 답을 고쳐 내 봐요.</span></div>`;
+            out.innerHTML = emoSay('evidence', `💡 ${escapeHtml(d.hint || '')}<span class="note">정답은 알려 주지 않아요. 다시 풀어 보고 답을 고쳐 내 봐요.</span>`, 'gf-hint');
         }
         async function hwHintPhoto(no, inp) {
             const f = inp.files && inp.files[0]; if (!f) return;
@@ -24492,6 +24505,7 @@ let lavUid = 0;
             const c = d.card;
             document.getElementById('kv-fb').innerHTML = `
                 <div class="kv-feedback ${d.correct ? '' : 'bad'}">
+                    <img src="${EMO(d.correct ? 'good' : 'believe')}" alt="${escAttr(EMO_CAP[d.correct ? 'good' : 'believe'])}" style="float:right;width:56px;height:56px;object-fit:contain;margin:-4px -4px 0 8px">
                     <h4>${d.correct ? '맞았어요!' : `아쉬워요 · 정답: ${escapeHtml(d.answer)}`}</h4>
                     ${c.analysis ? `<p>${escapeHtml(c.meaning)}</p>` : `<p><b>${escapeHtml(c.word)}</b>${c.hanja ? ` <span style="color:var(--kv-muted)">${escapeHtml(c.hanja)}</span>` : ''} — ${escapeHtml(c.meaning)}</p>
                     <p class="kv-ex">${kvCardEx(c)}</p>`}
@@ -24511,8 +24525,8 @@ let lavUid = 0;
             const R = KV.run, right = R.results.filter(r => r.correct).length, wrong = R.results.filter(r => !r.correct);
             const s = KV.sum || {};
             let head;
-            if (R.mode === 'practice') head = `<div class="big">💪</div><h3>연습 끝!</h3><p>${right} / ${R.results.length} 맞힘${R.cleared ? ` · ${R.cleared}개는 틀린 단어장에서 졸업했어요` : ''}</p>`;
-            else head = `<div class="big">🔥</div><h3>오늘의 어휘 완료!</h3><p>${s.streak || 1}일 연속 · 처음 답 ${right} / ${R.results.length} 맞힘</p>
+            if (R.mode === 'practice') head = `${emoBig(emoOfPct(R.results.length ? right / R.results.length * 100 : 0))}<h3>연습 끝!</h3><p>${right} / ${R.results.length} 맞힘${R.cleared ? ` · ${R.cleared}개는 틀린 단어장에서 졸업했어요` : ''}</p>`;
+            else head = `${emoBig(R.perfect ? 'good' : 'believe')}<h3>오늘의 어휘 완료! 🔥</h3><p>${s.streak || 1}일 연속 · 처음 답 ${right} / ${R.results.length} 맞힘</p>
                 <div class="kv-chips">${R.xp ? `<span class="kv-chip g">+${R.xp} XP</span>` : ''}${R.perfect ? '<span class="kv-chip g">🎯 모두 맞힘</span>' : ''}<span class="kv-chip">배운 단어 ${s.learned || 0}</span></div>`;
             const list = wrong.length ? `<p class="kv-h" style="margin-top:20px">다시 볼 단어</p><div class="kv-list">${wrong.map(r => `<div class="kv-item"><div><div class="w">${escapeHtml(r.card.word)}</div><div class="m">${escapeHtml(r.card.meaning)}</div></div></div>`).join('')}</div>` : '';
             KV.run = null;
@@ -24566,7 +24580,7 @@ let lavUid = 0;
             if (!d.success) { showToast(d.detail || '열지 못했어요.'); return; }
             KV.hwOpen = d;
             document.getElementById('kv-body').innerHTML = `<div class="kv-panel kv-hero">
-                <div class="big">✍️</div><h3>${escapeHtml(h.title)}</h3>
+                ${emoBig('homework')}<h3>${escapeHtml(h.title)}</h3>
                 <p>${d.questions.length}문제 · ${h.pass_score}점 넘으면 통과${h.best != null ? ` · 지금 최고 ${h.best}점` : ''}</p>
                 <div class="kv-row"><button class="kv-btn ghost" onclick="kvHwWords()">단어 먼저 보기</button>
                 <button class="kv-btn" onclick="kvRunQuiz('hw', KV.hwOpen.questions, {hw: KV.hwOpen.homework})">시험 보기</button></div>
@@ -24589,7 +24603,7 @@ let lavUid = 0;
             if (!d.success) { document.getElementById('kv-body').innerHTML = `<div class="kv-empty">${escapeHtml(d.detail || '제출하지 못했어요.')}</div>`; return; }
             const wrong = d.results.filter(r => !r.correct);
             document.getElementById('kv-body').innerHTML = `<div class="kv-panel kv-hero">
-                <div class="big">${d.passed ? '🏅' : '📝'}</div><h3>${d.score}점 ${d.passed ? '· 통과!' : `· ${d.pass_score}점부터 통과`}</h3>
+                ${emoBig(d.passed ? 'good' : 'believe')}<h3>${d.score}점 ${d.passed ? '· 통과!' : `· ${d.pass_score}점부터 통과`}</h3>
                 <p>${d.results.length - wrong.length} / ${d.results.length} 맞힘${d.best > d.score ? ` · 최고 ${d.best}점` : ''}</p>
                 <div class="kv-row"><button class="kv-btn ghost" onclick="kvTab('hw')">숙제 목록</button>
                 ${d.passed ? '' : `<button class="kv-btn" onclick="kvOpenHw(KV.hwList.findIndex(h => h.id === '${escAttr(R.hw.id)}'))">다시 풀기</button>`}</div></div>
