@@ -20512,12 +20512,16 @@ let lavUid = 0;
                             <input type="checkbox" id="video-voice-mine" checked style="accent-color:#34d399;width:16px;height:16px">🔊 내 목소리로 만들기
                         </label>
                         <button id="video-voice-test" onclick="testVideoVoice()" class="text-purple-300 underline font-bold">미리 듣기</button>
-                        <span class="text-[11px] text-gray-500" style="flex-basis:100%">글자 수만큼 ElevenLabs 사용량이 듭니다. 체크를 풀면 AI 음성으로 만듭니다.</span>
+                        <span class="text-[11px] text-gray-500" style="flex-basis:100%">글자 수만큼 ElevenLabs 사용량이 듭니다. 체크를 풀면 AI 음성으로 만듭니다(미리 듣기도 AI 음성으로).</span>
                         <span id="video-voice-msg" class="text-[11px]" style="flex-basis:100%"></span>
                     </div>`;
                 } else {
-                    box.innerHTML = `<span>🔊 목소리: ${data.ai ? 'AI 음성' : '기계 목소리'}</span>
-                        <span class="text-[11px] text-gray-500"> · 내 목소리는 서버에 ElevenLabs 키와 목소리 ID를 넣으면 켜집니다.</span>`;
+                    box.innerHTML = `<div class="bg-[#151922] border border-gray-700 rounded p-2 flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-white">🔊 목소리: ${data.ai ? 'AI 음성' : '기계 목소리'}</span>
+                        ${data.ai ? '<button id="video-voice-test" onclick="testVideoVoice()" class="text-purple-300 underline font-bold">미리 듣기</button>' : ''}
+                        <span class="text-[11px] text-gray-500" style="flex-basis:100%">${data.ai ? '여러 문장을 이어서 읽어 자연스럽게 만듭니다. 긴 해설(60문장까지)도 됩니다.' : '서버에 구글 API 키가 없어 기계 목소리로 만듭니다.'}</span>
+                        <span id="video-voice-msg" class="text-[11px]" style="flex-basis:100%"></span>
+                    </div>`;
                 }
             } catch (e) { /* 목소리 안내는 못 불러와도 영상 만들기는 그대로 된다 */ }
         }
@@ -20527,9 +20531,14 @@ let lavUid = 0;
             const msg = document.getElementById('video-voice-msg');
             btn.disabled = true;
             msg.className = 'text-[11px] text-gray-400';
-            msg.innerText = '내 목소리로 한 문장을 만들고 있어요...';
+            // 체크 상자가 있고 켜져 있으면 내 목소리, 아니면 AI 음성을 들어 본다
+            const mineBox = document.getElementById('video-voice-mine');
+            const kind = mineBox && mineBox.checked ? 'mine' : 'ai';
+            msg.innerText = (kind === 'mine' ? '내 목소리' : 'AI 음성') + '로 한 문장을 만들고 있어요...';
             try {
-                const res = await fetch(`${API_URL}/api/admin/video_voice_test`, { method: 'POST' });
+                const fd = new FormData();
+                fd.append('kind', kind);
+                const res = await fetch(`${API_URL}/api/admin/video_voice_test`, { method: 'POST', body: fd });
                 const data = await res.json();
                 if (!data.success) {
                     msg.className = 'text-[11px] text-red-400';
