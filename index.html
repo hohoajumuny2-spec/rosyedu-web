@@ -482,6 +482,16 @@
       :is(html.tool-mode, html.theme-a) .text-amber-200, :is(html.tool-mode, html.theme-a) .text-amber-300, :is(html.tool-mode, html.theme-a) .text-yellow-300, :is(html.tool-mode, html.theme-a) .text-yellow-400 { color:#b45309 !important; }
       :is(html.tool-mode, html.theme-a) .text-teal-300 { color:#0f766e !important; }
       :is(html.tool-mode, html.theme-a) .bg-gray-600 { background:#64748b !important; }
+      /* 눌러서 고르는 칸(반 관리 요일 · 클리닉 요일 · 시간대 · 설문 보기) — 2026-12-21 원장님 "요일이 클릭이 안 돼".
+         위의 '어두운 칸 → 밝은 칸' 규칙이 고른 색까지 덮어, 눌려도 눌린 것처럼 보이지 않았다. 고른 칸의 색을 되살린다. */
+      :is(html.tool-mode, html.theme-a) .peer:checked ~ .peer-checked\:bg-blue-600 { background:#2563eb !important; }
+      html.theme-a .peer:checked ~ .peer-checked\:bg-blue-600 { background:#F26A21 !important; }
+      :is(html.tool-mode, html.theme-a) .peer:checked ~ .peer-checked\:bg-violet-600 { background:#7c3aed !important; }
+      :is(html.tool-mode, html.theme-a) .peer:checked ~ .peer-checked\:bg-amber-500 { background:#d97706 !important; }
+      :is(html.tool-mode, html.theme-a) .peer:checked ~ .peer-checked\:text-white { color:#ffffff !important; }
+      :is(html.tool-mode, html.theme-a) .peer:checked ~ .peer-checked\:border-violet-400 { border-color:#7c3aed !important; }
+      :is(html.tool-mode, html.theme-a) .peer:checked ~ .peer-checked\:border-amber-300 { border-color:#d97706 !important; }
+      :is(html.tool-mode, html.theme-a) .peer:focus-visible ~ span { outline:2px solid #2563eb; outline-offset:2px; }
     </style>
     <!-- 🎨 A 로지 주황 (2026-12-18 원장님이 고른 시안) — 학생 화면과 로그인 전 첫 화면을
          밝은 바탕 · 로지에듀 주황으로. html.theme-a 는 로그인 전과 학생에게만 붙는다(관리자 화면은 아직 예전 그대로).
