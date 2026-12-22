@@ -24115,6 +24115,13 @@ let lavUid = 0;
         }
 
         // ── 오늘 현황 ──
+        // 1차 · 2차 답을 함께 받은 문제지: 시간이 모자랐던 문제 / 시간을 줘도 틀린 문제 / 고쳐서 틀린 문제 (korean-ai-tutor/clinic_two.py)
+        function clinicTwoPassLine(s) {
+            const kinds = [['time', '⏱ 시간이 모자람', 'text-amber-200'], ['read', '📖 시간을 줘도 틀림', 'text-rose-300'], ['shaky', '↩ 고쳐서 틀림', 'text-sky-300']];
+            const one = (k, n) => `${escapeHtml(n)}번${k !== 'time' && s.reasons[n] ? `(${escapeHtml(s.reasons[n])})` : ''}${s.fixed.includes(n) ? '→해결' : ''}${s.asked.includes(n) ? '→질문' : ''}`;
+            const out = kinds.filter(([k]) => (s.pass2.kinds[k] || []).length).map(([k, label, cls]) => `<div class="${cls}">${label}: ${s.pass2.kinds[k].map(n => one(k, n)).join(' · ')}</div>`).join('');
+            return out ? `<div class="mt-1 space-y-0.5">${out}</div>` : '';
+        }
         async function loadClinicToday(date) {
             const el = document.getElementById('clinic-admin-today');
             el.innerHTML = '<p class="text-xs text-gray-500">불러오는 중...</p>';
@@ -24137,9 +24144,9 @@ let lavUid = 0;
                             <span class="ml-auto text-[11px] text-gray-500">${escapeHtml((x.started_at || '').slice(5, 16))}${x.finished_at ? ' ~ ' + escapeHtml(x.finished_at.slice(11, 16)) : ''}</span>
                         </div>
                         ${x.sets.map(s => `<div class="text-[12px] text-gray-300 bg-[#0f1218] rounded-lg px-3 py-2 mb-1">
-                            <b class="text-gray-100">${escapeHtml(s.label)}</b> ${s.score != null ? `<b class="${s.score >= 80 ? 'text-lime-300' : s.score >= 50 ? 'text-amber-300' : 'text-rose-300'}">${s.score}점</b>` : '<span class="text-gray-500">푸는 중</span>'}
+                            <b class="text-gray-100">${escapeHtml(s.label)}</b> ${s.score != null ? `<b class="${s.score >= 80 ? 'text-lime-300' : s.score >= 50 ? 'text-amber-300' : 'text-rose-300'}">${s.pass2 ? '1차 ' : ''}${s.score}점</b>${s.pass2 ? ` <span class="text-gray-500">→</span> <b class="${s.pass2.score >= 80 ? 'text-lime-300' : s.pass2.score >= 50 ? 'text-amber-300' : 'text-rose-300'}">2차 ${s.pass2.score}점</b>` : ''}` : '<span class="text-gray-500">푸는 중</span>'}
                             ${s.printed ? '<span class="text-gray-500"> · 🖨문제지</span>' : ''}${s.hint_printed ? '<span class="text-gray-500"> · 🖨해설지</span>' : ''}
-                            ${s.wrong.length ? `<div class="mt-1">틀림: ${s.wrong.map(n => `<span class="${s.still.includes(n) ? 'text-rose-300 font-bold' : (s.fixed.includes(n) ? 'text-lime-300' : 'text-amber-200')}">${escapeHtml(n)}번${s.reasons[n] ? `(${escapeHtml(s.reasons[n])})` : ''}${s.fixed.includes(n) ? '→해결' : ''}${s.asked.includes(n) ? '→질문' : ''}</span>`).join(' · ')}</div>` : ''}
+                            ${s.pass2 ? clinicTwoPassLine(s) : s.wrong.length ? `<div class="mt-1">틀림: ${s.wrong.map(n => `<span class="${s.still.includes(n) ? 'text-rose-300 font-bold' : (s.fixed.includes(n) ? 'text-lime-300' : 'text-amber-200')}">${escapeHtml(n)}번${s.reasons[n] ? `(${escapeHtml(s.reasons[n])})` : ''}${s.fixed.includes(n) ? '→해결' : ''}${s.asked.includes(n) ? '→질문' : ''}</span>`).join(' · ')}</div>` : ''}
                         </div>`).join('')}
                         ${x.summary ? `<div class="text-[11.5px] text-gray-400 mt-1">${escapeHtml(x.summary)}</div>` : ''}
                         ${!x.finished_at ? `<button onclick="clinicResetRun('${escAttr(x.id)}','${escAttr(x.student_name)}')" class="mt-2 text-[11px] px-2.5 py-1 rounded bg-rose-900/30 border border-rose-900 text-rose-300">처음부터 다시 하게 하기</button>` : ''}
@@ -24207,6 +24214,8 @@ let lavUid = 0;
                             <select id="cp-hint" class="w-full mt-1 bg-[#0f1218] border border-gray-700 rounded-lg p-2 text-xs text-white">
                                 <option value="focus" ${!e || e.hint_mode !== 'explain' ? 'selected' : ''}>주목할 점 — 정답은 알려 주지 않고 어디를 봐야 하는지만 (AI가 문제지 올릴 때 한 번 만들어요, 나중에 고칠 수 있어요)</option>
                                 <option value="explain" ${e && e.hint_mode === 'explain' ? 'selected' : ''}>내 해설 그대로 — 문제지에 적은 '해설:'을 그대로 보여 줘요 (AI 안 씀)</option></select></label>
+                        <label class="md:col-span-2 flex items-start gap-2 text-[11.5px] text-gray-300 bg-[#0f1218] border border-gray-700 rounded-lg p-2.5 cursor-pointer word-break-keep-all"><input type="checkbox" id="cp-two" class="mt-0.5" ${e && e.two_pass ? 'checked' : ''}>
+                            <span><b class="text-amber-300">1차 · 2차 답 함께 입력</b> <span class="text-gray-500">(클리닉 교재용)</span> — 학생이 <b class="text-gray-100">제한 시간 안에 푼 답(1차)</b>과 <b class="text-gray-100">채점 전에 시간 제한 없이 다시 푼 답(2차)</b>을 한 번에 넣습니다. 그러면 <b class="text-gray-100">시간이 모자랐던 문제 · 시간을 줘도 틀린 문제 · 고쳐서 틀린 문제</b>로 갈라 줍니다. 점수 · 레벨 · 약점 분석은 1차로 정하고, 이유 고르기 · 다시 풀기는 2차에서도 틀린 문제만 합니다.</span></label>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">${CLA_SETS.map(([k, label, desc]) => {
                         const cur = e && e.sets[k];
@@ -24218,7 +24227,7 @@ let lavUid = 0;
                             <label class="block text-[11px] text-gray-300 mb-1.5">.json<input id="cp-${k}-json" type="file" accept=".json,application/json" class="block w-full mt-0.5 text-[11px] text-gray-300 file:mr-2 file:px-2 file:py-1 file:rounded file:border-0 file:bg-sky-800 file:text-white"></label>
                             <label class="block text-[11px] text-gray-300 mb-1.5">쌍둥이 세트 <span class="text-gray-500">(선택 · 워드/글 — '1-A. 1-B.' 또는 '1번 유사 문제' 줄 아래 1. 2. …)</span><input id="cp-${k}-twin" type="file" accept=".docx,.txt,text/plain" class="block w-full mt-0.5 text-[11px] text-gray-300 file:mr-2 file:px-2 file:py-1 file:rounded file:border-0 file:bg-[#1e2430] file:text-gray-200"></label>
                             ${cur && cur.twins ? `<label class="flex items-center gap-1.5 text-[10.5px] text-gray-400 mb-1.5"><input type="checkbox" id="cp-${k}-twin-del"> 지금 쌍둥이 ${cur.twins}문제 빼기</label>` : ''}
-                            <details><summary class="text-[10.5px] text-gray-500 cursor-pointer">.json 대신 글 붙여 넣기</summary><textarea id="cp-${k}-text" rows="4" class="w-full mt-1 bg-[#151922] border border-gray-700 rounded p-1.5 text-[11px] text-white font-mono" placeholder="문제지 만들기 입력칸 글 전체"></textarea></details>
+                            <details><summary class="text-[10.5px] text-gray-500 cursor-pointer">.json 대신 글 붙여 넣기 · 교재는 정답만 넣기</summary><textarea id="cp-${k}-text" rows="4" class="w-full mt-1 bg-[#151922] border border-gray-700 rounded p-1.5 text-[11px] text-white font-mono" placeholder="문제지 만들기 입력칸 글 전체&#10;&#10;교재로 푸는 클리닉은 정답만 적어도 돼요:&#10;정답 ②②①③"></textarea></details>
                         </div>`; }).join('')}</div>
                     <button onclick="clinicSaveProgram()" class="w-full mt-3 ${e ? 'bg-sky-600 hover:bg-sky-500' : 'bg-lime-600 hover:bg-lime-500'} text-white py-2.5 rounded-lg text-sm font-bold">${e ? '고친 내용 저장' : '올리기'}</button>
                     <p class="text-[11px] text-gray-500 mt-2 word-break-keep-all">한 학생에게는 아직 끝내지 않은 프로그램 중 먼저 올린 것부터 하나씩 나갑니다. 기초·높은 레벨 문제지가 없으면 1단계만 하고 끝나요.</p>
@@ -24233,7 +24242,7 @@ let lavUid = 0;
                         <div class="flex flex-wrap items-center gap-2 mb-1"><b class="text-white text-sm">📄 ${escapeHtml(p.title)}</b>
                             <span class="text-[10px] px-2 py-0.5 rounded-full ${live ? 'bg-lime-900/50 text-lime-300' : 'bg-gray-800 text-gray-400'}">${!p.active ? '꺼짐' : live ? '나가는 중' : (p.start_date > today ? '예정' : '기간 끝')}</span>
                             <span class="text-[11px] text-gray-400">대상: ${escapeHtml(who)}</span><span class="text-[11px] text-gray-500">${escapeHtml(p.start_date || '')} ~ ${escapeHtml(p.end_date || '')}</span>
-                            <span class="text-[11px] text-gray-400">기준 ${p.pass_score}점 · 기초 통과 ${p.low_pass_score}점</span></div>
+                            <span class="text-[11px] text-gray-400">기준 ${p.pass_score}점 · 기초 통과 ${p.low_pass_score}점</span>${p.two_pass ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-900/40 text-amber-300">1차 · 2차 함께 입력</span>' : ''}</div>
                         <div class="flex flex-wrap gap-1.5 text-[11px] mb-1">${CLA_SETS.map(([k, label]) => { const s = p.sets[k]; return s
                             ? `<a href="${API_URL}${escAttr(s.pdf_url)}" target="_blank" class="cp-pdf px-2 py-1 rounded bg-[#0f1218] border border-gray-700 text-gray-300">${label}: 채점 ${s.graded}/${s.total}문제${s.written.length ? ` · 서술형 ${s.written.join(',')}번` : ''}${s.no_answer.length ? ` · <span class="text-amber-300">정답 없음 ${s.no_answer.join(',')}번</span>` : ''}${s.twins ? ` · 쌍둥이 ${s.twins}` : ''} ↗</a>`
                             : `<span class="px-2 py-1 rounded bg-[#0f1218] border border-gray-800 text-gray-600">${label}: 없음</span>`; }).join('')}</div>
@@ -24276,6 +24285,7 @@ let lavUid = 0;
             fd.append('pass_score', document.getElementById('cp-pass').value || 70);
             fd.append('low_pass_score', document.getElementById('cp-lowpass').value || 70);
             fd.append('hint_mode', document.getElementById('cp-hint').value);
+            fd.append('two_pass', document.getElementById('cp-two').checked ? '1' : '0');
             const cpCls = [...document.querySelectorAll('.cp-cls:checked')].map(c => c.value);
             const cpStuds = document.getElementById('cp-studs').value.split(/[,，\s]+/).map(x => x.trim()).filter(Boolean);
             if (!cpCls.length && !cpStuds.length) return alert('클리닉을 받을 반이나 학생을 하나 이상 골라 주세요.');
