@@ -2041,7 +2041,7 @@
                 <!-- 📸 종이 OMR 을 찍으면 아래 화면 OMR 에 칠해 준다 — 확인하고 제출은 평소처럼 (2026-12-17) -->
                 <div id="hw-omr-photo-box" class="hidden mt-2">
                     <button id="hw-omr-photo-btn" onclick="document.getElementById('hw-omr-photo-file').click()" style="touch-action: manipulation;"
-                        class="w-full py-2.5 rounded-lg bg-sky-900/40 border border-sky-700 text-sky-100 text-sm font-bold active:bg-sky-900/70">
+                        class="w-full py-2.5 rounded-lg bg-sky-900/40 border border-sky-800 text-sky-100 text-sm font-bold active:bg-sky-900/70">
                         📸 종이 OMR 찍어서 넣기
                     </button>
                     <input type="file" id="hw-omr-photo-file" accept="image/*" capture="environment" class="hidden" onchange="hwOmrPhoto(this)">
@@ -5389,6 +5389,8 @@
                                 <b class="text-white">1/2 · 3/4</b> 처럼 1~5 숫자로만 된 분수는 '3번 또는 4번'과 구별이 안 되니 아래 <b class="text-sky-300">수학 과제</b>를 켜거나 앞에 <b class="text-white">=</b> 를 붙여(<b class="text-white">=3/4</b>) 주세요.
                                 학생이 <b class="text-white">0.75</b> · <b class="text-white">6/8</b> · <b class="text-white">루트3</b> 처럼 다르게 써도 같은 값이면 맞게 채점됩니다.</p>
                             <label class="flex items-center gap-2 text-[12px] text-sky-200 mb-1 cursor-pointer"><input type="checkbox" id="hw-math" onchange="updateHomeworkAnswerCount()" class="w-4 h-4 accent-sky-500"> <b>수학 과제</b> <span class="text-gray-400">— '/'와 '+'를 복수 정답(둘 다 고르기)이 아니라 분수 · 식으로 읽습니다 (1/2, 3/4, 2+√3 …)</span></label>
+                            <!-- 💡 2026-12-22 원장님: 클리닉 교재처럼 1차(제한 시간) · 2차(시간 제한 없이) 답을 함께 내는 과제 -->
+                            <label class="flex items-start gap-2 text-[12px] text-sky-200 mb-1 cursor-pointer"><input type="checkbox" id="hw-two" class="w-4 h-4 mt-0.5 accent-sky-500"> <span><b>1차 · 2차 답 함께 입력</b> <span class="text-gray-400">— 클리닉 교재용. 학생이 처음 낼 때 제한 시간 안에 푼 답(1차)과 시간 제한 없이 다시 푼 답(2차)을 함께 냅니다. 채점하면 <b class="text-white">시간이 모자랐던 문제 · 시간을 줘도 틀린 문제 · 고쳐서 틀린 문제</b>로 갈라 보여 줍니다.</span></span></label>
                             <textarea id="hw-answers" rows="3" oninput="updateHomeworkAnswerCount()" placeholder="예) 1,3,5,2,4&#10;단답형 · 분수 · 복수 정답은 한 줄에 하나씩&#10;1번 3&#10;2번 3/5   (둘 다 골라야)&#10;3번 3|5   (둘 중 아무거나 인정)&#10;4번 3/4   (분수)&#10;5번 2x+1&#10;6번 훈민정음" class="w-full p-2 mb-1 bg-gray-800 text-white rounded outline-none border border-gray-600 focus:border-emerald-500 text-sm resize-y"></textarea>
                             <div class="flex items-center justify-between gap-2 mb-2">
                                 <span id="hw-answers-count" class="text-[11px] text-gray-500">정답표를 넣으면 OMR 자동 채점이 켜집니다.</span>
@@ -16368,7 +16370,9 @@ let lavUid = 0;
                                         : `class="bg-gray-800 p-2 rounded mb-1 flex justify-between items-center text-sm"`;
                                     const 안내 = 볼수있음 ? `<i class="fa-solid fa-list-check ml-1 text-emerald-500 text-xs" title="틀린 문제 보기"></i>` : '';
                                     const 수정표시 = r.edit_count ? `<span class="text-[10px] text-amber-300 ml-2" title="학생이 고쳐서 다시 낸 과제">${r.edit_count}번 수정${r.first_score ? ` (처음 ${escapeHtml(String(r.first_score))} → 지금 ${escapeHtml(String(r.score || ''))})` : ''} · ${escapeHtml(String(r.updated_at || '').slice(5,16))}</span>` : '';
-                                    hwHtml += `<div ${감싸기}><div><span>${escapeHtml(r.task_name)}</span>${hwLateBadge(r)}${안내}${fileLinks}${수정표시}</div><span class="text-emerald-400 font-bold">제출완료</span></div>`;
+                                    const tp = twoPassOfReport(r);      // 1차 · 2차 답을 함께 낸 과제
+                                    const 두번 = tp ? `<span class="text-[10px] text-sky-300 ml-2" title="제한 시간 안에 푼 답 → 시간 제한 없이 다시 푼 답">1차 ${escapeHtml(String(tp.first.score))} → 2차 ${escapeHtml(String(tp.second.score))}${[['time', '시간 부족'], ['read', '시간 줘도 틀림'], ['shaky', '고쳐서 틀림']].filter(([x]) => (tp.kinds[x] || []).length).map(([x, l]) => ` · ${l} ${tp.kinds[x].map(Number).join(',')}번`).join('')}</span>` : '';
+                                    hwHtml += `<div ${감싸기}><div><span>${escapeHtml(r.task_name)}</span>${hwLateBadge(r)}${안내}${fileLinks}${두번}${수정표시}</div><span class="text-emerald-400 font-bold">제출완료</span></div>`;
                                 }
                                 else if (r.type === '질문') { qCnt++; qHtml += `<div class="bg-gray-800 p-2 rounded mb-1 text-sm text-gray-300">Q. ${escapeHtml(r.task_name)}${timeStr}</div>`; }
                                 else if (r.type === '로그인') { loginCnt++; loginHtml += `<div class="bg-gray-800 p-2 rounded mb-1 text-xs text-blue-300"><i class="fa-solid fa-right-to-bracket mr-1"></i>접속${timeStr}</div>`; }
@@ -17581,6 +17585,7 @@ let lavUid = 0;
             document.getElementById('hw-answers').value = (h.answers || []).join(', ');
             document.getElementById('hw-deadline').value = String(h.deadline || '').slice(0, 16);
             document.getElementById('hw-group').value = h.group || '';
+            document.getElementById('hw-two').checked = !!h.two_pass;
             setPickedClasses('hw-target-class', h.target_classes || []);
             setHwStudents(h.target_students || []);
             HW_EXPLANATIONS = Object.assign({}, h.explanations || {}); HW_QMETA = {}; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
@@ -17602,6 +17607,7 @@ let lavUid = 0;
                 // 💡 묶음에 이어 올릴 때는 묶음 이름·종류·마감·대상 반을 그대로 둔다
                 document.getElementById('hw-deadline').value = '';
                 document.getElementById('hw-group').value = '';
+                document.getElementById('hw-two').checked = false;
                 clearClassPicker('hw-target-class');
                 setHwStudents([]);
             }
@@ -17707,6 +17713,7 @@ let lavUid = 0;
             try { const tw = await uploadHwTwin(t); if (tw) fd.append("twin_set", tw); }
             catch (e) { hideLoader(); return alert(e.message); }
             fd.append("old_title", isEdit ? EDITING_HW_TITLE : "");
+            fd.append("two_pass", document.getElementById('hw-two').checked ? '1' : '0');
             fd.append("target_classes", getPickedClasses('hw-target-class').join(","));
             fd.append("target_students", HW_STUDENTS.join(","));
             fd.append("deadline", document.getElementById('hw-deadline').value || "");
@@ -17741,6 +17748,7 @@ let lavUid = 0;
                 target_students: HW_STUDENTS.join(","),
                 deadline: document.getElementById('hw-deadline').value || "",
                 group,
+                two_pass: document.getElementById('hw-two').checked ? '1' : '0',
             };
             const items = [{ title: t, answers, explanations: HW_EXPLANATIONS || {}, qmeta: HW_QMETA || {}, file: hwFilesAdmin[0] }]
                 .concat(extras.map(r => ({ title: r.title, answers: r.answers, explanations: r.explanations || {}, qmeta: r.qmeta || {}, deadline: r.deadline || '' })));
@@ -18346,6 +18354,7 @@ let lavUid = 0;
             const t = escAttr(h.title);
             const target = ((h.target_classes || []).length || (h.target_students || []).length) ? boardTargetLabel(h) : '전체 학생';
             const facts = [h.question_count ? `${h.question_count}문항 · OMR 자동 채점` : '정답표 없음 · 파일 제출'];
+            if (h.two_pass) facts.push('<span class="text-sky-300 font-bold">1차 · 2차 답 함께 입력</span>');
             // 💡 2026-11-28 원장님: 과제를 올린 날짜도 보이게
             const up = String(h.created_at || '').match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
             const upLabel = up ? (() => { const d = new Date(+up[1], +up[2] - 1, +up[3]);
@@ -18756,15 +18765,17 @@ let lavUid = 0;
                        answers: Array.from({ length: count }, (_, k) => (mineBefore[k] == null ? '' : String(mineBefore[k]))),
                        kinds: (h.omr_kinds && h.omr_kinds.length === count) ? h.omr_kinds : new Array(count).fill('choice'),
                        editing: !!MY_HW_REPORTS[h.title], kind: h.kind || 'class',
+                       // 💡 2026-12-22 원장님: 처음 낼 때 1차(제한 시간) · 2차(시간 제한 없이) 답을 함께 낸다. 낸 뒤 고치는 것은 예전과 같다.
+                       two: !!h.two_pass && !MY_HW_REPORTS[h.title], answers2: new Array(count).fill(''),
                        // 💡 2026-11-10: 낸 뒤에는 한 문항을 2번까지만 고칠 수 있다(서버도 막는다)
                        qEdits: ((MY_HW_REPORTS[h.title] || {}).q_edits) || {} };
             document.getElementById('hw-omr-title').innerText = h.title;
-            document.getElementById('hw-omr-kind').innerText = (kindLabel || '') + (HW_OMR.editing ? ' · 전에 낸 답이 채워져 있어요. 고칠 문항만 고쳐 다시 내세요.' : '');
+            document.getElementById('hw-omr-kind').innerText = (kindLabel || '') + (HW_OMR.editing ? ' · 전에 낸 답이 채워져 있어요. 고칠 문항만 고쳐 다시 내세요.' : (HW_OMR.two ? ' · 1차 답과 2차 답을 함께 내요' : ''));
             const prevRep = MY_HW_REPORTS[h.title];
             // 💡 2026-11-24: 쌍둥이 문제는 '처음 냈을 때 틀린 문항' 기준 — 답을 고쳐 다시 내도 그대로 남는다
             const prevTwin = prevRep ? (Array.isArray(prevRep.first_wrongs) ? prevRep.first_wrongs : (prevRep.wrongs || [])) : [];
-            document.getElementById('hw-omr-result').innerHTML = (prevRep && h.twin_set && prevTwin.length)
-                ? `<div class="bg-[#151922] border border-rose-700 rounded-xl p-3 text-center"><p class="text-[11px] text-gray-400">처음에 틀린 문항의 쌍둥이 문제</p>${twinButtonsHtml(h.twin_set, prevTwin, h.title)}</div>` : '';
+            document.getElementById('hw-omr-result').innerHTML = twoPassBoxHtml(twoPassOfReport(prevRep), false) + ((prevRep && h.twin_set && prevTwin.length)
+                ? `<div class="bg-[#151922] border border-rose-700 rounded-xl p-3 text-center"><p class="text-[11px] text-gray-400">처음에 틀린 문항의 쌍둥이 문제</p>${twinButtonsHtml(h.twin_set, prevTwin, h.title)}</div>` : '');
             const sb = document.getElementById('hw-omr-submit-btn');
             sb.disabled = false;
             sb.innerText = HW_OMR.editing ? '고친 답으로 다시 제출하기' : '제출하고 채점받기';
@@ -18852,20 +18863,23 @@ let lavUid = 0;
         //    · 진행 막대와 '안 푼 문항으로' 단추로 어디까지 했는지 늘 보이게 한다
         const OMR_MARK_CLASS = ['bg-emerald-600', 'text-white', 'border-emerald-400'];
         const OMR_PLAIN_CLASS = ['bg-[#232a36]', 'text-gray-300', 'border-gray-600'];
+        // 💡 2026-12-22 원장님: 1차 · 2차 답을 함께 내는 과제 — 2차 줄은 파란색으로 칠한다
+        const OMR_MARK2_CLASS = ['bg-sky-600', 'text-white', 'border-sky-400'];
 
         // 💡 '모름'을 따로 받는다. 찍어서 맞힌 것과 진짜 아는 것이 섞이면
         //    무엇을 더 가르쳐야 할지 알 수 없기 때문이다. 채점은 오답으로 하되 따로 기록된다.
         const OMR_UNSURE = '?';
         const OMR_UNSURE_CLASS = ['bg-amber-600', 'text-white', 'border-amber-400'];
 
-        function omrOptionBtn(i, n, marked) {
+        function omrOptionBtn(i, n, marked, p) {
+            p = p || '';                       // '' = 1차(보통 과제) · '2' = 2차 줄
             const unsure = String(n) === OMR_UNSURE;
-            const onCls = unsure ? OMR_UNSURE_CLASS : OMR_MARK_CLASS;
+            const onCls = unsure ? OMR_UNSURE_CLASS : (p ? OMR_MARK2_CLASS : OMR_MARK_CLASS);
             const on = marked ? onCls.join(' ') : OMR_PLAIN_CLASS.join(' ');
             const label = unsure ? '모름' : n;
             const size = unsure ? 'text-[10px]' : 'text-base';
-            return `<button id="hwomr-btn-${i}-${n}" onclick="pickHomeworkOmr(${i}, '${n}')"
-                aria-label="${i + 1}번 ${unsure ? '모름' : n + '번 선택지'}" style="touch-action: manipulation;"
+            return `<button id="hwomr${p}-btn-${i}-${n}" onclick="pickHomeworkOmr(${i}, '${n}'${p ? ', 2' : ''})"
+                aria-label="${i + 1}번 ${p ? '2차 ' : ''}${unsure ? '모름' : n + '번 선택지'}" style="touch-action: manipulation;"
                 class="h-11 rounded-lg border font-bold ${size} flex items-center justify-center transition active:scale-95 ${on}">${label}</button>`;
         }
 
@@ -18878,7 +18892,11 @@ let lavUid = 0;
             // 📘 워크북 Day 2처럼 종이 번호(11~20번)를 그대로 쓰면 앞 번호는 '-'다 — 한 줄로 접는다
             let lead = 0; while (lead < HW_OMR.answers.length && (HW_OMR.kinds || [])[lead] === 'none') lead++;
             if (lead < 3 || lead === HW_OMR.answers.length) lead = 0;
-            box.innerHTML = editNote + HW_OMR.answers.map((v, i) => {
+            const twoNote = HW_OMR.two ? `<div class="md:col-span-2 text-[12px] text-gray-200 bg-[#12161d] border border-sky-800 rounded-xl px-3 py-2 mb-1 leading-relaxed word-break-keep-all">
+                    문제마다 <b class="text-emerald-300">1차 답</b>(제한 시간 안에 푼 답)과 <b class="text-sky-300">2차 답</b>(시간 제한 없이 다시 푼 답)을 <b>둘 다</b> 골라요. 종이에 적은 그대로!
+                    <button onclick="hwCopyFirst()" style="touch-action: manipulation;" class="w-full mt-2 py-2 rounded-lg bg-sky-900/40 border border-sky-800 text-sky-200 text-[12px] font-bold active:bg-sky-900/70">2차 답을 1차와 같게 채우기 <span class="font-normal">— 그다음 바꾼 문제만 고쳐요</span></button>
+                </div>` : '';
+            box.innerHTML = editNote + twoNote + HW_OMR.answers.map((v, i) => {
                 const kind = (HW_OMR.kinds || [])[i];
                 const used = usedOf(i);
                 if (i < lead) return i ? '' : `<p class="text-[12px] text-gray-400 border border-dashed border-gray-700 rounded-xl px-3 py-2">1~${lead}번은 이 과제가 아니에요. <b class="text-white">${lead + 1}번</b>부터 입력해요.</p>`;
@@ -18906,15 +18924,22 @@ let lavUid = 0;
                 }
                 const pick = String(kind || '').startsWith('multi') ? (Number(String(kind).slice(5)) || 2) : 1;
                 const isShort = kind === 'short';
-                const body = isShort
-                    ? `<input id="hwomr-short-${i}" type="text" value="${escAttr(v === OMR_UNSURE ? '' : v)}"
-                        oninput="setHomeworkShortAnswer(${i}, this.value)" placeholder="답을 적어주세요"
-                        class="flex-grow p-2 bg-[#232a36] text-white rounded-lg text-sm border border-gray-600 outline-none focus:border-emerald-500">
-                       <button id="hwomr-btn-${i}-${OMR_UNSURE}" onclick="setHomeworkUnsure(${i})" style="touch-action: manipulation;"
+                const bodyOf = (v, p) => isShort
+                    ? `<input id="hwomr${p}-short-${i}" type="text" value="${escAttr(v === OMR_UNSURE ? '' : v)}"
+                        oninput="setHomeworkShortAnswer(${i}, this.value${p ? ', 2' : ''})" placeholder="${p ? '2차 답을 적어주세요' : '답을 적어주세요'}"
+                        class="flex-grow min-w-0 p-2 bg-[#232a36] text-white rounded-lg text-sm border border-gray-600 outline-none focus:border-emerald-500">
+                       <button id="hwomr${p}-btn-${i}-${OMR_UNSURE}" onclick="setHomeworkUnsure(${i}${p ? ', 2' : ''})" style="touch-action: manipulation;"
                         class="h-9 px-3 rounded-lg border font-bold text-[10px] shrink-0 transition active:scale-95 ${v === OMR_UNSURE ? OMR_UNSURE_CLASS.join(' ') : OMR_PLAIN_CLASS.join(' ')}">모름</button>`
                     : `<div class="grid grid-cols-6 gap-1 flex-grow">
-                        ${[1, 2, 3, 4, 5, OMR_UNSURE].map(n => omrOptionBtn(i, n, String(n) === OMR_UNSURE ? String(v) === OMR_UNSURE : answerPicksOf(v).includes(String(n)))).join('')}
+                        ${[1, 2, 3, 4, 5, OMR_UNSURE].map(n => omrOptionBtn(i, n, String(n) === OMR_UNSURE ? String(v) === OMR_UNSURE : answerPicksOf(v).includes(String(n)), p)).join('')}
                        </div>`;
+                const v2 = (HW_OMR.answers2 || [])[i] || '';
+                const body = HW_OMR.two
+                    ? `<div class="flex-grow min-w-0 space-y-1">
+                        <div class="flex items-center gap-1.5"><span class="w-6 shrink-0 text-[10px] font-black text-emerald-300">1차</span>${bodyOf(v, '')}</div>
+                        <div class="flex items-center gap-1.5"><span class="w-6 shrink-0 text-[10px] font-black text-sky-300">2차</span>${bodyOf(v2, '2')}</div>
+                       </div>`
+                    : bodyOf(v, '');
                 return `
                 <div id="hwomr-row-${i}" class="bg-[#151922] border border-gray-700 rounded-xl px-2.5 py-1.5 transition-colors">
                     ${pick > 1 ? `<p class="text-[11px] font-bold text-amber-300 pl-9 pt-0.5">${pick}개 고르기</p>` : ''}
@@ -18928,19 +18953,28 @@ let lavUid = 0;
             updateHomeworkOmrProgress();
         }
 
-        function setHomeworkShortAnswer(idx, val) {
-            HW_OMR.answers[idx] = val;
-            const btn = document.getElementById(`hwomr-btn-${idx}-${OMR_UNSURE}`);
+        const hwSheet = pass => pass ? HW_OMR.answers2 : HW_OMR.answers;      // pass: 2 = 2차 줄
+        // 두 답을 함께 내는 과제에서는 1차 · 2차가 다 차야 그 문항을 다 한 것이다
+        const hwRowDone = i => !!HW_OMR.answers[i] && (!HW_OMR.two || !!(HW_OMR.answers2 || [])[i]);
+        function hwCopyFirst() {
+            HW_OMR.answers.forEach((a, i) => { if (a && !HW_OMR.answers2[i]) HW_OMR.answers2[i] = a; });
+            renderHomeworkOmr();
+            showToast('2차 답을 1차와 같게 채웠어요. 바꾼 문제만 고쳐요.');
+        }
+
+        function setHomeworkShortAnswer(idx, val, pass) {
+            hwSheet(pass)[idx] = val;
+            const btn = document.getElementById(`hwomr${pass ? '2' : ''}-btn-${idx}-${OMR_UNSURE}`);
             if (btn) btn.classList.remove(...OMR_UNSURE_CLASS.filter(c => c !== 'text-[10px]'), ...OMR_MARK_CLASS);
             if (btn) btn.classList.add(...OMR_PLAIN_CLASS);
             updateHomeworkOmrProgress();
         }
 
-        function setHomeworkUnsure(idx) {
-            const input = document.getElementById(`hwomr-short-${idx}`);
+        function setHomeworkUnsure(idx, pass) {
+            const input = document.getElementById(`hwomr${pass ? '2' : ''}-short-${idx}`);
             if (input) input.value = '';
-            HW_OMR.answers[idx] = OMR_UNSURE;
-            const btn = document.getElementById(`hwomr-btn-${idx}-${OMR_UNSURE}`);
+            hwSheet(pass)[idx] = OMR_UNSURE;
+            const btn = document.getElementById(`hwomr${pass ? '2' : ''}-btn-${idx}-${OMR_UNSURE}`);
             if (btn) { btn.classList.remove(...OMR_PLAIN_CLASS); btn.classList.add(...OMR_UNSURE_CLASS); }
             updateHomeworkOmrProgress();
             if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
@@ -18951,26 +18985,26 @@ let lavUid = 0;
             return k.startsWith('multi') ? (Number(k.slice(5)) || 2) : 1;
         }
 
-        function paintHomeworkOmrRow(idx) {
-            const v = HW_OMR.answers[idx];
+        function paintHomeworkOmrRow(idx, pass) {
+            const v = hwSheet(pass)[idx];
             const chosen = answerPicksOf(v);
             [1, 2, 3, 4, 5, OMR_UNSURE].forEach(n => {
-                const b = document.getElementById(`hwomr-btn-${idx}-${n}`);
+                const b = document.getElementById(`hwomr${pass ? '2' : ''}-btn-${idx}-${n}`);
                 if (!b) return;
                 const marked = String(n) === OMR_UNSURE ? String(v) === OMR_UNSURE : chosen.includes(String(n));
-                const onCls = String(n) === OMR_UNSURE ? OMR_UNSURE_CLASS : OMR_MARK_CLASS;
-                b.classList.remove(...OMR_MARK_CLASS, ...OMR_UNSURE_CLASS, ...OMR_PLAIN_CLASS);
+                const onCls = String(n) === OMR_UNSURE ? OMR_UNSURE_CLASS : (pass ? OMR_MARK2_CLASS : OMR_MARK_CLASS);
+                b.classList.remove(...OMR_MARK_CLASS, ...OMR_MARK2_CLASS, ...OMR_UNSURE_CLASS, ...OMR_PLAIN_CLASS);
                 b.classList.add(...(marked ? onCls : OMR_PLAIN_CLASS));
             });
             const no = document.getElementById(`hwomr-no-${idx}`);
-            const tone = !v ? 'text-gray-400' : (String(v) === OMR_UNSURE ? 'text-amber-400' : 'text-emerald-400');
+            const tone = !hwRowDone(idx) ? 'text-gray-400' : (String(v) === OMR_UNSURE ? 'text-amber-400' : 'text-emerald-400');
             if (no) no.className = `text-sm font-bold w-7 shrink-0 text-right tabular-nums ${tone}`;
         }
 
         function updateHomeworkOmrProgress() {
             // 답을 안 내도 되는 문항은 세지 않는다 (다 풀어도 100%가 안 되면 불안해진다)
             const 낼자리 = (i) => (HW_OMR.kinds || [])[i] !== 'none';
-            const done = HW_OMR.answers.filter((v, i) => v && 낼자리(i)).length;
+            const done = HW_OMR.answers.filter((v, i) => hwRowDone(i) && 낼자리(i)).length;
             const need = HW_OMR.answers.filter((v, i) => 낼자리(i)).length || (HW_OMR.count || 1);
             const total = need;
             const bar = document.getElementById('hw-omr-bar');
@@ -18981,14 +19015,15 @@ let lavUid = 0;
             if (jump) jump.classList.toggle('hidden', done === 0 || done >= need);
         }
 
-        function pickHomeworkOmr(idx, val) {
+        function pickHomeworkOmr(idx, val, pass) {
             const pick = hwPickCount(idx);
+            const sheet = hwSheet(pass);
             if (pick > 1 && String(val) !== OMR_UNSURE) {
-                HW_OMR.answers[idx] = toggleOmrPick(HW_OMR.answers[idx], val, pick);
+                sheet[idx] = toggleOmrPick(sheet[idx], val, pick);
             } else {
-                HW_OMR.answers[idx] = String(HW_OMR.answers[idx]) === String(val) ? '' : String(val);
+                sheet[idx] = String(sheet[idx]) === String(val) ? '' : String(val);
             }
-            paintHomeworkOmrRow(idx);
+            paintHomeworkOmrRow(idx, pass);
             updateHomeworkOmrProgress();
             const row = document.getElementById(`hwomr-row-${idx}`);   // 사진에서 확인하라고 한 표시는 고르면 지운다
             if (row) row.classList.remove('ring-2', 'ring-amber-400');
@@ -18997,7 +19032,7 @@ let lavUid = 0;
         }
 
         function jumpToBlankOmr() {
-            const idx = HW_OMR.answers.findIndex(a => !a);
+            const idx = HW_OMR.answers.findIndex((a, i) => !hwRowDone(i) && (HW_OMR.kinds || [])[i] !== 'none');
             if (idx < 0) return;
             const row = document.getElementById(`hwomr-row-${idx}`);
             if (!row) return;
@@ -19102,6 +19137,33 @@ let lavUid = 0;
             </div>`;
         }
 
+        // 💡 2026-12-22 원장님: 1차(제한 시간) · 2차(시간 제한 없이) 답을 함께 낸 과제 — 점수 두 개와 세 갈래
+        //    tp: {first:{score,wrongs}, second:{score,wrongs}, kinds:{time,read,shaky}} · jump: 번호를 누르면 해설을 열지
+        function twoPassOfReport(rep) {
+            const t = rep && rep.two_pass;
+            if (!t || typeof t !== 'object' || rep.first_score == null) return null;
+            return { first: { score: rep.first_score, wrongs: rep.first_wrongs || [] }, second: { score: t.score, wrongs: t.wrongs || [] }, kinds: t.kinds || {} };
+        }
+        function twoPassBoxHtml(tp, jump) {
+            if (!tp || !tp.first || !tp.second) return '';
+            const k = tp.kinds || {};
+            const chip = (n, cls, mark) => jump
+                ? `<button onclick="showOmrExplain(${Number(n)})" class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${cls}">${Number(n)}번 ${mark}</button>`
+                : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${cls}">${Number(n)}번 ${mark}</span>`;
+            const row = (title, desc, nos, cls, mark) => (nos || []).length ? `<div class="py-1.5">
+                    <p class="text-[12.5px] font-bold text-white">${title} <span class="font-normal text-gray-400">${nos.length}개</span></p>
+                    <p class="text-[11px] text-gray-400 word-break-keep-all">${desc}</p>
+                    <div class="flex flex-wrap gap-1 mt-1">${nos.map(n => chip(n, cls, mark)).join('')}</div></div>` : '';
+            const rows = row('⏱ 시간이 모자랐던 문제', '1차에는 틀렸지만 시간을 더 쓰니 맞혔어요. 풀 수 있는 문제예요 — 다음에는 시간 안에!', k.time, 'bg-amber-900/40 border-amber-800 text-amber-200', '✕→○')
+                + row('📖 시간을 줘도 틀린 문제', '두 번 다 틀렸어요. 시간이 아니라 읽기 · 개념을 다시 봐야 해요.', k.read, 'bg-rose-900/40 border-rose-800 text-rose-200', '✕→✕')
+                + row('↩ 고쳐서 틀린 문제', '처음 답이 맞았는데 바꿔서 틀렸어요. 무엇 때문에 흔들렸는지 확인해요.', k.shaky, 'bg-sky-900/40 border-sky-800 text-sky-200', '○→✕');
+            return `<div class="my-2 bg-[#1e2430] border border-sky-800 rounded-lg px-3 py-2 text-left">
+                <p class="text-[13px] font-black text-white">1차 <span class="text-emerald-300">${escapeHtml(String(tp.first.score))}</span> <span class="text-gray-500">→</span> 2차 <span class="text-sky-300">${escapeHtml(String(tp.second.score))}</span>
+                    <span class="text-[11px] font-normal text-gray-400 ml-1">(제한 시간 안에 → 시간 제한 없이)</span></p>
+                <div class="divide-y divide-gray-700/70">${rows || '<p class="text-[12px] text-emerald-300 py-1.5">두 번 다 모두 맞혔어요! 👏</p>'}</div>
+            </div>`;
+        }
+
         function showOmrResult(d) {
             OMR_RESULT = d;
             d.reasons = d.reasons || {};
@@ -19138,7 +19200,8 @@ let lavUid = 0;
             document.getElementById('hw-omr-result').innerHTML = `
                 <div class="bg-[#151922] border border-emerald-700 rounded-xl p-3">
                     ${emoBig(emoOfPct(total ? d.correct / total * 100 : 0))}
-                    <p class="text-emerald-300 font-black text-lg text-center mb-1">${d.correct} / ${total}문항 맞음 (${d.score}점)</p>
+                    <p class="text-emerald-300 font-black text-lg text-center mb-1">${(d.two_pass && d.two_pass.first && !d.edited) ? '2차 답으로 ' : ''}${d.correct} / ${total}문항 맞음 (${d.score}점)</p>
+                    ${twoPassBoxHtml(d.two_pass, true)}
                     ${gradeFbHtml(d.feedback, 'showOmrExplain')}
                     ${omrWeakHtml(d, total)}
                     ${fixEntryHtml(HW_OMR.title, [...wrongs].filter(n => ((d.omr_kinds || [])[n - 1] || '') !== 'none').length)}
@@ -19390,18 +19453,28 @@ let lavUid = 0;
         }
 
         async function submitHomeworkOmr() {
-            const blank = HW_OMR.answers.filter((a, i) => !a && (HW_OMR.kinds || [])[i] !== 'none').length;
+            const 낼자리 = i => (HW_OMR.kinds || [])[i] !== 'none';
+            const blank = HW_OMR.answers.filter((a, i) => !a && 낼자리(i)).length;
+            if (HW_OMR.two) {
+                // 💡 2026-12-22: 1차 · 2차 답을 함께 낸다. 2차를 하나도 안 골랐으면 내지 않는다(빈칸은 틀린 것으로 채점된다)
+                if (!HW_OMR.answers2.some((a, i) => a && 낼자리(i)))
+                    return alert('2차 답(시간 제한 없이 다시 푼 답)도 골라 주세요.\n1차와 같다면 [2차 답을 1차와 같게 채우기]를 누르면 돼요.');
+                const blank2 = HW_OMR.answers2.filter((a, i) => !a && 낼자리(i)).length;
+                if ((blank || blank2) && !confirm(`비어 있는 칸이 있습니다 (1차 ${blank}문항 · 2차 ${blank2}문항).\n빈칸은 틀린 것으로 채점돼요. 그대로 제출할까요?`)) return;
+            } else
             if (blank && !confirm(`${blank}문항이 비어 있습니다. 그대로 제출할까요?` +
                 '\n(모르는 문항은 찍지 말고 \'모름\'을 눌러두면 나중에 무엇을 더 공부해야 할지 알 수 있어요)')) return;
             showLoader("채점하는 중입니다...");
             const r = await adminPostPublic('/api/homework/omr_submit', {
                 school: currentUser.school, grade: currentUser.grade,
                 student_name: currentUser.name, title: HW_OMR.title, answers: HW_OMR.answers,
+                ...(HW_OMR.two ? { answers2: HW_OMR.answers2 } : {}),
             });
             hideLoader();
             if (!r.ok) return alert(r.message);
             const d = r.data;
             if (d && d.success === false) return alert(d.detail || "제출하지 못했습니다.");
+            HW_OMR.two = false;          // 두 답은 처음 한 번만 함께 낸다 — 이 뒤로는 보통 과제처럼 답을 고쳐 낸다
             showOmrResult(d);
             // 서버가 센 고친 횟수로 바꾸고, 더 못 고치게 된 문항은 앞의 답 그대로 둔다
             if (d.q_edits) HW_OMR.qEdits = d.q_edits;
@@ -24214,8 +24287,6 @@ let lavUid = 0;
                             <select id="cp-hint" class="w-full mt-1 bg-[#0f1218] border border-gray-700 rounded-lg p-2 text-xs text-white">
                                 <option value="focus" ${!e || e.hint_mode !== 'explain' ? 'selected' : ''}>주목할 점 — 정답은 알려 주지 않고 어디를 봐야 하는지만 (AI가 문제지 올릴 때 한 번 만들어요, 나중에 고칠 수 있어요)</option>
                                 <option value="explain" ${e && e.hint_mode === 'explain' ? 'selected' : ''}>내 해설 그대로 — 문제지에 적은 '해설:'을 그대로 보여 줘요 (AI 안 씀)</option></select></label>
-                        <label class="md:col-span-2 flex items-start gap-2 text-[11.5px] text-gray-300 bg-[#0f1218] border border-gray-700 rounded-lg p-2.5 cursor-pointer word-break-keep-all"><input type="checkbox" id="cp-two" class="mt-0.5" ${e && e.two_pass ? 'checked' : ''}>
-                            <span><b class="text-amber-300">1차 · 2차 답 함께 입력</b> <span class="text-gray-500">(클리닉 교재용)</span> — 학생이 <b class="text-gray-100">제한 시간 안에 푼 답(1차)</b>과 <b class="text-gray-100">채점 전에 시간 제한 없이 다시 푼 답(2차)</b>을 한 번에 넣습니다. 그러면 <b class="text-gray-100">시간이 모자랐던 문제 · 시간을 줘도 틀린 문제 · 고쳐서 틀린 문제</b>로 갈라 줍니다. 점수 · 레벨 · 약점 분석은 1차로 정하고, 이유 고르기 · 다시 풀기는 2차에서도 틀린 문제만 합니다.</span></label>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">${CLA_SETS.map(([k, label, desc]) => {
                         const cur = e && e.sets[k];
@@ -24285,7 +24356,7 @@ let lavUid = 0;
             fd.append('pass_score', document.getElementById('cp-pass').value || 70);
             fd.append('low_pass_score', document.getElementById('cp-lowpass').value || 70);
             fd.append('hint_mode', document.getElementById('cp-hint').value);
-            fd.append('two_pass', document.getElementById('cp-two').checked ? '1' : '0');
+            fd.append('two_pass', '0');      // 2026-12-22 원장님: 1차 · 2차 답 함께 입력은 학생 앱 과제로 옮겼다(키오스크에서는 켜지 않는다)
             const cpCls = [...document.querySelectorAll('.cp-cls:checked')].map(c => c.value);
             const cpStuds = document.getElementById('cp-studs').value.split(/[,，\s]+/).map(x => x.trim()).filter(Boolean);
             if (!cpCls.length && !cpStuds.length) return alert('클리닉을 받을 반이나 학생을 하나 이상 골라 주세요.');
