@@ -642,7 +642,7 @@
       /* ── 학생 바탕화면 (A 시안) ── */
       .sa-home, .sa-tabbar, .sa-sheet { display:none; }
       html.theme-a.sa-student .sa-home { display:block; }
-      html.theme-a.sa-student #dashboard-home > :is(#study-strip, #todo-strip, #home-welcome-banner, #schedule-banner, #streak-card, #kvocab-strip, #practice-card, h2, #ai-subject-tiles, #student-smart-room) { display:none !important; }
+      html.theme-a.sa-student #dashboard-home > :is(#study-strip, #todo-strip, #home-welcome-banner, #schedule-banner, #streak-card, #kvocab-strip, #xmas-strip, #practice-card, h2, #ai-subject-tiles, #student-smart-room) { display:none !important; }
       .sa-home { max-width:720px; margin:0 auto 8px; color:#1A2332; word-break:keep-all; }
       .sa-hero { background:#fff; border-radius:22px; padding:20px 20px 18px; box-shadow:0 1px 2px rgba(16,24,40,.05),0 2px 12px rgba(16,24,40,.04); }
       .sa-hello { font-size:14px; color:#6B7280; }
@@ -731,8 +731,38 @@
             --kv-ease: cubic-bezier(.4, 0, .2, 1);
             color: var(--kv-text); word-break: keep-all;
         }
-        #prog-kvocab.kv-app { background: var(--kv-surface); border: 1px solid var(--kv-border); border-radius: 14px; padding: 18px; max-width: 760px; margin: 0 auto; }
-        @media (min-width: 768px) { #prog-kvocab.kv-app { padding: 28px; } }
+        #prog-kvocab.kv-app, #prog-xmas.kv-app { background: var(--kv-surface); border: 1px solid var(--kv-border); border-radius: 14px; padding: 18px; max-width: 760px; margin: 0 auto; }
+        @media (min-width: 768px) { #prog-kvocab.kv-app, #prog-xmas.kv-app { padding: 28px; } }
+        /* 🎄 내 트리 꾸미기 (2026-12-24): 기간 중 얻은 경험치 = 트리 포인트 → 장식 달기 → 완성하면 선물 */
+        .xm-home { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 14px 16px; border-radius: 20px; text-align: left; color: #fff; background: linear-gradient(135deg, #0f5132 0%, #1b7a4b 100%); box-shadow: 0 2px 10px rgba(15, 81, 50, .22); }
+        .xm-home .ic { flex: none; font-size: 30px; line-height: 1; }
+        .xm-home .tx { flex: 1; min-width: 0; }
+        .xm-home .tx b { display: block; font-size: 15.5px; font-weight: 800; color: #fff; }
+        .xm-home .tx span { display: block; font-size: 12.5px; color: rgba(255, 255, 255, .88); margin-top: 2px; }
+        .xm-home .go { flex: none; font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px; background: #fff; color: #0f5132; }
+        .xm-stage { border-radius: 16px; padding: 12px 10px 4px; background: linear-gradient(180deg, #0f2a4a 0%, #1c4470 70%, #e9f1f8 70%, #f6f9fc 100%); }
+        .xm-tree { position: relative; width: 100%; max-width: 320px; aspect-ratio: 300 / 340; margin: 0 auto; }
+        .xm-tree svg { width: 100%; height: 100%; display: block; }
+        .xm-star { position: absolute; left: 50%; top: 8%; transform: translate(-50%, -50%); font-size: 34px; line-height: 1; filter: grayscale(1) opacity(.5); pointer-events: none; }
+        .xm-tree.done .xm-star { filter: drop-shadow(0 0 10px rgba(255, 214, 64, .95)); animation: xmTwinkle 1.6s ease-in-out infinite; }
+        .xm-slot { position: absolute; width: 13%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 21px; line-height: 1; }
+        .xm-slot.empty { border: 2px dashed rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .14); color: #fff; font-size: 18px; font-weight: 800; }
+        .xm-slot.empty.can { background: rgba(255, 255, 255, .3); animation: xmPulse 1.4s ease-in-out infinite; }
+        .xm-ball { border-radius: 50%; box-shadow: inset -3px -4px 6px rgba(0, 0, 0, .28), 0 2px 4px rgba(0, 0, 0, .3); }
+        .xm-ball.red { background: radial-gradient(circle at 32% 28%, #ffb0b0, #dc2f2f 55%, #971414); }
+        .xm-ball.gold { background: radial-gradient(circle at 32% 28%, #fff3b8, #f0b414 55%, #a87400); }
+        .xm-ball.blue { background: radial-gradient(circle at 32% 28%, #c2e2ff, #2f7fe0 55%, #154a96); }
+        .xm-pal { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+        .xm-pal button { width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--kv-border-strong); background: var(--kv-surface); display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; padding: 0; }
+        .xm-pal button.on { border-color: var(--kv-green); box-shadow: 0 0 0 3px var(--kv-green-soft); }
+        .xm-pal .xm-ball { width: 26px; height: 26px; display: block; }
+        .xm-bar { height: 10px; border-radius: 99px; background: var(--kv-surface-2); border: 1px solid var(--kv-border); overflow: hidden; margin-top: 8px; }
+        .xm-bar > div { height: 100%; background: linear-gradient(90deg, #1b7a4b, #34b36f); border-radius: 99px; }
+        .xm-gift { margin-top: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(230, 160, 0, .5); background: rgba(245, 179, 1, .12); font-size: 14px; line-height: 1.55; }
+        .xm-gift b { font-weight: 800; }
+        @keyframes xmTwinkle { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.14); } }
+        @keyframes xmPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .55); } 50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); } }
+        @media (prefers-reduced-motion: reduce) { .xm-tree.done .xm-star, .xm-slot.empty.can { animation: none; } }
         .kv-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
         .kv-top h2 { font-size: 22px; font-weight: 800; letter-spacing: -.03em; flex: 1; }
         .kv-top h2 small { font-size: 12px; font-weight: 600; color: var(--kv-green); margin-left: 6px; font-family: var(--kv-mono); }
@@ -3290,6 +3320,7 @@
             <!-- 🎨 학생 바탕화면 A 시안 (2026-12-18). 아래 예전 띠 · 카드는 theme-a 에서 숨기고, 값은 saRender() 가 채운다 -->
             <section id="sa-home" class="sa-home">
                 <div class="sa-hero"><p class="sa-hello" id="sa-hello"></p><h1 class="sa-big" id="sa-big">오늘 할 일을 확인하고 있어요</h1><div class="sa-chips" id="sa-chips"></div></div>
+                <div id="sa-xmas"></div><!-- 🎄 내 트리 꾸미기(2026-12-24): 이벤트 기간에만 보인다 -->
                 <div id="sa-live"></div><!-- ⏱ 지금 수업 중이면(2026-12-19) 수업 화면으로 가는 단추 -->
                 <div class="sa-sec"><h2>오늘 할 일</h2><button type="button" id="sa-todo-all" onclick="openTodoModal()" hidden>전체 보기</button></div>
                 <div class="sa-card sa-todo" id="sa-todo"><p class="sa-empty">불러오는 중…</p></div>
@@ -3354,6 +3385,7 @@
 
             <!-- 📚 오늘의 어휘: 매일 새 단어 몇 개 + 복습 (2026-12-15) -->
             <div id="kvocab-strip" class="hidden mb-8"></div>
+            <div id="xmas-strip" class="hidden mb-8"></div>
 
             <!-- 🎯 오늘의 유형 문제: 틀린 유형에서 하루 몇 문제 -->
             <div id="practice-card" class="retired hidden mb-8"></div>
@@ -3823,6 +3855,15 @@
                 <div id="kv-body"><div class="kv-empty">불러오는 중…</div></div>
             </div>
 
+            <!-- 🎄 내 트리 꾸미기 (2026-12-24): 이벤트 기간에 얻은 경험치만큼 트리 포인트 → 장식 달기 → 완성하면 선물 -->
+            <div id="prog-xmas" class="prog-content kv-app">
+                <div class="kv-top">
+                    <h2>🎄 내 트리 꾸미기</h2>
+                    <button onclick="closeProgram()" class="kv-back"><i class="fa-solid fa-arrow-left mr-1"></i>학습실</button>
+                </div>
+                <div id="xm-body"><div class="kv-empty">불러오는 중…</div></div>
+            </div>
+
             <!-- ⏱ 수업 진행(2026-12-19): 선생님이 켠 수업의 순서 · 지금 단계 · 남은 시간 (학생 태블릿) -->
             <div id="prog-lesson" class="prog-content kv-app ls-app">
                 <div class="kv-top">
@@ -4250,6 +4291,28 @@
 
                     <div id="admin-lesson" class="admin-tab-content kv-app ls-admin" style="display:none"><div id="lsa-view"><div class="ls-muted">불러오는 중…</div></div></div>
                     <div id="admin-kvocab" class="admin-tab-content kv-admin" style="display:none">
+                        <div class="kv-box" id="xma-box">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="mr-auto">🎄 내 트리 꾸미기<small id="xma-state"></small></h3>
+                                <button onclick="xmaLoad()" class="abtn gray"><i class="fa-solid fa-rotate-right"></i></button>
+                            </div>
+                            <p class="text-[12px] text-gray-400" style="margin:6px 0 10px">기간 중 학생이 공부해서 얻은 경험치만큼 트리 포인트가 쌓이고, 그 포인트로 장식을 답니다. 빈자리를 다 채우면 완성 — 아래 목록에서 선물을 준 학생을 표시하세요. 레벨 · 순위는 그대로입니다.</p>
+                            <div class="kv-grid">
+                                <div><label>이벤트</label><select id="xma-on"><option value="1">켜기</option><option value="0">끄기</option></select></div>
+                                <div><label>시작일</label><input id="xma-start" type="date"></div>
+                                <div><label>끝나는 날</label><input id="xma-end" type="date"></div>
+                                <div><label>장식 자리 수 (3~12)</label><input id="xma-slots" type="number" min="3" max="12"></div>
+                                <div><label>장식 1개 값 (포인트)</label><input id="xma-cost" type="number" min="5" max="1000"></div>
+                                <div style="grid-column:1/-1"><label>완성 선물 (학생 화면에 그대로 보입니다)</label><input id="xma-gift" maxlength="80" placeholder="예: 따뜻한 붕어빵 한 봉지"></div>
+                            </div>
+                            <p id="xma-hint" class="text-[12px] text-gray-400 mt-2"></p>
+                            <button onclick="xmaSave()" class="abtn" style="margin-top:10px">저장</button>
+                            <div id="xma-sum" class="kv-sum" style="margin-top:14px"></div>
+                            <div class="overflow-x-auto"><table>
+                                <thead><tr><th>이름</th><th>장식</th><th>모은 포인트</th><th>남은 포인트</th><th>상태</th><th>선물</th></tr></thead>
+                                <tbody id="xma-body"><tr><td colspan="6" class="no" style="text-align:center;padding:16px">불러오는 중…</td></tr></tbody>
+                            </table></div>
+                        </div>
                         <div class="kv-box">
                             <div class="flex flex-wrap items-center gap-2">
                                 <h3 class="mr-auto">📚 오늘 어휘 현황<small id="kva-date"></small></h3>
@@ -7655,7 +7718,7 @@ let lavUid = 0;
             // 상태. 이제 모든 화면 전환 시 확실히 숨겼다가 필요한 곳에서만 다시 켠다.
             document.querySelectorAll('#home-view, #dashboard-screen, #dashboard-home, #program-view, .prog-content').forEach(el=>el.style.display='none');
             if(!h||h==='home') { document.getElementById('home-view').style.display='flex'; window.scrollTo(0,0); }
-            else if(h==='dashboard') { if(!currentUser) { window.location.hash='home'; return showModal('auth'); } document.getElementById('dashboard-screen').style.display='block'; document.getElementById('dashboard-home').style.display='block'; closeExamRoomStrict(); clearInterval(activeQuizTimer); clearInterval(activeVocabTimer); loadHomeAvatarWidget(); loadTodo(false); loadTodayTasks(); loadPracticeCard(); loadStreakCard(); loadKvStrip(); }
+            else if(h==='dashboard') { if(!currentUser) { window.location.hash='home'; return showModal('auth'); } document.getElementById('dashboard-screen').style.display='block'; document.getElementById('dashboard-home').style.display='block'; closeExamRoomStrict(); clearInterval(activeQuizTimer); clearInterval(activeVocabTimer); loadHomeAvatarWidget(); loadTodo(false); loadTodayTasks(); loadPracticeCard(); loadStreakCard(); loadKvStrip(); loadXmasStrip(); }
             else {
                 if(!currentUser) { window.location.hash='home'; return showModal('auth'); }
                 if (h === 'prog-admin' && !currentUser.isAdmin) { alert("권한이 없습니다."); window.location.hash = 'dashboard'; return; }
@@ -7669,6 +7732,7 @@ let lavUid = 0;
                 if(h==='prog-qna') loadQna();
                 if(h==='prog-practice') loadPracticeToday();
                 if(h==='prog-kvocab') kvOpen();
+                if(h==='prog-xmas') xmOpen();
                 if(h==='prog-lesson') lsOpen();
                 renderStudyMe();
             }
@@ -11255,7 +11319,7 @@ let lavUid = 0;
             if(id==='admin-weak'){loadWeakStudents();}
             if(id==='admin-qna'){ QNA_FILTER = 'teacher'; loadQna(); }   // 열 때마다 '답할 질문'부터
             if(id==='admin-nudge'){loadNudge(); if (!document.getElementById('nd-cl-day').value) ndClinicDay(0); else loadNudgeClinics();}
-            if(id==='admin-kvocab'){kvaLoad();}
+            if(id==='admin-kvocab'){kvaLoad();xmaLoad();}
             if(id==='admin-lesson'){lsaLoad();}
             if(id==='admin-assist'){asLoad();}
             if(id==='admin-photo'){phInit();}
@@ -24762,7 +24826,7 @@ let lavUid = 0;
             let head;
             if (R.mode === 'practice') head = `${emoBig(emoOfPct(R.results.length ? right / R.results.length * 100 : 0))}<h3>연습 끝!</h3><p>${right} / ${R.results.length} 맞힘${R.cleared ? ` · ${R.cleared}개는 틀린 단어장에서 졸업했어요` : ''}</p>`;
             else head = `${emoBig(R.perfect ? 'good' : 'believe')}<h3>오늘의 어휘 완료! 🔥</h3><p>${s.streak || 1}일 연속 · 처음 답 ${right} / ${R.results.length} 맞힘</p>
-                <div class="kv-chips">${R.xp ? `<span class="kv-chip g">+${R.xp} XP</span>` : ''}${R.perfect ? '<span class="kv-chip g">🎯 모두 맞힘</span>' : ''}<span class="kv-chip">배운 단어 ${s.learned || 0}</span></div>`;
+                <div class="kv-chips">${R.xp ? `<span class="kv-chip g">+${R.xp} XP</span>` : ''}${R.xp && XM.d && XM.d.earning ? `<span class="kv-chip">🎄 트리 포인트 +${R.xp}</span>` : ''}${R.perfect ? '<span class="kv-chip g">🎯 모두 맞힘</span>' : ''}<span class="kv-chip">배운 단어 ${s.learned || 0}</span></div>`;
             const list = wrong.length ? `<p class="kv-h" style="margin-top:20px">다시 볼 단어</p><p class="kv-note" style="margin:0 0 10px;text-align:left">틀렸거나 잘 모르겠다고 한 단어예요. ★ 표시는 내 단어장에 담긴 단어예요.</p>${kvItems(wrong.map(r => r.card))}` : '';
             KV.run = null;
             document.getElementById('kv-body').innerHTML = `<div class="kv-panel kv-hero">${head}
@@ -24896,6 +24960,160 @@ let lavUid = 0;
                 <div class="tx"><b>오늘의 어휘 <span style="font-size:12px;color:var(--kv-green);font-weight:700">${escapeHtml(s.level_name)}</span></b><span>${line}</span></div>
                 <span class="go ${d.done ? 'done' : ''}">${d.done ? '✓ 완료' : left < d.questions.length ? '이어 하기' : '시작'}</span></div>`;
             box.classList.remove('hidden');
+        }
+
+        // ── 🎄 내 트리 꾸미기 (2026-12-24) ─────────────────────────
+        //   기간 중 얻은 경험치만큼 트리 포인트가 쌓인다 → 장식을 골라 빈자리에 단다(포인트 차감) → 다 채우면 완성 · 선물.
+        //   이미 단 장식은 눌러서 모양을 바꿀 수 있다(공짜). 서버: korean-ai-tutor/xmas_tree.py (/api/xmas…)
+        const XM = { d: null, kind: 'red', busy: false };
+        const XM_KINDS = { red: { n: '빨간 방울' }, gold: { n: '금빛 방울' }, blue: { n: '파란 방울' }, bell: { e: '🔔', n: '종' }, cane: { e: '🍬', n: '사탕' },
+            gift: { e: '🎁', n: '선물 상자' }, snow: { e: '❄️', n: '눈꽃' }, sock: { e: '🧦', n: '양말' }, candle: { e: '🕯️', n: '촛불' }, heart: { e: '❤️', n: '하트' } };
+        // 장식 자리(가로 % · 세로 %) — 앞에서부터 쓰므로 자리 수가 적어도 고르게 퍼진다
+        const XM_POS = [[50, 29], [36, 50], [64, 50], [28, 74], [50, 71], [72, 74], [50, 48], [39, 84], [61, 84], [43, 61], [57, 61], [19, 86]];
+        const xmDay = s => { const p = String(s || '').split('-'); return p.length === 3 ? `${+p[1]}/${+p[2]}` : ''; };
+        const xmOrn = k => XM_KINDS[k] && XM_KINDS[k].e ? XM_KINDS[k].e : '';
+        function xmLine(d) {
+            if (d.done) return d.given ? '트리 완성 · 선물을 받았어요 🎁' : '트리 완성! 학원에서 선물을 받아요 🎁';
+            if (d.points >= d.cost) return `장식을 달 수 있어요! · 포인트 ${d.points}점`;
+            return `장식 ${d.count}/${d.slots} · ${d.cost - d.points}점 더 모으면 장식 1개`;
+        }
+        async function loadXmasStrip() {
+            const home = document.getElementById('sa-xmas'), strip = document.getElementById('xmas-strip');
+            const hide = () => { XM.d = null; if (home) home.innerHTML = ''; if (strip) strip.classList.add('hidden'); };
+            if (!currentUser || currentUser.isAdmin) return hide();
+            const d = await kvApi(`/api/xmas/tree?student_name=${kvName()}`);
+            if (!d.success || !d.on) return hide();
+            XM.d = d;
+            xmRenderStrip();
+        }
+        function xmRenderStrip() {
+            const d = XM.d, home = document.getElementById('sa-xmas'), strip = document.getElementById('xmas-strip');
+            if (!d) return;
+            const go = d.done ? '보기' : '꾸미기';
+            if (home) home.innerHTML = `<button type="button" class="xm-home" onclick="openProgram('xmas')"><span class="ic">🎄</span>
+                <span class="tx"><b>내 트리 꾸미기</b><span>${escapeHtml(xmLine(d))}</span></span><span class="go">${go}</span></button>`;
+            if (strip) {
+                strip.innerHTML = `<div class="kv-strip ${d.done ? '' : 'todo'}" onclick="openProgram('xmas')"><div class="ic">🎄</div>
+                    <div class="tx"><b>내 트리 꾸미기</b><span>${escapeHtml(xmLine(d))}</span></div><span class="go ${d.done ? 'done' : ''}">${go}</span></div>`;
+                strip.classList.remove('hidden');
+            }
+        }
+        async function xmOpen() {
+            const body = document.getElementById('xm-body');
+            body.innerHTML = '<div class="kv-empty">불러오는 중…</div>';
+            const d = await kvApi(`/api/xmas/tree?student_name=${kvName()}`);
+            if (!d.success) { body.innerHTML = `<div class="kv-empty">${escapeHtml(d.detail || '불러오지 못했어요.')}</div>`; return; }
+            if (!d.on) { XM.d = null; body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">🎄</div><h3>지금은 트리 꾸미기 기간이 아니에요</h3><p>다음 이벤트 때 만나요.</p></div>`; return; }
+            XM.d = d;
+            xmRender();
+        }
+        function xmBall(k) { return XM_KINDS[k] && !XM_KINDS[k].e ? `<span class="xm-ball ${k}" style="width:100%;height:100%;display:block"></span>` : xmOrn(k); }
+        function xmRender(celebrate) {
+            const d = XM.d, body = document.getElementById('xm-body');
+            if (!d || !body) return;
+            if (!d.kinds.includes(XM.kind)) XM.kind = d.kinds[0];
+            const can = d.points >= d.cost;
+            const slots = Array.from({ length: d.slots }, (_, i) => {
+                const k = d.ornaments[i], [x, y] = XM_POS[i] || XM_POS[XM_POS.length - 1];
+                const pos = `left:${x}%;top:${y}%`;
+                return k ? `<button type="button" class="xm-slot" style="${pos}" onclick="xmHang(${i})" aria-label="${i + 1}번 자리 · ${escAttr((XM_KINDS[k] || {}).n || '장식')} · 눌러서 모양 바꾸기">${xmBall(k)}</button>`
+                    : `<button type="button" class="xm-slot empty${can ? ' can' : ''}" style="${pos}" onclick="xmHang(${i})" aria-label="${i + 1}번 빈자리 · 눌러서 장식 달기">+</button>`;
+            }).join('');
+            const pct = Math.round(d.count / d.slots * 100);
+            const status = d.done
+                ? `<div class="xm-gift"><b>🎉 트리 완성!</b><br>${d.given ? '선물을 받았어요. 메리 크리스마스! 🎁' : `학원에서 이 화면을 보여 주고 선물을 받아요.${d.gift ? `<br>🎁 <b>${escapeHtml(d.gift)}</b>` : ''}`}</div>`
+                : `<div class="xm-gift">🎁 다 채우면 받는 선물: <b>${d.gift ? escapeHtml(d.gift) : '원장님이 곧 알려 줘요'}</b></div>`;
+            body.innerHTML = `
+                <div class="kv-stats">
+                    <div class="kv-stat"><b>${d.points}</b><span>트리 포인트</span></div>
+                    <div class="kv-stat"><b>${d.count}<small style="font-size:12px;color:var(--kv-faint)">/${d.slots}</small></b><span>단 장식</span></div>
+                    <div class="kv-stat"><b>${d.cost}</b><span>장식 1개 값</span></div>
+                </div>
+                <div class="xm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${d.slots}" aria-valuenow="${d.count}"><div style="width:${pct}%"></div></div>
+                <p class="kv-note" style="margin:8px 0 12px">${d.done ? '꼭대기 별이 켜졌어요 ⭐ 장식을 누르면 모양을 바꿀 수 있어요.'
+                    : can ? '아래에서 장식을 고르고, 트리의 <b>+</b> 자리를 누르면 달려요.'
+                    : `장식 1개까지 <b>${d.cost - d.points}점</b> 남았어요${d.need > d.cost - d.points ? ` · 완성까지 ${d.need}점` : ''}.`}</p>
+                <div class="xm-stage"><div class="xm-tree${d.done ? ' done' : ''}">
+                    <svg viewBox="0 0 300 340" aria-hidden="true">
+                        <rect x="134" y="296" width="32" height="34" rx="4" fill="#7a4a21"/>
+                        <g stroke-linejoin="round" stroke-width="12">
+                            <polygon points="150,156 270,296 30,296" fill="#1c6e40" stroke="#1c6e40"/>
+                            <polygon points="150,92 240,210 60,210" fill="#22834c" stroke="#22834c"/>
+                            <polygon points="150,40 210,128 90,128" fill="#2a9a5a" stroke="#2a9a5a"/>
+                        </g>
+                    </svg>
+                    <span class="xm-star" aria-label="${d.done ? '켜진 별' : '아직 꺼진 별'}">⭐</span>${slots}
+                </div></div>
+                <p class="kv-h" style="margin-top:16px">달 장식 고르기</p>
+                <div class="xm-pal" role="radiogroup" aria-label="장식 고르기">${d.kinds.filter(k => XM_KINDS[k]).map(k => `<button type="button" role="radio" aria-checked="${k === XM.kind}" class="${k === XM.kind ? 'on' : ''}" data-xmk="${k}" onclick="xmPick('${k}')" aria-label="${escAttr(XM_KINDS[k].n)}" title="${escAttr(XM_KINDS[k].n)}">${XM_KINDS[k].e ? XM_KINDS[k].e : `<span class="xm-ball ${k}"></span>`}</button>`).join('')}</div>
+                ${status}
+                <div class="kv-panel" style="margin-top:12px;padding:16px">
+                    <p style="font-weight:800;font-size:14px;margin-bottom:6px">트리 포인트는 이렇게 모아요</p>
+                    <p style="font-size:13px;color:var(--kv-muted);line-height:1.6">${d.earning ? `${xmDay(d.start)} ~ ${xmDay(d.end)} 동안 공부해서 경험치를 얻으면, <b>같은 만큼</b> 트리 포인트가 쌓여요. 오늘의 어휘 · 과제 제출 · 퀴즈 · 모의고사가 모두 돼요. 레벨과 순위는 그대로예요.`
+                        : '포인트 모으는 기간은 끝났어요. 남은 포인트로 장식은 계속 달 수 있어요.'}${d.earning ? ` <b>${d.days_left ? `${d.days_left}일 남았어요.` : '오늘이 마지막 날이에요.'}</b>` : ''}</p>
+                    ${d.earning && !d.done ? `<div class="kv-row" style="margin-top:12px"><button class="kv-btn" onclick="openProgram('kvocab')">오늘의 어휘</button><button class="kv-btn ghost" onclick="openHomeworkTab('class')">과제 내기</button></div>` : ''}
+                    ${d.preview ? '<p class="kv-note" style="text-align:left">원장님 체험: 연습용 포인트로 눌러 볼 수 있고, 저장되지 않아요.</p>' : ''}
+                </div>`;
+            if (celebrate) showToast('🎉 트리 완성! 꼭대기 별이 켜졌어요.');
+        }
+        function xmPick(k) {
+            XM.kind = k;
+            document.querySelectorAll('#xm-body [data-xmk]').forEach(b => { const on = b.dataset.xmk === k; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+        }
+        async function xmHang(slot) {
+            const d = XM.d;
+            if (!d || XM.busy) return;
+            const filled = !!d.ornaments[slot];
+            if (filled && d.ornaments[slot] === XM.kind) { showToast('다른 장식을 고른 뒤 누르면 모양이 바뀌어요.'); return; }
+            if (!filled && d.points < d.cost) { showToast(`포인트가 ${d.cost - d.points}점 모자라요. 공부하면 쌓여요!`); return; }
+            XM.busy = true;
+            const r = await kvApi('/api/xmas/hang', { student_name: currentUser.name, slot, kind: XM.kind });
+            XM.busy = false;
+            if (!r.success) { showToast(r.detail || '달지 못했어요. 다시 눌러 주세요.'); return; }
+            XM.d = r;
+            xmRender(r.just_done);
+            xmRenderStrip();
+            if (!r.just_done) showToast(r.paid ? `장식을 달았어요 · −${r.paid}점` : '장식 모양을 바꿨어요.');
+        }
+
+        // ── 관리자: 🎄 내 트리 꾸미기 ──
+        const XMA = { rows: [] };
+        async function xmaLoad() {
+            const body = document.getElementById('xma-body');
+            if (!body) return;
+            const r = await adminGet('/api/admin/xmas');
+            if (!r.ok) { body.innerHTML = `<tr><td colspan="6" class="warn" style="text-align:center;padding:16px">${escapeHtml(r.message)}</td></tr>`; return; }
+            const d = r.data, c = d.config;
+            document.getElementById('xma-on').value = c.on ? '1' : '0';
+            document.getElementById('xma-start').value = c.start;
+            document.getElementById('xma-end').value = c.end;
+            document.getElementById('xma-slots').value = c.slots;
+            document.getElementById('xma-cost').value = c.cost;
+            document.getElementById('xma-gift').value = c.gift;
+            document.getElementById('xma-state').textContent = !c.on ? '꺼짐' : d.earning ? '진행 중' : d.visible ? '포인트 기간 끝 · 선물 주는 기간' : d.today < c.start ? '시작 전' : '끝남';
+            document.getElementById('xma-hint').textContent = `완성하려면 ${c.slots}개 × ${c.cost}점 = ${c.slots * c.cost}점이 필요해요. (참고: 오늘의 어휘 20~30점 · 과제 제출 60점) 끝난 뒤 ${d.limits.grace_days}일 동안은 학생이 트리를 보고 남은 포인트로 장식을 달 수 있어요.`;
+            XMA.rows = d.students;
+            document.getElementById('xma-sum').innerHTML = `<span>참여 <b>${d.students.length}</b>명</span><span>완성 <b>${d.done}</b>명</span><span>선물 줄 학생 <b>${d.to_give}</b>명</span>`;
+            body.innerHTML = d.students.length ? d.students.map((s, i) => `<tr>
+                <td>${escapeHtml(s.name)}</td><td>${s.count} / ${c.slots}</td><td>${s.earned}</td><td>${s.points}</td>
+                <td class="${s.done ? 'ok' : 'no'}">${s.done ? '완성 ⭐' : '꾸미는 중'}</td>
+                <td>${!s.done ? '<span class="no">-</span>' : s.given ? `<span class="ok">줌 ✓</span> <button class="abtn gray" onclick="xmaGive(${i}, false)">되돌리기</button>` : `<button class="abtn" onclick="xmaGive(${i}, true)">선물 줌</button>`}</td></tr>`).join('')
+                : '<tr><td colspan="6" class="no" style="text-align:center;padding:16px">아직 포인트를 모은 학생이 없어요.</td></tr>';
+        }
+        async function xmaSave() {
+            const v = id => document.getElementById(id).value;
+            const r = await adminPost('/api/admin/xmas/config', { on: v('xma-on') === '1', start: v('xma-start'), end: v('xma-end'),
+                slots: parseInt(v('xma-slots'), 10) || 6, cost: parseInt(v('xma-cost'), 10) || 40, gift: v('xma-gift').trim() });
+            if (!r.ok) { showToast(r.message); return; }
+            showToast('저장했어요.');
+            xmaLoad();
+        }
+        async function xmaGive(i, given) {
+            const s = XMA.rows[i];
+            if (!s) return;
+            const r = await adminPost('/api/admin/xmas/give', { student_name: s.name, given });
+            if (!r.ok) { showToast(r.message); return; }
+            xmaLoad();
         }
 
         // ── 관리자: 스마트 어휘 ──
@@ -25627,7 +25845,7 @@ let lavUid = 0;
     function saCloseSheet() { const s = document.getElementById('sa-sheet'); if (s) s.classList.remove('open'); }
 
     // 아래 메뉴: 보여 줄 화면과 불 켤 칸. 채팅 · 시험 보는 화면처럼 아래에 입력칸이 있는 곳에서는 숨긴다.
-    const SA_TAB_OF = { 'dashboard': 'home', 'prog-homework': 'hw', 'prog-quiz-list': 'study', 'prog-kvocab': 'study', 'prog-lecture': 'study',
+    const SA_TAB_OF = { 'dashboard': 'home', 'prog-homework': 'hw', 'prog-quiz-list': 'study', 'prog-kvocab': 'study', 'prog-xmas': 'home', 'prog-lecture': 'study',
         'prog-qna': 'study', 'prog-board': 'study', 'prog-inquiry': 'study', 'prog-mypage': 'me', 'prog-counsel': 'me' };
     function saSyncTabs() {
         const h = (location.hash || '').replace('#', '');
