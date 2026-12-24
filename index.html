@@ -760,6 +760,18 @@
         .xm-bar > div { height: 100%; background: linear-gradient(90deg, #1b7a4b, #34b36f); border-radius: 99px; }
         .xm-gift { margin-top: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(230, 160, 0, .5); background: rgba(245, 179, 1, .12); font-size: 14px; line-height: 1.55; }
         .xm-gift b { font-weight: 800; }
+        /* 친구들 트리 구경: 작은 트리 모음(이름 · 장식만) */
+        .xm-gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+        @media (min-width: 640px) { .xm-gal { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        .xm-card { border: 1px solid var(--kv-border); border-radius: 14px; overflow: hidden; background: var(--kv-surface); }
+        .xm-card .xm-stage { border-radius: 0; padding: 8px 6px 2px; }
+        .xm-card .nm { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; font-size: 13.5px; font-weight: 800; }
+        .xm-card .nm span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .xm-card .nm small { flex: none; font-size: 11.5px; font-weight: 700; color: var(--kv-muted); }
+        .xm-card .nm small.ok { color: var(--kv-green); }
+        .xm-tree.mini .xm-star { font-size: 18px; }
+        .xm-tree.mini .xm-slot { font-size: 15px; }
+        .xm-tree.mini .xm-slot.empty { border: 1.5px dashed rgba(255, 255, 255, .35); background: none; }
         @keyframes xmTwinkle { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.14); } }
         @keyframes xmPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .55); } 50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); } }
         @media (prefers-reduced-motion: reduce) { .xm-tree.done .xm-star, .xm-slot.empty.can { animation: none; } }
@@ -4303,6 +4315,7 @@
                                 <div><label>끝나는 날</label><input id="xma-end" type="date"></div>
                                 <div><label>장식 자리 수 (3~12)</label><input id="xma-slots" type="number" min="3" max="12"></div>
                                 <div><label>장식 1개 값 (포인트)</label><input id="xma-cost" type="number" min="5" max="1000"></div>
+                                <div><label>친구들 트리 구경</label><select id="xma-gallery"><option value="1">보여 주기</option><option value="0">숨기기</option></select></div>
                                 <div style="grid-column:1/-1"><label>완성 선물 (학생 화면에 그대로 보입니다)</label><input id="xma-gift" maxlength="80" placeholder="예: 따뜻한 붕어빵 한 봉지"></div>
                             </div>
                             <p id="xma-hint" class="text-[12px] text-gray-400 mt-2"></p>
@@ -24965,7 +24978,7 @@ let lavUid = 0;
         // ── 🎄 내 트리 꾸미기 (2026-12-24) ─────────────────────────
         //   기간 중 얻은 경험치만큼 트리 포인트가 쌓인다 → 장식을 골라 빈자리에 단다(포인트 차감) → 다 채우면 완성 · 선물.
         //   이미 단 장식은 눌러서 모양을 바꿀 수 있다(공짜). 서버: korean-ai-tutor/xmas_tree.py (/api/xmas…)
-        const XM = { d: null, kind: 'red', busy: false };
+        const XM = { d: null, gal: null, kind: 'red', busy: false };
         const XM_KINDS = { red: { n: '빨간 방울' }, gold: { n: '금빛 방울' }, blue: { n: '파란 방울' }, bell: { e: '🔔', n: '종' }, cane: { e: '🍬', n: '사탕' },
             gift: { e: '🎁', n: '선물 상자' }, snow: { e: '❄️', n: '눈꽃' }, sock: { e: '🧦', n: '양말' }, candle: { e: '🕯️', n: '촛불' }, heart: { e: '❤️', n: '하트' } };
         // 장식 자리(가로 % · 세로 %) — 앞에서부터 쓰므로 자리 수가 적어도 고르게 퍼진다
@@ -25005,7 +25018,48 @@ let lavUid = 0;
             if (!d.success) { body.innerHTML = `<div class="kv-empty">${escapeHtml(d.detail || '불러오지 못했어요.')}</div>`; return; }
             if (!d.on) { XM.d = null; body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">🎄</div><h3>지금은 트리 꾸미기 기간이 아니에요</h3><p>다음 이벤트 때 만나요.</p></div>`; return; }
             XM.d = d;
+            XM.gal = null;
             xmRender();
+            xmLoadGallery();
+        }
+        const XM_SVG = `<svg viewBox="0 0 300 340" aria-hidden="true">
+                        <rect x="134" y="296" width="32" height="34" rx="4" fill="#7a4a21"/>
+                        <g stroke-linejoin="round" stroke-width="12">
+                            <polygon points="150,156 270,296 30,296" fill="#1c6e40" stroke="#1c6e40"/>
+                            <polygon points="150,92 240,210 60,210" fill="#22834c" stroke="#22834c"/>
+                            <polygon points="150,40 210,128 90,128" fill="#2a9a5a" stroke="#2a9a5a"/>
+                        </g>
+                    </svg>`;
+        function xmTreeHtml(done, slots, mini) {
+            return `<div class="xm-stage"><div class="xm-tree${done ? ' done' : ''}${mini ? ' mini' : ''}">${XM_SVG}
+                    <span class="xm-star" ${mini ? 'aria-hidden="true"' : `aria-label="${done ? '켜진 별' : '아직 꺼진 별'}"`}>⭐</span>${slots}
+                </div></div>`;
+        }
+        // 친구들 트리 구경: 장식을 하나라도 단 다른 학생의 트리(이름 · 장식만, 포인트는 서버가 주지 않는다)
+        function xmGalleryHtml() {
+            const g = XM.gal;
+            if (!XM.d || !XM.d.gallery) return '';
+            let inner;
+            if (!g) inner = '<p class="kv-note" style="text-align:left">불러오는 중…</p>';
+            else if (!g.success) inner = '<p class="kv-note" style="text-align:left">친구들 트리를 불러오지 못했어요.</p>';
+            else if (!g.trees.length) inner = '<p class="kv-note" style="text-align:left">아직 장식을 단 친구가 없어요. 첫 번째로 달아 볼까요?</p>';
+            else inner = `<div class="xm-gal">${g.trees.map(t => {
+                const slots = Array.from({ length: g.slots }, (_, i) => {
+                    const k = t.ornaments[i], [x, y] = XM_POS[i] || XM_POS[XM_POS.length - 1];
+                    return `<span class="xm-slot${k ? '' : ' empty'}" style="left:${x}%;top:${y}%">${k ? xmBall(k) : ''}</span>`;
+                }).join('');
+                return `<div class="xm-card" role="img" aria-label="${escAttr(t.name)}의 트리 · 장식 ${t.count}개${t.done ? ' · 완성' : ''}">${xmTreeHtml(t.done, slots, true)}
+                    <div class="nm"><span>${escapeHtml(t.name)}</span><small class="${t.done ? 'ok' : ''}">${t.done ? '완성 ⭐' : `${t.count}/${g.slots}`}</small></div></div>`;
+            }).join('')}</div>`;
+            const sub = g && g.success && g.trees.length ? ` <small style="font-weight:600;color:var(--kv-faint)">${g.trees.length}명${g.done ? ` · 완성 ${g.done}명` : ''}</small>` : '';
+            return `<p class="kv-h" style="margin-top:20px">친구들 트리 구경${sub}</p>${inner}`;
+        }
+        async function xmLoadGallery() {
+            if (!XM.d || !XM.d.gallery) { XM.gal = null; return; }
+            const g = await kvApi(`/api/xmas/gallery?student_name=${kvName()}`);
+            XM.gal = g.success && !g.on ? null : g;
+            const box = document.getElementById('xm-gallery');
+            if (box) box.innerHTML = g.success && !g.on ? '' : xmGalleryHtml();
         }
         function xmBall(k) { return XM_KINDS[k] && !XM_KINDS[k].e ? `<span class="xm-ball ${k}" style="width:100%;height:100%;display:block"></span>` : xmOrn(k); }
         function xmRender(celebrate) {
@@ -25033,17 +25087,7 @@ let lavUid = 0;
                 <p class="kv-note" style="margin:8px 0 12px">${d.done ? '꼭대기 별이 켜졌어요 ⭐ 장식을 누르면 모양을 바꿀 수 있어요.'
                     : can ? '아래에서 장식을 고르고, 트리의 <b>+</b> 자리를 누르면 달려요.'
                     : `장식 1개까지 <b>${d.cost - d.points}점</b> 남았어요${d.need > d.cost - d.points ? ` · 완성까지 ${d.need}점` : ''}.`}</p>
-                <div class="xm-stage"><div class="xm-tree${d.done ? ' done' : ''}">
-                    <svg viewBox="0 0 300 340" aria-hidden="true">
-                        <rect x="134" y="296" width="32" height="34" rx="4" fill="#7a4a21"/>
-                        <g stroke-linejoin="round" stroke-width="12">
-                            <polygon points="150,156 270,296 30,296" fill="#1c6e40" stroke="#1c6e40"/>
-                            <polygon points="150,92 240,210 60,210" fill="#22834c" stroke="#22834c"/>
-                            <polygon points="150,40 210,128 90,128" fill="#2a9a5a" stroke="#2a9a5a"/>
-                        </g>
-                    </svg>
-                    <span class="xm-star" aria-label="${d.done ? '켜진 별' : '아직 꺼진 별'}">⭐</span>${slots}
-                </div></div>
+                ${xmTreeHtml(d.done, slots)}
                 <p class="kv-h" style="margin-top:16px">달 장식 고르기</p>
                 <div class="xm-pal" role="radiogroup" aria-label="장식 고르기">${d.kinds.filter(k => XM_KINDS[k]).map(k => `<button type="button" role="radio" aria-checked="${k === XM.kind}" class="${k === XM.kind ? 'on' : ''}" data-xmk="${k}" onclick="xmPick('${k}')" aria-label="${escAttr(XM_KINDS[k].n)}" title="${escAttr(XM_KINDS[k].n)}">${XM_KINDS[k].e ? XM_KINDS[k].e : `<span class="xm-ball ${k}"></span>`}</button>`).join('')}</div>
                 ${status}
@@ -25053,7 +25097,8 @@ let lavUid = 0;
                         : '포인트 모으는 기간은 끝났어요. 남은 포인트로 장식은 계속 달 수 있어요.'}${d.earning ? ` <b>${d.days_left ? `${d.days_left}일 남았어요.` : '오늘이 마지막 날이에요.'}</b>` : ''}</p>
                     ${d.earning && !d.done ? `<div class="kv-row" style="margin-top:12px"><button class="kv-btn" onclick="openProgram('kvocab')">오늘의 어휘</button><button class="kv-btn ghost" onclick="openHomeworkTab('class')">과제 내기</button></div>` : ''}
                     ${d.preview ? '<p class="kv-note" style="text-align:left">원장님 체험: 연습용 포인트로 눌러 볼 수 있고, 저장되지 않아요.</p>' : ''}
-                </div>`;
+                </div>
+                <div id="xm-gallery">${xmGalleryHtml()}</div>`;
             if (celebrate) showToast('🎉 트리 완성! 꼭대기 별이 켜졌어요.');
         }
         function xmPick(k) {
@@ -25090,8 +25135,9 @@ let lavUid = 0;
             document.getElementById('xma-slots').value = c.slots;
             document.getElementById('xma-cost').value = c.cost;
             document.getElementById('xma-gift').value = c.gift;
+            document.getElementById('xma-gallery').value = c.gallery === false ? '0' : '1';
             document.getElementById('xma-state').textContent = !c.on ? '꺼짐' : d.earning ? '진행 중' : d.visible ? '포인트 기간 끝 · 선물 주는 기간' : d.today < c.start ? '시작 전' : '끝남';
-            document.getElementById('xma-hint').textContent = `완성하려면 ${c.slots}개 × ${c.cost}점 = ${c.slots * c.cost}점이 필요해요. (참고: 오늘의 어휘 20~30점 · 과제 제출 60점) 끝난 뒤 ${d.limits.grace_days}일 동안은 학생이 트리를 보고 남은 포인트로 장식을 달 수 있어요.`;
+            document.getElementById('xma-hint').textContent = `완성하려면 ${c.slots}개 × ${c.cost}점 = ${c.slots * c.cost}점이 필요해요. (참고: 오늘의 어휘 20~30점 · 과제 제출 60점) 끝난 뒤 ${d.limits.grace_days}일 동안은 학생이 트리를 보고 남은 포인트로 장식을 달 수 있어요. '친구들 트리 구경'을 켜면 학생끼리 이름과 장식만 보이고, 포인트와 선물 받았는지는 보이지 않아요.`;
             XMA.rows = d.students;
             document.getElementById('xma-sum').innerHTML = `<span>참여 <b>${d.students.length}</b>명</span><span>완성 <b>${d.done}</b>명</span><span>선물 줄 학생 <b>${d.to_give}</b>명</span>`;
             body.innerHTML = d.students.length ? d.students.map((s, i) => `<tr>
@@ -25103,7 +25149,7 @@ let lavUid = 0;
         async function xmaSave() {
             const v = id => document.getElementById(id).value;
             const r = await adminPost('/api/admin/xmas/config', { on: v('xma-on') === '1', start: v('xma-start'), end: v('xma-end'),
-                slots: parseInt(v('xma-slots'), 10) || 6, cost: parseInt(v('xma-cost'), 10) || 40, gift: v('xma-gift').trim() });
+                slots: parseInt(v('xma-slots'), 10) || 6, cost: parseInt(v('xma-cost'), 10) || 40, gift: v('xma-gift').trim(), gallery: v('xma-gallery') !== '0' });
             if (!r.ok) { showToast(r.message); return; }
             showToast('저장했어요.');
             xmaLoad();
