@@ -17365,11 +17365,14 @@ let lavUid = 0;
             const data = MAKER;
             const secs = data.sections || [];
             const anyExpl = secs.some(x => Object.keys(x.explanations || {}).length);
-            document.getElementById('makerpick-sub').innerText =
-                `'${data.title || '문제지'}' — ${secs.length}부분 · 모두 ${data.total}문항. 낼 부분을 고르세요. 여러 개 고르면 부분마다 과제가 따로(같은 묶음으로) 나가서, 학생은 그날 부분만 입력합니다. 다르게 나누려면 아래 ✂️를 쓰세요.`;
+            // 영역별 해설지 PDF(독서 · 문학 · 문법이 저마다 1번부터): 영역 하나가 과제 하나, 번호는 종이 그대로 (2026-12-24)
+            const own = secs.length > 0 && secs.every(x => x.own_numbers);
+            document.getElementById('makerpick-sub').innerText = own
+                ? `'${data.title || '해설지'}' — ${secs.map(x => x.title).join(' · ')} · 모두 ${data.total}문항. 영역마다 과제가 따로(같은 묶음으로) 나가고, 번호는 종이처럼 영역마다 1번부터입니다. 30문항을 과제 하나로 내려면 아래 ✂️에 1-${data.total} 을 적으세요(그때는 번호가 1~${data.total}번으로 이어집니다).`
+                : `'${data.title || '문제지'}' — ${secs.length}부분 · 모두 ${data.total}문항. 낼 부분을 고르세요. 여러 개 고르면 부분마다 과제가 따로(같은 묶음으로) 나가서, 학생은 그날 부분만 입력합니다. 다르게 나누려면 아래 ✂️를 쓰세요.`;
             const dated = secs.some(x => x.date);
             const cut = secs.some(x => x.due !== undefined);
-            const renum = secs.some(x => x.renumbered);
+            const renum = secs.some(x => x.renumbered && !x.own_numbers);
             document.getElementById('makerpick-opts').innerHTML = [
                 makerCutBox(cut),
                 dated ? `<label class="flex items-center gap-2 flex-wrap"><input type="checkbox" id="makerpick-due" checked class="w-4 h-4 accent-sky-500">
@@ -17383,10 +17386,10 @@ let lavUid = 0;
             ].join('');
             document.getElementById('makerpick-list').innerHTML = secs.map((x, i) => `
                 <label class="flex items-start gap-2 px-3 py-2 rounded-lg bg-[#151922] border border-gray-700 hover:border-sky-500 cursor-pointer">
-                    <input type="checkbox" class="makerpick-cb mt-1 w-4 h-4 accent-sky-500" value="${i}" ${secs.length === 1 ? 'checked' : ''}>
+                    <input type="checkbox" class="makerpick-cb mt-1 w-4 h-4 accent-sky-500" value="${i}" ${secs.length === 1 || own ? 'checked' : ''}>
                     <span class="min-w-0">
                         <span class="block text-white text-sm font-bold">${escapeHtml(x.title || (i + 1) + '부분')}</span>
-                        <span class="block text-[11px] text-gray-400">${x.count}문항 (${x.first}~${x.last}번)${x.due ? ' · 마감 ' + escapeHtml(x.due.slice(5).replace('-', '/').replace('T', ' ')) : ''}
+                        <span class="block text-[11px] text-gray-400">${x.count}문항 (${x.own_numbers ? `종이 번호 1~${x.count}번` : `${x.first}~${x.last}번`})${x.due ? ' · 마감 ' + escapeHtml(x.due.slice(5).replace('-', '/').replace('T', ' ')) : ''}
                             · 해설 ${Object.keys(x.explanations || {}).length}개${(x.missing || []).length ? ` · <b class="text-amber-300">해설 없음 ${x.missing.length}</b>` : ''}${(x.no_answer || []).length ? ` · <b class="text-rose-300">정답 없음 ${x.no_answer.length}</b>` : ''}</span>
                     </span>
                 </label>`).join('');
@@ -17487,7 +17490,7 @@ let lavUid = 0;
                     if (meta[n]) relMeta[i] = meta[n];
                     if (miss[n]) relMiss.push(Object.assign({}, miss[n], { no: i }));
                 }
-                return { title: `${k + 1}${name}`, first: a, last: b, count: b - a + 1, renumbered: a !== 1, answer_list: answers,
+                return { title: r.ranges.length === 1 ? '' : `${k + 1}${name}`, first: a, last: b, count: b - a + 1, renumbered: a !== 1, answer_list: answers,
                          explanations: rel, qmeta: relMeta, missing: relMiss, written: [], no_answer: noAns, date: '', due: dueAt(k) };
             });
             renderMakerPick();
@@ -17509,7 +17512,7 @@ let lavUid = 0;
         // 종이 번호 그대로면 앞 번호를 '-'(안 내도 되는 문항)로 채우고 해설 · 유형 번호도 옮긴다
         function makerShape(x, keepPaper, withExpl, dueTime) {
             if (!x) return null;
-            const shift = keepPaper && x.first > 1 ? x.first - 1 : 0;
+            const shift = keepPaper && x.first > 1 && !x.own_numbers ? x.first - 1 : 0;
             const mv = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [String(+k + shift), v]));
             return Object.assign({}, x, {
                 answer_list: Array(shift).fill('-').concat(x.answer_list || []),
