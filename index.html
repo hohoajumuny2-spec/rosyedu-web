@@ -825,6 +825,26 @@
         .kv-item .m { font-size: 13px; color: var(--kv-muted); margin-top: 2px; line-height: 1.5; }
         .kv-item .side { margin-left: auto; text-align: right; flex: none; font-size: 11px; color: var(--kv-faint); }
         .kv-dots { display: inline-flex; gap: 3px; margin-top: 4px; }
+        /* 내 단어장(2026-12-24): ☆ 모르는 단어 체크 · 뜻 가리고 외우기 · 잘 모르겠어요 */
+        .kv-star { flex: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--kv-border-strong); background: var(--kv-surface); color: var(--kv-faint); font-size: 20px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .kv-star.on { color: #d99100; border-color: rgba(230, 160, 0, .55); background: rgba(245, 179, 1, .14); }
+        .kv-star.txt { width: auto; padding: 0 14px; font-size: 18px; }
+        .kv-star.txt span { font-size: 13px; font-weight: 700; color: var(--kv-text); }
+        .kv-star:disabled { opacity: .5; }
+        .kv-card { position: relative; }
+        .kv-card > .kv-star { position: absolute; top: 12px; right: 12px; }
+        .kv-item > .kv-star { align-self: center; }
+        .kv-list.cover .kv-item { cursor: pointer; }
+        .kv-list.cover .kv-item:not(.open) .m, .kv-list.cover .kv-item:not(.open) .m * { color: transparent !important; }
+        .kv-list.cover .kv-item:not(.open) .m { background: var(--kv-surface-2); border-radius: 5px; user-select: none; }
+        .kv-list.cover .kv-item:not(.open) .kv-ex-tag { background: transparent; border-color: transparent; }
+        .kv-list.cover .kv-item:not(.open) .w small { visibility: hidden; }
+        .kv-unsure { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 0 0 10px; padding: 8px 14px; border-radius: 10px; border: 1px dashed var(--kv-border-strong); background: transparent; color: var(--kv-muted); font-size: 13.5px; font-weight: 700; text-align: left; }
+        .kv-unsure small { font-weight: 500; font-size: 12px; color: var(--kv-faint); }
+        .kv-unsure i { flex: none; width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid var(--kv-border-strong); display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 13px; color: transparent; }
+        .kv-unsure.on { border-style: solid; border-color: rgba(230, 160, 0, .6); background: rgba(245, 179, 1, .12); color: var(--kv-text); }
+        .kv-unsure.on i { background: #e0a000; border-color: #e0a000; color: #fff; }
+        .kv-unsure:disabled { opacity: .55; }
         .kv-dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--kv-surface-2); border: 1px solid var(--kv-border-strong); }
         .kv-dots i.on { background: var(--kv-green); border-color: var(--kv-green); }
         /* 수업 질문 · 시험지 촬영 (2026-12-15) */
@@ -3008,10 +3028,10 @@
                 </div>
                 <div class="flex-grow">
                     <h3 class="text-xl md:text-2xl font-bold text-white mb-3">스마트 어휘</h3>
-                    <p class="text-gray-300 leading-relaxed mb-4">매일 국어 어휘를 몇 개씩 익힙니다. 새 단어 카드를 넘겨 보고 바로 퀴즈로 확인하며, 앞서 배운 단어도 복습으로 다시 나옵니다. 틀린 단어는 '틀린 단어'에 모여 다시 연습할 수 있고, 원장님이 내 준 어휘 숙제도 여기서 합니다.</p>
+                    <p class="text-gray-300 leading-relaxed mb-4">매일 국어 어휘를 몇 개씩 익힙니다. 새 단어 카드를 넘겨 보고 바로 퀴즈로 확인하며, 앞서 배운 단어도 복습으로 다시 나옵니다. 모르는 단어에 ☆를 눌러 두면 틀린 단어와 함께 '내 단어장'에 모여 다시 연습할 수 있고, 원장님이 내 준 어휘 숙제도 여기서 합니다.</p>
                     <ul class="list-disc pl-5 space-y-1.5 text-sm md:text-base text-gray-400">
                     <li>새 단어 + 복습, 몇 분이면 끝</li>
-                    <li>틀린 단어만 모아 다시 연습</li>
+                    <li>모르는 단어 ☆ 체크 · 틀린 단어와 함께 내 단어장에서 다시 연습</li>
                     <li>어휘 숙제 · 내 기록 확인</li>
                     </ul>
                 </div>
@@ -3163,7 +3183,7 @@
                 </div>
                 <div class="flex-grow">
                     <h3 class="text-xl font-bold text-white mb-2">스마트 어휘 하는 방법</h3>
-                    <p class="text-gray-300 leading-relaxed">[스마트 어휘]에서 [시작]을 누르면 오늘의 새 단어 카드가 나옵니다. 카드를 다 넘기면 퀴즈로 확인합니다. 틀린 단어는 [틀린 단어]에 모여 다시 연습할 수 있습니다.</p>
+                    <p class="text-gray-300 leading-relaxed">[스마트 어휘]에서 [시작]을 누르면 오늘의 새 단어 카드가 나옵니다. 카드를 다 넘기면 퀴즈로 확인합니다. 모르는 단어 옆의 ☆를 누르거나 문제를 풀 때 [잘 모르겠어요]를 켜 두면, 틀린 단어와 함께 [내 단어장]에 모여 다시 연습할 수 있습니다.</p>
                 </div>
             </div>
             <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
@@ -3787,7 +3807,7 @@
             </div>
 
             <!-- 🎯 오늘의 유형 문제 -->
-            <!-- 📚 스마트 국어 어휘 (2026-12-15): 매일 새 단어 카드 → 퀴즈 · 틀린 단어장 · 숙제 · 내 기록 -->
+            <!-- 📚 스마트 국어 어휘 (2026-12-15): 매일 새 단어 카드 → 퀴즈 · 내 단어장(☆ 체크 + 틀린 단어) · 숙제 · 내 기록 -->
             <div id="prog-kvocab" class="prog-content kv-app">
                 <div class="kv-top">
                     <h2>📚 스마트 어휘<small id="kv-level-tag"></small></h2>
@@ -3796,7 +3816,7 @@
                 <div id="kv-summary"></div>
                 <div class="kv-tabs" role="tablist">
                     <button data-kvtab="today" onclick="kvTab('today')">오늘 어휘</button>
-                    <button data-kvtab="miss" onclick="kvTab('miss')">틀린 단어<em id="kv-miss-n" class="hidden"></em></button>
+                    <button data-kvtab="miss" onclick="kvTab('miss')">내 단어장<em id="kv-miss-n" class="hidden"></em></button>
                     <button data-kvtab="hw" onclick="kvTab('hw')">시험<em id="kv-hw-n" class="hidden"></em></button>
                     <button data-kvtab="me" onclick="kvTab('me')">내 기록</button>
                 </div>
@@ -24466,8 +24486,10 @@ let lavUid = 0;
         <script>
         // ── 📚 스마트 국어 어휘 (2026-12-15) ─────────────────────────
         //   매일: 새 단어 카드 → 퀴즈 (+ 복습할 단어). 틀린 문제는 끝에 한 번 더(기록은 처음 답만).
-        //   틀린 단어장 · 숙제 · 내 기록(단계 · 배지). 서버: korean-ai-tutor/vocab_api.py (/api/kvocab…)
-        const KV = { tab: 'today', sum: null, today: null, run: null, hwList: null, miss: null };
+        //   내 단어장 · 숙제 · 내 기록(단계 · 배지). 서버: korean-ai-tutor/vocab_api.py (/api/kvocab…)
+        //   내 단어장(2026-12-24, 학생 요청): 모르는 단어를 ☆로 체크해 모으고(틀린 단어와 함께), 뜻을 가리고 외운다.
+        //   문제에서 [잘 모르겠어요]를 켜고 답하면 맞혀도 점수만 인정되고 그 단어는 내 단어장에 담겨 내일 다시 나온다.
+        const KV = { tab: 'today', sum: null, today: null, run: null, hwList: null, miss: null, stars: new Set(), hide: false };
         const KV_DAY = ['일', '월', '화', '수', '목', '금', '토'];
         const KV_LEVELS = [['m1', '중1'], ['m2', '중2'], ['m3', '중3'], ['h1', '고1'], ['h2', '고2'], ['h3', '고3']];
 
@@ -24476,7 +24498,8 @@ let lavUid = 0;
                 const r = await fetch(`${API_URL}${path}`, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
                 if (r.status === 404 && !body && path.startsWith('/api/kvocab/today')) return { success: false, detail: '서버에 새 기능이 아직 반영되지 않았어요. 잠시 뒤 다시 열어 주세요.' };
                 const d = await r.json();
-                if (!r.ok) return { success: false, detail: d.detail || `서버 오류 (${r.status})` };
+                if (!r.ok) return { success: false, detail: d.detail === 'Not Found' ? '서버에 새 기능이 아직 반영되지 않았어요. 잠시 뒤 다시 해 주세요.' : d.detail || `서버 오류 (${r.status})` };
+                if (path.startsWith('/api/kvocab/') && Array.isArray(d.stars)) KV.stars = new Set(d.stars);   // ☆ 체크한 단어
                 return d;
             } catch (e) { return { success: false, detail: '서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.' }; }
         }
@@ -24486,6 +24509,47 @@ let lavUid = 0;
         function kvCardEx(c) { return c && c.concept ? (c.example ? `<span class="kv-ex-tag">예</span>${escapeHtml(c.example)}` : '') : kvEx(c && c.example); }
         function kvShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+        // ☆ 모르는 단어 체크 — 누르면 내 단어장에 담기고, 다시 누르면 빠진다
+        function kvStarBtn(id, txt) {
+            const on = KV.stars.has(id);
+            return `<button type="button" class="kv-star${txt ? ' txt' : ''}${on ? ' on' : ''}" data-kvstar="${escAttr(id)}" aria-pressed="${on}" aria-label="${on ? '내 단어장에서 빼기' : '모르는 단어로 체크해 내 단어장에 담기'}" title="${on ? '내 단어장에서 빼기' : '모르는 단어로 체크'}" onclick="event.stopPropagation(); kvStar(this)">${on ? '★' : '☆'}${txt ? `<span>${on ? '내 단어장에 담김' : '내 단어장에 담기'}</span>` : ''}</button>`;
+        }
+        function kvPaintStars() {
+            document.querySelectorAll('#prog-kvocab [data-kvstar]').forEach(b => { b.outerHTML = kvStarBtn(b.dataset.kvstar, b.classList.contains('txt')); });
+        }
+        async function kvStar(btn) {
+            if (btn.disabled) return;
+            const id = btn.dataset.kvstar, on = !KV.stars.has(id);
+            btn.disabled = true;
+            const d = await kvApi('/api/kvocab/star', { student_name: currentUser.name, id, on });
+            btn.disabled = false;
+            if (!d.success) { showToast(d.detail || '저장하지 못했어요. 다시 눌러 주세요.'); return; }
+            if (d.summary) kvRenderSummary(d.summary);
+            kvPaintStars();
+            if (on && !KV.starTip) { KV.starTip = 1; showToast('내 단어장에 담았어요. ★를 다시 누르면 빠져요.'); }
+        }
+        // 단어 목록(내 단어장 · 시험 전 단어 보기 · 결과): 단어마다 ☆. 뜻 가리기를 켜면 눌러야 뜻이 보인다.
+        function kvItems(cards, side) {
+            return `<div class="kv-list${KV.hide ? ' cover' : ''}">${cards.map(c => `<div class="kv-item" onclick="kvReveal(this)"><div style="min-width:0;flex:1">
+                <div class="w">${escapeHtml(c.word)}${c.hanja ? `<small>${escapeHtml(c.hanja)}</small>` : ''}</div>
+                <div class="m">${escapeHtml(c.meaning)}</div>
+                ${c.example ? `<div class="m kv-ex" style="color:var(--kv-faint)">${kvCardEx(c)}</div>` : ''}</div>
+                ${side ? `<div class="side">${side(c)}</div>` : ''}${kvStarBtn(c.id)}</div>`).join('')}</div>`;
+        }
+        function kvReveal(el) { if (el.parentElement.classList.contains('cover')) el.classList.toggle('open'); }
+        const kvHideLabel = () => KV.hide ? '뜻 다시 보이기' : '뜻 가리고 외우기';
+        const kvHideNote = () => KV.hide ? '낱말만 보고 뜻을 떠올린 뒤, 눌러서 확인해요.' : '';
+        function kvHideBar() {
+            return `<button class="kv-btn ghost wide" data-kvhide onclick="kvToggleHide()" aria-pressed="${KV.hide}">${kvHideLabel()}</button>
+                <p class="kv-note" data-kvhide-note style="margin:6px 0 14px;min-height:1em">${kvHideNote()}</p>`;
+        }
+        function kvToggleHide() {
+            KV.hide = !KV.hide;
+            document.querySelectorAll('#kv-body .kv-list').forEach(l => { l.classList.toggle('cover', KV.hide); l.querySelectorAll('.open').forEach(i => i.classList.remove('open')); });
+            document.querySelectorAll('#kv-body [data-kvhide]').forEach(b => { b.textContent = kvHideLabel(); b.setAttribute('aria-pressed', KV.hide); });
+            document.querySelectorAll('#kv-body [data-kvhide-note]').forEach(n => { n.textContent = kvHideNote(); });
+        }
+
         async function kvOpen(tab) {
             if (tab) KV.tab = tab;
             KV.run = null;
@@ -24493,7 +24557,7 @@ let lavUid = 0;
         }
         function kvTab(tab, force) {
             if (KV.run && !force && !confirm('지금 하던 것을 그만두고 옮길까요?')) return;
-            KV.run = null; KV.tab = tab;
+            KV.run = null; KV.tab = tab; KV.hide = false;
             document.querySelectorAll('#prog-kvocab [data-kvtab]').forEach(b => b.classList.toggle('on', b.dataset.kvtab === tab));
             const body = document.getElementById('kv-body');
             body.innerHTML = '<div class="kv-empty">불러오는 중…</div>';
@@ -24520,7 +24584,8 @@ let lavUid = 0;
                 </div>
                 <div class="kv-week">${week}</div>`;
             const mn = document.getElementById('kv-miss-n');
-            mn.textContent = s.misses; mn.classList.toggle('hidden', !s.misses);
+            const book = s.book ?? s.misses;      // 내 단어장: ☆ 체크한 단어 + 틀린 단어
+            mn.textContent = book; mn.classList.toggle('hidden', !book);
         }
 
         // ── 오늘의 어휘 ──
@@ -24544,7 +24609,7 @@ let lavUid = 0;
                 body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">✅</div><h3>오늘의 어휘 완료!</h3>
                     <p>🔥 ${d.summary.streak}일 연속 · 내일 또 새 단어가 기다려요.</p>
                     <div class="kv-row"><button class="kv-btn ghost" onclick="kvRunCards()">오늘 단어 다시 보기</button>
-                    ${d.summary.misses ? `<button class="kv-btn" onclick="kvTab('miss')">틀린 단어 연습</button>` : ''}</div></div>`; return;
+                    ${(d.summary.book ?? d.summary.misses) ? `<button class="kv-btn" onclick="kvTab('miss')">내 단어장 연습</button>` : ''}</div></div>`; return;
             }
             const started = left.length < d.questions.length;
             const lvUp = d.level_up ? `<p class="kv-note" style="color:var(--kv-green)">🎉 앞 단계를 다 배웠어요! 오늘부터 ${escapeHtml(d.level_up)} 단어예요.</p>` : '';
@@ -24557,7 +24622,7 @@ let lavUid = 0;
                     ? `<button class="kv-btn wide" onclick="kvRunQuiz('daily', KV.today.questions.filter(q => !(q.id in KV.today.answered)))">이어 하기</button>`
                     : `<button class="kv-btn wide" onclick="${d.cards.length ? 'kvRunCards()' : "kvRunQuiz('daily', KV.today.questions)"}">시작하기</button>`}</div>
                 ${lvUp}
-                <p class="kv-note">하루 한 번, 끝까지 하면 🔥 연속 기록이 이어지고 경험치를 받아요.</p></div>`;
+                <p class="kv-note">하루 한 번, 끝까지 하면 🔥 연속 기록이 이어지고 경험치를 받아요.<br>모르는 단어는 ☆를 눌러 두면 내 단어장에 모여요.</p></div>`;
         }
         function kvRunCards() {
             KV.run = { kind: 'cards', i: 0 };
@@ -24571,6 +24636,7 @@ let lavUid = 0;
                 <div class="kv-step"><span>${c.concept ? '새 개념' : '새 단어'}</span><span>${i + 1} / ${cards.length}</span></div>
                 <div class="kv-progress"><div style="width:${(i + 1) / cards.length * 100}%"></div></div>
                 <div class="kv-card">
+                    ${kvStarBtn(c.id)}
                     <div class="kind">${escapeHtml(c.level)} · ${escapeHtml(c.kind)}</div>
                     <div class="word">${escapeHtml(c.word)}</div>
                     ${c.hanja ? `<div class="hanja">${escapeHtml(c.hanja)}</div>` : ''}
@@ -24583,7 +24649,7 @@ let lavUid = 0;
                 </div>`;
         }
 
-        // 퀴즈: daily(오늘) · practice(틀린 단어장) · hw(숙제, 채점은 끝에 한꺼번에)
+        // 퀴즈: daily(오늘) · practice(내 단어장) · hw(숙제, 채점은 끝에 한꺼번에)
         function kvRunQuiz(mode, questions, extra) {
             KV.run = Object.assign({ kind: 'quiz', mode, queue: questions.slice(), i: 0, total: questions.length, first: {}, retried: {}, results: [], xp: 0, cleared: 0, answers: {} }, extra || {});
             kvRenderQ();
@@ -24591,10 +24657,10 @@ let lavUid = 0;
         function kvRenderQ() {
             const R = KV.run, q = R.queue[R.i];
             const pos = Math.min(R.i + 1, R.queue.length);
-            const label = R.mode === 'hw' ? '숙제' : R.mode === 'practice' ? '틀린 단어 연습' : '오늘의 퀴즈';
+            const label = R.mode === 'hw' ? '숙제' : R.mode === 'practice' ? '내 단어장 연습' : '오늘의 퀴즈';
             const long = q.type === 'wm' || q.type === 'blank';
             const an = q.type === 'an';
-            R.sel = [];
+            R.sel = []; R.unsure = false;
             const prompt = q.type === 'wm'
                 ? `${escapeHtml(q.prompt)}${q.hanja ? `<small>${escapeHtml(q.hanja)}</small>` : ''}`
                 : an ? kvEx(q.prompt)
@@ -24606,12 +24672,21 @@ let lavUid = 0;
                     <p class="kv-ask">${escapeHtml(q.ask)}</p>
                     <p class="kv-prompt ${q.type !== 'mw' && q.type !== 'wm' ? 'long' : ''} ${q.type === 'ex' || an ? 'quote' : ''}">${prompt}</p>
                     ${q.multi ? '<p class="kv-multi-hint">답이 여러 개예요. 모두 고른 뒤 <b>확인</b>을 눌러요.</p>' : ''}
+                    ${R.retried[q.id] ? '' : `<button type="button" class="kv-unsure" id="kv-unsure" aria-pressed="false" onclick="kvUnsure()"><i>✓</i><span>잘 모르겠어요 <small>· 찍을 때 켜 두면, 맞혀도 내 단어장에 담겨요</small></span></button>`}
                     <div class="kv-choices ${long && q.type === 'wm' ? 'wide' : ''}" id="kv-choices">
                         ${q.choices.map((c, k) => `<button class="kv-choice" data-k="${k}" onclick="${q.multi ? 'kvToggle' : 'kvPick'}(${k})"><span>${q.multi ? '' : k + 1}</span><span>${escapeHtml(c)}</span></button>`).join('')}
                     </div>
                     ${q.multi ? '<button class="kv-btn wide" id="kv-multi-ok" style="margin-top:12px" disabled onclick="kvPick(-1)">확인</button>' : ''}
                     <div id="kv-fb"></div>
                 </div>`;
+        }
+        // [잘 모르겠어요]: 켜고 답하면 맞혀도 점수만 인정 — 그 단어는 내 단어장에 담기고 내일 다시 나온다
+        function kvUnsure() {
+            const R = KV.run, b = document.getElementById('kv-unsure'), box = document.getElementById('kv-choices');
+            if (!R || !b || R.busy || (box && box.classList.contains('done'))) return;
+            R.unsure = !R.unsure;
+            b.classList.toggle('on', R.unsure);
+            b.setAttribute('aria-pressed', R.unsure);
         }
         // '모두 고르기'(문장 분석의 음운 변동 등): 눌러서 고르고 다시 누르면 풀린다
         function kvToggle(k) {
@@ -24631,19 +24706,22 @@ let lavUid = 0;
             if (!picked.length) return;
             const choice = picked.map(i => q.choices[i]).join('|');
             const ok = document.getElementById('kv-multi-ok');
+            const unsure = !!R.unsure && !R.retried[q.id], ub = document.getElementById('kv-unsure');
             if (R.mode === 'hw') {
-                R.answers[q.id] = { id: q.id, type: q.type, choice };
+                R.answers[q.id] = { id: q.id, type: q.type, choice, unsure };
                 box.classList.add('done');
+                if (ub) ub.disabled = true;
                 picked.forEach(i => box.querySelector(`[data-k="${i}"]`).classList.add('picked'));
                 if (ok) ok.remove();
                 setTimeout(kvNext, 260);
                 return;
             }
             R.busy = true;
-            const d = await kvApi('/api/kvocab/answer', { student_name: currentUser.name, id: q.id, type: q.type, choice, mode: R.mode });
+            const d = await kvApi('/api/kvocab/answer', { student_name: currentUser.name, id: q.id, type: q.type, choice, mode: R.mode, unsure });
             R.busy = false;
             if (!d.success) { showToast(d.detail || '저장하지 못했어요. 다시 눌러 주세요.'); return; }
             box.classList.add('done');
+            if (ub) ub.disabled = true;
             if (ok) ok.remove();
             const answers = d.answers || [d.answer];
             box.querySelectorAll('.kv-choice').forEach(b => {
@@ -24652,7 +24730,7 @@ let lavUid = 0;
                 if (answers.includes(t)) { b.classList.add('right'); if (q.multi) { b.firstElementChild.textContent = '✓'; if (!mine) b.classList.add('missed'); } }
                 else if (mine) b.classList.add('wrong');
             });
-            if (!(q.id in R.first)) { R.first[q.id] = d.correct; R.results.push({ card: d.card, correct: d.correct }); }
+            if (!(q.id in R.first)) { R.first[q.id] = d.correct; R.results.push({ card: d.card, correct: d.correct, unsure }); }
             if (!d.correct && !R.retried[q.id]) { R.retried[q.id] = 1; R.queue.push(q); }
             if (d.just_done) { R.xp = d.xp; R.perfect = d.perfect; }
             if (d.cleared) R.cleared++;
@@ -24661,10 +24739,12 @@ let lavUid = 0;
             document.getElementById('kv-fb').innerHTML = `
                 <div class="kv-feedback ${d.correct ? '' : 'bad'}">
                     <img src="${EMO(d.correct ? 'good' : 'believe')}" alt="${escAttr(EMO_CAP[d.correct ? 'good' : 'believe'])}" style="float:right;width:56px;height:56px;object-fit:contain;margin:-4px -4px 0 8px">
-                    <h4>${d.correct ? '맞았어요!' : `아쉬워요 · 정답: ${escapeHtml(d.answer)}`}</h4>
+                    <h4>${d.correct ? (unsure ? '맞았어요! · 내 단어장에 담았어요' : '맞았어요!') : `아쉬워요 · 정답: ${escapeHtml(d.answer)}`}</h4>
                     ${c.analysis ? `<p>${escapeHtml(c.meaning)}</p>` : `<p><b>${escapeHtml(c.word)}</b>${c.hanja ? ` <span style="color:var(--kv-muted)">${escapeHtml(c.hanja)}</span>` : ''} — ${escapeHtml(c.meaning)}</p>
                     <p class="kv-ex">${kvCardEx(c)}</p>`}
+                    ${d.correct && unsure ? '<p style="color:var(--kv-muted);margin-top:6px">점수는 그대로예요. 이 단어는 내일 다시 나와요.</p>' : ''}
                 </div>
+                <div style="margin-top:10px;text-align:right">${kvStarBtn(q.id, true)}</div>
                 <button class="kv-btn wide" style="margin-top:12px" onclick="kvNext()">${R.i + 1 >= R.queue.length ? '결과 보기' : '다음'}</button>`;
             document.getElementById('kv-fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         }
@@ -24677,37 +24757,40 @@ let lavUid = 0;
             kvRenderResult();
         }
         function kvRenderResult() {
-            const R = KV.run, right = R.results.filter(r => r.correct).length, wrong = R.results.filter(r => !r.correct);
+            const R = KV.run, right = R.results.filter(r => r.correct).length, wrong = R.results.filter(r => !r.correct || r.unsure);
             const s = KV.sum || {};
             let head;
             if (R.mode === 'practice') head = `${emoBig(emoOfPct(R.results.length ? right / R.results.length * 100 : 0))}<h3>연습 끝!</h3><p>${right} / ${R.results.length} 맞힘${R.cleared ? ` · ${R.cleared}개는 틀린 단어장에서 졸업했어요` : ''}</p>`;
             else head = `${emoBig(R.perfect ? 'good' : 'believe')}<h3>오늘의 어휘 완료! 🔥</h3><p>${s.streak || 1}일 연속 · 처음 답 ${right} / ${R.results.length} 맞힘</p>
                 <div class="kv-chips">${R.xp ? `<span class="kv-chip g">+${R.xp} XP</span>` : ''}${R.perfect ? '<span class="kv-chip g">🎯 모두 맞힘</span>' : ''}<span class="kv-chip">배운 단어 ${s.learned || 0}</span></div>`;
-            const list = wrong.length ? `<p class="kv-h" style="margin-top:20px">다시 볼 단어</p><div class="kv-list">${wrong.map(r => `<div class="kv-item"><div><div class="w">${escapeHtml(r.card.word)}</div><div class="m">${escapeHtml(r.card.meaning)}</div></div></div>`).join('')}</div>` : '';
+            const list = wrong.length ? `<p class="kv-h" style="margin-top:20px">다시 볼 단어</p><p class="kv-note" style="margin:0 0 10px;text-align:left">틀렸거나 잘 모르겠다고 한 단어예요. ★ 표시는 내 단어장에 담긴 단어예요.</p>${kvItems(wrong.map(r => r.card))}` : '';
             KV.run = null;
             document.getElementById('kv-body').innerHTML = `<div class="kv-panel kv-hero">${head}
                 <div class="kv-row"><button class="kv-btn ghost" onclick="closeProgram()">학습실로</button>
-                ${R.mode === 'practice' ? `<button class="kv-btn" onclick="kvTab('miss')">틀린 단어장</button>` : `<button class="kv-btn" onclick="kvTab('hw')">숙제 보기</button>`}</div></div>${list}`;
+                ${R.mode === 'practice' ? `<button class="kv-btn" onclick="kvTab('miss')">내 단어장</button>` : `<button class="kv-btn" onclick="kvTab('hw')">숙제 보기</button>`}</div></div>${list}`;
             if (R.mode === 'daily') kvApi(`/api/kvocab/today?student_name=${kvName()}`).then(d => { if (d.success) { KV.today = d; kvRenderSummary(d.summary); } });
             loadKvStrip();
         }
 
-        // ── 틀린 단어장 ──
+        // ── 내 단어장: ☆ 내가 체크한 단어 + 틀린 단어 ──
         async function kvLoadMiss() {
             const d = await kvApi(`/api/kvocab/misses?student_name=${kvName()}`);
             const body = document.getElementById('kv-body');
             if (!d.success) { body.innerHTML = `<div class="kv-empty">${escapeHtml(d.detail || '불러오지 못했어요.')}</div>`; return; }
             kvRenderSummary(d.summary);
+            d.starred = d.starred || []; d.star_questions = d.star_questions || [];
             KV.miss = d;
-            if (!d.words.length) { body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">🎉</div><h3>틀린 단어가 없어요</h3><p>틀린 단어는 여기 모이고, 두 번 연달아 맞히면 빠져요.</p></div>`; return; }
-            body.innerHTML = `
-                <button class="kv-btn wide" onclick="kvRunQuiz('practice', kvShuffle(KV.miss.questions.slice()))">틀린 단어 ${Math.min(20, d.words.length)}개 연습하기</button>
-                <p class="kv-note" style="margin-bottom:14px">두 번 연달아 맞히면 틀린 단어장에서 빠져요. ● = 연달아 맞힌 횟수</p>
-                <div class="kv-list">${d.words.map(w => `<div class="kv-item"><div style="min-width:0">
-                    <div class="w">${escapeHtml(w.word)}${w.hanja ? `<small>${escapeHtml(w.hanja)}</small>` : ''}</div>
-                    <div class="m">${escapeHtml(w.meaning)}</div>
-                    <div class="m kv-ex" style="color:var(--kv-faint)">${kvEx(w.example)}</div></div>
-                    <div class="side">${escapeHtml(w.level)}<br>틀림 ${w.wrong}<br><span class="kv-dots"><i class="${w.ok_run >= 1 ? 'on' : ''}"></i><i class="${w.ok_run >= 2 ? 'on' : ''}"></i></span></div></div>`).join('')}</div>`;
+            if (!d.words.length && !d.starred.length) { body.innerHTML = `<div class="kv-panel kv-hero"><div class="big">📒</div><h3>내 단어장이 비어 있어요</h3><p>모르는 단어 옆의 ☆를 누르면 여기 모여요.<br>시험에서 틀린 단어도 여기로 와요.</p></div>`; return; }
+            const dots = w => `${escapeHtml(w.level)}<br>틀림 ${w.wrong}<br><span class="kv-dots"><i class="${w.ok_run >= 1 ? 'on' : ''}"></i><i class="${w.ok_run >= 2 ? 'on' : ''}"></i></span>`;
+            body.innerHTML = `${kvHideBar()}
+                <p class="kv-h">★ 내가 체크한 단어 <span style="color:var(--kv-faint);font-weight:600">${d.starred.length}</span></p>
+                ${d.starred.length ? `<button class="kv-btn wide" onclick="kvRunQuiz('practice', kvShuffle(KV.miss.star_questions.slice()))">체크한 단어 ${Math.min(20, d.starred.length)}개 연습하기</button>
+                    <p class="kv-note" style="margin-bottom:12px">이제 아는 단어는 ★를 눌러 빼요. 내가 뺄 때까지 여기 남아 있어요.</p>${kvItems(d.starred, w => escapeHtml(w.level))}`
+                    : '<p class="kv-note" style="text-align:left;margin:0 0 6px">아직 없어요. 단어 옆의 ☆를 누르거나, 문제에서 [잘 모르겠어요]를 켜고 답하면 여기 담겨요.</p>'}
+                <p class="kv-h" style="margin-top:24px">틀린 단어 <span style="color:var(--kv-faint);font-weight:600">${d.words.length}</span></p>
+                ${d.words.length ? `<button class="kv-btn wide" onclick="kvRunQuiz('practice', kvShuffle(KV.miss.questions.slice()))">틀린 단어 ${Math.min(20, d.words.length)}개 연습하기</button>
+                    <p class="kv-note" style="margin-bottom:12px">두 번 연달아 맞히면 여기서 빠져요. ● = 연달아 맞힌 횟수</p>${kvItems(d.words, dots)}`
+                    : '<p class="kv-note" style="text-align:left;margin:0">틀린 단어가 없어요. 🎉</p>'}`;
         }
 
         // ── 숙제 ──
@@ -24739,16 +24822,15 @@ let lavUid = 0;
                 <p>${d.questions.length}문제 · ${h.pass_score}점 넘으면 통과${h.best != null ? ` · 지금 최고 ${h.best}점` : ''}</p>
                 <div class="kv-row"><button class="kv-btn ghost" onclick="kvHwWords()">단어 먼저 보기</button>
                 <button class="kv-btn" onclick="kvRunQuiz('hw', KV.hwOpen.questions, {hw: KV.hwOpen.homework})">시험 보기</button></div>
-                <p class="kv-note">숙제는 다 푼 뒤에 한꺼번에 채점해요. 틀린 단어는 틀린 단어장으로 가요.</p></div>`;
+                <p class="kv-note">시험은 다 푼 뒤에 한꺼번에 채점해요.<br>틀린 단어와 [잘 모르겠어요]를 켜고 답한 단어는 내 단어장으로 가요.</p></div>`;
         }
         function kvHwWords() {
             const d = KV.hwOpen;
             document.getElementById('kv-body').innerHTML = `
                 <div class="kv-row" style="margin:0 0 12px"><button class="kv-btn ghost" onclick="kvTab('hw')">목록</button>
                 <button class="kv-btn" onclick="kvRunQuiz('hw', KV.hwOpen.questions, {hw: KV.hwOpen.homework})">시험 보기</button></div>
-                <div class="kv-list">${d.cards.map(c => `<div class="kv-item"><div style="min-width:0">
-                    <div class="w">${escapeHtml(c.word)}${c.hanja ? `<small>${escapeHtml(c.hanja)}</small>` : ''}</div>
-                    <div class="m">${escapeHtml(c.meaning)}</div><div class="m kv-ex" style="color:var(--kv-faint)">${kvEx(c.example)}</div></div></div>`).join('')}</div>`;
+                <p class="kv-note" style="margin:0 0 10px">모르는 단어는 ☆를 눌러 두세요. 내 단어장에 모여서 따로 볼 수 있어요.</p>
+                ${kvHideBar()}${kvItems(d.cards)}`;
         }
         async function kvSubmitHw() {
             const R = KV.run;
@@ -24756,13 +24838,15 @@ let lavUid = 0;
             const d = await kvApi('/api/kvocab/hw/submit', { student_name: currentUser.name, hw_id: R.hw.id, answers: Object.values(R.answers) });
             KV.run = null;
             if (!d.success) { document.getElementById('kv-body').innerHTML = `<div class="kv-empty">${escapeHtml(d.detail || '제출하지 못했어요.')}</div>`; return; }
-            const wrong = d.results.filter(r => !r.correct);
+            const wrong = d.results.filter(r => !r.correct), unsure = d.results.filter(r => r.correct && r.unsure);
+            KV.hide = false;
             document.getElementById('kv-body').innerHTML = `<div class="kv-panel kv-hero">
                 ${emoBig(d.passed ? 'good' : 'believe')}<h3>${d.score}점 ${d.passed ? '· 통과!' : `· ${d.pass_score}점부터 통과`}</h3>
                 <p>${d.results.length - wrong.length} / ${d.results.length} 맞힘${d.best > d.score ? ` · 최고 ${d.best}점` : ''}</p>
                 <div class="kv-row"><button class="kv-btn ghost" onclick="kvTab('hw')">숙제 목록</button>
                 ${d.passed ? '' : `<button class="kv-btn" onclick="kvOpenHw(KV.hwList.findIndex(h => h.id === '${escAttr(R.hw.id)}'))">다시 풀기</button>`}</div></div>
-                ${wrong.length ? `<p class="kv-h" style="margin-top:20px">틀린 단어</p><div class="kv-list">${wrong.map(r => `<div class="kv-item"><div><div class="w">${escapeHtml(r.card.word)}</div><div class="m">${escapeHtml(r.card.meaning)}</div></div></div>`).join('')}</div>` : ''}`;
+                ${wrong.length ? `<p class="kv-h" style="margin-top:20px">틀린 단어</p>${kvItems(wrong.map(r => r.card))}` : ''}
+                ${unsure.length ? `<p class="kv-h" style="margin-top:20px">맞혔지만 잘 모르겠다고 한 단어</p><p class="kv-note" style="margin:0 0 10px;text-align:left">점수는 그대로예요. 내 단어장에 담았고, 내일 복습에 다시 나와요.</p>${kvItems(unsure.map(r => r.card))}` : ''}`;
         }
 
         // ── 내 기록 ──
