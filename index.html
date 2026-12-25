@@ -5488,6 +5488,7 @@
                             <!-- 💡 2026-12-22 원장님: 클리닉 교재처럼 1차(제한 시간) · 2차(시간 제한 없이) 답을 함께 내는 과제 -->
                             <label class="flex items-start gap-2 text-[12px] text-sky-200 mb-1 cursor-pointer"><input type="checkbox" id="hw-two" class="w-4 h-4 mt-0.5 accent-sky-500"> <span><b>1차 · 2차 답 함께 입력</b> <span class="text-gray-400">— 클리닉 교재용. 학생이 처음 낼 때 제한 시간 안에 푼 답(1차)과 시간 제한 없이 다시 푼 답(2차)을 함께 냅니다. 채점하면 <b class="text-white">시간이 모자랐던 문제 · 시간을 줘도 틀린 문제 · 고쳐서 틀린 문제</b>로 갈라 보여 줍니다.</span></span></label>
                             <textarea id="hw-answers" rows="3" oninput="updateHomeworkAnswerCount()" placeholder="예) 1,3,5,2,4&#10;단답형 · 분수 · 복수 정답은 한 줄에 하나씩&#10;1번 3&#10;2번 3/5   (둘 다 골라야)&#10;3번 3|5   (둘 중 아무거나 인정)&#10;4번 3/4   (분수)&#10;5번 2x+1&#10;6번 훈민정음" class="w-full p-2 mb-1 bg-gray-800 text-white rounded outline-none border border-gray-600 focus:border-emerald-500 text-sm resize-y"></textarea>
+                            <p id="hw-sections-note" class="hidden text-[11px] text-sky-200 mb-1"></p>
                             <div class="flex items-center justify-between gap-2 mb-2">
                                 <span id="hw-answers-count" class="text-[11px] text-gray-500">정답표를 넣으면 OMR 자동 채점이 켜집니다.</span>
                                 <button onclick="pullFromQuestionBank()" class="ml-2 text-[11px] font-bold text-sky-300 hover:text-sky-200">
@@ -10107,14 +10108,15 @@ let lavUid = 0;
         function lsHwCount(h) { return [h.ans.filter((a, i) => a && h.qk[i] !== 'none').length, h.qk.filter(k => k !== 'none').length]; }
         // 📊 채점 직후 피드백(서버 grade_feedback.py). "몇 명 중 몇 등"은 보여 주지 않고 "상위 약 ○%"만.
         //    같은 과제를 낸 친구가 적으면 %는 숨긴다. onNum 이 있으면 번호를 눌러 해설을 연다.
-        function gradeFbHtml(fb, onNum) {
+        function gradeFbHtml(fb, onNum, lab) {
+            const noOf = n => lab ? escapeHtml(lab(n)) : Number(n);      // 🏷 이름표가 붙은 과제면 '문학 1'로
             if (!fb || fb.peers == null) return '';
             if (fb.top == null) {
                 return `<div class="gf"><div class="few">📊 같은 과제를 낸 친구가 아직 ${fb.peers}명이라 상위 %는 보여 주지 않아요. ${fb.min_peers || 5}명이 넘으면 보여 줄게요.</div></div>`;
             }
             const chip = x => onNum
-                ? `<button class="chip" onclick="${onNum}(${Number(x.n)})">${Number(x.n)}번 <small>친구들 ${Number(x.rate)}% 맞힘</small></button>`
-                : `<span class="chip">${Number(x.n)}번 <small>친구들 ${Number(x.rate)}% 맞힘</small></span>`;
+                ? `<button class="chip" onclick="${onNum}(${Number(x.n)})">${noOf(x.n)}번 <small>친구들 ${Number(x.rate)}% 맞힘</small></button>`
+                : `<span class="chip">${noOf(x.n)}번 <small>친구들 ${Number(x.rate)}% 맞힘</small></span>`;
             const should = fb.should || [];
             return `<div class="gf">
                 <div class="top">📊 이 점수면 상위 약 <b>${Number(fb.top)}%</b></div>
@@ -12364,7 +12366,7 @@ let lavUid = 0;
             if (count) {
                 for (let n = 1; n <= count; n++) {
                     const bad = wrong.has(n);
-                    h += `<button type="button" onclick="toggleQnaQnum(${n})" class="${chip(QNA_QNUM_PICK.has(n), bad ? 'bg-rose-950/60 border-rose-600 text-rose-200 hover:bg-rose-900/60' : 'bg-gray-800 border-gray-600 text-gray-300 hover:bg-gray-700')}">${n}</button>`;
+                    h += `<button type="button" onclick="toggleQnaQnum(${n})" class="${chip(QNA_QNUM_PICK.has(n), bad ? 'bg-rose-950/60 border-rose-600 text-rose-200 hover:bg-rose-900/60' : 'bg-gray-800 border-gray-600 text-gray-300 hover:bg-gray-700')}">${escapeHtml(hwNoLabel(title, n))}</button>`;
                 }
                 if (wrong.size) h += `<button type="button" onclick="pickQnaWrongs()" class="px-2.5 py-1 rounded-lg text-[12px] font-bold bg-rose-700 hover:bg-rose-600 text-white">틀린 문항 모두 (${wrong.size})</button>`;
                 if (QNA_QNUM_PICK.size) h += `<button type="button" onclick="QNA_QNUM_PICK = new Set(); renderQnaPick()" class="px-2.5 py-1 rounded-lg text-[12px] text-gray-400 hover:text-white">고르기 풀기</button>`;
@@ -17239,6 +17241,7 @@ let lavUid = 0;
         let HW_EXPLANATIONS = {};
         // 💡 2026-11-13: 해설지 PDF에서 읽은 요약 해설 · 유형 {"1": {"summary", "tag"}} — 배포할 때 함께 저장
         let HW_QMETA = {};
+        let HW_SECTIONS = [];          // 🏷 문항 이름표 묶음 [{name, first, count, start}] — 과제 11번을 '문학 1'로 보여 준다
         // 💡 2026-11-18: 과제에 붙일 유사 문제 세트(쌍둥이 클리닉 양식). 배포할 때 서버에 올리고 과제에 잇는다.
         let HW_TWIN = null;
         function hwTwinStatus(t) { const el = document.getElementById('hw-twin-status'); if (el) el.innerHTML = t || ''; }
@@ -17368,12 +17371,15 @@ let lavUid = 0;
             // 영역별 해설지 PDF(독서 · 문학 · 문법이 저마다 1번부터): 영역 하나가 과제 하나, 번호는 종이 그대로 (2026-12-24)
             const own = secs.length > 0 && secs.every(x => x.own_numbers);
             document.getElementById('makerpick-sub').innerText = own
-                ? `'${data.title || '해설지'}' — ${secs.map(x => x.title).join(' · ')} · 모두 ${data.total}문항. 영역마다 과제가 따로(같은 묶음으로) 나가고, 번호는 종이처럼 영역마다 1번부터입니다. 30문항을 과제 하나로 내려면 아래 ✂️에 1-${data.total} 을 적으세요(그때는 번호가 1~${data.total}번으로 이어집니다).`
+                ? `'${data.title || '해설지'}' — ${secs.map(x => x.title).join(' · ')} · 모두 ${data.total}문항. 과제 하나로 나가고, 학생 입력 칸에는 종이처럼 '${secs[0].title} 1' · '${secs[secs.length - 1].title} 1' 이름표가 붙습니다. 영역마다 따로 내려면 아래에서 바꾸세요.`
                 : `'${data.title || '문제지'}' — ${secs.length}부분 · 모두 ${data.total}문항. 낼 부분을 고르세요. 여러 개 고르면 부분마다 과제가 따로(같은 묶음으로) 나가서, 학생은 그날 부분만 입력합니다. 다르게 나누려면 아래 ✂️를 쓰세요.`;
             const dated = secs.some(x => x.date);
             const cut = secs.some(x => x.due !== undefined);
             const renum = secs.some(x => x.renumbered && !x.own_numbers);
             document.getElementById('makerpick-opts').innerHTML = [
+                own && secs.length > 1 ? `<div><span class="block text-[11px] text-gray-400 mb-0.5">과제 나누기</span>
+                    <label class="flex items-center gap-2"><input type="radio" name="makerpick-own" value="one" checked class="accent-sky-500"> <b>과제 하나로</b> <span class="text-[11px] text-gray-400">(입력 칸에 '${escapeHtml(secs[0].title)} 1' 같은 이름표)</span></label>
+                    <label class="flex items-center gap-2"><input type="radio" name="makerpick-own" value="each" class="accent-sky-500"> 영역마다 과제 따로 <span class="text-[11px] text-gray-400">(같은 묶음 · 과제마다 1번부터)</span></label></div>` : '',
                 makerCutBox(cut),
                 dated ? `<label class="flex items-center gap-2 flex-wrap"><input type="checkbox" id="makerpick-due" checked class="w-4 h-4 accent-sky-500">
                     <span>Day마다 <b>학습 계획표 날짜</b>까지 마감</span>
@@ -17522,6 +17528,22 @@ let lavUid = 0;
                 deadline: x.due !== undefined ? x.due : makerDueOf(x.date, dueTime),
             });
         }
+        // 🏷 영역마다 번호가 1번부터인 부분들을 과제 하나로 잇는다 — 이름표 묶음(tags)이 '11번 = 문학 1'을 기억한다
+        function makerMergeOwn(secs) {
+            const out = { title: secs.length > 1 ? '' : secs[0].title, own_numbers: true, answer_list: [], explanations: {}, qmeta: {},
+                          missing: [], no_answer: [], deadline: secs[0].deadline || '' };
+            const tags = [];
+            secs.forEach(x => {
+                const off = out.answer_list.length, n = (x.answer_list || []).length;
+                if (n) tags.push({ name: x.title || '문항', first: off + 1, count: n, start: 1 });
+                out.answer_list = out.answer_list.concat(x.answer_list || []);
+                Object.entries(x.explanations || {}).forEach(([k, v]) => { out.explanations[String(+k + off)] = v; });
+                Object.entries(x.qmeta || {}).forEach(([k, v]) => { out.qmeta[String(+k + off)] = v; });
+                (x.missing || []).forEach(q => out.missing.push(Object.assign({}, q, { no: +q.no + off })));
+                (x.no_answer || []).forEach(q => out.no_answer.push(+q + off));
+            });
+            return { sec: out, tags };
+        }
         function useMakerSections(pick) {
             if (!MAKER) return;
             if (!pick) pick = [...document.querySelectorAll('.makerpick-cb:checked')].map(c => +c.value);
@@ -17532,15 +17554,22 @@ let lavUid = 0;
             const dueOn = opt('makerpick-due') && opt('makerpick-due').checked;
             const dueTime = (opt('makerpick-due-time') && opt('makerpick-due-time').value) || '23:59';
             closeModal('makerpick-modal');
-            const secs = pick.map(i => makerShape(MAKER.sections[i], keepPaper, withExpl, dueOn ? dueTime : '')).filter(Boolean);
+            let secs = pick.map(i => makerShape(MAKER.sections[i], keepPaper, withExpl, dueOn ? dueTime : '')).filter(Boolean);
             const name = x => [MAKER.title, x.title].filter(Boolean).join(' ').trim();
+            let tags = [];
+            const merged = secs.length > 1 && secs.every(x => x.own_numbers) && !document.querySelector('input[name="makerpick-own"][value="each"]:checked');
+            if (secs.length && secs.every(x => x.own_numbers) && (secs.length === 1 || merged)) {
+                const m = makerMergeOwn(secs); secs = [m.sec]; tags = m.tags;
+            }
             const first = secs[0];
             document.getElementById('hw-answers').value = makerAnswerText(first.answer_list || []);
             HW_EXPLANATIONS = Object.assign({}, first.explanations || {}); HW_QMETA = Object.assign({}, first.qmeta || {});
+            HW_SECTIONS = tags;
             HW_EXPL_AI = new Set(); HW_EXPL_MISSING = first.missing || [];
             if (first.deadline) document.getElementById('hw-deadline').value = first.deadline;
             const titleEl = document.getElementById('hw-title');
-            if (!titleEl.value.trim() || secs.length > 1) titleEl.value = name(first);
+            // 하나로 이은 과제는 자동으로 붙였던 이름('… 독서')이 남아 있으면 교재 이름으로 바꾼다
+            if (!titleEl.value.trim() || secs.length > 1 || (merged && MAKER.title && titleEl.value.trim().startsWith(MAKER.title))) titleEl.value = name(first);
             updateHomeworkAnswerCount();
             if (!EDITING_HW_TITLE) {
                 clearHwExtras();
@@ -17550,7 +17579,7 @@ let lavUid = 0;
             const noAns = secs.reduce((a, x) => a + (x.no_answer || []).length, 0);
             const miss = secs.reduce((a, x) => a + (x.missing || []).length, 0);
             const ed = document.getElementById('hw-expl-edit'); if (ed && (first.missing || []).length) ed.open = true;
-            showToast(`정답${withExpl ? ' · 해설' : ''}을 채웠습니다 (과제 ${secs.length}개${secs.some(x => x.deadline) ? ' · Day마다 마감 날짜 따로' : ''}).`
+            showToast(`정답${withExpl ? ' · 해설' : ''}을 채웠습니다 (과제 ${secs.length}개${secs.some(x => x.deadline) ? ' · Day마다 마감 날짜 따로' : ''}${tags.length ? ` · 이름표 ${tags.map(g => g.name).join(' · ')}` : ''}).`
                 + (noAns ? ` 정답이 없는 ${noAns}문항은 '-'(채점 안 함)로 두었어요.` : '')
                 + ((first.missing || []).length ? ` 해설이 빈 ${first.missing.length}문항은 아래 [해설 보기 · 고치기]에서 AI 초안을 쓸 수 있어요.` : '')
                 + (miss - (first.missing || []).length > 0 ? ` (과제 2부터의 빈 해설은 비워 둡니다)` : ''));
@@ -17659,7 +17688,7 @@ let lavUid = 0;
             if (!data || !data.success) return alert((data && data.detail) || "가져오지 못했습니다.");
 
             document.getElementById('hw-answers').value = (data.answer_list || []).join(', ');
-            HW_EXPLANATIONS = data.explanations || {}; HW_QMETA = {}; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
+            HW_EXPLANATIONS = data.explanations || {}; HW_QMETA = {}; HW_SECTIONS = []; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
             updateHomeworkAnswerCount();
             updateHwExplCount();
             if (idx >= 0 && !document.getElementById('hw-title').value.trim()) {
@@ -17688,7 +17717,7 @@ let lavUid = 0;
             document.getElementById('hw-two').checked = !!h.two_pass;
             setPickedClasses('hw-target-class', h.target_classes || []);
             setHwStudents(h.target_students || []);
-            HW_EXPLANATIONS = Object.assign({}, h.explanations || {}); HW_QMETA = {}; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
+            HW_EXPLANATIONS = Object.assign({}, h.explanations || {}); HW_QMETA = {}; HW_SECTIONS = (h.sections || []).map(g => Object.assign({}, g)); HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
             HW_TWIN = null; hwTwinStatus(h.twin_set ? '<span class="text-rose-300">👯 유사 문제 세트가 붙어 있어요. 새 파일을 고르면 바뀝니다.</span>' : '');
             updateHomeworkAnswerCount();
             updateHwExplCount();
@@ -17711,7 +17740,7 @@ let lavUid = 0;
                 clearClassPicker('hw-target-class');
                 setHwStudents([]);
             }
-            HW_EXPLANATIONS = {}; HW_QMETA = {}; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
+            HW_EXPLANATIONS = {}; HW_QMETA = {}; HW_SECTIONS = []; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
             HW_TWIN = null; hwTwinStatus('');
             updateHomeworkAnswerCount();
             updateHwExplCount();
@@ -17810,6 +17839,8 @@ let lavUid = 0;
             fd.append("answers", answers);
             fd.append("explanations", JSON.stringify(HW_EXPLANATIONS || {}));
             fd.append("qmeta", JSON.stringify(HW_QMETA || {}));
+            // 이름표: 있으면 보내고, 고치는 중에 뗐으면 '-'(떼기), 새 과제면 안 보낸다
+            fd.append("sections", (HW_SECTIONS || []).length ? JSON.stringify(HW_SECTIONS) : (isEdit ? '-' : ''));
             try { const tw = await uploadHwTwin(t); if (tw) fd.append("twin_set", tw); }
             catch (e) { hideLoader(); return alert(e.message); }
             fd.append("old_title", isEdit ? EDITING_HW_TITLE : "");
@@ -17850,7 +17881,7 @@ let lavUid = 0;
                 group,
                 two_pass: document.getElementById('hw-two').checked ? '1' : '0',
             };
-            const items = [{ title: t, answers, explanations: HW_EXPLANATIONS || {}, qmeta: HW_QMETA || {}, file: hwFilesAdmin[0] }]
+            const items = [{ title: t, answers, explanations: HW_EXPLANATIONS || {}, qmeta: HW_QMETA || {}, sections: HW_SECTIONS || [], file: hwFilesAdmin[0] }]
                 .concat(extras.map(r => ({ title: r.title, answers: r.answers, explanations: r.explanations || {}, qmeta: r.qmeta || {}, deadline: r.deadline || '' })));
             const done = [], failed = [];
             for (let k = 0; k < items.length; k++) {
@@ -17861,6 +17892,7 @@ let lavUid = 0;
                 fd.append("answers", it.answers);
                 fd.append("explanations", JSON.stringify(it.explanations));
                 if (it.qmeta) fd.append("qmeta", JSON.stringify(it.qmeta));
+                if ((it.sections || []).length) fd.append("sections", JSON.stringify(it.sections));
                 if (k === 0 && HW_TWIN) { try { const tw = await uploadHwTwin(it.title); if (tw) fd.append("twin_set", tw); } catch (e) { failed.push(it.title + ' (유사 문제 세트)'); } }
                 fd.append("old_title", "");
                 Object.entries(common).forEach(([key, v]) => fd.append(key, key === 'deadline' && it.deadline ? it.deadline : v));
@@ -17907,7 +17939,18 @@ let lavUid = 0;
             const needsLines = list.some(a => /[,\s]/.test(a) || !/^[1-5]$|^-$/.test(a));
             return needsLines ? list.map((a, i) => `${i + 1}번 ${a}`).join('\n') : list.join(', ');
         }
+        // 🏷 이름표가 붙어 있으면 정답표 아래에 알려 준다 (2026-12-24 원장님: 과제 하나로 내고 입력 칸에 이름표)
+        function renderHwSections() {
+            const el = document.getElementById('hw-sections-note');
+            if (!el) return;
+            const g = HW_SECTIONS || [];
+            el.classList.toggle('hidden', !g.length);
+            el.innerHTML = g.length ? `🏷 <b>이름표</b> ${g.map(x => `${escapeHtml(x.name)} ${x.start}~${x.start + x.count - 1}`).join(' · ')}
+                <span class="text-gray-400">— 학생 입력 칸에 '${escapeHtml(g[g.length - 1].name)} ${g[g.length - 1].start}'처럼 보입니다.</span>
+                <button type="button" onclick="HW_SECTIONS = []; renderHwSections()" class="text-gray-400 hover:text-white" style="text-decoration:underline">이름표 떼기</button>` : '';
+        }
         function updateHomeworkAnswerCount() {
+            renderHwSections();
             const el = document.getElementById('hw-answers');
             const out = document.getElementById('hw-answers-count');
             if (!el || !out) return;
@@ -18009,7 +18052,7 @@ let lavUid = 0;
             document.getElementById('hw-answers').value = needsLines ? list.map((a, i) => `${i + 1}번 ${a}`).join('\n') : list.join(', ');
             if (missing.length) showToast(`${missing.join(', ')}번은 사진에서 못 읽어 '-'(안 냄)로 두었습니다. 직접 채워 주세요.`);
             // 💡 해설은 정답을 읽은 '그 한 번의 호출'에서 같이 왔다 — 추가 비용 없음
-            HW_EXPLANATIONS = data.explanations || {}; HW_QMETA = {}; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
+            HW_EXPLANATIONS = data.explanations || {}; HW_QMETA = {}; HW_SECTIONS = []; HW_EXPL_AI = new Set(); HW_EXPL_MISSING = [];
             updateHomeworkAnswerCount();
             updateHwExplCount();
             const en = Object.keys(HW_EXPLANATIONS).length;
@@ -18855,6 +18898,19 @@ let lavUid = 0;
         // ── 과제 OMR 제출 (수업·클리닉 공통) ──────────────
         let HW_OMR = { title: '', count: 0, answers: [] };
 
+        // 🏷 문항 이름표(2026-12-24 원장님): 영역마다 번호가 1번부터인 문제지(독서 1~10 · 문학 1~10 …)를 과제 하나로
+        //    냈을 때, 과제 11번을 종이처럼 '문학 1'로 보여 준다. 묶음은 과제 문서의 sections 에 있다.
+        function hwSecOf(title, no) {
+            const pick = l => (l || []).find(x => x && x.title === title);
+            const h = pick(STUDENT_HW_LIST) || pick(ADMIN_HW_LIST);
+            const n = Number(no);
+            return ((h && Array.isArray(h.sections)) ? h.sections : []).find(g => g.first <= n && n < g.first + g.count) || null;
+        }
+        function hwNoLabel(title, no) {
+            const g = hwSecOf(title, no);
+            return g ? `${g.name} ${Number(no) - g.first + g.start}` : String(Number(no));
+        }
+
         function openHomeworkOmr(idx) {
             const h = STUDENT_HW_LIST[idx];
             if (!h) return;
@@ -18979,7 +19035,7 @@ let lavUid = 0;
             const label = unsure ? '모름' : n;
             const size = unsure ? 'text-[10px]' : 'text-base';
             return `<button id="hwomr${p}-btn-${i}-${n}" onclick="pickHomeworkOmr(${i}, '${n}'${p ? ', 2' : ''})"
-                aria-label="${i + 1}번 ${p ? '2차 ' : ''}${unsure ? '모름' : n + '번 선택지'}" style="touch-action: manipulation;"
+                aria-label="${escapeHtml(hwNoLabel(HW_OMR.title, i + 1))}번 ${p ? '2차 ' : ''}${unsure ? '모름' : n + '번 선택지'}" style="touch-action: manipulation;"
                 class="h-11 rounded-lg border font-bold ${size} flex items-center justify-center transition active:scale-95 ${on}">${label}</button>`;
         }
 
@@ -18996,7 +19052,18 @@ let lavUid = 0;
                     문제마다 <b class="text-emerald-300">1차 답</b>(제한 시간 안에 푼 답)과 <b class="text-sky-300">2차 답</b>(시간 제한 없이 다시 푼 답)을 <b>둘 다</b> 골라요. 종이에 적은 그대로!
                     <button onclick="hwCopyFirst()" style="touch-action: manipulation;" class="w-full mt-2 py-2 rounded-lg bg-sky-900/40 border border-sky-800 text-sky-200 text-[12px] font-bold active:bg-sky-900/70">2차 답을 1차와 같게 채우기 <span class="font-normal">— 그다음 바꾼 문제만 고쳐요</span></button>
                 </div>` : '';
-            box.innerHTML = editNote + twoNote + HW_OMR.answers.map((v, i) => {
+            // 🏷 이름표가 붙은 문항: 번호 자리에 '독서 / 1'을 두 줄로, 묶음이 시작하는 곳에는 머리줄
+            const noCell = (i, tone, id) => {
+                const g = hwSecOf(HW_OMR.title, i + 1);
+                return g
+                    ? `<span ${id ? `id="hwomr-no-${i}"` : ''} class="${tone} font-bold shrink-0 text-center tabular-nums" style="width:2.7rem;line-height:1.15"><span class="block truncate" style="font-size:10px">${escapeHtml(g.name)}</span><span class="text-sm">${i + 1 - g.first + g.start}</span></span>`
+                    : `<span ${id ? `id="hwomr-no-${i}"` : ''} class="${tone} text-sm font-bold w-7 shrink-0 text-right tabular-nums">${i + 1}</span>`;
+            };
+            const headOf = i => {
+                const g = hwSecOf(HW_OMR.title, i + 1);
+                return (g && g.first === i + 1) ? `<p class="md:col-span-2 text-[12px] font-black text-sky-200 px-1 pt-2">🏷 ${escapeHtml(g.name)} <span class="font-normal text-gray-400">${g.start}~${g.start + g.count - 1}번</span></p>` : '';
+            };
+            box.innerHTML = editNote + twoNote + HW_OMR.answers.map((v, i) => headOf(i) + (() => {
                 const kind = (HW_OMR.kinds || [])[i];
                 const used = usedOf(i);
                 if (i < lead) return i ? '' : `<p class="text-[12px] text-gray-400 border border-dashed border-gray-700 rounded-xl px-3 py-2">1~${lead}번은 이 과제가 아니에요. <b class="text-white">${lead + 1}번</b>부터 입력해요.</p>`;
@@ -19004,7 +19071,7 @@ let lavUid = 0;
                     return `
                 <div id="hwomr-row-${i}" class="bg-[#12161d] border border-gray-700 rounded-xl px-2.5 py-2">
                     <div class="flex items-center gap-2">
-                        <span class="text-gray-500 text-sm font-bold w-7 shrink-0 text-right tabular-nums">${i + 1}</span>
+                        ${noCell(i, 'text-gray-500')}
                         <span class="text-[12px] text-gray-300 shrink-0">낸 답 <b class="text-white">${escapeHtml(v === OMR_UNSURE ? '모름' : (v || '-'))}</b></span>
                         <span class="text-[11px] text-gray-500 flex-grow">🔒 ${OMR_MAX_EDITS}번 고쳐서 더 못 고쳐요</span>
                         <button onclick="askTeacher('${escAttr(HW_OMR.title)}', ${i + 1}, '${escAttr(HW_OMR.kind || '')}')" class="shrink-0 text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-sky-800 hover:bg-sky-700 text-white">질문하기</button>
@@ -19017,7 +19084,7 @@ let lavUid = 0;
                     return `
                 <div id="hwomr-row-${i}" class="bg-[#12161d] border border-dashed border-gray-700 rounded-xl px-2.5 py-2">
                     <div class="flex items-center gap-2">
-                        <span class="text-gray-600 text-sm font-bold w-7 shrink-0 text-right tabular-nums">${i + 1}</span>
+                        ${noCell(i, 'text-gray-600')}
                         <span class="text-[12px] text-gray-500">답을 내지 않아도 되는 문항이에요.</span>
                     </div>
                 </div>`;
@@ -19045,11 +19112,11 @@ let lavUid = 0;
                     ${pick > 1 ? `<p class="text-[11px] font-bold text-amber-300 pl-9 pt-0.5">${pick}개 고르기</p>` : ''}
                     ${HW_OMR.editing && used ? `<p class="text-[10.5px] text-amber-300/80 pl-9 pt-0.5">이 문항 ${used}번 고침 · ${OMR_MAX_EDITS - used}번 더 고칠 수 있어요</p>` : ''}
                     <div class="flex items-center gap-2">
-                        <span id="hwomr-no-${i}" class="text-gray-400 text-sm font-bold w-7 shrink-0 text-right tabular-nums">${i + 1}</span>
+                        ${noCell(i, 'text-gray-400', true)}
                         ${body}
                     </div>
                 </div>`;
-            }).join('');
+            })()).join('');
             updateHomeworkOmrProgress();
         }
 
@@ -19098,7 +19165,8 @@ let lavUid = 0;
             });
             const no = document.getElementById(`hwomr-no-${idx}`);
             const tone = !hwRowDone(idx) ? 'text-gray-400' : (String(v) === OMR_UNSURE ? 'text-amber-400' : 'text-emerald-400');
-            if (no) no.className = `text-sm font-bold w-7 shrink-0 text-right tabular-nums ${tone}`;
+            if (no) no.className = hwSecOf(HW_OMR.title, idx + 1) ? `font-bold shrink-0 text-center tabular-nums ${tone}`
+                                                                  : `text-sm font-bold w-7 shrink-0 text-right tabular-nums ${tone}`;
         }
 
         function updateHomeworkOmrProgress() {
@@ -19164,11 +19232,11 @@ let lavUid = 0;
             const bad = new Set([...(d.wrongs || []), ...(d.unsure || [])].map(Number));
             const items = [];
             for (let i = 1; i <= total; i++) items.push({ no: i, tag: (meta[String(i)] || {}).tag, bad: bad.has(i) });
-            return weakPartsHtml(items, 'showOmrExplain', 'hw-omr-weak-all', '이번 과제에서');
+            return weakPartsHtml(items, 'showOmrExplain', 'hw-omr-weak-all', '이번 과제에서', n => hwNoLabel(HW_OMR.title, n));
         }
 
         // 퀴즈 · 모의고사도 같은 칸 — items: [{no, tag, bad}], jump: 번호를 눌렀을 때 부를 함수 이름
-        function weakPartsHtml(items, jump, allBoxId, where) {
+        function weakPartsHtml(items, jump, allBoxId, where, lab) {
             if (!items.some(x => x.bad)) return '';
             const by = {}; let untagged = 0;
             for (const it of items) {
@@ -19191,7 +19259,7 @@ let lavUid = 0;
                         <span class="text-[12px] text-gray-300 shrink-0">${t.n}문항 중 <b class="text-rose-300">${t.nos.length}개</b> 틀림</span>
                     </div>
                     <div class="h-1.5 bg-rose-900/60 rounded-full overflow-hidden mt-1"><div class="h-full bg-emerald-500" style="width:${rate}%"></div></div>
-                    <div class="flex flex-wrap gap-1 mt-1">${t.nos.map(n => `<button onclick="${jump}(${n})" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-900/50 border border-rose-700 text-rose-100">${n}번 해설</button>`).join('')}</div>
+                    <div class="flex flex-wrap gap-1 mt-1">${t.nos.map(n => `<button onclick="${jump}(${n})" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-900/50 border border-rose-700 text-rose-100">${lab ? escapeHtml(lab(n)) : n}번 해설</button>`).join('')}</div>
                 </div>`;
             };
             return `<div class="my-2 bg-[#1e2430] border border-rose-800/70 rounded-lg px-3 py-2 text-left">
@@ -19248,8 +19316,8 @@ let lavUid = 0;
             if (!tp || !tp.first || !tp.second) return '';
             const k = tp.kinds || {};
             const chip = (n, cls, mark) => jump
-                ? `<button onclick="showOmrExplain(${Number(n)})" class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${cls}">${Number(n)}번 ${mark}</button>`
-                : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${cls}">${Number(n)}번 ${mark}</span>`;
+                ? `<button onclick="showOmrExplain(${Number(n)})" class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${cls}">${escapeHtml(hwNoLabel(HW_OMR.title, n))}번 ${mark}</button>`
+                : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${cls}">${escapeHtml(hwNoLabel(HW_OMR.title, n))}번 ${mark}</span>`;
             const row = (title, desc, nos, cls, mark) => (nos || []).length ? `<div class="py-1.5">
                     <p class="text-[12.5px] font-bold text-white">${title} <span class="font-normal text-gray-400">${nos.length}개</span></p>
                     <p class="text-[11px] text-gray-400 word-break-keep-all">${desc}</p>
@@ -19287,9 +19355,11 @@ let lavUid = 0;
                     : (isWrong ? 'bg-red-900/50 border-red-600 text-red-200'
                                : 'bg-emerald-900/40 border-emerald-700 text-emerald-200');
                 const mark = isUnsure ? '?' : (isWrong ? '\u2715' : '\u25cb');
+                const sg = hwSecOf(HW_OMR.title, i);      // 🏷 이름표 묶음: 머리줄 + 종이 번호
+                if (sg && sg.first === i) grid += `<p style="grid-column:1/-1" class="text-[11px] font-bold text-sky-200 text-left pt-1">🏷 ${escapeHtml(sg.name)}</p>`;
                 grid += `<button onclick="showOmrExplain(${i})" style="touch-action:manipulation;"
                     class="relative h-12 rounded-lg border font-bold text-xs flex flex-col items-center justify-center transition active:scale-95 ${tone}">
-                    <span class="tabular-nums">${i}</span><span class="text-[13px] leading-none">${mark}</span>
+                    <span class="tabular-nums">${sg ? i - sg.first + sg.start : i}</span><span class="text-[13px] leading-none">${mark}</span>
                     ${hasExpl ? '<span class="absolute top-0.5 right-1 text-[8px] text-sky-300">해설</span>' : ''}
                 </button>`;
             }
@@ -19302,7 +19372,7 @@ let lavUid = 0;
                     ${emoBig(emoOfPct(total ? d.correct / total * 100 : 0))}
                     <p class="text-emerald-300 font-black text-lg text-center mb-1">${(d.two_pass && d.two_pass.first && !d.edited) ? '2차 답으로 ' : ''}${d.correct} / ${total}문항 맞음 (${d.score}점)</p>
                     ${twoPassBoxHtml(d.two_pass, true)}
-                    ${gradeFbHtml(d.feedback, 'showOmrExplain')}
+                    ${gradeFbHtml(d.feedback, 'showOmrExplain', n => hwNoLabel(HW_OMR.title, n))}
                     ${omrWeakHtml(d, total)}
                     ${fixEntryHtml(HW_OMR.title, [...wrongs].filter(n => ((d.omr_kinds || [])[n - 1] || '') !== 'none').length)}
                     ${twinGuide}${twinButtonsHtml(d.twin_set, twinWrongs, HW_OMR.title)}
@@ -19398,7 +19468,7 @@ let lavUid = 0;
             const body = document.getElementById('fix-body');
             document.getElementById('fix-dots').innerHTML = d.items.map(x => {
                 const tone = x.stage === 'done' ? ((x.result === 'ask' || x.result === 'video_ask') ? 'bg-amber-500 text-black' : 'bg-emerald-600 text-white') : (x.no === FIX.show ? 'bg-rose-600 text-white' : 'bg-gray-700 text-gray-300');
-                return `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold ${tone}">${x.no}</span>`;
+                return `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold ${tone}">${escapeHtml(hwNoLabel(FIX.title, x.no))}</span>`;
             }).join('');
             if (!d.items.length) { body.innerHTML = `<div class="py-8 text-center">${emoBig('good')}<p class="text-emerald-300 font-bold">고칠 문제가 없어요. 다 맞았어요! 🎉</p></div>`; return; }
             const it = d.items.find(x => x.no === FIX.show);
@@ -19413,7 +19483,7 @@ let lavUid = 0;
                 return;
             }
             const hint = (n, t) => t ? emoSay(n === 1 ? 'evidence' : 'readall', `💡 <b>힌트 ${n}</b> · ${escapeHtml(t)}`, 'fix-hint border px-3 py-2 text-[14px] leading-relaxed') : '';
-            const prob = it.problem ? `<details class="fix-prob mb-3 rounded-lg border" ${it.stage === 'reason' ? '' : 'open'}><summary class="px-3 py-2 text-[12px] font-bold cursor-pointer">${it.no}번 문제 보기</summary>
+            const prob = it.problem ? `<details class="fix-prob mb-3 rounded-lg border" ${it.stage === 'reason' ? '' : 'open'}><summary class="px-3 py-2 text-[12px] font-bold cursor-pointer">${escapeHtml(hwNoLabel(FIX.title, it.no))}번 문제 보기</summary>
                 <div class="px-3 pb-3 text-[13px] whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">${escapeHtml(it.problem)}</div></details>` : '';
             const mine = it.mine ? (it.kind === 'short' ? it.mine : (it.mine === '?' ? '모름' : it.mine + '번')) : '안 냄';
             let main = '';
@@ -19440,9 +19510,9 @@ let lavUid = 0;
                 main = emoBig(asked ? 'ask' : 'good') + `<p class="mb-3 text-center text-base font-black ${asked ? 'text-amber-300' : 'text-emerald-300'}">${okMsg}</p>`
                     + (it.result === 'video_ask' ? '<p class="mb-3 text-center text-[12px] text-gray-300">영상이 올라오면 알려 드릴게요. 다음 문제로 넘어가요.</p>' : '')
                     + (it.explanation && !['explain', 'ask', 'video', 'video_ask'].includes(it.result) ? `<div class="fix-expl mb-3 rounded-lg border px-3 py-2"><p class="fix-expl-h text-[12px] font-bold text-emerald-300 mb-1">📖 해설로 한 번 더 확인</p><div class="text-[13px] whitespace-pre-wrap leading-relaxed">${escapeHtml(it.explanation)}</div></div>` : '')
-                    + `<button onclick="fixNext()" class="w-full py-3 rounded-lg bg-rose-600 text-white font-black">${d.current ? `다음 문제 (${d.current}번) →` : '결과 보기'}</button>`;
+                    + `<button onclick="fixNext()" class="w-full py-3 rounded-lg bg-rose-600 text-white font-black">${d.current ? `다음 문제 (${escapeHtml(hwNoLabel(FIX.title, d.current))}번) →` : '결과 보기'}</button>`;
             }
-            body.innerHTML = `<div class="flex items-center justify-between mb-2"><p class="text-lg font-black text-white">${it.no}번</p><p class="text-[12px] text-gray-400">처음 낸 답: ${escapeHtml(String(mine))} · ${d.done}/${d.total} 끝</p></div>${prob}${main}`;
+            body.innerHTML = `<div class="flex items-center justify-between mb-2"><p class="text-lg font-black text-white">${escapeHtml(hwNoLabel(FIX.title, it.no))}번</p><p class="text-[12px] text-gray-400">처음 낸 답: ${escapeHtml(String(mine))} · ${d.done}/${d.total} 끝</p></div>${prob}${main}`;
         }
         function fixVideoAsk() {
             const v = ((document.getElementById('fix-vblk') || {}).value || '').trim();
@@ -19509,7 +19579,7 @@ let lavUid = 0;
                 : (isWrong ? '<span class="text-red-300">틀림</span>' : '<span class="text-emerald-300">맞음</span>');
             box.innerHTML = `
                 <div class="flex justify-between items-center mb-1">
-                    <p class="text-sm font-bold text-white">${no}번 ${verdict}</p>
+                    <p class="text-sm font-bold text-white">${escapeHtml(hwNoLabel(HW_OMR.title, no))}번 ${verdict}</p>
                     <button onclick="document.getElementById('hw-omr-explain').classList.add('hidden')" class="text-gray-500 hover:text-white text-xs">닫기</button>
                 </div>
                 <p class="text-[11px] text-gray-400 mb-1">내 답: ${escapeHtml(String(mineLabel))}</p>
@@ -19535,7 +19605,7 @@ let lavUid = 0;
             const d = r.data || {};
             if (d.need_photo) {
                 out.innerHTML = `${emoSay('where', escapeHtml(d.detail || '문제를 사진으로 찍어 보내 줘.'), 'gf-hint')}
-                    <label class="gf-hint-btn" style="display:flex;align-items:center;justify-content:center">📷 ${no}번 문제 사진 찍기
+                    <label class="gf-hint-btn" style="display:flex;align-items:center;justify-content:center">📷 ${escapeHtml(hwNoLabel(HW_OMR.title, no))}번 문제 사진 찍기
                     <input type="file" accept="image/*" capture="environment" style="display:none" onchange="hwHintPhoto(${no}, this)"></label>`;
                 return;
             }
