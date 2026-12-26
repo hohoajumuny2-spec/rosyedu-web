@@ -5257,9 +5257,16 @@
                                  이름표를 누르면 그 클리닉을 고치거나 지운다. -->
                             <div id="cl-week-view">
                                 <p class="text-[11px] text-gray-500 mb-3">빈 칸을 누르면 그 요일·시간에 학생을 넣습니다. 이름을 누르면 고치거나 지웁니다.</p>
+                                <!-- 🏖 방학 시간표(2026-12-26 원장님): 토 · 일 없이, 월수금은 15:30부터 · 화목은 14:00부터 -->
+                                <div class="flex items-center gap-1 mb-2 flex-wrap">
+                                    <button onclick="setClinicMode('normal')" id="cl-mode-normal" class="px-3 py-1.5 rounded text-xs font-bold bg-sky-600 text-white">평소 시간표</button>
+                                    <button onclick="setClinicMode('vac')" id="cl-mode-vac" class="px-3 py-1.5 rounded text-xs font-bold bg-gray-700 text-gray-300">🏖 방학 시간표</button>
+                                    <span id="cl-mode-note" class="text-[11px] text-gray-400"></span>
+                                </div>
                                 <div class="overflow-x-auto rounded-lg border border-gray-700">
                                     <table id="cl-grid" class="w-full text-xs border-collapse"></table>
                                 </div>
+                                <div id="cl-vac-out" class="hidden mt-2"></div>
                                 <button onclick="addClinicTimeRow()" class="mt-2 text-[11px] text-sky-300 hover:text-sky-200 font-bold">+ 다른 시간 추가</button>
                             </div>
 
@@ -8040,8 +8047,42 @@ let lavUid = 0;
                 `${x.date} ${x.attended ? '✅ 참여' : '❌ 불참'}${x.memo ? ' · ' + x.memo : ''}`).join('\n') || '아직 기록이 없습니다.'));
         }
 
+        // 🏖 방학 시간표 (2026-12-26 원장님): 방학 동안 학생별 클리닉 시간을 다시 잡는다.
+        //    토 · 일은 없고, 월 · 수 · 금은 15:30부터, 화 · 목은 14:00부터 1시간 간격. 마지막 시작은 저녁 6시쯤.
+        //    요일 번호는 CLINIC_DAYS 와 같다(0=월). 고른 시간표는 이 브라우저에 기억한다.
+        const CLINIC_VAC_MWF = ['15:30', '16:30', '17:30', '18:30'];
+        const CLINIC_VAC_TT = ['14:00', '15:00', '16:00', '17:00', '18:00'];
+        const CLINIC_VAC = { 0: CLINIC_VAC_MWF, 1: CLINIC_VAC_TT, 2: CLINIC_VAC_MWF, 3: CLINIC_VAC_TT, 4: CLINIC_VAC_MWF };
+        let CLINIC_MODE = 'normal';
+        try { if (localStorage.getItem('clinicGridMode') === 'vac') CLINIC_MODE = 'vac'; } catch (e) {}
+        function setClinicMode(m) {
+            CLINIC_MODE = m === 'vac' ? 'vac' : 'normal';
+            try { localStorage.setItem('clinicGridMode', CLINIC_MODE); } catch (e) {}
+            renderClinicGrid();
+        }
+        // 방학 시간표에 있는 칸인지 — 원장님이 '+ 다른 시간 추가'로 더한 시간은 월~금 모두 열린다
+        function clinicVacOpen(wd, t) {
+            return !!CLINIC_VAC[wd] && (CLINIC_VAC[wd].includes(t) || CLINIC_EXTRA_TIMES.includes(t));
+        }
+        // 방학 시간표 밖에 잡혀 있는 매주 클리닉 (예전 시간 그대로인 학생)
+        function clinicVacOutside() {
+            return CLINIC_ROWS.filter(x => x.kind !== 'once' && !clinicVacOpen(Number(x.weekday) || 0, x.time || ''))
+                .sort((a, b) => (Number(a.weekday) || 0) - (Number(b.weekday) || 0) || String(a.time).localeCompare(String(b.time)));
+        }
+        async function deleteVacOutside() {
+            const out = clinicVacOutside();
+            if (!out.length) return;
+            if (!confirm(`방학 시간표 밖에 잡혀 있는 매주 클리닉 ${out.length}개를 지웁니다. 되돌릴 수 없습니다.\n\n`
+                + out.slice(0, 15).map(x => `· ${CLINIC_DAYS[Number(x.weekday) || 0]} ${x.time || ''} ${x.student_name || ''}`).join('\n') + (out.length > 15 ? `\n… 외 ${out.length - 15}개` : ''))) return;
+            const r = await adminPost('/api/admin/clinic/delete_many', { ids: out.map(x => x.id) });
+            if (!r.ok || !r.data.success) return alert((r.data && r.data.detail) || r.message || '지우지 못했습니다.');
+            showToast(`시간표 밖 클리닉 ${r.data.count}개를 지웠어요.`);
+            refreshClinics();
+        }
+
         /** 격자의 시간 줄 — 기본 시간대에, 실제로 쓰이는 시간을 더해서 차례대로. */
         function clinicTimeRows() {
+            if (CLINIC_MODE === 'vac') return [...new Set([...CLINIC_VAC_MWF, ...CLINIC_VAC_TT, ...CLINIC_EXTRA_TIMES])].sort();
             const used = CLINIC_ROWS.filter(x => x.kind !== 'once').map(x => x.time).filter(Boolean);
             return [...new Set([...CLINIC_BASE_TIMES, ...used, ...CLINIC_EXTRA_TIMES])].sort();
         }
@@ -8059,6 +8100,22 @@ let lavUid = 0;
             const table = document.getElementById('cl-grid');
             if (!table) return;
             const times = clinicTimeRows();
+            const vac = CLINIC_MODE === 'vac';
+            const days = CLINIC_DAYS.map((d, wd) => ({ d, wd })).filter(x => !vac || x.wd < 5);      // 방학 시간표는 토 · 일 없음
+            const on = 'px-3 py-1.5 rounded text-xs font-bold bg-sky-600 text-white', off = 'px-3 py-1.5 rounded text-xs font-bold bg-gray-700 text-gray-300';
+            const bN = document.getElementById('cl-mode-normal'), bV = document.getElementById('cl-mode-vac'), note = document.getElementById('cl-mode-note');
+            if (bN) bN.className = vac ? off : on;
+            if (bV) bV.className = vac ? on : off;
+            if (note) note.textContent = vac ? '월·수·금 15:30~18:30 · 화·목 14:00~18:00 (1시간 간격) · 토·일 없음' : '';
+            const outBox = document.getElementById('cl-vac-out');
+            if (outBox) {
+                const out = vac ? clinicVacOutside() : [];
+                outBox.classList.toggle('hidden', !out.length);
+                outBox.innerHTML = out.length ? `<div class="bg-[#1e2430] border border-gray-700 rounded-lg px-3 py-2">
+                    <p class="text-[11px] text-amber-300 font-bold mb-1">방학 시간표 밖에 잡혀 있는 클리닉 ${out.length}개 <span class="font-normal text-gray-400">— 이름을 누르면 시간을 옮기거나 지울 수 있어요</span></p>
+                    <div class="flex flex-wrap gap-1 mb-2">${out.map(x => `<button onclick="openClinicPick({id:'${escAttr(x.id)}'})" class="bg-sky-900/60 hover:bg-sky-800 text-sky-100 rounded px-1.5 py-1 text-[11px]">${CLINIC_DAYS[Number(x.weekday) || 0]} ${escapeHtml(x.time || '')} · ${escapeHtml(x.student_name || '')}</button>`).join('')}</div>
+                    <button onclick="deleteVacOutside()" class="text-[11px] text-gray-400 hover:text-white" style="text-decoration:underline">시간표 밖 클리닉 모두 지우기</button></div>` : '';
+            }
             // 요일·시간별로 누가 오는지 미리 모아둔다
             const cell = {};
             CLINIC_ROWS.filter(x => x.kind !== 'once').forEach(x => {
@@ -8067,12 +8124,17 @@ let lavUid = 0;
             });
             const head = `<thead><tr>
                 <th class="sticky left-0 bg-[#1b2130] text-gray-400 font-bold p-2 text-[11px] border border-gray-700 w-16">시간</th>
-                ${CLINIC_DAYS.map(d => `<th class="bg-[#1b2130] text-sky-300 font-bold p-2 text-[11px] border border-gray-700 min-w-[86px]">${d}</th>`).join('')}
+                ${days.map(x => `<th class="bg-[#1b2130] text-sky-300 font-bold p-2 text-[11px] border border-gray-700 min-w-[86px]">${x.d}</th>`).join('')}
             </tr></thead>`;
             const body = times.map(t => `<tr>
                 <th class="sticky left-0 bg-[#1b2130] text-gray-300 font-bold p-2 text-[11px] border border-gray-700 whitespace-nowrap">${escapeHtml(t)}</th>
-                ${CLINIC_DAYS.map((_, wd) => {
+                ${days.map(({ wd }) => {
                     const list = cell[`${wd}|${t}`] || [];
+                    // 🏖 방학 시간표에 없는 칸(월 14:00 · 화 15:30 …)은 막아 둔다. 예전에 잡힌 이름은 고칠 수 있게 보여 준다.
+                    if (vac && !clinicVacOpen(wd, t)) {
+                        return `<td class="border border-gray-700 align-top p-1" style="background:rgba(0,0,0,.28)">${list.map(x => `<button onclick="openClinicPick({id:'${escAttr(x.id)}'})"
+                            class="block w-full text-left bg-gray-700 text-gray-300 rounded px-1.5 py-1 mb-1 truncate" title="방학 시간표 밖 — 눌러서 시간을 옮기세요">${escapeHtml(x.student_name || '')}</button>`).join('')}</td>`;
+                    }
                     // 💡 이름표는 그 클리닉을 고치는 것이라, 칸 전체에 걸린 '새로 넣기'가
                     //    같이 열리지 않도록 여기서 이벤트를 멈춘다.
                     const chips = list.map(x => `<button onclick="event.stopPropagation(); openClinicPick({id:'${escAttr(x.id)}'})"
