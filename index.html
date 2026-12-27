@@ -351,6 +351,23 @@
         .hero-snow i { position: absolute; top: -12px; border-radius: 50%; background: #BFCBDD; animation: hero-snow-fall linear infinite; }
         @keyframes hero-snow-fall { to { transform: translate3d(var(--sx, 20px), 720px, 0); } }
         @media (prefers-reduced-motion: reduce) { .hero-snow { display: none; } }
+        /* 커리큘럼(첫 화면) — 원장님이 관리자 화면에서 적은 단계를 차례로 보여 준다 */
+        .cur-wrap { width: 100%; max-width: 64rem; margin: 0 auto; padding: 72px 0 24px; text-align: left; }
+        .cur-eyebrow { font-size: 13px; font-weight: 800; color: var(--hm-green); letter-spacing: .02em; }
+        .cur-title { margin-top: 10px; font-size: clamp(1.9rem, 4.4vw, 2.9rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.15; color: var(--hm-text); word-break: keep-all; }
+        .cur-intro { margin-top: 14px; max-width: 40rem; font-size: 15.5px; line-height: 1.65; color: var(--hm-text-muted); word-break: keep-all; }
+        .cur-steps { margin-top: 34px; }
+        .cur-step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px; border-radius: 18px; background: var(--hm-surface); border: 1px solid var(--hm-border-strong); }
+        .cur-step + .cur-step { margin-top: 26px; }
+        .cur-step + .cur-step::before { content: ''; position: absolute; left: 40px; top: -27px; width: 2px; height: 26px; background: var(--hm-green); }
+        .cur-step .no { font-size: 12.5px; font-weight: 800; color: var(--hm-green); letter-spacing: .04em; }
+        .cur-step h3 { margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: -.035em; color: var(--hm-text); word-break: keep-all; }
+        .cur-step .desc { margin-top: 10px; font-size: 14.5px; line-height: 1.65; color: var(--hm-text-muted); word-break: keep-all; white-space: pre-wrap; }
+        .cur-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; align-content: start; }
+        .cur-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border-radius: 12px; background: #FFF4EC; border: 1px solid #FBE3D3;
+            font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.35; color: #1A2332; word-break: keep-all; }
+        .cur-item small { flex: none; padding: 3px 8px; border-radius: 6px; background: #fff; border: 1px solid #F7CDB3; font-size: 11.5px; font-weight: 800; color: #E0591A; }
+        @media (min-width: 900px) { .cur-step { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 28px; padding: 28px; } }
         #land-pop { position: fixed; inset: 0; z-index: 140; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(20, 24, 33, .5); }
         #land-pop.on { display: flex; }
         #land-pop .card { width: 100%; max-width: 380px; max-height: 88vh; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .45); }
@@ -2661,6 +2678,7 @@
         <div class="flex justify-between items-center px-4 md:px-8 py-4">
             <div class="nav-logo text-xl md:text-2xl font-black text-white cursor-pointer" onclick="goHome()"><img class="lg-img" src="logo-light.png" alt="로지에듀 LOGYEDU" width="147" height="30"><span class="lg-word">로지에듀<span class="text-blue-500 lg-star">*</span></span></div>
             <div class="hidden lg:flex gap-6 items-center text-sm font-bold text-gray-300">
+                <button id="nav-cur" onclick="scrollToSection('curriculum-section')" class="nav-word nav-marketing hover:text-blue-400 hidden">커리큘럼</button>
                 <button onclick="scrollToSection('intro-section')" class="nav-word nav-marketing hover:text-blue-400">프로그램 소개</button>
                 <button onclick="scrollToSection('guide-section')" class="nav-word nav-marketing hover:text-blue-400">이용 안내</button>
                 <button onclick="openProgram('board'); loadBoard();" class="nav-word hover:text-blue-400">공지사항</button>
@@ -2709,6 +2727,7 @@
         </div>
 
         <div id="mobile-menu" class="hidden flex-col bg-[#151922] border-t border-gray-800 text-sm font-bold text-gray-300 shadow-xl">
+            <button id="nav-cur-m" onclick="scrollToSection('curriculum-section'); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-blue-400 w-full hidden">커리큘럼</button>
             <button onclick="scrollToSection('intro-section'); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-blue-400 w-full">프로그램 소개</button>
             <button onclick="scrollToSection('guide-section'); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-blue-400 w-full">이용 안내</button>
             <button onclick="openProgram('board'); loadBoard(); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-blue-400 w-full">공지사항</button>
@@ -2886,6 +2905,8 @@
             </div>
         </div>
 
+        <!-- 커리큘럼 — 원장님이 관리자 화면(공지 탭)에서 적으면 나온다. 비어 있으면 보이지 않는다 -->
+        <div id="curriculum-section" class="cur-wrap hidden"></div>
         <div id="intro-section" class="w-full max-w-5xl mx-auto py-24 text-left border-t border-gray-800">
             <h2 class="text-3xl font-bold text-blue-400 mb-3"><i class="fa-solid fa-circle-info mr-2"></i>프로그램 소개</h2>
             <p class="text-gray-400 mb-10">로지에듀 AI 스마트 프로그램에서 학생이 할 수 있는 모든 것을 하나씩 자세히 소개합니다. 천천히 스크롤하며 살펴보세요.</p>
@@ -5726,6 +5747,12 @@
                             <button id="bd-submit-admin" onclick="createBoardAdmin()" class="w-full bg-gray-600 hover:bg-gray-500 py-2 text-white font-bold rounded transition shadow-lg">공지 등록</button>
                             <div id="admin-board-view-list" class="mt-4 h-64 overflow-auto text-white space-y-2"></div>
                         </div>
+                        <!-- 💡 2026-12-27 원장님: 첫 화면 커리큘럼 — 단계 · 설명 · 교재와 강좌를 직접 적는다 -->
+                        <div class="bg-[#151922] p-6 rounded">
+                            <h3 class="text-white font-bold mb-1">첫 화면 커리큘럼</h3>
+                            <p class="text-[11px] text-gray-500 mb-3">로그인 전 첫 화면에 단계별로 나옵니다. 단계가 하나도 없으면 첫 화면에 나오지 않습니다. 교재 · 강좌는 한 줄에 하나씩 적고, 앞에 <b>[강좌]</b>처럼 대괄호를 붙이면 꼬리표가 됩니다.</p>
+                            <div id="cur-editor"><p class="text-xs text-gray-500">불러오는 중…</p></div>
+                        </div>
                     </div>
 
                     <!-- 레벨업 룰렛 -->
@@ -7724,7 +7751,12 @@ let lavUid = 0;
             renderAvatarCard();
         }
 
-        function scrollToSection(id) { const e = document.getElementById(id); if(e) window.scrollTo({top: e.offsetTop - 80, behavior: 'smooth'}); if(window.location.hash!=='#home') window.location.hash='home'; }
+        // 💡 2026-12-27: 처음 들어온 화면(주소에 #home이 아직 없을 때)에서는 주소가 바뀌며 화면이 맨 위로 돌아가 버려 첫 클릭이 먹지 않았다.
+        //    주소를 먼저 바꾸고, 화면이 자리 잡은 뒤에 내려간다.
+        function scrollToSection(id) {
+            const go = () => { const e = document.getElementById(id); if (e) window.scrollTo({top: e.offsetTop - 80, behavior: 'smooth'}); };
+            if (window.location.hash !== '#home') { window.location.hash = 'home'; setTimeout(go, 150); } else go();
+        }
         // 💡 상단 머리글 높이는 로그인 여부·아바타·이름 길이에 따라 68px에서 150px까지 달라진다.
         //    그래서 메뉴 높이를 숫자로 고정하면 아래쪽 항목(로그아웃)이 화면 밖으로 밀려
         //    아예 누를 수가 없었다. 열 때마다 남은 화면만큼만 차지하도록 직접 재서 정한다.
@@ -11459,7 +11491,7 @@ let lavUid = 0;
             if(id==='admin-exam'){loadAdminExams();}
             if(id==='admin-lecture'){loadAdminLectures();}
             if(id==='admin-hw'){loadAdminHWList();}
-            if(id==='admin-board'){loadAdminBoardList();}
+            if(id==='admin-board'){loadAdminBoardList(); loadCurriculumEditor();}
             if(id==='admin-roulette'){loadRouletteAdmin();}
             if(id==='admin-knowledge'){loadKnowledgeList(); loadAiGuidelines();}
             if(id==='admin-grade'){initGradeForTab();}
@@ -11774,6 +11806,21 @@ let lavUid = 0;
             }
             box.innerHTML = h;
         }
+        function renderCurriculum(cur) {
+            const box = document.getElementById('curriculum-section');
+            const steps = (cur && cur.steps) || [];
+            if (!box) return;
+            box.classList.toggle('hidden', !steps.length);
+            ['nav-cur', 'nav-cur-m'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.toggle('hidden', !steps.length); });
+            if (!steps.length) { box.innerHTML = ''; return; }
+            box.innerHTML = `<p class="cur-eyebrow">커리큘럼</p>
+                <h2 class="cur-title">${escapeHtml(cur.title || '로지에듀 커리큘럼')}</h2>
+                ${cur.intro ? `<p class="cur-intro">${escapeHtml(cur.intro)}</p>` : ''}
+                <div class="cur-steps">${steps.map((st, i) => `<section class="cur-step">
+                    <div><p class="no">${i + 1}단계</p><h3>${escapeHtml(st.name)}</h3>${st.desc ? `<p class="desc">${escapeHtml(st.desc)}</p>` : ''}</div>
+                    <div class="cur-items">${(st.items || []).map(it => `<div class="cur-item">${it.tag ? `<small>${escapeHtml(it.tag)}</small>` : ''}<span>${escapeHtml(it.name)}</span></div>`).join('')}</div>
+                </section>`).join('')}</div>`;
+        }
         async function loadLanding() {
             let d;
             try { d = await (await fetch(`${API_URL}/api/landing`)).json(); } catch (e) { return; }
@@ -11784,6 +11831,7 @@ let lavUid = 0;
                 news.innerHTML = '<div class="hd"><i></i>공지 새 글</div>' + d.notices.map(n => `<button type="button" onclick="landGoBoard()"><span class="d">${escapeHtml(n.date)} ${escapeHtml(n.day)}</span><span class="t">${escapeHtml(n.title)}</span></button>`).join('');
                 news.classList.remove('hidden');
             }
+            renderCurriculum(d.curriculum);
             if (d.season === 'winter') landSnow();
             const p = d.popup, home = document.getElementById('home-view');
             if (!p || currentUser || !home || home.classList.contains('hidden') || home.style.display === 'none') return;
@@ -17277,6 +17325,55 @@ let lavUid = 0;
                         <button onclick="deleteBoardPost('${escAttr(p.id)}')" class="text-red-400 text-xs bg-red-900/30 hover:bg-red-900/50 px-3 py-1 rounded transition">삭제</button>
                     </span></div>`);
             } catch (e) {}
+        }
+
+        // ── 첫 화면 커리큘럼 적기 (2026-12-27 원장님) ──
+        let CUR_EDIT = null;   // {title, intro, steps: [{name, desc, text}]}
+        const CUR_IN = 'w-full p-2 mb-2 bg-gray-800 text-white rounded outline-none border border-gray-600 focus:border-blue-500';
+        async function loadCurriculumEditor() {
+            const box = document.getElementById('cur-editor');
+            if (!box) return;
+            const r = await adminGet('/api/admin/landing/curriculum');
+            if (!r.ok) { box.innerHTML = `<p class="text-xs text-red-300">${escapeHtml(r.message)}</p>`; return; }
+            const c = r.data.curriculum || {};
+            CUR_EDIT = { title: c.title || '', intro: c.intro || '',
+                steps: (c.steps || []).map(st => ({ name: st.name || '', desc: st.desc || '', text: (st.items || []).map(it => (it.tag ? `[${it.tag}] ` : '') + it.name).join('\n') })) };
+            renderCurEditor();
+        }
+        function renderCurEditor() {
+            const box = document.getElementById('cur-editor'), c = CUR_EDIT;
+            if (!box || !c) return;
+            const small = 'text-[11px] px-2 py-1 rounded transition font-bold';
+            box.innerHTML = `<label class="text-[11px] text-sky-300 font-bold block mb-1">큰 제목 (비우면 '로지에듀 커리큘럼')</label>
+                <input value="${escAttr(c.title)}" oninput="CUR_EDIT.title = this.value" maxlength="60" placeholder="예) 수능까지 이어지는 로지에듀 국어" class="${CUR_IN}">
+                <label class="text-[11px] text-sky-300 font-bold block mb-1">소개 글 (선택)</label>
+                <textarea oninput="CUR_EDIT.intro = this.value" maxlength="300" rows="2" placeholder="커리큘럼을 한두 줄로 소개해 주세요" class="${CUR_IN}">${escapeHtml(c.intro)}</textarea>
+                ${c.steps.map((st, i) => `<div class="bg-gray-800 rounded p-3 mb-2" style="border:1px solid #374151">
+                    <div class="flex items-center gap-1 mb-2"><b class="text-sm text-white" style="margin-right:auto">${i + 1}단계</b>
+                        <button onclick="curMove(${i}, -1)" ${i ? '' : 'disabled'} class="${small} text-gray-300 bg-gray-700" title="위로">▲</button>
+                        <button onclick="curMove(${i}, 1)" ${i < c.steps.length - 1 ? '' : 'disabled'} class="${small} text-gray-300 bg-gray-700" title="아래로">▼</button>
+                        <button onclick="curRemove(${i})" class="${small} text-red-400 bg-red-900/30">삭제</button></div>
+                    <input value="${escAttr(st.name)}" oninput="CUR_EDIT.steps[${i}].name = this.value" maxlength="40" placeholder="단계 이름" class="${CUR_IN}" style="background:#111827">
+                    <textarea oninput="CUR_EDIT.steps[${i}].desc = this.value" maxlength="300" rows="2" placeholder="이 단계에서 무엇을 하는지" class="${CUR_IN}" style="background:#111827">${escapeHtml(st.desc)}</textarea>
+                    <textarea oninput="CUR_EDIT.steps[${i}].text = this.value" rows="3" placeholder="교재 · 강좌를 한 줄에 하나씩\n[강좌] 이름  ← 대괄호는 꼬리표" class="${CUR_IN}" style="background:#111827; margin-bottom:0">${escapeHtml(st.text)}</textarea>
+                </div>`).join('')}
+                <div class="flex gap-2 mt-2">
+                    <button onclick="curAdd()" class="bg-gray-600 hover:bg-gray-500 py-2 px-3 text-white font-bold rounded transition text-sm">+ 단계 추가</button>
+                    <button onclick="saveCurriculum()" class="bg-blue-600 hover:bg-blue-700 py-2 px-3 text-white font-bold rounded transition text-sm" style="flex:1">커리큘럼 저장</button>
+                </div>`;
+        }
+        function curAdd() { if (CUR_EDIT.steps.length >= 12) return alert('단계는 12개까지 넣을 수 있어요.'); CUR_EDIT.steps.push({ name: '', desc: '', text: '' }); renderCurEditor(); }
+        function curRemove(i) { const st = CUR_EDIT.steps[i]; if ((st.name || st.desc || st.text) && !confirm(`${i + 1}단계를 지울까요?`)) return; CUR_EDIT.steps.splice(i, 1); renderCurEditor(); }
+        function curMove(i, d) { const a = CUR_EDIT.steps, j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; renderCurEditor(); }
+        async function saveCurriculum() {
+            const body = { title: CUR_EDIT.title, intro: CUR_EDIT.intro,
+                steps: CUR_EDIT.steps.map(st => ({ name: st.name, desc: st.desc, items: String(st.text || '').split('\n').map(x => x.trim()).filter(Boolean) })) };
+            const r = await adminPost('/api/admin/landing/curriculum', body);
+            if (!r.ok) return alert(r.message);
+            const n = (r.data.curriculum.steps || []).length;
+            showToast(n ? `커리큘럼 ${n}단계를 저장했어요. 첫 화면에 바로 나옵니다.` : '커리큘럼을 비웠어요. 첫 화면에 나오지 않습니다.');
+            renderCurriculum(r.data.curriculum);
+            loadCurriculumEditor();
         }
 
         async function setLandingPopup(id) {
