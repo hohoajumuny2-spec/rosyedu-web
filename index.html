@@ -17640,14 +17640,30 @@ let lavUid = 0;
             const anyExpl = secs.some(x => Object.keys(x.explanations || {}).length);
             // 영역별 해설지 PDF(독서 · 문학 · 문법이 저마다 1번부터): 영역 하나가 과제 하나, 번호는 종이 그대로 (2026-12-24)
             const own = secs.length > 0 && secs.every(x => x.own_numbers);
-            document.getElementById('makerpick-sub').innerText = own
+            // 날짜별 워크북 해설(DAY 1 ~ DAY 7, 날마다 1번부터): 날마다 과제를 따로 내고 마감도 하루씩 잡는다 (2026-12-27 원장님)
+            const perDay = own && secs.length > 1 && secs.every(x => x.per_day);
+            // 첫 마감은 오늘 밤 23:59 (2026-12-27 원장님: 마감일은 오늘 밤부터)
+            const firstDue = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+            document.getElementById('makerpick-sub').innerText = perDay
+                ? `'${data.title || '해설지'}' — ${secs[0].title} ~ ${secs[secs.length - 1].title} · 모두 ${data.total}문항. 날마다 과제가 따로(같은 묶음으로) 나가서, 학생은 그날 것만 입력합니다. 번호는 종이 그대로 날마다 1번부터입니다. 낼 날만 골라도 됩니다.`
+                : own
                 ? `'${data.title || '해설지'}' — ${secs.map(x => x.title).join(' · ')} · 모두 ${data.total}문항. 과제 하나로 나가고, 학생 입력 칸에는 종이처럼 '${secs[0].title} 1' · '${secs[secs.length - 1].title} 1' 이름표가 붙습니다. 영역마다 따로 내려면 아래에서 바꾸세요.`
                 : `'${data.title || '문제지'}' — ${secs.length}부분 · 모두 ${data.total}문항. 낼 부분을 고르세요. 여러 개 고르면 부분마다 과제가 따로(같은 묶음으로) 나가서, 학생은 그날 부분만 입력합니다. 다르게 나누려면 아래 ✂️를 쓰세요.`;
             const dated = secs.some(x => x.date);
             const cut = secs.some(x => x.due !== undefined);
             const renum = secs.some(x => x.renumbered && !x.own_numbers);
             document.getElementById('makerpick-opts').innerHTML = [
-                own && secs.length > 1 ? `<div><span class="block text-[11px] text-gray-400 mb-0.5">과제 나누기</span>
+                perDay ? `<div><span class="block text-[11px] text-gray-400 mb-0.5">과제 나누기</span>
+                    <label class="flex items-center gap-2"><input type="radio" name="makerpick-own" value="each" checked class="accent-sky-500"> <b>날마다 과제 따로</b> <span class="text-[11px] text-gray-400">(같은 묶음 · 과제마다 1번부터)</span></label>
+                    <label class="flex items-center gap-2"><input type="radio" name="makerpick-own" value="one" class="accent-sky-500"> 과제 하나로 <span class="text-[11px] text-gray-400">(입력 칸에 '${escapeHtml(secs[0].title)} 1' 같은 이름표)</span></label></div>
+                    <label class="flex items-center gap-2 flex-wrap"><input type="checkbox" id="makerpick-day-due" checked class="w-4 h-4 accent-sky-500">
+                        <span><b>마감 자동</b> — 고른 첫 날은</span>
+                        <input type="date" id="makerpick-day0" value="${firstDue}" class="p-1 bg-gray-800 text-white rounded border border-gray-600 text-xs">
+                        <input type="time" id="makerpick-day-time" value="23:59" class="p-1 bg-gray-800 text-white rounded border border-gray-600 text-xs">
+                        <span>그 뒤로</span>
+                        <input type="number" id="makerpick-day-every" min="1" max="31" value="1" class="w-14 p-1 bg-gray-800 text-white rounded border border-gray-600 text-xs">
+                        <span>일마다</span></label>`
+                : own && secs.length > 1 ? `<div><span class="block text-[11px] text-gray-400 mb-0.5">과제 나누기</span>
                     <label class="flex items-center gap-2"><input type="radio" name="makerpick-own" value="one" checked class="accent-sky-500"> <b>과제 하나로</b> <span class="text-[11px] text-gray-400">(입력 칸에 '${escapeHtml(secs[0].title)} 1' 같은 이름표)</span></label>
                     <label class="flex items-center gap-2"><input type="radio" name="makerpick-own" value="each" class="accent-sky-500"> 영역마다 과제 따로 <span class="text-[11px] text-gray-400">(같은 묶음 · 과제마다 1번부터)</span></label></div>` : '',
                 makerCutBox(cut),
@@ -17823,8 +17839,21 @@ let lavUid = 0;
             const withExpl = opt('makerpick-expl') ? opt('makerpick-expl').checked : true;
             const dueOn = opt('makerpick-due') && opt('makerpick-due').checked;
             const dueTime = (opt('makerpick-due-time') && opt('makerpick-due-time').value) || '23:59';
+            // 날짜별 워크북: 고른 첫 날 마감을 기준으로 DAY 번호 차이만큼 뒤로 (DAY 1 · 3만 골라도 이틀 차이)
+            const dayDue = opt('makerpick-day-due') && opt('makerpick-day-due').checked;
+            const day0 = dayDue ? opt('makerpick-day0').value : '';
+            if (dayDue && !day0) return alert('첫 날 마감 날짜를 골라 주세요.');
+            const dayTime = (opt('makerpick-day-time') && opt('makerpick-day-time').value) || '23:59';
+            const dayEvery = Math.max(1, +(opt('makerpick-day-every') || {}).value || 1);
             closeModal('makerpick-modal');
             let secs = pick.map(i => makerShape(MAKER.sections[i], keepPaper, withExpl, dueOn ? dueTime : '')).filter(Boolean);
+            if (dayDue && secs.length) {
+                const base = secs[0].day || 1;
+                secs.forEach((x, k) => {
+                    const d = new Date(day0 + 'T00:00'); d.setDate(d.getDate() + Math.max(0, x.day ? x.day - base : k) * dayEvery);
+                    x.deadline = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${dayTime}`;
+                });
+            }
             const name = x => [MAKER.title, x.title].filter(Boolean).join(' ').trim();
             let tags = [];
             const merged = secs.length > 1 && secs.every(x => x.own_numbers) && !document.querySelector('input[name="makerpick-own"][value="each"]:checked');
