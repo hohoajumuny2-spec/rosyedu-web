@@ -19480,8 +19480,12 @@ let lavUid = 0;
             showModal('fix');
             const r = await adminPostPublic('/api/homework/fix', { student_name: currentUser.name, title });
             if (!r.ok) { document.getElementById('fix-body').innerHTML = `<p class="text-center text-rose-300 py-10">${escapeHtml(r.message)}</p>`; return; }
-            FIX.data = r.data; FIX.show = r.data.current; renderFix();
+            FIX.data = r.data; FIX.show = fixCurrent(r.data); renderFix();
         }
+        // 💡 2026-12-27 원장님: [이 문제는 나중에 한 번 더 풀어보기] — 지금 고치지 않고 넘어간다. 넘긴 문항은 남은 문항으로 남는다.
+        //    남은 것이 모두 넘긴 문항이면 한 문항을 바로 띄우지 않고 목록을 보여 준다(고를 수도, 닫을 수도 있게).
+        function fixCurrent(d) { return d.only_later ? null : d.current; }
+        function fixShow(no) { FIX.flash = null; FIX.track = null; FIX.watched = false; FIX.pick = new Set(); FIX.show = no; renderFix(); }
         function closeFix() { closeModal('fix-modal'); }
         async function fixDo(action, value) {
             const no = FIX && FIX.show;
@@ -19495,10 +19499,11 @@ let lavUid = 0;
             FIX.flash = action === 'answer' ? (last.ok ? 'ok' : 'no') : null;
             // 맞혔거나 한 문항을 끝냈으면 그 문항을 잠깐 더 보여 주고 [다음 문제]로 넘어간다
             const it = r.data.items.find(x => x.no === no);
-            FIX.show = (it && it.stage === 'done') ? no : r.data.current;
+            FIX.show = (it && it.stage === 'done') ? no : (action === 'later' ? fixCurrent(r.data) : (it && it.later ? no : r.data.current));
+            if (action === 'later') showToast('나중에 한 번 더 풀 문제로 남겨 뒀어요.');
             renderFix();
         }
-        function fixNext() { FIX.flash = null; FIX.track = null; FIX.watched = false; FIX.show = FIX.data.current; renderFix(); }
+        function fixNext() { FIX.flash = null; FIX.track = null; FIX.watched = false; FIX.show = fixCurrent(FIX.data); renderFix(); }
         // 해설을 봐도 모르겠을 때 두 갈래: 🙋 선생님께 물어보기 · 🎬 영상으로 이해하기 (2026-12-20 원장님)
         function fixTrack(t) { FIX.track = FIX.track === t ? null : t; renderFix(); }
         function fixWatch(url) { FIX.watched = true; openExplainVideo(url); renderFix(); }
@@ -19544,10 +19549,19 @@ let lavUid = 0;
             const body = document.getElementById('fix-body');
             document.getElementById('fix-dots').innerHTML = d.items.map(x => {
                 const tone = x.stage === 'done' ? ((x.result === 'ask' || x.result === 'video_ask') ? 'bg-amber-500 text-black' : 'bg-emerald-600 text-white') : (x.no === FIX.show ? 'bg-rose-600 text-white' : 'bg-gray-700 text-gray-300');
-                return `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold ${tone}">${escapeHtml(hwNoLabel(FIX.title, x.no))}</span>`;
+                return `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold ${tone}">${x.later ? '⏳' : ''}${escapeHtml(hwNoLabel(FIX.title, x.no))}</span>`;
             }).join('');
             if (!d.items.length) { body.innerHTML = `<div class="py-8 text-center">${emoBig('good')}<p class="text-emerald-300 font-bold">고칠 문제가 없어요. 다 맞았어요! 🎉</p></div>`; return; }
             const it = d.items.find(x => x.no === FIX.show);
+            if (!it && !d.finished) {
+                const left = d.items.filter(x => x.stage !== 'done');
+                body.innerHTML = `<div class="text-center py-4">
+                    <p class="text-lg font-black text-white mb-1">⏳ 나중에 한 번 더 풀 문제 ${left.length}개</p>
+                    <p class="text-sm text-gray-300 mb-3">${d.done ? `${d.total}문항 중 ${d.done}문항을 고쳤어요. ` : ''}남겨 둔 문제는 언제든 다시 열어 풀 수 있어요.</p>
+                    <div class="space-y-2 mb-3">${left.map(x => `<button onclick="fixShow(${x.no})" style="touch-action:manipulation" class="w-full py-3 rounded-lg bg-gray-800 border border-gray-600 hover:border-sky-500 text-white font-bold text-sm">${escapeHtml(hwNoLabel(FIX.title, x.no))}번 지금 풀어보기</button>`).join('')}</div>
+                    <button onclick="closeFix()" class="px-6 py-2.5 rounded-lg bg-emerald-600 text-white font-bold">닫기</button></div>`;
+                return;
+            }
             if (!it) {
                 const c = {}; d.items.forEach(x => { c[x.result] = (c[x.result] || 0) + 1; });
                 const lab = { hint1: '힌트 1로 고침', hint2: '힌트 2로 고침', explain: '해설 보고 이해', video: '영상 보고 이해', ask: '선생님께 질문', video_ask: '영상 해설 부탁' };
@@ -19586,9 +19600,13 @@ let lavUid = 0;
                 main = emoBig(asked ? 'ask' : 'good') + `<p class="mb-3 text-center text-base font-black ${asked ? 'text-amber-300' : 'text-emerald-300'}">${okMsg}</p>`
                     + (it.result === 'video_ask' ? '<p class="mb-3 text-center text-[12px] text-gray-300">영상이 올라오면 알려 드릴게요. 다음 문제로 넘어가요.</p>' : '')
                     + (it.explanation && !['explain', 'ask', 'video', 'video_ask'].includes(it.result) ? `<div class="fix-expl mb-3 rounded-lg border px-3 py-2"><p class="fix-expl-h text-[12px] font-bold text-emerald-300 mb-1">📖 해설로 한 번 더 확인</p><div class="text-[13px] whitespace-pre-wrap leading-relaxed">${escapeHtml(it.explanation)}</div></div>` : '')
-                    + `<button onclick="fixNext()" class="w-full py-3 rounded-lg bg-rose-600 text-white font-black">${d.current ? `다음 문제 (${escapeHtml(hwNoLabel(FIX.title, d.current))}번) →` : '결과 보기'}</button>`;
+                    + `<button onclick="fixNext()" class="w-full py-3 rounded-lg bg-rose-600 text-white font-black">${d.current ? (d.only_later ? '나중에 풀 문제 보기 →' : `다음 문제 (${escapeHtml(hwNoLabel(FIX.title, d.current))}번) →`) : '결과 보기'}</button>`;
             }
-            body.innerHTML = `<div class="flex items-center justify-between mb-2"><p class="text-lg font-black text-white">${escapeHtml(hwNoLabel(FIX.title, it.no))}번</p><p class="text-[12px] text-gray-400">처음 낸 답: ${escapeHtml(String(mine))} · ${d.done}/${d.total} 끝</p></div>${prob}${main}`;
+            // 넘긴 문항만 남았을 때는 다시 넘길 것 없이 목록으로 돌아간다
+            const laterBtn = it.stage === 'done' ? '' : (d.only_later
+                ? `<button onclick="fixShow(null)" style="touch-action:manipulation" class="w-full mt-3 py-2.5 rounded-lg bg-gray-800 border border-gray-600 text-gray-300 font-bold text-sm">← 나중에 풀 문제 목록으로</button>`
+                : `<button onclick="fixDo('later')" style="touch-action:manipulation" class="w-full mt-3 py-2.5 rounded-lg bg-gray-800 border border-gray-600 text-gray-300 font-bold text-sm">⏳ 이 문제는 나중에 한 번 더 풀어보기</button>`);
+            body.innerHTML = `<div class="flex items-center justify-between mb-2"><p class="text-lg font-black text-white">${escapeHtml(hwNoLabel(FIX.title, it.no))}번</p><p class="text-[12px] text-gray-400">처음 낸 답: ${escapeHtml(String(mine))} · ${d.done}/${d.total} 끝</p></div>${prob}${main}${laterBtn}`;
         }
         function fixVideoAsk() {
             const v = ((document.getElementById('fix-vblk') || {}).value || '').trim();
@@ -19625,7 +19643,7 @@ let lavUid = 0;
             const rows = (r.data.rows || []).filter(x => x.wrong);
             if (!rows.length) { body.innerHTML = '<p class="text-center text-gray-400 py-8">틀린 문항이 있는 학생이 아직 없어요.</p>'; return; }
             const fin = rows.filter(x => x.finished).length;
-            body.innerHTML = `<p class="text-[12px] text-gray-400 mb-2">다 고친 학생 ${fin}/${rows.length}명 · 점수는 처음 낸 그대로이고, 고친 과정만 보여요.</p>
+            body.innerHTML = `<p class="text-[12px] text-gray-400 mb-2">다 고친 학생 ${fin}/${rows.length}명 · 점수는 처음 낸 그대로이고, 고친 과정만 보여요. ⏳ = 학생이 '나중에 한 번 더 풀어보기'로 넘긴 문항</p>
                 <table class="w-full text-[12.5px]"><thead><tr class="text-gray-400 text-left border-b border-gray-700">
                     <th class="py-1.5">학생</th><th>고침</th><th title="힌트 1 · 힌트 2로 스스로 고친 문항">힌트로</th><th title="해설을 보고 한 줄 써서 끝낸 문항">해설로</th><th title="해설 영상을 보고 한 줄 써서 끝낸 문항">영상으로</th><th title="🎬 = 영상 해설 부탁">질문</th><th>남은 문항</th></tr></thead><tbody>
                 ${rows.map(x => `<tr class="border-b border-gray-800">
@@ -19635,7 +19653,7 @@ let lavUid = 0;
                     <td class="text-gray-200">${x.counts.explain || 0}</td>
                     <td class="text-gray-200">${x.counts.video || 0}</td>
                     <td class="${(x.asked || []).length ? 'text-amber-300 font-bold' : 'text-gray-500'}">${(x.asked || []).length ? x.asked.map(n => ((x.video_asked || []).includes(n) ? '🎬' : '') + n).join(', ') + '번' : '-'}</td>
-                    <td class="text-gray-400">${x.started ? ((x.pending || []).join(', ') || '-') : '<span class="text-rose-300">시작 안 함</span>'}</td></tr>`).join('')}
+                    <td class="text-gray-400">${x.started ? ((x.pending || []).map(n => ((x.later || []).includes(n) ? '⏳' : '') + n).join(', ') || '-') : '<span class="text-rose-300">시작 안 함</span>'}</td></tr>`).join('')}
                 </tbody></table>`;
         }
 
