@@ -351,6 +351,50 @@
         .hero-snow i { position: absolute; top: -12px; border-radius: 50%; background: #BFCBDD; animation: hero-snow-fall linear infinite; }
         @keyframes hero-snow-fall { to { transform: translate3d(var(--sx, 20px), 720px, 0); } }
         @media (prefers-reduced-motion: reduce) { .hero-snow { display: none; } }
+        /* 💡 2026-12-28 원장님: 첫 화면이 프로그램 홍보가 되게 — 바로가기 칸 · 수업 영상 · 자주 묻는 질문 */
+        .land-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 44px; }
+        .land-quick > * { display: flex; align-items: flex-start; gap: 12px; min-height: 74px; padding: 15px 16px; border-radius: 14px; text-align: left; text-decoration: none;
+            background: var(--hm-surface); border: 1px solid var(--hm-border); color: var(--hm-text); transition: border-color .15s, transform .15s; }
+        .land-quick > .hidden { display: none; }
+        .land-quick > *:hover { border-color: #F26A21; transform: translateY(-1px); }
+        .land-quick .ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #FFF1E7; color: #E0591A; font-size: 15px; }
+        .land-quick .tx { flex: 1; min-width: 0; }
+        .land-quick b { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; word-break: keep-all; }
+        .land-quick small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: var(--hm-text-muted); word-break: keep-all; }
+        .land-quick .go { flex: none; align-self: center; font-size: 12px; color: var(--hm-text-faint); }
+        .land-quick .main { background: #1A2332; border-color: #1A2332; color: #fff; grid-column: span var(--span2, 1); }
+        .land-quick .main small { color: #C8CFDA; } .land-quick .main .go { color: #FF9A62; }
+        .land-quick .main .ic { background: #F26A21; color: #fff; }
+        @media (max-width: 899px) { .land-quick > * { flex-direction: column; gap: 9px; padding: 14px; } .land-quick .go { display: none; } .land-quick .main { flex-direction: row; align-items: center; } .land-quick .main .go { display: block; } }
+        @media (min-width: 900px) { .land-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .land-quick .main { grid-column: span var(--span3, 1); } }
+        .land-sec-eyebrow { font-size: 13px; font-weight: 800; color: #E0591A; letter-spacing: .02em; }
+        .land-sec-title { margin-top: 8px; font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.18; color: var(--hm-text); word-break: keep-all; }
+        .land-sec-sub { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--hm-text-muted); word-break: keep-all; }
+        .land-videos { margin-top: 64px; text-align: left; }
+        .land-vgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 22px; }
+        .land-vmain { position: relative; display: block; width: 100%; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; background: #000; }
+        .land-vmain img, .land-vrow .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .land-vmain .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 16px; background: linear-gradient(transparent, rgba(0,0,0,.85)); color: #fff; text-align: left;
+            font-size: 17px; font-weight: 800; letter-spacing: -.03em; line-height: 1.35; word-break: keep-all; }
+        .land-vmain .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: #F26A21; color: #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+        .land-vlist { display: grid; gap: 8px; align-content: start; }
+        .land-vrow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; border-radius: 14px; text-align: left; background: var(--hm-surface); border: 1px solid var(--hm-border); color: var(--hm-text); }
+        .land-vrow:hover { border-color: #F26A21; }
+        .land-vrow .th { position: relative; flex: none; width: 112px; aspect-ratio: 16/9; border-radius: 9px; overflow: hidden; background: #000; }
+        .land-vrow .th.s { width: 46px; aspect-ratio: 9/16; margin: 0 33px; }
+        .land-vrow b { display: block; font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; word-break: keep-all; }
+        .land-vrow small { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; color: #E0591A; }
+        @media (min-width: 900px) { .land-vgrid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; } }
+        .land-faq { width: 100%; max-width: 64rem; margin: 0 auto; padding: 72px 0 96px; text-align: left; border-top: 1px solid var(--hm-border); }
+        .land-faq-list { margin-top: 26px; border-top: 1px solid var(--hm-border); }
+        .land-faq details { border-bottom: 1px solid var(--hm-border); }
+        .land-faq summary { display: flex; align-items: center; gap: 12px; padding: 18px 4px; cursor: pointer; list-style: none; font-size: 16.5px; font-weight: 800; letter-spacing: -.03em; color: var(--hm-text); word-break: keep-all; }
+        .land-faq summary::-webkit-details-marker { display: none; }
+        .land-faq summary::before { content: 'Q'; flex: none; width: 26px; height: 26px; border-radius: 8px; background: #FFF1E7; color: #E0591A; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+        .land-faq summary::after { content: '+'; margin-left: auto; font-size: 22px; font-weight: 400; color: var(--hm-text-faint); }
+        .land-faq details[open] summary::after { content: '−'; }
+        .land-faq .a { padding: 0 4px 20px 42px; font-size: 15px; line-height: 1.7; color: var(--hm-text-muted); white-space: pre-wrap; word-break: keep-all; }
         /* 커리큘럼(첫 화면) — 원장님이 관리자 화면에서 적은 단계를 차례로 보여 준다 */
         .cur-wrap { width: 100%; max-width: 64rem; margin: 0 auto; padding: 72px 0 24px; text-align: left; }
         .cur-eyebrow { font-size: 13px; font-weight: 800; color: var(--hm-green); letter-spacing: .02em; }
@@ -2796,7 +2840,23 @@
                 </div>
             </div>
 
-            <div style="margin-top:3rem">
+            <!-- 💡 2026-12-28 원장님: 로그인만 빠른 화면이 아니라 프로그램을 알리는 화면으로 — 바로가기 칸 -->
+            <div class="land-quick" id="land-quick">
+                <button type="button" class="main" onclick="goToDashboard()"><span class="ic"><i class="fa-solid fa-right-to-bracket"></i></span><span class="tx"><b>스마트 학습실 입장</b><small>로그인하고 바로 공부 시작</small></span><span class="go"><i class="fa-solid fa-arrow-right"></i></span></button>
+                <button type="button" onclick="landGoBoard()"><span class="ic"><i class="fa-solid fa-bullhorn"></i></span><span class="tx"><b>공지사항</b><small>학원 소식 · 일정 안내</small></span><span class="go"><i class="fa-solid fa-arrow-right"></i></span></button>
+                <button type="button" id="quick-cur" class="hidden" onclick="scrollToSection('curriculum-section')"><span class="ic"><i class="fa-solid fa-route"></i></span><span class="tx"><b>커리큘럼</b><small>단계별 수업 흐름</small></span><span class="go"><i class="fa-solid fa-arrow-right"></i></span></button>
+                <button type="button" id="quick-video" class="hidden" onclick="scrollToSection('land-videos')"><span class="ic"><i class="fa-solid fa-circle-play"></i></span><span class="tx"><b>수업 영상</b><small>원장님 수업 미리 보기</small></span><span class="go"><i class="fa-solid fa-arrow-right"></i></span></button>
+                <button type="button" onclick="scrollToSection('intro-section')"><span class="ic"><i class="fa-solid fa-layer-group"></i></span><span class="tx"><b>프로그램 소개</b><small>무엇을 할 수 있는지 하나씩</small></span><span class="go"><i class="fa-solid fa-arrow-right"></i></span></button>
+                <button type="button" onclick="scrollToSection('guide-section')"><span class="ic"><i class="fa-solid fa-book-open"></i></span><span class="tx"><b>이용 안내</b><small>로그인 · 과제 내는 방법</small></span><span class="go"><i class="fa-solid fa-arrow-right"></i></span></button>
+                <button type="button" id="quick-faq" onclick="scrollToSection('faq-section')"><span class="ic"><i class="fa-solid fa-circle-question"></i></span><span class="tx"><b>자주 묻는 질문</b><small>처음 쓰는 분이 많이 묻는 것</small></span><span class="go"><i class="fa-solid fa-arrow-right"></i></span></button>
+                <button type="button" onclick="openProgram('inquiry'); loadInquiries();"><span class="ic"><i class="fa-solid fa-comment-dots"></i></span><span class="tx"><b>문의 사항</b><small>궁금한 점 남기기</small></span><span class="go"><i class="fa-solid fa-arrow-right"></i></span></button>
+                <a href="https://logyedu.com/student#timetable" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-calendar-days"></i></span><span class="tx"><b>시간표</b><small>학원 홈페이지에서 보기</small></span><span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+                <a href="https://logyedu.com/consult" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-headset"></i></span><span class="tx"><b>상담 예약</b><small>학원 홈페이지에서 예약</small></span><span class="go"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+            </div>
+            <!-- 수업 영상 — 원장님이 관리자 화면에서 '첫 화면에 보이기'를 켠 영상만 나온다. 없으면 보이지 않는다 -->
+            <div id="land-videos" class="land-videos hidden"></div>
+
+            <div style="margin-top:3.5rem">
                 <p class="hero-sub text-center text-[13px] font-bold mb-3">프로그램은 이렇게 씁니다</p>
                 <!-- 프로그램 화면 미리보기 — 실제로 어떻게 쓰는지 차례로 보여준다.
                      나중에 진짜 녹화 영상을 쓰려면 아래 video 에 파일만 걸면 된다. -->
@@ -3234,7 +3294,7 @@
             </div>
         </div>
 
-        <div id="guide-section" class="w-full max-w-5xl mx-auto py-24 text-left border-t border-gray-800 mb-20">
+        <div id="guide-section" class="w-full max-w-5xl mx-auto py-24 text-left border-t border-gray-800">
             <h2 class="text-3xl font-bold text-emerald-400 mb-3"><i class="fa-solid fa-book-open mr-2"></i>이용 안내</h2>
             <p class="text-gray-400 mb-10">실제로 어떻게 사용하는지, 단계별로 자세히 안내해 드립니다.</p>
             <div class="space-y-5 md:space-y-6">
@@ -3382,6 +3442,9 @@
             </div>
             </div>
         </div>
+
+        <!-- 자주 묻는 질문 — 원장님이 관리자 화면(공지 탭)에서 고친다. 고친 적이 없으면 이용 안내에서 뽑은 기본 질문이 나온다 -->
+        <div id="faq-section" class="land-faq"></div>
 
         <script>
             // 💡 프로그램 소개/이용 안내 카드가 화면에 들어올 때마다 하나씩 나타나도록 —
@@ -5517,6 +5580,7 @@
                             </select>
                             <p class="text-[11px] text-gray-400 mb-1">받는 반 — 안 고르면 모든 학생에게 보입니다</p>
                             <div id="lec-target-class" class="class-picker bg-gray-800 rounded border border-gray-600 p-2 mb-3"></div>
+                            <label class="text-[12px] text-gray-300 mb-3" style="display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="lec-featured" style="margin-top:3px"><span><b class="text-white">첫 화면에 보이기</b> — 로그인하지 않은 사람(학부모 · 새 학생)도 봅니다. 홍보로 보여 줘도 되는 영상만 켜 주세요. 반을 고른 영상은 켤 수 없고, 8개까지 나옵니다.</span></label>
                             <button onclick="createLecture()" id="lec-save-btn" class="w-full bg-purple-600 hover:bg-purple-700 py-2 text-white font-bold rounded">등록</button>
                             <button onclick="cancelEditLecture()" id="lec-cancel-btn" class="hidden w-full mt-2 bg-gray-700 py-2 text-white font-bold rounded">고치기 취소</button>
                         </div>
@@ -5783,6 +5847,12 @@
                             <h3 class="text-white font-bold mb-1">첫 화면 커리큘럼</h3>
                             <p class="text-[11px] text-gray-500 mb-3">로그인 전 첫 화면에 단계별로 나옵니다. 단계가 하나도 없으면 첫 화면에 나오지 않습니다. 교재 · 강좌는 한 줄에 하나씩 적고, 앞에 <b>[강좌]</b>처럼 대괄호를 붙이면 꼬리표가 됩니다.</p>
                             <div id="cur-editor"><p class="text-xs text-gray-500">불러오는 중…</p></div>
+                        </div>
+                        <!-- 💡 2026-12-28 원장님: 첫 화면 '자주 묻는 질문' -->
+                        <div class="bg-[#151922] p-6 rounded">
+                            <h3 class="text-white font-bold mb-1">첫 화면 자주 묻는 질문</h3>
+                            <p class="text-[11px] text-gray-500 mb-3">로그인 전 첫 화면 맨 아래에 나옵니다. 처음에는 이용 안내에서 뽑은 기본 질문이 들어 있습니다. 수업 · 상담 · 교습비처럼 학원에 관한 질문은 원장님이 직접 적어 주세요. 모두 지우고 저장하면 첫 화면에서 사라집니다.</p>
+                            <div id="faq-editor"><p class="text-xs text-gray-500">불러오는 중…</p></div>
                         </div>
                     </div>
 
@@ -11522,7 +11592,7 @@ let lavUid = 0;
             if(id==='admin-exam'){loadAdminExams();}
             if(id==='admin-lecture'){loadAdminLectures();}
             if(id==='admin-hw'){loadAdminHWList();}
-            if(id==='admin-board'){loadAdminBoardList(); loadCurriculumEditor();}
+            if(id==='admin-board'){loadAdminBoardList(); loadCurriculumEditor(); loadFaqEditor();}
             if(id==='admin-roulette'){loadRouletteAdmin();}
             if(id==='admin-knowledge'){loadKnowledgeList(); loadAiGuidelines();}
             if(id==='admin-grade'){initGradeForTab();}
@@ -11842,7 +11912,8 @@ let lavUid = 0;
             const steps = (cur && cur.steps) || [];
             if (!box) return;
             box.classList.toggle('hidden', !steps.length);
-            ['nav-cur', 'nav-cur-m'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.toggle('hidden', !steps.length); });
+            ['nav-cur', 'nav-cur-m', 'quick-cur'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.toggle('hidden', !steps.length); });
+            landQuickFit();
             if (!steps.length) { box.innerHTML = ''; return; }
             box.innerHTML = `<p class="cur-eyebrow">커리큘럼</p>
                 <h2 class="cur-title">${escapeHtml(cur.title || '로지에듀 커리큘럼')}</h2>
@@ -11852,11 +11923,58 @@ let lavUid = 0;
                     <div class="cur-items">${(st.items || []).map(it => `<div class="cur-item">${it.tag ? `<small>${escapeHtml(it.tag)}</small>` : ''}<span>${escapeHtml(it.name)}</span></div>`).join('')}</div>
                 </section>`).join('')}</div>`;
         }
+        // 자주 묻는 질문 — 원장님이 고친 적이 없을 때 보여 주는 기본 질문(아래 '이용 안내'에 이미 적힌 내용만 담았다)
+        const FAQ_DEFAULT = [
+            { q: '로그인은 어떻게 하나요?', a: '오른쪽 위(휴대폰은 메뉴 ☰ 안)의 [로그인]을 누른 뒤, 원장님이 등록해 주신 학교 · 학년 · 본명을 입력하면 들어갑니다.\n명부에 이름이 없거나 정보가 다르면 들어갈 수 없으니, 그때는 원장님께 등록을 부탁해 주세요.' },
+            { q: '휴대폰이나 태블릿에서도 쓸 수 있나요?', a: '똑같이 쓸 수 있습니다. 화면 아래 메뉴(홈 · 과제 · 공부 · AI 국최 · 나)로 바로 옮겨 다니고, 사진 첨부나 문제 촬영도 그대로 됩니다.' },
+            { q: '과제는 어떻게 내나요?', a: '[과제 제출]에서 낼 과제를 고른 뒤 화면 OMR에 답을 칠하거나, 종이 OMR 답안지 · 손글씨를 사진으로 올립니다.\n문제지에 있는 QR을 휴대폰으로 찍으면 그 과제 화면으로 바로 들어갑니다.' },
+            { q: '새 과제나 채점 결과를 알림으로 받을 수 있나요?', a: '로그인하면 뜨는 창에서 [알림 받을래요] → [허용]을 누르면 됩니다.\n아이폰 · 아이패드는 사파리에서 [홈 화면에 추가]를 먼저 하고, 바탕화면에 생긴 로지에듀 아이콘으로 들어와야 알림을 켤 수 있습니다.' },
+            { q: '궁금한 점은 어디에 물어보나요?', a: '[문의 사항]에 남기면 원장님이 확인하고 답해 드립니다.' },
+        ];
+        // 바로가기 칸 수가 바뀌어도(커리큘럼 · 영상 · 질문이 있을 때만 나온다) 마지막 줄이 비지 않게 '입장' 칸의 너비로 맞춘다
+        function landQuickFit() {
+            const box = document.getElementById('land-quick');
+            if (!box) return;
+            const n = [...box.children].filter(e => !e.classList.contains('hidden')).length;
+            box.style.setProperty('--span3', 1 + (3 - n % 3) % 3);
+            box.style.setProperty('--span2', 1 + n % 2);
+        }
+        function renderLandFaq(faq) {
+            const box = document.getElementById('faq-section'), quick = document.getElementById('quick-faq');
+            if (!box) return;
+            const list = Array.isArray(faq) ? faq : FAQ_DEFAULT;      // null = 고친 적 없음 → 기본 질문, [] = 원장님이 비움 → 안 보임
+            box.classList.toggle('hidden', !list.length);
+            if (quick) quick.classList.toggle('hidden', !list.length);
+            landQuickFit();
+            box.innerHTML = !list.length ? '' : `<p class="land-sec-eyebrow">FAQ</p><h2 class="land-sec-title">자주 묻는 질문</h2>
+                <div class="land-faq-list">${list.map((it, i) => `<details${i ? '' : ' open'}><summary>${escapeHtml(it.q)}</summary><div class="a">${escapeHtml(it.a)}</div></details>`).join('')}</div>`;
+        }
+        function landPlay(i) { const v = (LANDING && LANDING.videos) || []; if (v[i]) lecPlayer(v.filter(x => x.kind === v[i].kind), v.filter(x => x.kind === v[i].kind).indexOf(v[i]), v[i].kind === 'short', null); }
+        function renderLandVideos(videos) {
+            const box = document.getElementById('land-videos'), quick = document.getElementById('quick-video');
+            const v = videos || [];
+            if (!box) return;
+            box.classList.toggle('hidden', !v.length);
+            if (quick) quick.classList.toggle('hidden', !v.length);
+            landQuickFit();
+            if (!v.length) { box.innerHTML = ''; return; }
+            // 큰 칸에는 가로 영상을 먼저(없으면 첫 영상)
+            let top = v.findIndex(x => x.kind !== 'short'); if (top < 0) top = 0;
+            const img = x => `<img src="https://i.ytimg.com/vi/${escAttr(x.youtube_id)}/hqdefault.jpg" alt="" loading="lazy">`;
+            const rest = v.map((x, i) => i === top ? '' : `<button type="button" class="land-vrow" onclick="landPlay(${i})"><span class="th${x.kind === 'short' ? ' s' : ''}">${img(x)}</span><span><b>${escapeHtml(x.title)}</b><small>${x.kind === 'short' ? '⚡ 짧은 영상' : '▶ 수업 영상'}</small></span></button>`).join('');
+            box.innerHTML = `<p class="land-sec-eyebrow">수업 영상</p><h2 class="land-sec-title">원장님 수업을 미리 만나 보세요</h2>
+                <p class="land-sec-sub">누르면 이 화면에서 바로 틀어 줍니다.</p>
+                <div class="land-vgrid"${rest ? '' : ' style="grid-template-columns:minmax(0,1fr);max-width:760px"'}><button type="button" class="land-vmain" onclick="landPlay(${top})" aria-label="${escAttr(v[top].title)} 틀기">${img(v[top])}<span class="play"><i class="fa-solid fa-play"></i></span><span class="cap">${escapeHtml(v[top].title)}</span></button>
+                ${rest ? `<div class="land-vlist">${rest}</div>` : ''}</div>`;
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => renderLandFaq(null)); else setTimeout(() => { if (!LANDING) renderLandFaq(null); }, 0);
         async function loadLanding() {
             let d;
             try { d = await (await fetch(`${API_URL}/api/landing`)).json(); } catch (e) { return; }
             if (!d || !d.success) return;
             LANDING = d;
+            renderLandVideos(d.videos);
+            renderLandFaq(d.faq === undefined ? null : d.faq);
             const news = document.getElementById('hero-news');
             if (news && (d.notices || []).length) {
                 news.innerHTML = '<div class="hd"><i></i>공지 새 글</div>' + d.notices.map(n => `<button type="button" onclick="landGoBoard()"><span class="d">${escapeHtml(n.date)} ${escapeHtml(n.day)}</span><span class="t">${escapeHtml(n.title)}</span></button>`).join('');
@@ -17356,6 +17474,53 @@ let lavUid = 0;
                         <button onclick="deleteBoardPost('${escAttr(p.id)}')" class="text-red-400 text-xs bg-red-900/30 hover:bg-red-900/50 px-3 py-1 rounded transition">삭제</button>
                     </span></div>`);
             } catch (e) {}
+        }
+
+        // ── 첫 화면 자주 묻는 질문 고치기 (2026-12-28 원장님) ──
+        let FAQ_EDIT = null, FAQ_SAVED = false;   // [{q, a}] · 저장한 적이 있는지
+        async function loadFaqEditor() {
+            const box = document.getElementById('faq-editor');
+            if (!box) return;
+            const r = await adminGet('/api/admin/landing/faq');
+            if (!r.ok) { box.innerHTML = `<p class="text-xs text-red-300">${escapeHtml(r.message)}</p>`; return; }
+            FAQ_SAVED = Array.isArray(r.data.faq);
+            FAQ_EDIT = (FAQ_SAVED ? r.data.faq : FAQ_DEFAULT).map(it => ({ q: it.q, a: it.a }));
+            renderFaqEditor();
+        }
+        function renderFaqEditor() {
+            const box = document.getElementById('faq-editor');
+            if (!box || !FAQ_EDIT) return;
+            const small = 'text-[11px] px-2 py-1 rounded transition font-bold';
+            box.innerHTML = `<p class="text-[11px] mb-2" style="color:${FAQ_SAVED ? '#6ee7b7' : '#fbbf24'}">${FAQ_SAVED ? '원장님이 저장한 질문이 첫 화면에 나오고 있습니다.' : '아직 저장한 적이 없어 기본 질문이 나오고 있습니다. 고친 뒤 저장해 주세요.'}</p>
+                ${FAQ_EDIT.map((it, i) => `<div class="bg-gray-800 rounded p-3 mb-2" style="border:1px solid #374151">
+                    <div class="flex items-center gap-1 mb-2"><b class="text-sm text-white" style="margin-right:auto">질문 ${i + 1}</b>
+                        <button onclick="faqMove(${i}, -1)" ${i ? '' : 'disabled'} class="${small} text-gray-300 bg-gray-700" title="위로">▲</button>
+                        <button onclick="faqMove(${i}, 1)" ${i < FAQ_EDIT.length - 1 ? '' : 'disabled'} class="${small} text-gray-300 bg-gray-700" title="아래로">▼</button>
+                        <button onclick="faqRemove(${i})" class="${small} text-red-400 bg-red-900/30">삭제</button></div>
+                    <input value="${escAttr(it.q)}" oninput="FAQ_EDIT[${i}].q = this.value" maxlength="80" placeholder="질문" class="${CUR_IN}" style="background:#111827">
+                    <textarea oninput="FAQ_EDIT[${i}].a = this.value" maxlength="600" rows="3" placeholder="답" class="${CUR_IN}" style="background:#111827">${escapeHtml(it.a)}</textarea>
+                </div>`).join('')}
+                <div class="flex gap-2 mt-2">
+                    <button onclick="faqAdd()" class="bg-gray-600 hover:bg-gray-500 py-2 px-3 text-white font-bold rounded transition text-sm">+ 질문 추가</button>
+                    <button onclick="saveFaq()" class="bg-blue-600 hover:bg-blue-700 py-2 px-3 text-white font-bold rounded transition text-sm" style="flex:1">자주 묻는 질문 저장</button>
+                </div>`;
+        }
+        function faqAdd() { if (FAQ_EDIT.length >= 12) return alert('질문은 12개까지 넣을 수 있어요.'); FAQ_EDIT.push({ q: '', a: '' }); renderFaqEditor(); }
+        function faqRemove(i) { const it = FAQ_EDIT[i]; if ((it.q || it.a) && !confirm(`질문 ${i + 1}을 지울까요?`)) return; FAQ_EDIT.splice(i, 1); renderFaqEditor(); }
+        function faqMove(i, d) { const j = i + d; if (j < 0 || j >= FAQ_EDIT.length) return; [FAQ_EDIT[i], FAQ_EDIT[j]] = [FAQ_EDIT[j], FAQ_EDIT[i]]; renderFaqEditor(); }
+        async function saveFaq() {
+            const half = FAQ_EDIT.filter(it => !!it.q.trim() !== !!it.a.trim()).length;
+            if (half && !confirm(`질문이나 답 한쪽만 적은 것이 ${half}개 있어요. 그 줄은 빼고 저장할까요?`)) return;
+            const items = FAQ_EDIT.filter(it => it.q.trim() && it.a.trim());
+            if (!items.length && !confirm('질문이 하나도 없으면 첫 화면에서 자주 묻는 질문이 사라집니다. 그대로 저장할까요?')) return;
+            try {
+                const res = await fetch(`${API_URL}/api/admin/landing/faq`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items }) });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.detail || `[${res.status}]`);
+                FAQ_SAVED = true; FAQ_EDIT = data.faq.map(it => ({ q: it.q, a: it.a }));
+                renderFaqEditor(); renderLandFaq(data.faq);
+                showToast(items.length ? '자주 묻는 질문을 저장했어요. 첫 화면에 바로 나옵니다.' : '저장했어요. 첫 화면에서 자주 묻는 질문을 내렸습니다.');
+            } catch (e) { alert('저장하지 못했습니다: ' + e.message); }
         }
 
         // ── 첫 화면 커리큘럼 적기 (2026-12-27 원장님) ──
@@ -24742,7 +24907,11 @@ let lavUid = 0;
             const short = first.kind === 'short';
             const list = short ? LECTURES.filter(l => l.kind === 'short')
                 : (lecGroups(LECTURES.filter(l => l.kind !== 'short')).find(g => g.name === (first.group || '')) || { items: [first] }).items;
-            let at = Math.max(0, list.findIndex(l => l.id === id));
+            lecPlayer(list, Math.max(0, list.findIndex(l => l.id === id)), short, lid => lecMarkSeen(lid), renderLectures);
+        }
+        // 재생 화면 — 학생의 수업 영상과 첫 화면(로그인 전)의 영상이 함께 쓴다. onShow: 틀 때마다(본 영상 표시), onClose: 닫을 때
+        function lecPlayer(list, at, short, onShow, onClose) {
+            if (!list.length || at < 0) return;
             const wrap = document.createElement('div');
             wrap.id = 'lec-player';
             // 💡 학생 화면은 밝은 테마라 text-white · bg-gray 같은 색 이름이 다른 색으로 바뀐다 — 어두운 재생 화면의 색은 직접 적는다
@@ -24751,7 +24920,7 @@ let lavUid = 0;
             wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', '영상 보기');
             const show = () => {
                 const l = list[at];
-                lecMarkSeen(l.id);
+                if (onShow) onShow(l.id);
                 const media = l.youtube_id
                     ? `<iframe title="${escAttr(l.title)}" src="https://www.youtube.com/embed/${escAttr(l.youtube_id)}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`
                     : `<video src="${escAttr(l.video_url)}" controls autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`;
@@ -24764,7 +24933,7 @@ let lavUid = 0;
                     <button type="button" class="lec-close text-2xl px-2" style="color:#e5e7eb" aria-label="닫기">&times;</button></div>
                     <div class="rounded-xl overflow-hidden bg-black" style="position:relative;${box}">${media}</div>${nav}</div>`;
             };
-            const close = () => { document.removeEventListener('keydown', onKey); wrap.remove(); renderLectures(); };
+            const close = () => { document.removeEventListener('keydown', onKey); wrap.remove(); if (onClose) onClose(); };
             const move = d => { const n = at + d; if (n >= 0 && n < list.length) { at = n; show(); } };
             const onKey = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') move(1); else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') move(-1); };
             wrap.addEventListener('click', e => {
@@ -24790,7 +24959,7 @@ let lavUid = 0;
                 document.getElementById('lec-group-list').innerHTML = names.map(n => `<option value="${escAttr(n)}"></option>`).join('');
                 if (!LEC_ADMIN.length) { c.innerHTML = '<p class="text-gray-500 text-center mt-6">아직 올린 영상이 없습니다.</p>'; return; }
                 c.innerHTML = LEC_ADMIN.map(l => {
-                    const tags = [l.kind === 'short' ? '<span class="lec-tag" style="background:#7c2d12;color:#fed7aa">⚡ 짧은 영상</span>' : '',
+                    const tags = [l.featured ? '<span class="lec-tag" style="background:#F26A21;color:#fff">첫 화면</span>' : '', l.kind === 'short' ? '<span class="lec-tag" style="background:#7c2d12;color:#fed7aa">⚡ 짧은 영상</span>' : '',
                         l.group ? `<span class="lec-tag" style="background:#3b0764;color:#e9d5ff">📚 ${escapeHtml(l.group)}</span>` : '',
                         (l.target_classes || []).length ? l.target_classes.map(n => `<span class="lec-tag" style="background:#0c4a6e;color:#bae6fd">${escapeHtml(n)}</span>`).join('') : '<span class="lec-tag" style="background:#1f2937;color:#9ca3af">모든 학생</span>',
                         l.youtube_id ? '' : '<span class="lec-tag" style="background:#1f2937;color:#fbbf24">유튜브 아님 · 새 창으로 열림</span>'].join('');
@@ -24813,6 +24982,7 @@ let lavUid = 0;
             document.getElementById('lec-group').value = l.group || '';
             document.getElementById('lec-kind').value = l.kind === 'short' ? 'short' : 'lecture';
             setPickedClasses('lec-target-class', l.target_classes || []);
+            document.getElementById('lec-featured').checked = !!l.featured;
             document.getElementById('lec-form-title').innerText = '수업 영상 고치기';
             document.getElementById('lec-save-btn').innerText = '고친 내용 저장';
             document.getElementById('lec-cancel-btn').classList.remove('hidden');
@@ -24821,6 +24991,7 @@ let lavUid = 0;
         function cancelEditLecture() {
             LEC_EDIT = '';
             ['lec-title', 'lec-url'].forEach(i => document.getElementById(i).value = '');
+            document.getElementById('lec-featured').checked = false;
             document.getElementById('lec-form-title').innerText = '수업 영상 올리기';
             document.getElementById('lec-save-btn').innerText = '등록';
             document.getElementById('lec-cancel-btn').classList.add('hidden');
@@ -24830,7 +25001,8 @@ let lavUid = 0;
             const u = document.getElementById('lec-url').value.trim();
             if(!t || !u) return alert("영상 제목과 유튜브 주소를 모두 넣어 주세요.");
             const body = { title: t, desc: "", video_url: u, group: document.getElementById('lec-group').value.trim(),
-                           kind: document.getElementById('lec-kind').value, target_classes: getPickedClasses('lec-target-class'), id: LEC_EDIT };
+                           kind: document.getElementById('lec-kind').value, target_classes: getPickedClasses('lec-target-class'),
+                           featured: document.getElementById('lec-featured').checked, id: LEC_EDIT };
             showLoader(LEC_EDIT ? "저장 중..." : "영상 등록 중...");
             try {
                 const res = await fetch(`${API_URL}/api/admin/lecture`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
