@@ -2690,7 +2690,7 @@
                     <button onclick="openProgram('kvocab')" class="nav-word hover:text-emerald-400">스마트 어휘</button>
                     <button onclick="openProgram('vocab-list'); loadStudentVocabTests();" class="retired nav-word hover:text-cyan-400">영어 단어 시험</button>
                     
-                    <button onclick="openProgram('lecture'); loadLectures();" class="retired nav-word hover:text-purple-400">해설 강의실</button>
+                    <button onclick="openProgram('lecture'); loadLectures();" class="retired nav-word hover:text-purple-400">수업 영상</button>
                     <button onclick="openHomeworkTab('class')" class="nav-word hover:text-emerald-400">과제 제출</button>
                     <button onclick="openHomeworkTab('clinic')" class="nav-word hover:text-purple-400">클리닉 제출</button>
                     <button onclick="openStudy()" class="retired nav-word hover:text-teal-400">스터디룸</button>
@@ -2739,7 +2739,7 @@
                     <button onclick="openProgram('kvocab'); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-emerald-400 w-full">스마트 어휘</button>
                 <button onclick="openProgram('vocab-list'); loadStudentVocabTests(); toggleMobileMenu();" class="retired text-left p-4 border-b border-gray-800 hover:text-cyan-400 w-full">영어 단어 시험</button>
                 
-                <button onclick="openProgram('lecture'); loadLectures(); toggleMobileMenu();" class="retired text-left p-4 border-b border-gray-800 hover:text-purple-400 w-full">해설 강의실</button>
+                <button onclick="openProgram('lecture'); loadLectures(); toggleMobileMenu();" class="retired text-left p-4 border-b border-gray-800 hover:text-purple-400 w-full">수업 영상</button>
                 <button onclick="openHomeworkTab('class'); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-emerald-400 w-full">과제 제출</button>
                 <button onclick="openHomeworkTab('clinic'); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-purple-400 w-full">클리닉 제출</button>
                 <button onclick="openStudy(); toggleMobileMenu();" class="retired text-left p-4 border-b border-gray-800 hover:text-teal-400 w-full">스터디룸</button>
@@ -2754,7 +2754,7 @@
     </nav>
     <!-- 🎨 휴대폰 · 태블릿 아래 메뉴 (학생만, A 시안 2026-12-18) -->
     <nav id="sa-tabbar" class="sa-tabbar" aria-label="학생 메뉴"><button type="button" data-tab="home" onclick="goToDashboard()"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</button><button type="button" data-tab="hw" onclick="openHomeworkTab('class')"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>과제<span id="sa-tab-hw" class="sa-badge" hidden></span></button><button type="button" data-tab="study" onclick="saOpenSheet()"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4z"/><path d="M12 5v16"/></svg>공부</button><button type="button" data-tab="ai" onclick="openProgram('chat'); openChatSubject('korean');"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>AI 국최</button><button type="button" data-tab="me" onclick="openProgram('mypage'); loadMyPage();"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>나</button></nav>
-    <div id="sa-sheet" class="sa-sheet" onclick="if(event.target===this) saCloseSheet()" role="dialog" aria-modal="true" aria-label="전체 메뉴"><div><div class="grab"></div><h3>전체 메뉴</h3><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('class')"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="tx"><span class="k">수업 과제 확인 · 제출 · 종이 OMR</span><span class="n" style="display:block">과제 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('clinic')"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="tx"><span class="k">클리닉 과제 확인 · 제출</span><span class="n" style="display:block">클리닉 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('quiz-list'); loadStudentQuizzes();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span class="tx"><span class="k">제한 시간 안에 풀고 바로 채점</span><span class="n" style="display:block">타임어택 퀴즈</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('kvocab')"><span class="sa-ic"><span style="font-weight:800;font-size:17px">가</span></span><span class="tx"><span class="k">매일 국어 어휘, 틀린 건 다시</span><span class="n" style="display:block">스마트 어휘</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('lecture'); loadLectures();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="tx"><span class="k">틀린 문제의 해설 강의 영상</span><span class="n" style="display:block">해설 강의실</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('qna'); loadQna();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tx"><span class="k">사진 찍어 묻고 서로 답하기</span><span class="n" style="display:block">질문 게시판</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('counsel'); loadMyCounsel();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="tx"><span class="k">내 성적으로 갈 수 있는 대학</span><span class="n" style="display:block">나의 진학 상담</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); window.open('https://logyedu.com/study','_blank','noopener')"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="tx"><span class="k">logyedu.com 학습실에서 열려요</span><span class="n" style="display:block">AI 논술 · 요약 첨삭</span></span><span class="sa-ic" style="background:none;width:24px;height:24px;color:#A1A6B0"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('mypage'); loadMyPage();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="tx"><span class="k">내 기록 · 틀린 문제 · 오답 점검</span><span class="n" style="display:block">마이페이지</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('board'); loadBoard();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l8 5V5L7 10z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg></span><span class="tx"><span class="k">학원 소식</span><span class="n" style="display:block">공지사항</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('inquiry'); loadInquiries();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="tx"><span class="k">궁금한 점 · 건의</span><span class="n" style="display:block">문의 사항</span></span></button><button type="button" class="close" onclick="saCloseSheet()">닫기</button></div></div>
+    <div id="sa-sheet" class="sa-sheet" onclick="if(event.target===this) saCloseSheet()" role="dialog" aria-modal="true" aria-label="전체 메뉴"><div><div class="grab"></div><h3>전체 메뉴</h3><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('class')"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="tx"><span class="k">수업 과제 확인 · 제출 · 종이 OMR</span><span class="n" style="display:block">과제 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('clinic')"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="tx"><span class="k">클리닉 과제 확인 · 제출</span><span class="n" style="display:block">클리닉 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('quiz-list'); loadStudentQuizzes();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span class="tx"><span class="k">제한 시간 안에 풀고 바로 채점</span><span class="n" style="display:block">타임어택 퀴즈</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('kvocab')"><span class="sa-ic"><span style="font-weight:800;font-size:17px">가</span></span><span class="tx"><span class="k">매일 국어 어휘, 틀린 건 다시</span><span class="n" style="display:block">스마트 어휘</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('lecture'); loadLectures();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="tx"><span class="k">수업 영상 · 짧은 영상을 앱에서 바로</span><span class="n" style="display:block">수업 영상</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('qna'); loadQna();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tx"><span class="k">사진 찍어 묻고 서로 답하기</span><span class="n" style="display:block">질문 게시판</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('counsel'); loadMyCounsel();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="tx"><span class="k">내 성적으로 갈 수 있는 대학</span><span class="n" style="display:block">나의 진학 상담</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); window.open('https://logyedu.com/study','_blank','noopener')"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="tx"><span class="k">logyedu.com 학습실에서 열려요</span><span class="n" style="display:block">AI 논술 · 요약 첨삭</span></span><span class="sa-ic" style="background:none;width:24px;height:24px;color:#A1A6B0"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('mypage'); loadMyPage();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="tx"><span class="k">내 기록 · 틀린 문제 · 오답 점검</span><span class="n" style="display:block">마이페이지</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('board'); loadBoard();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l8 5V5L7 10z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg></span><span class="tx"><span class="k">학원 소식</span><span class="n" style="display:block">공지사항</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('inquiry'); loadInquiries();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="tx"><span class="k">궁금한 점 · 건의</span><span class="n" style="display:block">문의 사항</span></span></button><button type="button" class="close" onclick="saCloseSheet()">닫기</button></div></div>
 
     <div id="land-pop" role="dialog" aria-modal="true" aria-label="안내" onclick="if(event.target===this) landPopClose(false)">
         <div class="card"><div id="land-pop-body" class="body" onclick="landPopOpenNotice()"></div>
@@ -3156,7 +3156,7 @@
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">🎬</div>
                 </div>
                 <div class="flex-grow">
-                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3">해설 강의실</h3>
+                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3">수업 영상</h3>
                     <p class="text-gray-300 leading-relaxed mb-4">원장님이 올려 주신 해설 강의 영상을 원하는 시간에 몇 번이든 다시 볼 수 있는 공간입니다. 수업 시간에 놓친 부분이나 다시 짚고 싶은 개념이 있으면 언제든 꺼내서 복습할 수 있습니다.</p>
                     <ul class="list-disc pl-5 space-y-1.5 text-sm md:text-base text-gray-400">
                     <li>등록된 강의 영상을 목록에서 골라 바로 시청</li>
@@ -3546,10 +3546,10 @@
                         <h3 class="text-base md:text-xl font-bold mb-1 text-white word-break-keep-all">클리닉 제출</h3>
                         <p class="text-purple-200/70 text-[11px] md:text-sm word-break-keep-all">클리닉 과제를 확인하고 제출해요.</p>
                     </div>
-                    <div onclick="openProgram('lecture'); loadLectures();" class="retired bg-[#1e2430] border border-purple-600/60 p-5 md:p-7 rounded-2xl cursor-pointer app-card">
+                    <div onclick="openProgram('lecture'); loadLectures();" class="bg-[#1e2430] border border-purple-600/60 p-5 md:p-7 rounded-2xl cursor-pointer app-card">
                         <div class="w-12 h-12 md:w-14 md:h-14 bg-purple-600 text-white rounded-xl flex items-center justify-center text-xl md:text-2xl mb-3 md:mb-5">🎬</div>
-                        <h3 class="text-base md:text-xl font-bold mb-1 text-white word-break-keep-all">해설 강의실</h3>
-                        <p class="text-purple-200/70 text-[11px] md:text-sm word-break-keep-all">틀린 문제의 해설 강의를 봐요.</p>
+                        <h3 class="text-base md:text-xl font-bold mb-1 text-white word-break-keep-all">수업 영상</h3>
+                        <p class="text-purple-200/70 text-[11px] md:text-sm word-break-keep-all">수업 영상과 짧은 영상을 앱에서 바로 봐요.</p>
                     </div>
                     <div onclick="openProgram('counsel'); loadMyCounsel();" class="retired bg-[#1e2430] border border-rose-600/60 p-5 md:p-7 rounded-2xl cursor-pointer app-card">
                         <div class="w-12 h-12 md:w-14 md:h-14 bg-rose-600 text-white rounded-xl flex items-center justify-center text-xl md:text-2xl mb-3 md:mb-5">🎯</div>
@@ -3863,7 +3863,8 @@
             </div>
 
             <!-- 강의실 -->
-            <div id="prog-lecture" class="prog-content w-full bg-[#1e2430] p-6 rounded-xl"><h2 class="text-2xl font-bold text-purple-400 mb-4">강의실</h2><div id="student-lecture-list" class="grid grid-cols-2 gap-4"></div></div>
+            <!-- 💡 2026-12-28 원장님: 수업 영상 · 릴스 영상을 더 편하게 — 새 창으로 나가지 않고 앱 안에서 틀고, 묶음별로 모으고, 짧은 영상은 세로로 넘겨 본다 -->
+            <div id="prog-lecture" class="prog-content w-full bg-[#1e2430] p-6 rounded-xl"><h2 class="text-2xl font-bold text-purple-400 mb-1">수업 영상</h2><p class="text-gray-400 text-sm mb-4">누르면 앱 안에서 바로 틀어 줍니다. 한 번 본 영상에는 ✓ 가 붙어요.</p><div id="student-lecture-list"></div></div>
 
             <!-- 과제 제출 -->
             <div id="prog-homework" class="prog-content w-full bg-[#1e2430] p-6 rounded-xl">
@@ -4097,6 +4098,7 @@
                         .admin-moved a { background:#0284c7; color:#fff; font-weight:700; border-radius:999px; padding:4px 12px; white-space:nowrap; }
                         .admin-moved a:hover { background:#0ea5e9; }
                         .retired { display:none !important; }
+                        .lec-tag { font-size:11px; font-weight:700; padding:1px 8px; border-radius:999px; white-space:nowrap; }
                         html.tool-mode #main-nav, html.tool-mode footer, html.tool-mode #prog-admin nav[aria-label="관리자 메뉴"],
                         html.tool-mode #tzfix-card, html.tool-mode .floating-help, html.tool-mode #mobile-menu { display:none !important; }
                         html.tool-mode body { padding-top:0 !important; }
@@ -5501,7 +5503,23 @@
 
                     <!-- 강의 탭 -->
                     <div id="admin-lecture" class="admin-tab-content grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        <div class="bg-[#151922] p-6 rounded"><input type="text" id="lec-title" class="w-full p-2 mb-2 bg-gray-800 text-white" placeholder="강의 제목"><input type="text" id="lec-url" class="w-full p-2 mb-2 bg-gray-800 text-white" placeholder="동영상 URL"><button onclick="createLecture()" class="w-full bg-purple-600 py-2 text-white font-bold rounded">등록</button></div>
+                        <div class="bg-[#151922] p-6 rounded">
+                            <h3 id="lec-form-title" class="text-white font-bold mb-1">수업 영상 올리기</h3>
+                            <p class="text-[11px] text-gray-400 mb-3">유튜브에 올린 영상의 주소를 붙여 넣으면 학생 앱 안에서 바로 틀어 줍니다(파일은 올리지 않아도 됩니다). 쇼츠 주소는 자동으로 <b class="text-gray-300">짧은 영상</b>에 모입니다.</p>
+                            <input type="text" id="lec-title" maxlength="120" class="w-full p-2 mb-2 bg-gray-800 text-white rounded" placeholder="영상 제목 (예: 독서 1강 — 문단 요약)">
+                            <input type="text" id="lec-url" maxlength="500" class="w-full p-2 mb-2 bg-gray-800 text-white rounded" placeholder="유튜브 주소 (공유 → 링크 복사)">
+                            <input type="text" id="lec-group" list="lec-group-list" maxlength="60" class="w-full p-2 mb-2 bg-gray-800 text-white rounded" placeholder="묶음 이름 (선택 · 예: 1주차 독서) — 같은 이름끼리 모입니다">
+                            <datalist id="lec-group-list"></datalist>
+                            <select id="lec-kind" class="w-full p-2 mb-2 bg-gray-800 text-white rounded" aria-label="영상 종류">
+                                <option value="">종류: 자동 (쇼츠 주소면 짧은 영상)</option>
+                                <option value="lecture">수업 영상 (가로)</option>
+                                <option value="short">짧은 영상 (세로 · 릴스)</option>
+                            </select>
+                            <p class="text-[11px] text-gray-400 mb-1">받는 반 — 안 고르면 모든 학생에게 보입니다</p>
+                            <div id="lec-target-class" class="class-picker bg-gray-800 rounded border border-gray-600 p-2 mb-3"></div>
+                            <button onclick="createLecture()" id="lec-save-btn" class="w-full bg-purple-600 hover:bg-purple-700 py-2 text-white font-bold rounded">등록</button>
+                            <button onclick="cancelEditLecture()" id="lec-cancel-btn" class="hidden w-full mt-2 bg-gray-700 py-2 text-white font-bold rounded">고치기 취소</button>
+                        </div>
                         <div id="admin-lecture-list" class="bg-[#151922] p-6 rounded h-[500px] overflow-auto text-white space-y-2"></div>
                     </div>
 
@@ -15532,7 +15550,7 @@ let lavUid = 0;
             quiz:     ['타임어택 퀴즈', '제한 시간 안에 풀고 바로 채점 — 문항별 정답률로 내 위치를 확인합니다'],
             exam:     ['오늘의 유형 문제', '틀린 유형만 골라 하루 몇 문제씩 — 맞힐 때까지 매일 조금씩 다시 풉니다'],
             homework: ['과제 제출', '제출하자마자 정답 · 해설로 스스로 맞춰 보며 복습합니다'],
-            lecture:  ['해설 강의실', '놓친 개념과 틀린 문제의 해설 강의를 몇 번이든 다시 봅니다'],
+            lecture:  ['수업 영상', '놓친 개념과 틀린 문제의 해설 강의를 몇 번이든 다시 봅니다'],
             wrong:    ['오답 다시 풀기', '마이페이지에 모인 틀린 문제를 다시 풀어 끝까지 고칩니다'],
             vocab_en: ['영어 단어 시험', '외운 단어를 시험으로 바로 확인합니다'],
             study:    ['스터디룸', '공부 시간을 재고 친구들과 함께 집중합니다'],
@@ -24654,60 +24672,181 @@ let lavUid = 0;
             }
         }
 
+        // ── 수업 영상 (2026-12-28 원장님) ─────────────────────────
+        // 유튜브 주소만 붙이면 앱 안에서 바로 튼다. 묶음 이름이 같은 영상끼리 모으고, 짧은 영상(쇼츠 · 릴스)은 세로로 넘겨 본다.
+        let LECTURES = [], LEC_EDIT = '', LEC_ADMIN = [];
+        const LEC_ETC = '그 밖의 영상';
+        function lecSeenKey() { return 'lec_seen_' + ((currentUser && currentUser.name) || ''); }
+        function lecSeen() { try { return new Set(JSON.parse(localStorage.getItem(lecSeenKey()) || '[]')); } catch (e) { return new Set(); } }
+        function lecMarkSeen(id) { try { const s = lecSeen(); s.add(id); localStorage.setItem(lecSeenKey(), JSON.stringify([...s].slice(-500))); } catch (e) {} }
+        function lecThumb(l) {
+            return l.youtube_id ? `<img src="https://i.ytimg.com/vi/${escAttr(l.youtube_id)}/hqdefault.jpg" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`
+                : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;background:#0f1218">🎬</div>`;
+        }
+        // 묶음: 새 영상이 있는 묶음이 위로, 묶음 안에서는 올린 순서대로(1강 → 2강)
+        function lecGroups(list) {
+            const map = new Map();
+            list.forEach(l => { const g = l.group || ''; if (!map.has(g)) map.set(g, []); map.get(g).push(l); });
+            const out = [...map.entries()].map(([name, items]) => ({ name, newest: items.reduce((m, l) => l.created_at > m ? l.created_at : m, ''),
+                items: items.slice().sort((a, b) => String(a.created_at).localeCompare(String(b.created_at))) }));
+            out.sort((a, b) => (a.name === '') - (b.name === '') || String(b.newest).localeCompare(String(a.newest)));
+            return out;
+        }
+        function renderLectures() {
+            const c = document.getElementById('student-lecture-list');
+            if (!c) return;
+            if (!LECTURES.length) { c.innerHTML = '<p class="text-gray-500 text-center mt-6">아직 올라온 영상이 없습니다.</p>'; return; }
+            const seen = lecSeen();
+            const tick = l => seen.has(l.id) ? '<span style="position:absolute;top:6px;right:6px;background:#16a34a;color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px">✓ 봤어요</span>' : '';
+            const shorts = LECTURES.filter(l => l.kind === 'short'), longs = LECTURES.filter(l => l.kind !== 'short');
+            let h = '';
+            if (shorts.length) {
+                h += `<h3 class="text-white font-bold mb-2">⚡ 짧은 영상 <span class="text-gray-400 text-xs font-normal">${shorts.length}개 · 누르면 세로로 넘겨 봐요</span></h3>
+                    <div class="lec-shorts" style="display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px;-webkit-overflow-scrolling:touch">`
+                    + shorts.map(l => `<button type="button" onclick="openLecture('${escAttr(l.id)}')" class="lec-short" aria-label="${escAttr(l.title)}" style="position:relative;flex:none;width:128px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(147,51,234,.5)">
+                        ${lecThumb(l)}${tick(l)}
+                        <span style="position:absolute;left:0;right:0;bottom:0;padding:22px 8px 8px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:12px;font-weight:700;text-align:left;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${escapeHtml(l.title)}</span>
+                    </button>`).join('') + '</div>';
+            }
+            const groups = lecGroups(longs);
+            groups.forEach(g => {
+                const name = g.name || (groups.length > 1 || shorts.length ? LEC_ETC : '');
+                const done = g.items.filter(l => seen.has(l.id)).length;
+                if (name) h += `<h3 class="text-white font-bold mb-2 mt-1">📚 ${escapeHtml(name)} <span class="text-gray-400 text-xs font-normal">${g.items.length}개${done ? ` · ${done}개 봤어요` : ''}</span></h3>`;
+                h += '<div class="grid grid-cols-2 md:grid-cols-3 gap-3" style="margin-bottom:18px">' + g.items.map((l, n) => `<button type="button" onclick="openLecture('${escAttr(l.id)}')" class="lec-card bg-[#151922] rounded-xl border border-purple-600/50 text-left overflow-hidden">
+                        <span style="position:relative;display:block;aspect-ratio:16/9;background:#000">${lecThumb(l)}${tick(l)}
+                            <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-play"></i></span></span>
+                        <span style="display:block;padding:9px 11px 11px"><span class="text-purple-300 text-[11px] font-bold">${n + 1}번째</span>
+                            <span class="font-bold text-white text-sm" style="display:block;line-height:1.35">${escapeHtml(l.title)}</span>
+                            ${l.desc ? `<span class="text-gray-400 text-[11px]" style="display:block;margin-top:2px">${escapeHtml(l.desc)}</span>` : ''}</span>
+                    </button>`).join('') + '</div>';
+            });
+            c.innerHTML = h;
+        }
         async function loadLectures() {
+            const c = document.getElementById('student-lecture-list');
             try {
-                const res = await fetch(`${API_URL}/api/lectures`);
+                const who = currentUser && !currentUser.isAdmin && currentUser.name ? `?student_name=${encodeURIComponent(currentUser.name)}` : '';
+                const res = await fetch(`${API_URL}/api/lectures${who}`);
                 const data = await res.json();
-                const c = document.getElementById('student-lecture-list');
-                c.innerHTML = '';
-                if(data.success) {
-                    if(data.lectures.length === 0) { c.innerHTML = '<p class="text-gray-500 col-span-2 text-center mt-6">등록된 강의가 없습니다.</p>'; return; }
-                    data.lectures.forEach(l => {
-                        c.innerHTML += `<div class="bg-[#151922] p-4 rounded-xl border border-purple-600/50">
-                            <h4 class="font-bold text-white mb-2">${escapeHtml(l.title)}</h4>
-                            <a href="${encodeURI(l.video_url)}" target="_blank" class="text-purple-300 text-sm underline"><i class="fa-solid fa-play mr-1"></i>강의 보러가기</a>
-                        </div>`;
-                    });
-                }
-            } catch(e) {}
+                if (!data.success) throw new Error('fail');
+                LECTURES = data.lectures || [];
+                renderLectures();
+            } catch (e) { if (c) c.innerHTML = '<p class="text-gray-500 text-center mt-6">영상 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>'; }
+        }
+        // 영상 틀기: 같은 묶음(짧은 영상은 짧은 영상끼리) 안에서 앞뒤로 넘긴다. 유튜브가 아닌 주소는 예전처럼 새 창.
+        function openLecture(id) {
+            const first = LECTURES.find(l => l.id === id);
+            if (!first) return;
+            if (!first.youtube_id && !/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(first.video_url)) { lecMarkSeen(id); renderLectures(); window.open(first.video_url, '_blank', 'noopener'); return; }
+            const short = first.kind === 'short';
+            const list = short ? LECTURES.filter(l => l.kind === 'short')
+                : (lecGroups(LECTURES.filter(l => l.kind !== 'short')).find(g => g.name === (first.group || '')) || { items: [first] }).items;
+            let at = Math.max(0, list.findIndex(l => l.id === id));
+            const wrap = document.createElement('div');
+            wrap.id = 'lec-player';
+            // 💡 학생 화면은 밝은 테마라 text-white · bg-gray 같은 색 이름이 다른 색으로 바뀐다 — 어두운 재생 화면의 색은 직접 적는다
+            wrap.className = 'fixed inset-0 z-[400] flex items-center justify-center p-3';
+            wrap.style.background = 'rgba(0,0,0,.9)';
+            wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', '영상 보기');
+            const show = () => {
+                const l = list[at];
+                lecMarkSeen(l.id);
+                const media = l.youtube_id
+                    ? `<iframe title="${escAttr(l.title)}" src="https://www.youtube.com/embed/${escAttr(l.youtube_id)}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`
+                    : `<video src="${escAttr(l.video_url)}" controls autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`;
+                const box = short ? 'height:min(72vh,640px);aspect-ratio:9/16;max-width:100%;margin:0 auto' : 'width:100%;aspect-ratio:16/9';
+                const nav = list.length > 1 ? `<div style="display:flex;gap:8px;margin-top:10px">
+                        <button type="button" class="lec-prev font-bold rounded" style="flex:1;padding:10px 0;background:#374151;color:#fff${at === 0 ? ';opacity:.4' : ''}" ${at === 0 ? 'disabled' : ''}>${short ? '▲ 이전 영상' : '◀ 이전 영상'}</button>
+                        <button type="button" class="lec-next font-bold rounded" style="flex:1;padding:10px 0;background:#9333ea;color:#fff${at === list.length - 1 ? ';opacity:.4' : ''}" ${at === list.length - 1 ? 'disabled' : ''}>${short ? '다음 영상 ▼' : '다음 영상 ▶'}</button></div>` : '';
+                wrap.innerHTML = `<div style="width:100%;max-width:${short ? '420px' : '860px'}">
+                    <div class="flex justify-between items-center mb-2" style="gap:10px"><span class="lec-now font-bold truncate" style="color:#fff">${escapeHtml(l.title)} <span class="text-xs font-normal" style="color:#9ca3af">${at + 1} / ${list.length}</span></span>
+                    <button type="button" class="lec-close text-2xl px-2" style="color:#e5e7eb" aria-label="닫기">&times;</button></div>
+                    <div class="rounded-xl overflow-hidden bg-black" style="position:relative;${box}">${media}</div>${nav}</div>`;
+            };
+            const close = () => { document.removeEventListener('keydown', onKey); wrap.remove(); renderLectures(); };
+            const move = d => { const n = at + d; if (n >= 0 && n < list.length) { at = n; show(); } };
+            const onKey = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') move(1); else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') move(-1); };
+            wrap.addEventListener('click', e => {
+                if (e.target === wrap || e.target.closest('.lec-close')) close();
+                else if (e.target.closest('.lec-next')) move(1);
+                else if (e.target.closest('.lec-prev')) move(-1);
+            });
+            document.addEventListener('keydown', onKey);
+            show();
+            document.body.appendChild(wrap);
         }
 
         async function loadAdminLectures() {
+            const c = document.getElementById('admin-lecture-list');
+            const picker = document.getElementById('lec-target-class');
+            if (picker && !picker.children.length && typeof renderClassPicker === 'function') renderClassPicker(picker);
             try {
                 const res = await fetch(`${API_URL}/api/lectures`);
                 const data = await res.json();
-                const c = document.getElementById('admin-lecture-list');
-                c.innerHTML = '';
-                if(data.success) {
-                    data.lectures.forEach(l => {
-                        c.innerHTML += `<div class="flex justify-between items-center bg-gray-800 p-3 rounded mb-2 text-white">
-                            <a href="${encodeURI(l.video_url)}" target="_blank" class="hover:text-purple-400 font-bold underline truncate w-2/3"><i class="fa-solid fa-video mr-2"></i>${escapeHtml(l.title)}</a>
-                            <button onclick="deleteLecture('${escAttr(l.id)}')" class="text-red-400 text-xs bg-red-900/30 hover:bg-red-900/50 px-3 py-1 rounded transition">삭제</button>
-                        </div>`;
-                    });
-                }
-            } catch(e) {}
+                if (!data.success) throw new Error('fail');
+                LEC_ADMIN = data.lectures || [];
+                const names = [...new Set(LEC_ADMIN.map(l => l.group).filter(Boolean))];
+                document.getElementById('lec-group-list').innerHTML = names.map(n => `<option value="${escAttr(n)}"></option>`).join('');
+                if (!LEC_ADMIN.length) { c.innerHTML = '<p class="text-gray-500 text-center mt-6">아직 올린 영상이 없습니다.</p>'; return; }
+                c.innerHTML = LEC_ADMIN.map(l => {
+                    const tags = [l.kind === 'short' ? '<span class="lec-tag" style="background:#7c2d12;color:#fed7aa">⚡ 짧은 영상</span>' : '',
+                        l.group ? `<span class="lec-tag" style="background:#3b0764;color:#e9d5ff">📚 ${escapeHtml(l.group)}</span>` : '',
+                        (l.target_classes || []).length ? l.target_classes.map(n => `<span class="lec-tag" style="background:#0c4a6e;color:#bae6fd">${escapeHtml(n)}</span>`).join('') : '<span class="lec-tag" style="background:#1f2937;color:#9ca3af">모든 학생</span>',
+                        l.youtube_id ? '' : '<span class="lec-tag" style="background:#1f2937;color:#fbbf24">유튜브 아님 · 새 창으로 열림</span>'].join('');
+                    return `<div class="bg-gray-800 p-3 rounded mb-2 text-white" style="display:flex;gap:10px;align-items:center">
+                        <span style="position:relative;flex:none;width:86px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000">${lecThumb(l)}</span>
+                        <span style="flex:1;min-width:0"><a href="${escAttr(encodeURI(l.video_url))}" target="_blank" rel="noopener" class="hover:text-purple-400 font-bold truncate" style="display:block">${escapeHtml(l.title)}</a>
+                            <span style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${tags}</span></span>
+                        <button onclick="editLecture('${escAttr(l.id)}')" class="text-sky-300 text-xs bg-sky-900/30 px-3 py-1 rounded" style="flex:none">고치기</button>
+                        <button onclick="deleteLecture('${escAttr(l.id)}')" class="text-red-400 text-xs bg-red-900/30 hover:bg-red-900/50 px-3 py-1 rounded transition" style="flex:none">삭제</button>
+                    </div>`;
+                }).join('');
+            } catch (e) { c.innerHTML = '<p class="text-gray-500 text-center mt-6">영상 목록을 불러오지 못했습니다.</p>'; }
         }
-
+        function editLecture(id) {
+            const l = LEC_ADMIN.find(x => x.id === id);
+            if (!l) return;
+            LEC_EDIT = id;
+            document.getElementById('lec-title').value = l.title;
+            document.getElementById('lec-url').value = l.video_url;
+            document.getElementById('lec-group').value = l.group || '';
+            document.getElementById('lec-kind').value = l.kind === 'short' ? 'short' : 'lecture';
+            setPickedClasses('lec-target-class', l.target_classes || []);
+            document.getElementById('lec-form-title').innerText = '수업 영상 고치기';
+            document.getElementById('lec-save-btn').innerText = '고친 내용 저장';
+            document.getElementById('lec-cancel-btn').classList.remove('hidden');
+            document.getElementById('lec-title').focus();
+        }
+        function cancelEditLecture() {
+            LEC_EDIT = '';
+            ['lec-title', 'lec-url'].forEach(i => document.getElementById(i).value = '');
+            document.getElementById('lec-form-title').innerText = '수업 영상 올리기';
+            document.getElementById('lec-save-btn').innerText = '등록';
+            document.getElementById('lec-cancel-btn').classList.add('hidden');
+        }
         async function createLecture() {
             const t = document.getElementById('lec-title').value.trim();
             const u = document.getElementById('lec-url').value.trim();
-            if(!t || !u) return alert("강의 제목과 URL을 모두 입력하세요.");
-            showLoader("강의 등록 중...");
+            if(!t || !u) return alert("영상 제목과 유튜브 주소를 모두 넣어 주세요.");
+            const body = { title: t, desc: "", video_url: u, group: document.getElementById('lec-group').value.trim(),
+                           kind: document.getElementById('lec-kind').value, target_classes: getPickedClasses('lec-target-class'), id: LEC_EDIT };
+            showLoader(LEC_EDIT ? "저장 중..." : "영상 등록 중...");
             try {
-                const res = await fetch(`${API_URL}/api/admin/lecture`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({title:t, desc:"", video_url:u})});
+                const res = await fetch(`${API_URL}/api/admin/lecture`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
                 if(!res.ok) throw new Error(`[${res.status}] ` + await res.text());
                 const data = await res.json();
                 if(data.success) {
-                    document.getElementById('lec-title').value = '';
-                    document.getElementById('lec-url').value = '';
+                    // 💡 같은 묶음 · 같은 반으로 이어서 올리기 쉽게 묶음 이름 · 반 · 종류는 남겨 둔다
+                    showToast(LEC_EDIT ? '고친 내용을 저장했어요.' : '영상을 올렸어요. 묶음 이름과 반은 그대로 두었으니 다음 영상을 이어서 올릴 수 있어요.');
+                    cancelEditLecture();
                     loadAdminLectures();
-                } else { alert("등록 실패: " + data.detail); }
+                } else { alert((LEC_EDIT ? "저장 실패: " : "등록 실패: ") + (data.detail || '')); }
             } catch(e) { alert("서버 통신 오류: " + e.message); }
             hideLoader();
         }
 
-        async function deleteLecture(id) { if(confirm("삭제하시겠습니까?")) { showLoader("삭제 중..."); await fetch(`${API_URL}/api/admin/lecture/${id}`,{method:'DELETE'}); loadAdminLectures(); hideLoader(); } }
+        async function deleteLecture(id) { if(confirm("이 영상을 목록에서 지울까요? (유튜브의 영상은 그대로 있습니다)")) { showLoader("삭제 중..."); await fetch(`${API_URL}/api/admin/lecture/${id}`,{method:'DELETE'}); if (LEC_EDIT === id) cancelEditLecture(); loadAdminLectures(); hideLoader(); } }
     
         // ── 키오스크 클리닉 관리자 스크립트 시작 ──
         // ═══════════════════════════════════════════════════════════
