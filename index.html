@@ -469,6 +469,48 @@
         .sr-row .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; } .sr-row .t small { margin-right: 6px; color: #E0591A; font-weight: 800; }
         .sr-row .bar { flex: none; width: 28%; height: 8px; border-radius: 999px; background: #F1E4DA; overflow: hidden; } .sr-row .bar i { display: block; height: 100%; border-radius: 999px; background: #F26A21; }
         .sr-row .p { flex: none; width: 3.2em; text-align: right; font-weight: 800; }
+        /* 💡 2026-12-28 원장님: 성적 리포트 전용 화면 — 낸 숙제 · 점수 · 취약 영역 · 클리닉 결과 · 제언 */
+        .rp-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+        .rp-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.04em; color: var(--hm-text, #1A2332); }
+        .rp-head span { font-size: 12.5px; color: var(--hm-text-faint, #6B7280); }
+        .rp-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+        @media (max-width: 640px) { .rp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .rp-tiles .sr-tile.warn { background: #FDECEC; } .rp-tiles .sr-tile.warn b { color: #C62828; } .rp-tiles .sr-tile.warn span { color: #8E1C1C; } .rp-tiles .sr-tile.warn small { color: #A94442; }
+        .rp-sec { margin-top: 14px; }
+        .rp-sec > h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .rp-sec > h3 small { font-size: 12px; font-weight: 600; color: var(--hm-text-faint, #6B7280); letter-spacing: 0; }
+        .rp-hw { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--hm-border, #E5E7EB); color: var(--hm-text, #1A2332); }
+        .rp-hw:first-of-type { border-top: 0; }
+        .rp-chip { flex: none; min-width: 4.6em; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; text-align: center; background: #E8F5EC; color: #1B6E3A; }
+        .rp-chip.late { background: #FFF1D6; color: #8A5A00; } .rp-chip.missing { background: #FDECEC; color: #C62828; } .rp-chip.pending { background: #EEF1F5; color: #4B5260; }
+        .rp-hw .t { flex: 1; min-width: 0; } .rp-hw .t b { display: block; font-size: 14px; font-weight: 700; letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .rp-hw .t small { display: block; margin-top: 1px; font-size: 11.5px; color: var(--hm-text-faint, #6B7280); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .rp-hw .t small em { font-style: normal; font-weight: 700; color: #C2410C; }
+        .rp-hw .sc { flex: none; width: 5.4em; text-align: right; font-size: 13px; font-weight: 800; } .rp-hw .sc small { display: block; font-size: 11px; font-weight: 600; color: var(--hm-text-faint, #6B7280); }
+        .rp-hw .bar { flex: none; width: 18%; height: 8px; border-radius: 999px; background: #F1E4DA; overflow: hidden; } .rp-hw .bar i { display: block; height: 100%; border-radius: 999px; background: #F26A21; }
+        .rp-hw .bar > i, .rp-weak .bar > i, .sr-row .bar > i { animation: none; transform: none; }
+        .rp-hw .t small em { white-space: nowrap; }
+        @media (max-width: 640px) { .rp-hw .bar { display: none; } .rp-hw { align-items: flex-start; } .rp-hw .t small { white-space: normal; line-height: 1.5; }
+            .rp-weak .bar { width: 18%; } .rp-head h2 { font-size: 21px; } }
+        .rp-go { flex: none; padding: 5px 10px; border-radius: 8px; background: #F26A21; color: #fff; font-size: 12px; font-weight: 800; }
+        .rp-more { display: block; width: 100%; margin-top: 8px; padding: 8px; border-radius: 10px; border: 1px solid var(--hm-border, #E5E7EB); font-size: 12.5px; font-weight: 700; color: var(--hm-text-muted, #4B5260); }
+        .rp-empty { margin-top: 8px; font-size: 13px; color: var(--hm-text-faint, #6B7280); }
+        .rp-weak { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--hm-border, #E5E7EB); font-size: 13.5px; color: var(--hm-text, #1A2332); }
+        .rp-weak:first-of-type { border-top: 0; }
+        .rp-weak .n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #1A2332; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+        .rp-weak .t { flex: 1; min-width: 0; font-weight: 700; } .rp-weak .t small { display: block; font-size: 11.5px; font-weight: 600; color: var(--hm-text-faint, #6B7280); }
+        .rp-weak .t small em { font-style: normal; font-weight: 800; } .rp-weak .t small em.down, .rp-weak .t small em.new { color: #C62828; } .rp-weak .t small em.up { color: #1B6E3A; }
+        .rp-weak .bar { flex: none; width: 26%; height: 8px; border-radius: 999px; background: #F1E4DA; overflow: hidden; } .rp-weak .bar i { display: block; height: 100%; border-radius: 999px; background: #F26A21; }
+        .rp-weak .p { flex: none; width: 3.2em; text-align: right; font-weight: 800; }
+        .rp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .rp-tags span { padding: 4px 10px; border-radius: 999px; background: #F3F4F6; color: #374151; font-size: 12px; font-weight: 700; } .rp-tags span.good { background: #E8F5EC; color: #1B6E3A; }
+        .rp-advice { margin-top: 14px; padding: 18px; border-radius: 16px; background: #1A2332; }
+        html .rp-advice h3, html.theme-a .rp-advice h3, html.tool-mode .rp-advice h3 { font-size: 17px; font-weight: 800; letter-spacing: -.03em; color: #fff !important; }
+        html .rp-advice p.sub { margin-top: 2px; font-size: 12px; color: #AEB8C8 !important; }
+        .rp-advice ol { margin: 10px 0 0; padding: 0; list-style: none; }
+        .rp-advice li { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 14px; line-height: 1.6; color: #fff; word-break: keep-all; }
+        .rp-advice li:first-child { border-top: 0; }
+        .rp-advice li i { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #F26A21; color: #fff; font-style: normal; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
         /* 💡 2026-12-28 원장님: 워크북 '이 문제를 수업 시간에 다뤄주세요!' 단추 (밝은 화면 · 어두운 화면 모두 같은 색) */
         .hw-ask { display: block; margin: 5px 0 1px auto; padding: 5px 11px; border-radius: 999px; border: 1px dashed #F2A977; background: transparent; color: #E0591A; font-size: 11.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; touch-action: manipulation; }
         .hw-ask.on { border: 1px solid #F26A21; background: #F26A21; color: #fff; }
@@ -4051,6 +4093,9 @@
 
             <!-- 재원생 자료실 (2026-12-28 원장님) -->
             <div id="prog-materials" class="prog-content w-full bg-[#1e2430] p-6 rounded-xl"><h2 class="text-2xl font-bold text-sky-400 mb-1">재원생 자료실</h2><p class="text-gray-400 text-sm mb-2">원장님이 올린 수업 자료입니다. 파일 이름을 누르면 열려요.</p><div id="mat-list"><p class="text-gray-500 text-sm">불러오는 중…</p></div></div>
+
+            <!-- 성적 리포트 (2026-12-28 원장님) -->
+            <div id="prog-report" class="prog-content w-full max-w-5xl mx-auto bg-[#1e2430] p-6 rounded-xl"><div id="rp-body"><p class="text-gray-500 text-sm">불러오는 중…</p></div></div>
 
             <!-- 과제 제출 -->
             <div id="prog-homework" class="prog-content w-full bg-[#1e2430] p-6 rounded-xl">
@@ -8043,13 +8088,75 @@ let lavUid = 0;
                     <p style="margin:12px 0 2px;font-size:12px;font-weight:800;color:#E0591A">최근 채점 결과</p>
                     ${rows.slice(0, 8).map(x => `<div class="sr-row"><span class="t"><small>${x.kind}</small>${escapeHtml(x.name)}</span><span class="bar"><i style="width:${x.pct}%"></i></span><span class="p">${x.pct}%</span></div>`).join('')}`
                   : '<p style="margin-top:8px;font-size:13px;color:#6B7280">아직 채점된 기록이 없어요. 과제나 퀴즈를 내면 여기에 모여요.</p>'}
-                <div id="mypage-weak" style="margin-top:10px"></div></div>`;
-            if (rows.length) loadMyWeakness('mypage-weak');
+                <button type="button" class="rp-more" onclick="openScoreReport()">낸 숙제 · 취약 영역 · 클리닉 결과 · 제언까지 — 성적 리포트 전체 보기 →</button></div>`;
         }
-        function openScoreReport() {
-            if (!currentUser) return showModal('auth');
-            openProgram('mypage');
-            loadMyPage().then(() => { const e = document.getElementById('mypage-score'); if (e) { try { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} } });
+        function openScoreReport() { if (!currentUser) return showModal('auth'); openProgram('report'); }
+        // 성적 리포트 전용 화면 — 서버가 기록에서 계산해 준 것(/api/student/score_report)을 그대로 보여 준다
+        let RP_ALL = { hw: false, cl: false };
+        const RP_STATUS = { submitted: '제출', late: '늦게 냄', missing: '안 냄', pending: '마감 전' };
+        const RP_SPEED = { fast: '빠른 편', ok: '알맞은 편', slow: '느린 편' };
+        const rpFrac = f => Array.isArray(f) && f.length === 2 ? `${f[0]}/${f[1]}` : '';
+        function rpRowHtml(r) {
+            if (r.source === 'kiosk') {
+                return `<div class="rp-hw"><span class="rp-chip">클리닉</span><span class="t"><b>${escapeHtml(r.title)}</b><small>${escapeHtml(r.at || '')}${r.note ? ' · ' + escapeHtml(r.note) : ''}</small></span>
+                    ${r.percent != null ? `<span class="bar"><i style="width:${r.percent}%"></i></span><span class="sc">${r.percent}점</span>` : ''}</div>`;
+            }
+            const done = r.status === 'submitted' || r.status === 'late';
+            const bits = [];
+            if (done && r.at) bits.push(escapeHtml(r.at) + ' 제출');
+            if (!done && r.deadline) bits.push('마감 ' + escapeHtml(r.deadline));
+            if (r.first) bits.push(`1차 ${rpFrac(r.first)} → 2차 ${rpFrac(r.score)}`);
+            if (r.sections) bits.push(r.sections.map(x => `${escapeHtml(x.name)} ${x.correct}/${x.total}`).join(' · '));
+            if (r.speed) bits.push('푸는 속도 ' + RP_SPEED[r.speed]);
+            if (r.fix && r.fix.pending) bits.push(`<em>오답 고치기 ${r.fix.pending}문항 남음</em>`);
+            else if (r.fix && r.fix.wrong) bits.push('오답 고치기 끝');
+            const right = !done ? (r.status === 'missing' ? `<button type="button" class="rp-go" onclick="openHomeworkTab('${r.kind === 'clinic' ? 'clinic' : 'class'}')">내러 가기</button>` : '')
+                : (r.percent != null ? `<span class="bar"><i style="width:${r.percent}%"></i></span><span class="sc">${r.score ? rpFrac(r.score) : r.percent + '%'}<small>${r.percent}%</small></span>` : '<span class="sc"><small>점수 없음</small></span>');
+            return `<div class="rp-hw"><span class="rp-chip ${escAttr(r.status)}">${RP_STATUS[r.status] || ''}</span><span class="t"><b>${escapeHtml(r.title)}</b><small>${bits.join(' · ')}</small></span>${right}</div>`;
+        }
+        function rpList(rows, key, empty) {
+            if (!rows.length) return `<p class="rp-empty">${empty}</p>`;
+            const show = RP_ALL[key] ? rows : rows.slice(0, 8);
+            return show.map(rpRowHtml).join('') + (rows.length > 8 ? `<button type="button" class="rp-more" onclick="RP_ALL['${key}']=!RP_ALL['${key}']; renderScoreReportPage()">${RP_ALL[key] ? '접기' : `나머지 ${rows.length - 8}개 더 보기`}</button>` : '');
+        }
+        let RP_DATA = null, RP_FOR = '';
+        function renderScoreReportPage() {
+            const box = document.getElementById('rp-body'), d = RP_DATA;
+            if (!box || !d) return;
+            const h = d.summary.homework, c = d.summary.clinic, w = d.weak || { weak: [], strong: [], reasons: {} };
+            const tile = (v, a, b, warn) => `<div class="sr-tile${warn ? ' warn' : ''}"><b${v === '–' ? ' style="color:#C9B3A4"' : ''}>${v}</b><span>${a}</span><small>${b}</small></div>`;
+            const trend = { up: ' · 오르는 중', down: ' · 내려가는 중', same: ' · 비슷함' }[h.trend] || '';
+            const reasons = Object.entries(w.reasons || {});
+            box.innerHTML = `<div class="rp-head"><h2>🧾 ${escapeHtml(currentUser.name)} 학생 성적 리포트</h2><span>지금까지 낸 기록으로 만든 리포트예요</span></div>
+                <div class="rp-tiles">
+                    ${tile(h.rate != null ? h.rate + '%' : '–', '숙제 제출률', `${h.submitted}개 냄${h.late ? ` (늦게 ${h.late})` : ''}`)}
+                    ${tile(h.average != null ? h.average + '%' : '–', '숙제 평균', h.average != null ? '채점된 숙제' + trend : '채점 기록 없음')}
+                    ${tile(h.missing + c.missing, '안 낸 숙제', h.pending + c.pending ? `마감 전 ${h.pending + c.pending}개` : '마감 지난 것', h.missing + c.missing > 0)}
+                    ${tile(c.average != null ? c.average + '%' : '–', '클리닉 평균', c.submitted ? `${c.submitted}번` : '기록 없음')}
+                </div>
+                <div class="sr-box rp-sec"><h3>📝 지금까지 낸 숙제 <small>새 것부터 · 안 낸 숙제는 최근 45일 것만</small></h3>
+                    ${rpList(d.homework, 'hw', '아직 나온 숙제가 없어요.')}</div>
+                <div class="sr-box rp-sec"><h3>📉 취약 영역 <small>${w.tasks ? `과제 · 퀴즈 · 모의고사 · 클리닉 ${w.tasks}개를 모아서` : ''}</small></h3>
+                    ${w.weak.length ? w.weak.map((x, i) => `<div class="rp-weak"><span class="n">${i + 1}</span><span class="t">${escapeHtml(x.tag)}<small>${x.solved}문항 중 ${x.wrong}문항 틀림${x.trend_label ? ` · <em class="${escAttr(x.trend || '')}">${escapeHtml(x.trend_label)}</em>` : ''}</small></span>
+                        <span class="bar"><i style="width:${x.correct_rate || 0}%"></i></span><span class="p">${x.correct_rate != null ? x.correct_rate + '%' : ''}</span></div>`).join('')
+                      : '<p class="rp-empty">아직 약점으로 볼 만한 유형이 없어요. 채점된 기록이 쌓이면 여기에 나와요.</p>'}
+                    ${reasons.length || w.strong.length ? `<div class="rp-tags">${reasons.map(([k, n]) => `<span>틀린 이유: ${escapeHtml(k)} ${n}번</span>`).join('')}${w.strong.map(x => `<span class="good">👍 잘하는 유형: ${escapeHtml(x.tag)}</span>`).join('')}</div>` : ''}</div>
+                <div class="sr-box rp-sec"><h3>🩺 클리닉 결과 <small>클리닉 과제 · 학원에서 한 클리닉</small></h3>
+                    ${rpList(d.clinic, 'cl', '아직 클리닉 기록이 없어요.')}</div>
+                <div class="rp-advice"><h3>💡 앞으로의 제언</h3><p class="sub">위 기록에서 드러난 것만 적었어요. 급한 것부터예요.</p>
+                    <ol>${(d.advice || []).map((t, i) => `<li><i>${i + 1}</i><span>${escapeHtml(t)}</span></li>`).join('')}</ol></div>`;
+        }
+        async function loadScoreReport() {
+            const box = document.getElementById('rp-body');
+            if (!box || !currentUser) return;
+            if (RP_FOR !== currentUser.name) { RP_DATA = null; RP_ALL = { hw: false, cl: false }; }
+            if (!RP_DATA) box.innerHTML = '<p class="text-gray-500 text-sm">기록을 모으는 중…</p>';
+            let d;
+            try { d = await (await fetch(`${API_URL}/api/student/score_report?student_name=${encodeURIComponent(currentUser.name)}`)).json(); }
+            catch (e) { box.innerHTML = '<p class="text-gray-500 text-sm">리포트를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return; }
+            if (!d || !d.success) { box.innerHTML = `<p class="text-gray-500 text-sm">${escapeHtml((d && d.detail) || '리포트를 불러오지 못했어요.')}</p>`; return; }
+            RP_DATA = d; RP_FOR = currentUser.name;
+            renderScoreReportPage();
         }
         function openMaterials() { if (!currentUser) return showModal('auth'); openProgram('materials'); }
         const matSize = n => !n ? '' : (n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB');
@@ -8166,6 +8273,7 @@ let lavUid = 0;
                 if(h==='prog-xmas') xmOpen();
                 if(h==='prog-lesson') lsOpen();
                 if(h==='prog-materials') loadMaterials();
+                if(h==='prog-report') loadScoreReport();
                 renderStudyMe();
             }
         });
@@ -27260,7 +27368,7 @@ let lavUid = 0;
     function saCloseSheet() { const s = document.getElementById('sa-sheet'); if (s) s.classList.remove('open'); }
 
     // 아래 메뉴: 보여 줄 화면과 불 켤 칸. 채팅 · 시험 보는 화면처럼 아래에 입력칸이 있는 곳에서는 숨긴다.
-    const SA_TAB_OF = { 'dashboard': 'home', 'prog-homework': 'hw', 'prog-quiz-list': 'study', 'prog-kvocab': 'study', 'prog-xmas': 'home', 'prog-lecture': 'study', 'prog-materials': 'study',
+    const SA_TAB_OF = { 'dashboard': 'home', 'prog-homework': 'hw', 'prog-quiz-list': 'study', 'prog-kvocab': 'study', 'prog-xmas': 'home', 'prog-lecture': 'study', 'prog-materials': 'study', 'prog-report': 'me',
         'prog-qna': 'study', 'prog-board': 'study', 'prog-inquiry': 'study', 'prog-mypage': 'me', 'prog-counsel': 'me' };
     function saSyncTabs() {
         const h = (location.hash || '').replace('#', '');
