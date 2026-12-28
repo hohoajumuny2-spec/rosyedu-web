@@ -412,6 +412,38 @@
             font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.35; color: #1A2332; word-break: keep-all; }
         .cur-item small { flex: none; padding: 3px 8px; border-radius: 6px; background: #fff; border: 1px solid #F7CDB3; font-size: 11.5px; font-weight: 800; color: #E0591A; }
         @media (min-width: 900px) { .cur-step { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 28px; padding: 28px; } }
+        /* 💡 2026-12-28 원장님: 재원생 메뉴 묶음(재원생 · 성적 리포트 · 자료실) — 어느 화면 색에서도 같은 모양 */
+        .nav-member { display: inline-flex; align-items: center; gap: 2px; flex: none; padding: 4px; border-radius: 999px; background: #FFF1E7; border: 1px solid #FBD9C3; }
+        .nav-member button { padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: -.02em; color: #1A2332; white-space: nowrap; transition: background .15s; }
+        .nav-member button:hover { background: #fff; }
+        .nav-member button.lead { color: #E0591A; }
+        #main-nav:not(:has(#user-nav.flex)) #nav-student-menu { display: none !important; }      /* 로그인 전에는 학생 메뉴 대신 재원생 묶음만 */
+        @media (max-width: 1535px) { .nav-member button { padding: 6px 9px; } }
+        #nav-student-menu .nav-dup { display: none; }                                             /* '바탕화면'은 묶음의 [재원생]과 같은 곳 */
+        @media (max-width: 1340px) { #main-nav:has(#nav-student-menu[style*="flex"]) #nav-home-link { display: none; } }   /* 좁은 PC에서 학생 메뉴가 잘리지 않게 */
+        .nav-member-m { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 12px; background: #FFF1E7; border-bottom: 1px solid #FBD9C3; }
+        .nav-member-m b { padding: 0 6px; font-size: 13px; font-weight: 800; color: #E0591A; }
+        .nav-member-m button { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid #FBD9C3; font-size: 13px; font-weight: 800; color: #1A2332; }
+        /* 자료실 · 성적 리포트 (학생 화면) */
+        .mat-group { margin: 18px 0 8px; font-size: 13px; font-weight: 800; color: #E0591A; letter-spacing: -.02em; }
+        .mat-card { padding: 14px 16px; margin-bottom: 10px; border-radius: 14px; background: var(--hm-surface, #fff); border: 1px solid var(--hm-border, #E5E7EB); }
+        .mat-card h3 { font-size: 16px; font-weight: 800; letter-spacing: -.03em; color: var(--hm-text, #1A2332); word-break: keep-all; }
+        .mat-card .new { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #F26A21; color: #fff; font-size: 10.5px; font-weight: 800; vertical-align: 2px; }
+        .mat-card .d { margin-top: 2px; font-size: 12px; color: var(--hm-text-faint, #6B7280); }
+        .mat-card .desc { margin-top: 6px; font-size: 13.5px; line-height: 1.6; color: var(--hm-text-muted, #4B5260); word-break: keep-all; }
+        .mat-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .mat-file { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 8px 12px; border-radius: 10px; background: #FFF4EC; border: 1px solid #FBD9C3; color: #1A2332; font-size: 13px; font-weight: 700; }
+        .mat-file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mat-file small { flex: none; color: #9A5A32; font-size: 11px; font-weight: 600; }
+        .mat-file:hover { background: #FFE6D3; }
+        .sr-box { padding: 16px; border-radius: 14px; background: var(--hm-surface, #fff); border: 1px solid var(--hm-border, #E5E7EB); }
+        .sr-box h3 { font-size: 17px; font-weight: 800; letter-spacing: -.03em; color: var(--hm-text, #1A2332); }
+        .sr-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+        .sr-tile { padding: 10px 8px; border-radius: 12px; background: #FFF4EC; text-align: center; }
+        .sr-tile b { display: block; font-size: 22px; font-weight: 800; color: #E0591A; line-height: 1.2; } .sr-tile span { display: block; font-size: 12px; font-weight: 800; color: #7A3410; white-space: nowrap; } .sr-tile small { display: block; font-size: 11px; color: #9A5A32; }
+        .sr-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--hm-border, #E5E7EB); font-size: 13px; color: var(--hm-text, #1A2332); }
+        .sr-row .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; } .sr-row .t small { margin-right: 6px; color: #E0591A; font-weight: 800; }
+        .sr-row .bar { flex: none; width: 28%; height: 8px; border-radius: 999px; background: #F1E4DA; overflow: hidden; } .sr-row .bar i { display: block; height: 100%; border-radius: 999px; background: #F26A21; }
+        .sr-row .p { flex: none; width: 3.2em; text-align: right; font-weight: 800; }
         /* 💡 2026-12-28 원장님: 워크북 '이 문제를 수업 시간에 다뤄주세요!' 단추 (밝은 화면 · 어두운 화면 모두 같은 색) */
         .hw-ask { display: block; margin: 5px 0 1px auto; padding: 5px 11px; border-radius: 999px; border: 1px dashed #F2A977; background: transparent; color: #E0591A; font-size: 11.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; touch-action: manipulation; }
         .hw-ask.on { border: 1px solid #F26A21; background: #F26A21; color: #fff; }
@@ -2773,9 +2805,15 @@
                 <button onclick="scrollToSection('guide-section')" class="nav-word nav-marketing hover:text-blue-400">이용 안내</button>
                 <button onclick="openProgram('board'); loadBoard();" class="nav-word hover:text-blue-400">공지사항</button>
                 <button onclick="openProgram('inquiry'); loadInquiries();" class="nav-word hover:text-emerald-400">문의 사항</button>
-                <a href="https://logyedu.com" target="_blank" class="nav-word hover:text-blue-400"><i class="fa-solid fa-arrow-up-right-from-square mr-1 text-xs"></i>로지에듀 홈페이지</a>
+                <a href="https://logyedu.com" target="_blank" id="nav-home-link" class="nav-word hover:text-blue-400"><i class="fa-solid fa-arrow-up-right-from-square mr-1 text-xs"></i>로지에듀 홈페이지</a>
+                <!-- 💡 2026-12-28 원장님: 재원생만 쓰는 메뉴를 한 묶음으로. 로그인 전에 누르면 로그인 창이 뜬다 -->
+                <span id="nav-member" class="nav-member" role="group" aria-label="재원생 메뉴">
+                    <button type="button" class="lead" onclick="goToDashboard()">재원생</button>
+                    <button type="button" onclick="openScoreReport()">성적 리포트</button>
+                    <button type="button" onclick="openMaterials()">자료실</button>
+                </span>
                 <span id="nav-student-menu" class="hidden md:flex items-center gap-6 border-l border-gray-700 pl-6">
-                    <button onclick="goToDashboard()" class="nav-word hover:text-emerald-400">바탕화면</button>
+                    <button onclick="goToDashboard()" class="nav-word nav-dup hover:text-emerald-400">바탕화면</button>
                     <button onclick="openProgram('quiz-list'); loadStudentQuizzes();" class="nav-word hover:text-orange-400">타임어택 퀴즈</button>
                     <button onclick="openProgram('kvocab')" class="nav-word hover:text-emerald-400">스마트 어휘</button>
                     <button onclick="openProgram('vocab-list'); loadStudentVocabTests();" class="retired nav-word hover:text-cyan-400">영어 단어 시험</button>
@@ -2823,6 +2861,9 @@
             <button onclick="openProgram('board'); loadBoard(); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-blue-400 w-full">공지사항</button>
             <button onclick="openProgram('inquiry'); loadInquiries(); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-emerald-400 w-full">문의 사항</button>
             <a href="https://logyedu.com" target="_blank" class="p-4 border-b border-gray-800 hover:text-blue-400"><i class="fa-solid fa-globe mr-1"></i>로지에듀 홈페이지</a>
+            <div class="nav-member-m" role="group" aria-label="재원생 메뉴"><b>재원생</b>
+                <button type="button" onclick="toggleMobileMenu(); openScoreReport();">성적 리포트</button>
+                <button type="button" onclick="toggleMobileMenu(); openMaterials();">자료실</button></div>
             <span id="mobile-student-menu" class="hidden" style="display:none;">
                 <button onclick="goToDashboard(); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-emerald-400 w-full">바탕화면</button>
                     <button onclick="openProgram('quiz-list'); loadStudentQuizzes(); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-orange-400 w-full">타임어택 퀴즈</button>
@@ -2844,7 +2885,7 @@
     </nav>
     <!-- 🎨 휴대폰 · 태블릿 아래 메뉴 (학생만, A 시안 2026-12-18) -->
     <nav id="sa-tabbar" class="sa-tabbar" aria-label="학생 메뉴"><button type="button" data-tab="home" onclick="goToDashboard()"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</button><button type="button" data-tab="hw" onclick="openHomeworkTab('class')"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>과제<span id="sa-tab-hw" class="sa-badge" hidden></span></button><button type="button" data-tab="study" onclick="saOpenSheet()"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4z"/><path d="M12 5v16"/></svg>공부</button><button type="button" data-tab="ai" onclick="openProgram('chat'); openChatSubject('korean');"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>AI 국최</button><button type="button" data-tab="me" onclick="openProgram('mypage'); loadMyPage();"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>나</button></nav>
-    <div id="sa-sheet" class="sa-sheet" onclick="if(event.target===this) saCloseSheet()" role="dialog" aria-modal="true" aria-label="전체 메뉴"><div><div class="grab"></div><h3>전체 메뉴</h3><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('class')"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="tx"><span class="k">수업 과제 확인 · 제출 · 종이 OMR</span><span class="n" style="display:block">과제 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('clinic')"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="tx"><span class="k">클리닉 과제 확인 · 제출</span><span class="n" style="display:block">클리닉 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('quiz-list'); loadStudentQuizzes();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span class="tx"><span class="k">제한 시간 안에 풀고 바로 채점</span><span class="n" style="display:block">타임어택 퀴즈</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('kvocab')"><span class="sa-ic"><span style="font-weight:800;font-size:17px">가</span></span><span class="tx"><span class="k">매일 국어 어휘, 틀린 건 다시</span><span class="n" style="display:block">스마트 어휘</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('lecture'); loadLectures();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="tx"><span class="k">수업 영상 · 짧은 영상을 앱에서 바로</span><span class="n" style="display:block">수업 영상</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('qna'); loadQna();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tx"><span class="k">사진 찍어 묻고 서로 답하기</span><span class="n" style="display:block">질문 게시판</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('counsel'); loadMyCounsel();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="tx"><span class="k">내 성적으로 갈 수 있는 대학</span><span class="n" style="display:block">나의 진학 상담</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); window.open('https://logyedu.com/study','_blank','noopener')"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="tx"><span class="k">logyedu.com 학습실에서 열려요</span><span class="n" style="display:block">AI 논술 · 요약 첨삭</span></span><span class="sa-ic" style="background:none;width:24px;height:24px;color:#A1A6B0"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('mypage'); loadMyPage();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="tx"><span class="k">내 기록 · 틀린 문제 · 오답 점검</span><span class="n" style="display:block">마이페이지</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('board'); loadBoard();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l8 5V5L7 10z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg></span><span class="tx"><span class="k">학원 소식</span><span class="n" style="display:block">공지사항</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('inquiry'); loadInquiries();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="tx"><span class="k">궁금한 점 · 건의</span><span class="n" style="display:block">문의 사항</span></span></button><button type="button" class="close" onclick="saCloseSheet()">닫기</button></div></div>
+    <div id="sa-sheet" class="sa-sheet" onclick="if(event.target===this) saCloseSheet()" role="dialog" aria-modal="true" aria-label="전체 메뉴"><div><div class="grab"></div><h3>전체 메뉴</h3><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('class')"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="tx"><span class="k">수업 과제 확인 · 제출 · 종이 OMR</span><span class="n" style="display:block">과제 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('clinic')"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="tx"><span class="k">클리닉 과제 확인 · 제출</span><span class="n" style="display:block">클리닉 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('quiz-list'); loadStudentQuizzes();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span class="tx"><span class="k">제한 시간 안에 풀고 바로 채점</span><span class="n" style="display:block">타임어택 퀴즈</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('kvocab')"><span class="sa-ic"><span style="font-weight:800;font-size:17px">가</span></span><span class="tx"><span class="k">매일 국어 어휘, 틀린 건 다시</span><span class="n" style="display:block">스마트 어휘</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('lecture'); loadLectures();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="tx"><span class="k">수업 영상 · 짧은 영상을 앱에서 바로</span><span class="n" style="display:block">수업 영상</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openMaterials();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="tx"><span class="k">원장님이 올린 수업 자료</span><span class="n" style="display:block">자료실</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openScoreReport();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="tx"><span class="k">과제 · 퀴즈 · 모의고사 점수</span><span class="n" style="display:block">성적 리포트</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('qna'); loadQna();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tx"><span class="k">사진 찍어 묻고 서로 답하기</span><span class="n" style="display:block">질문 게시판</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('counsel'); loadMyCounsel();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="tx"><span class="k">내 성적으로 갈 수 있는 대학</span><span class="n" style="display:block">나의 진학 상담</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); window.open('https://logyedu.com/study','_blank','noopener')"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="tx"><span class="k">logyedu.com 학습실에서 열려요</span><span class="n" style="display:block">AI 논술 · 요약 첨삭</span></span><span class="sa-ic" style="background:none;width:24px;height:24px;color:#A1A6B0"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('mypage'); loadMyPage();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="tx"><span class="k">내 기록 · 틀린 문제 · 오답 점검</span><span class="n" style="display:block">마이페이지</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('board'); loadBoard();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l8 5V5L7 10z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg></span><span class="tx"><span class="k">학원 소식</span><span class="n" style="display:block">공지사항</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('inquiry'); loadInquiries();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="tx"><span class="k">궁금한 점 · 건의</span><span class="n" style="display:block">문의 사항</span></span></button><button type="button" class="close" onclick="saCloseSheet()">닫기</button></div></div>
 
     <div id="land-pop" role="dialog" aria-modal="true" aria-label="안내" onclick="if(event.target===this) landPopClose(false)">
         <div class="card"><div id="land-pop-body" class="body" onclick="landPopOpenNotice()"></div>
@@ -3660,6 +3701,11 @@
                         <h3 class="text-base md:text-xl font-bold mb-1 text-white word-break-keep-all">수업 영상</h3>
                         <p class="text-purple-200/70 text-[11px] md:text-sm word-break-keep-all">수업 영상과 짧은 영상을 앱에서 바로 봐요.</p>
                     </div>
+                    <div onclick="openMaterials()" class="bg-[#1e2430] border p-5 md:p-7 rounded-2xl cursor-pointer app-card" style="border-color:#F2A977">
+                        <div class="w-12 h-12 md:w-14 md:h-14 text-white rounded-xl flex items-center justify-center text-xl md:text-2xl mb-3 md:mb-5" style="background:#F26A21">📁</div>
+                        <h3 class="text-base md:text-xl font-bold mb-1 text-white word-break-keep-all">자료실</h3>
+                        <p class="text-gray-400 text-[11px] md:text-sm word-break-keep-all">원장님이 올린 수업 자료를 받아요.</p>
+                    </div>
                     <div onclick="openProgram('counsel'); loadMyCounsel();" class="retired bg-[#1e2430] border border-rose-600/60 p-5 md:p-7 rounded-2xl cursor-pointer app-card">
                         <div class="w-12 h-12 md:w-14 md:h-14 bg-rose-600 text-white rounded-xl flex items-center justify-center text-xl md:text-2xl mb-3 md:mb-5">🎯</div>
                         <h3 class="text-base md:text-xl font-bold mb-1 text-white word-break-keep-all">나의 진학 상담</h3>
@@ -3794,6 +3840,7 @@
                         <button id="push-card-btn" onclick="enablePushNotifications()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-lg text-sm font-bold text-white transition">켜기</button>
                     </div>
                 </div>
+                <div id="mypage-score" class="mb-4"></div>
                 <div id="mypage-history-list" class="space-y-2 bg-[#151922] p-4 rounded-xl h-[400px] overflow-y-auto text-gray-300"></div>
 
                 <!-- ❌ 내가 틀린 문제 모아보기 -->
@@ -3974,6 +4021,9 @@
             <!-- 강의실 -->
             <!-- 💡 2026-12-28 원장님: 수업 영상 · 릴스 영상을 더 편하게 — 새 창으로 나가지 않고 앱 안에서 틀고, 묶음별로 모으고, 짧은 영상은 세로로 넘겨 본다 -->
             <div id="prog-lecture" class="prog-content w-full bg-[#1e2430] p-6 rounded-xl"><h2 class="text-2xl font-bold text-purple-400 mb-1">수업 영상</h2><p class="text-gray-400 text-sm mb-4">누르면 앱 안에서 바로 틀어 줍니다. 한 번 본 영상에는 ✓ 가 붙어요.</p><div id="student-lecture-list"></div></div>
+
+            <!-- 재원생 자료실 (2026-12-28 원장님) -->
+            <div id="prog-materials" class="prog-content w-full bg-[#1e2430] p-6 rounded-xl"><h2 class="text-2xl font-bold text-sky-400 mb-1">재원생 자료실</h2><p class="text-gray-400 text-sm mb-2">원장님이 올린 수업 자료입니다. 파일 이름을 누르면 열려요.</p><div id="mat-list"><p class="text-gray-500 text-sm">불러오는 중…</p></div></div>
 
             <!-- 과제 제출 -->
             <div id="prog-homework" class="prog-content w-full bg-[#1e2430] p-6 rounded-xl">
@@ -4242,7 +4292,7 @@
                                 <button onclick="switchAdminTab('admin-assist')" id="btn-admin-assist" data-asst class="admin-nav-btn adm-child">수업 질문</button>
                                 <button onclick="switchAdminTab('admin-photo')" id="btn-admin-photo" data-asst class="admin-nav-btn adm-child">시험지 촬영 📷</button>
                                 <button onclick="switchAdminTab('admin-kvocab')" id="btn-admin-kvocab" class="admin-nav-btn" title="중1 ~ 고3 매일 국어 어휘 · 반별 어휘 숙제 · 단어장">스마트 어휘 📚</button>
-                                <button onclick="switchAdminTab('admin-lecture')" id="btn-admin-lecture" class="admin-nav-btn adm-child">강의</button>
+                                <button onclick="switchAdminTab('admin-lecture')" id="btn-admin-lecture" class="admin-nav-btn adm-child">강의 · 자료실</button>
                                 <button onclick="switchAdminTab('admin-clinic')" id="btn-admin-clinic" data-asst class="admin-nav-btn" title="클리닉 운영 · 시험 일정 · 클리닉 일정 · 클리닉 신청">클리닉 🩺</button>
                                 <button onclick="switchAdminTab('admin-survey')" id="btn-admin-survey" class="admin-nav-btn">설문조사 📝</button>
                             </div>
@@ -5631,6 +5681,23 @@
                             <button onclick="cancelEditLecture()" id="lec-cancel-btn" class="hidden w-full mt-2 bg-gray-700 py-2 text-white font-bold rounded">고치기 취소</button>
                         </div>
                         <div id="admin-lecture-list" class="bg-[#151922] p-6 rounded h-[500px] overflow-auto text-white space-y-2"></div>
+                        <!-- 💡 2026-12-28 원장님: 재원생 자료실 — 파일을 올리고 받을 반을 고르면 그 반 학생만 본다 -->
+                        <div class="bg-[#151922] p-6 rounded">
+                            <h3 id="mat-form-title" class="text-white font-bold mb-1">📁 자료실에 자료 올리기</h3>
+                            <p class="text-[11px] text-gray-400 mb-3">로그인한 재원생만 봅니다. 받는 반을 고르면 그 반 학생에게만 보입니다. <b class="text-amber-300">시중 교재 · 학교 시험지처럼 저작권이 있는 자료는 올리지 마세요.</b></p>
+                            <input type="text" id="mat-title" maxlength="80" class="w-full p-2 mb-2 bg-gray-800 text-white rounded" placeholder="자료 제목 (예: 1주차 독서 수업 자료)">
+                            <input type="text" id="mat-desc" maxlength="300" class="w-full p-2 mb-2 bg-gray-800 text-white rounded" placeholder="설명 (선택)">
+                            <input type="text" id="mat-group" list="mat-group-list" maxlength="40" class="w-full p-2 mb-2 bg-gray-800 text-white rounded" placeholder="묶음 이름 (선택 · 예: 1주차) — 같은 이름끼리 모입니다">
+                            <datalist id="mat-group-list"></datalist>
+                            <p class="text-[11px] text-gray-400 mb-1">받는 반 — 안 고르면 재원생 모두에게 보입니다</p>
+                            <div id="mat-target-class" class="class-picker bg-gray-800 rounded border border-gray-600 p-2 mb-3"></div>
+                            <div id="mat-keep" class="mb-2"></div>
+                            <p class="text-[11px] text-gray-400 mb-1">파일 (PDF · 한글 · 사진 등, 한 자료에 10개까지)</p>
+                            <input type="file" id="mat-files" multiple class="w-full text-white bg-gray-800 p-2 rounded mb-3 text-sm">
+                            <button onclick="saveMaterial()" id="mat-save-btn" class="w-full bg-sky-600 hover:bg-sky-700 py-2 text-white font-bold rounded">자료 올리기</button>
+                            <button onclick="cancelEditMaterial()" id="mat-cancel-btn" class="hidden w-full mt-2 bg-gray-700 py-2 text-white font-bold rounded">고치기 취소</button>
+                        </div>
+                        <div id="admin-material-list" class="bg-[#151922] p-6 rounded h-[500px] overflow-auto text-white space-y-2"></div>
                     </div>
 
                     <!-- 과제/공지 탭 -->
@@ -7898,6 +7965,7 @@ let lavUid = 0;
                         c.innerHTML+=`<div class="p-3 border-b border-gray-700 flex justify-between items-center"><div class="text-white text-sm w-2/3 truncate">${escapeHtml(r.task_name)} <span class="text-[10px] text-gray-500 block mt-1">${escapeHtml(r.submitted_at)} | ${escapeHtml(r.type)}</span></div><div>${sc}</div></div>`;
                     });
                     document.getElementById('mypage-count').innerText=`${cnt}건`;
+                    renderScoreReport(data.reports || []);
                     if(cnt===0) c.innerHTML="<p class='text-center text-gray-500 mt-10'>기록 없음</p>";
                     loadMyWrongQuestions();
                 } else {
@@ -7907,6 +7975,63 @@ let lavUid = 0;
             // 💡 프로필을 못 불러왔어도(네트워크 오류 등) 아바타 카드는 항상 다시 그려서
             // 캐릭터 선택 등 버튼이 죽은 것처럼 보이지 않게 함
             renderAvatarCard();
+        }
+
+        // ── 🧾 성적 리포트 · 📁 자료실 (2026-12-28 원장님: 재원생 메뉴 묶음) ──────────────
+        //    성적 리포트는 마이페이지 기록에서 점수가 있는 것(과제 · 퀴즈 · 모의고사)만 추려 보여 준다. 새로 저장하는 것은 없다.
+        function scorePct(r) {
+            const raw = r.percent;
+            if (raw != null && raw !== '' && isFinite(Number(raw))) return Math.max(0, Math.min(100, Math.round(Number(raw))));
+            const sc = String(r.score == null ? '' : r.score).trim();
+            const m = /^(\d+)\s*\/\s*(\d+)$/.exec(sc);
+            if (m && +m[2] > 0) return Math.round(+m[1] / +m[2] * 100);
+            const t = String(r.type || '');
+            if ((t.includes('모의고사') || t.includes('퀴즈')) && sc !== '' && isFinite(Number(sc)) && +sc >= 0 && +sc <= 100) return Math.round(+sc);
+            return null;
+        }
+        const scoreKind = r => { const t = String(r.type || ''); return t.includes('모의고사') ? '모의고사' : (t.includes('퀴즈') ? '퀴즈' : (t === '과제 제출' ? '과제' : '')); };
+        function renderScoreReport(reports) {
+            const box = document.getElementById('mypage-score');
+            if (!box) return;
+            const rows = (reports || []).filter(r => !(r.school && currentUser && currentUser.school && r.school !== currentUser.school))
+                .map(r => ({ kind: scoreKind(r), pct: scorePct(r), name: r.task_name || '', at: String(r.submitted_at || '').slice(0, 10) }))
+                .filter(x => x.kind && x.pct != null);
+            const tile = k => { const v = rows.filter(x => x.kind === k).slice(0, 10); return v.length
+                ? `<div class="sr-tile"><b>${Math.round(v.reduce((a, x) => a + x.pct, 0) / v.length)}%</b><span>${k} 평균</span><small>최근 ${v.length}개</small></div>`
+                : `<div class="sr-tile"><b style="color:#C9B3A4">–</b><span>${k}</span><small>기록 없음</small></div>`; };
+            box.innerHTML = `<div class="sr-box"><h3>🧾 성적 리포트</h3>
+                ${rows.length ? `<div class="sr-tiles">${['과제', '퀴즈', '모의고사'].map(tile).join('')}</div>
+                    <p style="margin:12px 0 2px;font-size:12px;font-weight:800;color:#E0591A">최근 채점 결과</p>
+                    ${rows.slice(0, 8).map(x => `<div class="sr-row"><span class="t"><small>${x.kind}</small>${escapeHtml(x.name)}</span><span class="bar"><i style="width:${x.pct}%"></i></span><span class="p">${x.pct}%</span></div>`).join('')}`
+                  : '<p style="margin-top:8px;font-size:13px;color:#6B7280">아직 채점된 기록이 없어요. 과제나 퀴즈를 내면 여기에 모여요.</p>'}
+                <div id="mypage-weak" style="margin-top:10px"></div></div>`;
+            if (rows.length) loadMyWeakness('mypage-weak');
+        }
+        function openScoreReport() {
+            if (!currentUser) return showModal('auth');
+            openProgram('mypage');
+            loadMyPage().then(() => { const e = document.getElementById('mypage-score'); if (e) { try { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} } });
+        }
+        function openMaterials() { if (!currentUser) return showModal('auth'); openProgram('materials'); }
+        const matSize = n => !n ? '' : (n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB');
+        const matFileHtml = f => `<a class="mat-file" href="${escAttr(API_URL + encodeURI(f.url))}" target="_blank" rel="noopener">📄 <span>${escapeHtml(f.name)}</span>${f.size ? `<small>${matSize(f.size)}</small>` : ''}</a>`;
+        async function loadMaterials() {
+            const box = document.getElementById('mat-list');
+            if (!box || !currentUser) return;
+            let d;
+            try { d = await (await fetch(`${API_URL}/api/materials?student_name=${encodeURIComponent(currentUser.name)}`)).json(); }
+            catch (e) { box.innerHTML = '<p class="text-gray-500 text-sm">자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return; }
+            const rows = (d && d.materials) || [];
+            if (!rows.length) { box.innerHTML = '<p class="text-gray-500 text-sm">아직 올라온 자료가 없어요.</p>'; return; }
+            const groups = [];                                       // 새 자료가 있는 묶음부터, 묶음이 없는 것은 맨 아래
+            rows.forEach(m => { const k = m.group || ''; let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, items: [] }); g.items.push(m); });
+            groups.sort((a, b) => (a.k === '') - (b.k === ''));
+            const fresh = at => { const t = Date.parse(String(at || '').replace(' ', 'T')); return isFinite(t) && Date.now() - t < 7 * 86400000; };
+            box.innerHTML = groups.map(g => `<p class="mat-group">📚 ${escapeHtml(g.k || '그 밖의 자료')}</p>` + g.items.map(m => `<div class="mat-card">
+                <h3>${escapeHtml(m.title)}${fresh(m.created_at) ? '<span class="new">NEW</span>' : ''}</h3>
+                <p class="d">${escapeHtml(String(m.created_at || '').slice(0, 10))} · 파일 ${m.files.length}개</p>
+                ${m.desc ? `<p class="desc">${escapeHtml(m.desc)}</p>` : ''}
+                <div class="mat-files">${m.files.map(matFileHtml).join('')}</div></div>`).join('')).join('');
         }
 
         // 💡 2026-12-27: 처음 들어온 화면(주소에 #home이 아직 없을 때)에서는 주소가 바뀌며 화면이 맨 위로 돌아가 버려 첫 클릭이 먹지 않았다.
@@ -8001,6 +8126,7 @@ let lavUid = 0;
                 if(h==='prog-kvocab') kvOpen();
                 if(h==='prog-xmas') xmOpen();
                 if(h==='prog-lesson') lsOpen();
+                if(h==='prog-materials') loadMaterials();
                 renderStudyMe();
             }
         });
@@ -11647,7 +11773,7 @@ let lavUid = 0;
             if(id==='admin-assist'){asLoad();}
             if(id==='admin-photo'){phInit();}
             if(id==='admin-exam'){loadAdminExams();}
-            if(id==='admin-lecture'){loadAdminLectures();}
+            if(id==='admin-lecture'){loadAdminLectures(); loadAdminMaterials();}
             if(id==='admin-hw'){loadAdminHWList(); loadClassAsks();}
             if(id==='admin-board'){loadAdminBoardList(); loadCurriculumEditor(); loadFaqEditor();}
             if(id==='admin-roulette'){loadRouletteAdmin();}
@@ -25133,6 +25259,99 @@ let lavUid = 0;
             document.body.appendChild(wrap);
         }
 
+        // ── 📁 재원생 자료실 (관리자) ──
+        let MAT_ADMIN = [], MAT_EDIT = '', MAT_KEEP = [];
+        async function loadAdminMaterials() {
+            const c = document.getElementById('admin-material-list');
+            const picker = document.getElementById('mat-target-class');
+            if (picker && !picker.children.length && typeof renderClassPicker === 'function') renderClassPicker(picker);
+            const r = await adminGet('/api/admin/materials');
+            if (!r.ok) { c.innerHTML = `<p class="text-gray-500 text-center mt-6">${escapeHtml(r.message || '자료 목록을 불러오지 못했습니다.')}</p>`; return; }
+            MAT_ADMIN = r.data.materials || [];
+            document.getElementById('mat-group-list').innerHTML = [...new Set(MAT_ADMIN.map(m => m.group).filter(Boolean))].map(n => `<option value="${escAttr(n)}"></option>`).join('');
+            if (!MAT_ADMIN.length) { c.innerHTML = '<p class="text-gray-500 text-center mt-6">아직 올린 자료가 없습니다.</p>'; return; }
+            c.innerHTML = MAT_ADMIN.map(m => {
+                const tags = [m.group ? `<span class="lec-tag" style="background:#3b0764;color:#e9d5ff">📚 ${escapeHtml(m.group)}</span>` : '',
+                    (m.target_classes || []).length ? m.target_classes.map(n => `<span class="lec-tag" style="background:#0c4a6e;color:#bae6fd">${escapeHtml(n)}</span>`).join('') : '<span class="lec-tag" style="background:#1f2937;color:#9ca3af">재원생 모두</span>',
+                    `<span class="lec-tag" style="background:#1f2937;color:#fdba74">파일 ${m.files.length}개</span>`].join('');
+                return `<div class="bg-gray-800 p-3 rounded mb-2 text-white" style="display:flex;gap:10px;align-items:center">
+                    <span style="flex:1;min-width:0"><b class="truncate" style="display:block">${escapeHtml(m.title)}</b>
+                        <span style="display:block;font-size:11px;color:#9ca3af" class="truncate">${m.files.map(f => escapeHtml(f.name)).join(', ')}</span>
+                        <span style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${tags}</span></span>
+                    <button onclick="editMaterial('${escAttr(m.id)}')" class="text-sky-300 text-xs bg-sky-900/30 px-3 py-1 rounded" style="flex:none">고치기</button>
+                    <button onclick="deleteMaterial('${escAttr(m.id)}')" class="text-red-400 text-xs bg-red-900/30 hover:bg-red-900/50 px-3 py-1 rounded transition" style="flex:none">삭제</button>
+                </div>`;
+            }).join('');
+        }
+        function renderMatKeep() {
+            const box = document.getElementById('mat-keep');
+            const m = MAT_ADMIN.find(x => x.id === MAT_EDIT);
+            if (!m) { box.innerHTML = ''; return; }
+            box.innerHTML = '<p class="text-[11px] text-gray-400 mb-1">지금 올라가 있는 파일 — 뺄 파일은 [빼기]</p>' + m.files.map((f, i) => { const on = MAT_KEEP.includes(f.url);
+                return `<div style="display:flex;gap:8px;align-items:center;padding:4px 0;font-size:12px;color:${on ? '#e5e7eb' : '#6b7280'}"><span class="truncate" style="flex:1;min-width:0;${on ? '' : 'text-decoration:line-through'}">📄 ${escapeHtml(f.name)}</span>
+                    <button type="button" onclick="toggleMatKeep(${i})" style="flex:none;padding:2px 8px;border-radius:6px;border:1px solid #4b5563;color:${on ? '#fca5a5' : '#93c5fd'};font-size:11px;font-weight:700">${on ? '빼기' : '되돌리기'}</button></div>`; }).join('');
+        }
+        function toggleMatKeep(i) {
+            const m = MAT_ADMIN.find(x => x.id === MAT_EDIT); if (!m || !m.files[i]) return;
+            const u = m.files[i].url;
+            MAT_KEEP = MAT_KEEP.includes(u) ? MAT_KEEP.filter(x => x !== u) : [...MAT_KEEP, u];
+            renderMatKeep();
+        }
+        function editMaterial(id) {
+            const m = MAT_ADMIN.find(x => x.id === id);
+            if (!m) return;
+            MAT_EDIT = id; MAT_KEEP = m.files.map(f => f.url);
+            document.getElementById('mat-title').value = m.title;
+            document.getElementById('mat-desc').value = m.desc || '';
+            document.getElementById('mat-group').value = m.group || '';
+            setPickedClasses('mat-target-class', m.target_classes || []);
+            document.getElementById('mat-files').value = '';
+            document.getElementById('mat-form-title').innerText = '📁 자료 고치기';
+            document.getElementById('mat-save-btn').innerText = '고친 내용 저장';
+            document.getElementById('mat-cancel-btn').classList.remove('hidden');
+            renderMatKeep();
+            document.getElementById('mat-title').focus();
+        }
+        function cancelEditMaterial() {
+            MAT_EDIT = ''; MAT_KEEP = [];
+            ['mat-title', 'mat-desc', 'mat-files'].forEach(i => document.getElementById(i).value = '');
+            document.getElementById('mat-form-title').innerText = '📁 자료실에 자료 올리기';
+            document.getElementById('mat-save-btn').innerText = '자료 올리기';
+            document.getElementById('mat-cancel-btn').classList.add('hidden');
+            renderMatKeep();
+        }
+        async function saveMaterial() {
+            const t = document.getElementById('mat-title').value.trim();
+            const files = [...document.getElementById('mat-files').files];
+            if (!t) return alert('자료 제목을 적어 주세요.');
+            if (!MAT_EDIT && !files.length) return alert('올릴 파일을 골라 주세요.');
+            if (MAT_EDIT && !MAT_KEEP.length && !files.length) return alert('파일이 하나는 있어야 합니다. 자료를 없애려면 목록에서 [삭제]를 눌러 주세요.');
+            if (MAT_KEEP.length + files.length > 10) return alert('자료 하나에 파일은 10개까지 올릴 수 있어요.');
+            const fd = new FormData();
+            fd.append('title', t); fd.append('desc', document.getElementById('mat-desc').value.trim());
+            fd.append('group', document.getElementById('mat-group').value.trim());
+            fd.append('target_classes', getPickedClasses('mat-target-class').join(','));
+            if (MAT_EDIT) { fd.append('id', MAT_EDIT); fd.append('keep', JSON.stringify(MAT_KEEP)); }
+            files.forEach(f => fd.append('files', f));
+            showLoader(files.length ? '파일을 올리는 중입니다...' : '저장 중...');
+            try {
+                const data = await uploadFormData(`${API_URL}/api/admin/material`, fd, p => showLoader(`파일을 올리는 중입니다... ${p}%`));
+                if (!data.success) { hideLoader(); return alert((data.detail || '올리지 못했습니다.')); }
+                showToast(MAT_EDIT ? '고친 내용을 저장했어요.' : '자료를 올렸어요. 묶음 이름과 반은 그대로 두었으니 이어서 올릴 수 있어요.');
+                cancelEditMaterial();
+                loadAdminMaterials();
+            } catch (e) { alert('올리지 못했습니다: ' + e.message); }
+            hideLoader();
+        }
+        async function deleteMaterial(id) {
+            const m = MAT_ADMIN.find(x => x.id === id);
+            if (!m || !confirm(`'${m.title}' 자료와 파일 ${m.files.length}개를 지울까요?\n지우면 되돌릴 수 없습니다.`)) return;
+            showLoader('삭제 중...');
+            try { await fetch(`${API_URL}/api/admin/material/${encodeURIComponent(id)}`, { method: 'DELETE' }); } catch (e) {}
+            if (MAT_EDIT === id) cancelEditMaterial();
+            hideLoader(); loadAdminMaterials();
+        }
+
         async function loadAdminLectures() {
             const c = document.getElementById('admin-lecture-list');
             const picker = document.getElementById('lec-target-class');
@@ -26902,7 +27121,7 @@ let lavUid = 0;
     function saCloseSheet() { const s = document.getElementById('sa-sheet'); if (s) s.classList.remove('open'); }
 
     // 아래 메뉴: 보여 줄 화면과 불 켤 칸. 채팅 · 시험 보는 화면처럼 아래에 입력칸이 있는 곳에서는 숨긴다.
-    const SA_TAB_OF = { 'dashboard': 'home', 'prog-homework': 'hw', 'prog-quiz-list': 'study', 'prog-kvocab': 'study', 'prog-xmas': 'home', 'prog-lecture': 'study',
+    const SA_TAB_OF = { 'dashboard': 'home', 'prog-homework': 'hw', 'prog-quiz-list': 'study', 'prog-kvocab': 'study', 'prog-xmas': 'home', 'prog-lecture': 'study', 'prog-materials': 'study',
         'prog-qna': 'study', 'prog-board': 'study', 'prog-inquiry': 'study', 'prog-mypage': 'me', 'prog-counsel': 'me' };
     function saSyncTabs() {
         const h = (location.hash || '').replace('#', '');
