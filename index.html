@@ -18307,10 +18307,13 @@ let lavUid = 0;
             const perDay = own && secs.length > 1 && secs.every(x => x.per_day);
             // 첫 마감은 오늘 밤 23:59 (2026-12-27 원장님: 마감일은 오늘 밤부터)
             const firstDue = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+            // 종이에서 빠진 번호(정답표에 '–')는 문항 수에 넣지 않는다 — 58문항인데 63문항으로 보였다 (2026-12-28 원장님)
+            const gaps = own ? secs.reduce((a, x) => a + (x.no_answer || []).length, 0) : 0;
+            const totalTxt = gaps ? `모두 ${data.total - gaps}문항(빠진 번호 ${gaps}개는 채점하지 않음)` : `모두 ${data.total}문항`;
             document.getElementById('makerpick-sub').innerText = perDay
-                ? `'${data.title || '해설지'}' — ${secs[0].title} ~ ${secs[secs.length - 1].title} · 모두 ${data.total}문항. 날마다 과제가 따로(같은 묶음으로) 나가서, 학생은 그날 것만 입력합니다. 번호는 종이 그대로 날마다 1번부터입니다. 낼 날만 골라도 됩니다.`
+                ? `'${data.title || '해설지'}' — ${secs[0].title} ~ ${secs[secs.length - 1].title} · ${totalTxt}. 날마다 과제가 따로(같은 묶음으로) 나가서, 학생은 그날 것만 입력합니다. 번호는 종이 그대로 날마다 1번부터입니다. 낼 날만 골라도 됩니다.`
                 : own
-                ? `'${data.title || '해설지'}' — ${secs.map(x => x.title).join(' · ')} · 모두 ${data.total}문항. 과제 하나로 나가고, 학생 입력 칸에는 종이처럼 '${secs[0].title} 1' · '${secs[secs.length - 1].title} 1' 이름표가 붙습니다. 영역마다 따로 내려면 아래에서 바꾸세요.`
+                ? `'${data.title || '해설지'}' — ${secs.map(x => x.title).join(' · ')} · ${totalTxt}. 과제 하나로 나가고, 학생 입력 칸에는 종이처럼 '${secs[0].title} 1' · '${secs[secs.length - 1].title} 1' 이름표가 붙습니다. 영역마다 따로 내려면 아래에서 바꾸세요.`
                 : `'${data.title || '문제지'}' — ${secs.length}부분 · 모두 ${data.total}문항. 낼 부분을 고르세요. 여러 개 고르면 부분마다 과제가 따로(같은 묶음으로) 나가서, 학생은 그날 부분만 입력합니다. 다르게 나누려면 아래 ✂️를 쓰세요.`;
             const dated = secs.some(x => x.date);
             const cut = secs.some(x => x.due !== undefined);
@@ -18344,8 +18347,8 @@ let lavUid = 0;
                     <input type="checkbox" class="makerpick-cb mt-1 w-4 h-4 accent-sky-500" value="${i}" ${secs.length === 1 || own ? 'checked' : ''}>
                     <span class="min-w-0">
                         <span class="block text-white text-sm font-bold">${escapeHtml(x.title || (i + 1) + '부분')}</span>
-                        <span class="block text-[11px] text-gray-400">${x.count}문항 (${x.own_numbers ? `종이 번호 1~${x.count}번` : `${x.first}~${x.last}번`})${x.due ? ' · 마감 ' + escapeHtml(x.due.slice(5).replace('-', '/').replace('T', ' ')) : ''}
-                            · 해설 ${Object.keys(x.explanations || {}).length}개${(x.missing || []).length ? ` · <b class="text-amber-300">해설 없음 ${x.missing.length}</b>` : ''}${(x.no_answer || []).length ? ` · <b class="text-rose-300">정답 없음 ${x.no_answer.length}</b>` : ''}</span>
+                        <span class="block text-[11px] text-gray-400">${x.own_numbers ? x.count - (x.no_answer || []).length : x.count}문항 (${x.own_numbers ? `종이 번호 1~${x.count}번` : `${x.first}~${x.last}번`})${x.due ? ' · 마감 ' + escapeHtml(x.due.slice(5).replace('-', '/').replace('T', ' ')) : ''}
+                            · 해설 ${Object.keys(x.explanations || {}).length}개${(x.missing || []).length ? ` · <b class="text-amber-300">해설 없음 ${x.missing.length}</b>` : ''}${(x.no_answer || []).length ? (x.own_numbers ? ` · <b class="text-amber-300">빠진 번호 ${x.no_answer.join(' · ')}번</b>` : ` · <b class="text-rose-300">정답 없음 ${x.no_answer.length}</b>`) : ''}</span>
                     </span>
                 </label>`).join('');
             makerCutHint();
