@@ -412,6 +412,36 @@
             font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.35; color: #1A2332; word-break: keep-all; }
         .cur-item small { flex: none; padding: 3px 8px; border-radius: 6px; background: #fff; border: 1px solid #F7CDB3; font-size: 11.5px; font-weight: 800; color: #E0591A; }
         @media (min-width: 900px) { .cur-step { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 28px; padding: 28px; } }
+        /* 💡 2026-12-28 원장님: 내신 · 수능 · 문해력처럼 과정별로 나란히 보여 주는 모양 */
+        .cur-tracks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 16px; }
+        .cur-track { display: flex; flex-direction: column; padding: 24px 22px 20px; border-radius: 18px; background: var(--hm-surface); border: 1px solid var(--hm-border); border-top: 4px solid #F26A21; }
+        .cur-track .who { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #FFF1E7; font-size: 12px; font-weight: 800; color: #E0591A; letter-spacing: -.01em; }
+        .cur-track h3 { margin-top: 12px; font-size: 28px; font-weight: 800; letter-spacing: -.045em; color: var(--hm-text); }
+        .cur-track .desc { margin-top: 8px; font-size: 14.5px; line-height: 1.65; color: var(--hm-text-muted); word-break: keep-all; }
+        .cur-track ol { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--hm-border); }
+        .cur-track li { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--hm-border); font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.45; color: var(--hm-text); word-break: keep-all; }
+        .cur-track li:last-child { border-bottom: 0; }
+        .cur-track li small { flex: none; min-width: 3.4em; font-size: 12px; font-weight: 800; color: #E0591A; }
+        .cur-track .mine { margin-top: auto; padding-top: 16px; }
+        .cur-track .mine > div { padding: 14px 16px 6px; border-radius: 14px; background: #FFF4EC; border: 1px solid #FBD9C3; }
+        .cur-track .mine .hd { font-size: 12.5px; font-weight: 800; color: #E0591A; letter-spacing: -.01em; margin-bottom: 6px; }
+        .cur-track .mine p { padding: 9px 0; border-top: 1px dashed #F7CDB3; font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.45; color: #1A2332; word-break: keep-all; }
+        .cur-track .mine p:first-of-type { border-top: 0; }
+        .cur-track .mine b { display: inline-block; margin-right: 8px; padding: 2px 9px; border-radius: 999px; background: #F26A21; color: #fff; font-size: 11.5px; font-weight: 800; vertical-align: 1px; }
+        /* 💡 2026-12-28 원장님: 개별 자료 · 개별 프로그램을 강조 — 커리큘럼 위에 크게 보여 주는 칸 */
+        .cur-focus { margin-top: 30px; padding: 28px 24px 24px; border-radius: 20px; background: #1A2332; color: #fff; }
+        .cur-focus .eb { display: inline-block; padding: 4px 11px; border-radius: 999px; background: #F26A21; font-size: 12px; font-weight: 800; }
+        .cur-wrap .cur-focus h3 { color: #fff !important; }
+        .cur-wrap .cur-focus .steps span { color: #fff !important; }
+        .cur-focus h3 { margin-top: 12px; font-size: clamp(1.45rem, 3.4vw, 2.1rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.25; word-break: keep-all; }
+        .cur-focus .desc { margin-top: 10px; max-width: 46rem; font-size: 15px; line-height: 1.7; color: #C8CFDA; word-break: keep-all; }
+        .cur-focus .steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 20px; }
+        .cur-focus .steps > div { padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); }
+        .cur-focus .steps small { display: block; font-size: 12.5px; font-weight: 800; color: #FF9A62; margin-bottom: 5px; }
+        .cur-focus .steps span { display: block; font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.5; word-break: keep-all; }
+        .cur-focus .steps .hot { background: #F26A21; border-color: #F26A21; } .cur-focus .steps .hot small { color: #FFE3D2; }
+        @media (min-width: 900px) { .cur-focus { padding: 36px 36px 32px; } .cur-focus .steps { grid-template-columns: repeat(var(--focus-cols, 4), minmax(0, 1fr)); gap: 12px; } }
+        @media (min-width: 900px) { .cur-tracks { grid-template-columns: repeat(var(--cur-cols, 3), minmax(0, 1fr)); gap: 16px; } }
         #land-pop { position: fixed; inset: 0; z-index: 140; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(20, 24, 33, .5); }
         #land-pop.on { display: flex; }
         #land-pop .card { width: 100%; max-width: 380px; max-height: 88vh; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .45); }
@@ -11914,10 +11944,31 @@ let lavUid = 0;
             box.classList.toggle('hidden', !steps.length);
             ['nav-cur', 'nav-cur-m', 'quick-cur'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.toggle('hidden', !steps.length); });
             landQuickFit();
+            const tracks = !!cur && cur.mode === 'tracks';
+            const sub = document.querySelector('#quick-cur small');
+            if (sub) sub.innerText = tracks ? steps.map(st => st.name).filter(Boolean).slice(0, 4).join(' · ') || '과정별 수업 흐름' : '단계별 수업 흐름';
             if (!steps.length) { box.innerHTML = ''; return; }
+            // 강조 칸(예: 학생마다 다른 자료 · 프로그램) — 제목을 적었을 때만. '개별'이 들어간 줄은 더 진하게
+            const f = (cur && cur.focus) || {}, fi = f.items || [];
+            const focus = !f.title ? '' : `<div class="cur-focus"><span class="eb">로지에듀 국어의 핵심</span><h3>${escapeHtml(f.title)}</h3>
+                ${f.desc ? `<p class="desc">${escapeHtml(f.desc)}</p>` : ''}
+                ${fi.length ? `<div class="steps" style="--focus-cols:${Math.min(fi.length, 4)}">${fi.map(it => `<div class="${/개별|맞춤|학생별/.test(it.tag || '') ? 'hot' : ''}">${it.tag ? `<small>${escapeHtml(it.tag)}</small>` : ''}<span>${escapeHtml(it.name)}</span></div>`).join('')}</div>` : ''}</div>`;
+            if (tracks) {
+                // 과정별로 나란히. 'N단계' 줄은 차례로, 그 밖의 줄(개별 자료 · 개별 프로그램 · 클리닉 …)은 칸 아래 '학생별 맞춤' 상자에 모아 강조한다
+                const isStep = it => !it.tag || /^\d+\s*단계$/.test(it.tag);
+                box.innerHTML = `<p class="cur-eyebrow">커리큘럼</p>
+                    <h2 class="cur-title">${escapeHtml(cur.title || '로지에듀 커리큘럼')}</h2>
+                    ${cur.intro ? `<p class="cur-intro">${escapeHtml(cur.intro)}</p>` : ''}${focus}
+                    <div class="cur-tracks" style="--cur-cols:${Math.min(steps.length, 3)}">${steps.map(st => { const a = (st.items || []).filter(isStep), m = (st.items || []).filter(it => !isStep(it)); return `<section class="cur-track">
+                        ${st.who ? `<span class="who">${escapeHtml(st.who)}</span>` : ''}<h3>${escapeHtml(st.name)}</h3>${st.desc ? `<p class="desc">${escapeHtml(st.desc)}</p>` : ''}
+                        ${a.length ? `<ol>${a.map(it => `<li>${it.tag ? `<small>${escapeHtml(it.tag)}</small>` : ''}<span>${escapeHtml(it.name)}</span></li>`).join('')}</ol>` : ''}
+                        ${m.length ? `<div class="mine"><div><p class="hd">이 과정의 학생별 맞춤</p>${m.map(it => `<p><b>${escapeHtml(it.tag)}</b>${escapeHtml(it.name)}</p>`).join('')}</div></div>` : ''}
+                    </section>`; }).join('')}</div>`;
+                return;
+            }
             box.innerHTML = `<p class="cur-eyebrow">커리큘럼</p>
                 <h2 class="cur-title">${escapeHtml(cur.title || '로지에듀 커리큘럼')}</h2>
-                ${cur.intro ? `<p class="cur-intro">${escapeHtml(cur.intro)}</p>` : ''}
+                ${cur.intro ? `<p class="cur-intro">${escapeHtml(cur.intro)}</p>` : ''}${focus}
                 <div class="cur-steps">${steps.map((st, i) => `<section class="cur-step">
                     <div><p class="no">${i + 1}단계</p><h3>${escapeHtml(st.name)}</h3>${st.desc ? `<p class="desc">${escapeHtml(st.desc)}</p>` : ''}</div>
                     <div class="cur-items">${(st.items || []).map(it => `<div class="cur-item">${it.tag ? `<small>${escapeHtml(it.tag)}</small>` : ''}<span>${escapeHtml(it.name)}</span></div>`).join('')}</div>
@@ -17532,42 +17583,58 @@ let lavUid = 0;
             const r = await adminGet('/api/admin/landing/curriculum');
             if (!r.ok) { box.innerHTML = `<p class="text-xs text-red-300">${escapeHtml(r.message)}</p>`; return; }
             const c = r.data.curriculum || {};
-            CUR_EDIT = { title: c.title || '', intro: c.intro || '',
-                steps: (c.steps || []).map(st => ({ name: st.name || '', desc: st.desc || '', text: (st.items || []).map(it => (it.tag ? `[${it.tag}] ` : '') + it.name).join('\n') })) };
+            const cf = c.focus || {};
+            CUR_EDIT = { title: c.title || '', intro: c.intro || '', mode: c.mode === 'tracks' ? 'tracks' : 'steps',
+                focus: { title: cf.title || '', desc: cf.desc || '', text: (cf.items || []).map(it => (it.tag ? `[${it.tag}] ` : '') + it.name).join('\n') },
+                steps: (c.steps || []).map(st => ({ name: st.name || '', who: st.who || '', desc: st.desc || '', text: (st.items || []).map(it => (it.tag ? `[${it.tag}] ` : '') + it.name).join('\n') })) };
             renderCurEditor();
         }
         function renderCurEditor() {
             const box = document.getElementById('cur-editor'), c = CUR_EDIT;
             if (!box || !c) return;
             const small = 'text-[11px] px-2 py-1 rounded transition font-bold';
-            box.innerHTML = `<label class="text-[11px] text-sky-300 font-bold block mb-1">큰 제목 (비우면 '로지에듀 커리큘럼')</label>
+            const tr = c.mode === 'tracks', unit = tr ? '과정' : '단계';
+            box.innerHTML = `<label class="text-[11px] text-sky-300 font-bold block mb-1">보여 주는 모양</label>
+                <select onchange="CUR_EDIT.mode = this.value; renderCurEditor()" class="${CUR_IN}" aria-label="커리큘럼 모양">
+                    <option value="steps"${tr ? '' : ' selected'}>단계 — 1단계 → 2단계로 이어지는 흐름</option>
+                    <option value="tracks"${tr ? ' selected' : ''}>과정 — 내신 · 수능 · 문해력처럼 나란히</option>
+                </select>
+                <label class="text-[11px] text-sky-300 font-bold block mb-1">큰 제목 (비우면 '로지에듀 커리큘럼')</label>
                 <input value="${escAttr(c.title)}" oninput="CUR_EDIT.title = this.value" maxlength="60" placeholder="예) 수능까지 이어지는 로지에듀 국어" class="${CUR_IN}">
                 <label class="text-[11px] text-sky-300 font-bold block mb-1">소개 글 (선택)</label>
                 <textarea oninput="CUR_EDIT.intro = this.value" maxlength="300" rows="2" placeholder="커리큘럼을 한두 줄로 소개해 주세요" class="${CUR_IN}">${escapeHtml(c.intro)}</textarea>
+                <div class="rounded p-3 mb-2" style="border:1px solid #9a3412;background:#1c1410">
+                    <b class="text-sm" style="color:#fdba74;display:block;margin-bottom:6px">강조 칸 — 커리큘럼 위에 크게 나옵니다 (제목을 비우면 안 나옴)</b>
+                    <input value="${escAttr(c.focus.title)}" oninput="CUR_EDIT.focus.title = this.value" maxlength="60" placeholder="강조할 제목 (예: 학생마다 다른 자료, 학생마다 다른 프로그램)" class="${CUR_IN}" style="background:#111827">
+                    <textarea oninput="CUR_EDIT.focus.desc = this.value" maxlength="300" rows="2" placeholder="설명" class="${CUR_IN}" style="background:#111827">${escapeHtml(c.focus.desc)}</textarea>
+                    <textarea oninput="CUR_EDIT.focus.text = this.value" rows="4" placeholder="한 줄에 하나씩, 6줄까지\n[개별 자료] 내용  ← 꼬리표에 '개별'이 들어가면 더 진하게 나옵니다" class="${CUR_IN}" style="background:#111827;margin-bottom:0">${escapeHtml(c.focus.text)}</textarea>
+                </div>
                 ${c.steps.map((st, i) => `<div class="bg-gray-800 rounded p-3 mb-2" style="border:1px solid #374151">
-                    <div class="flex items-center gap-1 mb-2"><b class="text-sm text-white" style="margin-right:auto">${i + 1}단계</b>
+                    <div class="flex items-center gap-1 mb-2"><b class="text-sm text-white" style="margin-right:auto">${tr ? `과정 ${i + 1}` : `${i + 1}단계`}</b>
                         <button onclick="curMove(${i}, -1)" ${i ? '' : 'disabled'} class="${small} text-gray-300 bg-gray-700" title="위로">▲</button>
                         <button onclick="curMove(${i}, 1)" ${i < c.steps.length - 1 ? '' : 'disabled'} class="${small} text-gray-300 bg-gray-700" title="아래로">▼</button>
                         <button onclick="curRemove(${i})" class="${small} text-red-400 bg-red-900/30">삭제</button></div>
-                    <input value="${escAttr(st.name)}" oninput="CUR_EDIT.steps[${i}].name = this.value" maxlength="40" placeholder="단계 이름" class="${CUR_IN}" style="background:#111827">
-                    <textarea oninput="CUR_EDIT.steps[${i}].desc = this.value" maxlength="300" rows="2" placeholder="이 단계에서 무엇을 하는지" class="${CUR_IN}" style="background:#111827">${escapeHtml(st.desc)}</textarea>
-                    <textarea oninput="CUR_EDIT.steps[${i}].text = this.value" rows="3" placeholder="교재 · 강좌를 한 줄에 하나씩\n[강좌] 이름  ← 대괄호는 꼬리표" class="${CUR_IN}" style="background:#111827; margin-bottom:0">${escapeHtml(st.text)}</textarea>
+                    <input value="${escAttr(st.name)}" oninput="CUR_EDIT.steps[${i}].name = this.value" maxlength="40" placeholder="${unit} 이름${tr ? ' (예: 내신)' : ''}" class="${CUR_IN}" style="background:#111827">
+                    ${tr ? `<input value="${escAttr(st.who)}" oninput="CUR_EDIT.steps[${i}].who = this.value" maxlength="40" placeholder="대상 (예: 예비 고3 · 올패스반)" class="${CUR_IN}" style="background:#111827">` : ''}
+                    <textarea oninput="CUR_EDIT.steps[${i}].desc = this.value" maxlength="300" rows="2" placeholder="이 ${unit}에서 무엇을 하는지" class="${CUR_IN}" style="background:#111827">${escapeHtml(st.desc)}</textarea>
+                    <textarea oninput="CUR_EDIT.steps[${i}].text = this.value" rows="3" placeholder="${tr ? '한 줄에 하나씩\\n[1단계] 내용\\n[개별 자료] 내용  ← N단계가 아닌 꼬리표는 학생별 맞춤 상자로 강조' : '교재 · 강좌를 한 줄에 하나씩\\n[강좌] 이름  ← 대괄호는 꼬리표'}" class="${CUR_IN}" style="background:#111827; margin-bottom:0">${escapeHtml(st.text)}</textarea>
                 </div>`).join('')}
                 <div class="flex gap-2 mt-2">
-                    <button onclick="curAdd()" class="bg-gray-600 hover:bg-gray-500 py-2 px-3 text-white font-bold rounded transition text-sm">+ 단계 추가</button>
+                    <button onclick="curAdd()" class="bg-gray-600 hover:bg-gray-500 py-2 px-3 text-white font-bold rounded transition text-sm">+ ${unit} 추가</button>
                     <button onclick="saveCurriculum()" class="bg-blue-600 hover:bg-blue-700 py-2 px-3 text-white font-bold rounded transition text-sm" style="flex:1">커리큘럼 저장</button>
                 </div>`;
         }
-        function curAdd() { if (CUR_EDIT.steps.length >= 12) return alert('단계는 12개까지 넣을 수 있어요.'); CUR_EDIT.steps.push({ name: '', desc: '', text: '' }); renderCurEditor(); }
+        function curAdd() { if (CUR_EDIT.steps.length >= 12) return alert('단계는 12개까지 넣을 수 있어요.'); CUR_EDIT.steps.push({ name: '', who: '', desc: '', text: '' }); renderCurEditor(); }
         function curRemove(i) { const st = CUR_EDIT.steps[i]; if ((st.name || st.desc || st.text) && !confirm(`${i + 1}단계를 지울까요?`)) return; CUR_EDIT.steps.splice(i, 1); renderCurEditor(); }
         function curMove(i, d) { const a = CUR_EDIT.steps, j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; renderCurEditor(); }
         async function saveCurriculum() {
-            const body = { title: CUR_EDIT.title, intro: CUR_EDIT.intro,
-                steps: CUR_EDIT.steps.map(st => ({ name: st.name, desc: st.desc, items: String(st.text || '').split('\n').map(x => x.trim()).filter(Boolean) })) };
+            const body = { title: CUR_EDIT.title, intro: CUR_EDIT.intro, mode: CUR_EDIT.mode,
+                focus: { title: CUR_EDIT.focus.title, desc: CUR_EDIT.focus.desc, items: String(CUR_EDIT.focus.text || '').split('\n').map(x => x.trim()).filter(Boolean) },
+                steps: CUR_EDIT.steps.map(st => ({ name: st.name, who: CUR_EDIT.mode === 'tracks' ? st.who : '', desc: st.desc, items: String(st.text || '').split('\n').map(x => x.trim()).filter(Boolean) })) };
             const r = await adminPost('/api/admin/landing/curriculum', body);
             if (!r.ok) return alert(r.message);
             const n = (r.data.curriculum.steps || []).length;
-            showToast(n ? `커리큘럼 ${n}단계를 저장했어요. 첫 화면에 바로 나옵니다.` : '커리큘럼을 비웠어요. 첫 화면에 나오지 않습니다.');
+            showToast(n ? `커리큘럼 ${n}${r.data.curriculum.mode === 'tracks' ? '개 과정' : '단계'}을 저장했어요. 첫 화면에 바로 나옵니다.` : '커리큘럼을 비웠어요. 첫 화면에 나오지 않습니다.');
             renderCurriculum(r.data.curriculum);
             loadCurriculumEditor();
         }
