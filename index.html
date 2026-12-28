@@ -19324,6 +19324,7 @@ let lavUid = 0;
                             </div>
                         </div>`;
                     });
+                    // 💡 2026-12-28 원장님: 날마다 마감이 다른 묶음(워크북)은 뒤 날짜 것도 미리 낼 수 있다고 알려 준다
                     const done = new Set();
                     // 💡 수업 과제 · 클리닉 과제 칸: 지금 고른 칸의 과제만 보인다
                     const kindOf = h => h.kind === 'clinic' ? 'clinic' : 'class';
@@ -19349,6 +19350,7 @@ let lavUid = 0;
                                 <div class="flex-grow max-w-[220px] h-1.5 bg-gray-700 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${Math.round(sub / n * 100)}%"></div></div>
                                 <span class="text-[11px] ${sub === n ? 'text-emerald-300 font-bold' : 'text-gray-400'}">${sub === n ? '모두 냈어요 👍' : `${n}개 중 ${sub}개 냈어요`}</span>
                             </div>
+                            ${(dl === null && sub < n) ? `<p class="hw-early text-[11px] text-emerald-300 mb-3"><i class="fa-solid fa-forward mr-1"></i>날마다 하나씩 마감이에요. 미리 하고 싶으면 뒤 날짜 것도 지금 풀어서 낼 수 있어요.</p>` : ''}
                             <div class="space-y-2">${idx.map(k => itemHtml[k]).join('')}</div>
                         </div>`;
                     });
