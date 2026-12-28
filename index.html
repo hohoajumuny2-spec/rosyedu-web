@@ -5511,6 +5511,19 @@
                         <details class="col-span-full bg-[#151922] border border-gray-700 rounded-xl mb-2" ontoggle="if(this.open) loadActivity('homework')"><summary class="cursor-pointer select-none px-4 py-2.5 text-sm font-bold text-lime-300"><i class="fa-solid fa-list-check mr-1"></i>과제 제출 현황 <span class="text-[11px] font-normal text-gray-500 ml-1">누가 · 무엇을 · 몇 점 · 수업 과제와 클리닉 과제 따로</span><span id="act-sum-homework" class="text-[11px] font-normal text-gray-400 ml-2"></span></summary><div class="px-3 pb-3"><div class="flex gap-1.5 mb-2" role="tablist"><button id="acthk-class" onclick="setActHwKind('class')" class="acthk-tab px-3 py-1 rounded-full text-[12px] font-bold">📚 수업 과제</button><button id="acthk-clinic" onclick="setActHwKind('clinic')" class="acthk-tab px-3 py-1 rounded-full text-[12px] font-bold">🩺 클리닉 과제</button></div><div class="flex items-center gap-2 mb-2"><input type="text" id="act-find-homework" oninput="renderActivity('homework')" placeholder="학생 이름이나 제목으로 찾기" class="flex-grow p-2 bg-[#1e2430] border border-gray-600 rounded text-white text-xs outline-none"><button onclick="loadActivity('homework')" class="text-[11px] text-gray-400 hover:text-white shrink-0"><i class="fa-solid fa-rotate mr-1"></i>새로고침</button></div><div id="act-list-homework" class="max-h-72 overflow-y-auto space-y-1"></div></div></details>
                         
                         <div class="bg-[#151922] p-6 rounded">
+                            <!-- 💡 2026-12-28 원장님: 워크북 답지 배포 칸을 따로 — 긴 과제 칸 가운데에 있던 파일 칸을 찾기 어려웠다.
+                                 ① 해설지 PDF ② 받을 반 ③ 배포, 세 가지만 하면 날마다 과제 · 정답 · 해설 · 마감이 한 번에 나간다. -->
+                            <div id="wb-box" class="mb-4 p-4 rounded-xl border-2 border-sky-700 bg-sky-900/10">
+                                <h3 class="text-white font-bold mb-1">📘 워크북 답지 배포</h3>
+                                <p class="text-[11px] text-gray-400 mb-3">워크북 해설지 PDF 하나로 <b class="text-gray-300">날마다 과제 · 정답 · 해설 · 마감</b>을 한 번에 냅니다. 아래 ① ② ③ 만 하면 됩니다.</p>
+                                <p class="text-[12px] font-bold text-sky-300 mb-1">① 해설지 PDF 고르기</p>
+                                <button type="button" onclick="wbPickFile()" class="w-full py-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-sm font-bold transition"><i class="fa-solid fa-file-pdf mr-1"></i>해설지 PDF 고르기</button>
+                                <p id="wb-status" class="text-[11px] text-gray-400 mt-1 mb-3">아직 고른 파일이 없습니다. 고르면 낼 날과 마감(오늘 밤 23:59부터 하루씩)을 확인하는 창이 뜹니다.</p>
+                                <p class="text-[12px] font-bold text-sky-300 mb-1">② 받을 반 고르기</p>
+                                <div id="wb-target-class" class="class-picker bg-gray-800 rounded border border-gray-600 p-2 mb-3"></div>
+                                <p class="text-[12px] font-bold text-sky-300 mb-1">③ 배포</p>
+                                <button type="button" onclick="wbDeploy()" class="w-full bg-emerald-600 hover:bg-emerald-700 py-2 text-white font-bold rounded transition shadow-lg">워크북 과제 배포하기</button>
+                            </div>
                             <div class="flex justify-between items-center mb-4">
                                 <h3 id="hw-form-title" class="text-white font-bold">과제/정답 배포</h3>
                                 <a href="https://logyedu.com/admin/study/nudge" target="_blank" rel="noopener" class="ml-auto mr-3 text-[12px] font-bold text-amber-300 hover:text-white" title="과제를 올려도 알림 · 카톡은 자동으로 가지 않습니다. 다 올린 뒤 여기서 과제와 학생을 골라 보내세요.">📚 숙제 카톡 보내기 ↗</a>
@@ -17882,6 +17895,46 @@ let lavUid = 0;
                 + (noAns ? ` 정답이 없는 ${noAns}문항은 '-'(채점 안 함)로 두었어요.` : '')
                 + ((first.missing || []).length ? ` 해설이 빈 ${first.missing.length}문항은 아래 [해설 보기 · 고치기]에서 AI 초안을 쓸 수 있어요.` : '')
                 + (miss - (first.missing || []).length > 0 ? ` (과제 2부터의 빈 해설은 비워 둡니다)` : ''));
+            wbAfterFill(secs, withExpl);
+        }
+        // ── 📘 워크북 답지 배포 칸 (2026-12-28 원장님) — 위 과제 칸을 그대로 쓰되, 파일 · 반 · 배포 세 가지만 보여 준다 ──
+        let WB = null;      // 채워진 워크북 {title, n, total, expl, days, due}
+        function wbPickFile() {
+            if (EDITING_HW_TITLE) return alert('과제를 고치는 중입니다. [수정 취소]를 누른 뒤 다시 해 주세요.');
+            document.getElementById('hw-maker-file').click();
+        }
+        function wbDueLabel(v) { const m = /^\d{4}-(\d{2})-(\d{2})T(\d{2}:\d{2})$/.exec(v || ''); return m ? `${+m[1]}/${+m[2]} ${m[3]}` : ''; }
+        function wbAfterFill(secs, withExpl) {
+            const count = x => (x.answer_list || []).filter(a => a !== '-').length;
+            const dues = secs.map(x => x.deadline).filter(Boolean);
+            WB = { title: (MAKER && MAKER.title) || '워크북', n: secs.length, total: secs.reduce((a, x) => a + count(x), 0),
+                   expl: withExpl ? secs.reduce((a, x) => a + Object.keys(x.explanations || {}).length, 0) : 0,
+                   days: secs.length > 1 ? `${secs[0].title} ~ ${secs[secs.length - 1].title}` : (secs[0].title || ''),
+                   due: dues.length ? (dues.length > 1 ? `${wbDueLabel(dues[0])} ~ ${wbDueLabel(dues[dues.length - 1])}` : wbDueLabel(dues[0])) : '' };
+            wbRender();
+        }
+        function wbRender() {
+            const el = document.getElementById('wb-status');
+            if (!el) return;
+            el.innerHTML = WB
+                ? `<b class="text-emerald-300">✓ ${escapeHtml(WB.title)}</b> — 과제 ${WB.n}개${WB.days ? ` (${escapeHtml(WB.days)})` : ''} · 정답 ${WB.total}문항 · 해설 ${WB.expl}개 · ${WB.due ? `마감 ${escapeHtml(WB.due)}` : '<b class="text-amber-300">마감 없음</b>'}`
+                : '아직 고른 파일이 없습니다. 고르면 낼 날과 마감(오늘 밤 23:59부터 하루씩)을 확인하는 창이 뜹니다.';
+        }
+        async function wbDeploy() {
+            if (EDITING_HW_TITLE) return alert('과제를 고치는 중입니다. [수정 취소]를 누른 뒤 다시 해 주세요.');
+            if (!WB || !document.getElementById('hw-title').value.trim()) return alert('① 해설지 PDF를 먼저 골라 주세요.');
+            const picked = getPickedClasses('wb-target-class');
+            if (!picked.length) return alert('② 받을 반을 하나 이상 골라 주세요.');
+            if (!confirm(`'${WB.title}' 과제 ${WB.n}개를 배포할까요?\n\n받을 반: ${picked.join(', ')}\n${WB.due ? '마감: ' + WB.due : '마감 없음'}`)) return;
+            setPickedClasses('hw-target-class', picked);
+            setHwStudents([]);                                   // 이 칸은 반으로만 낸다
+            const g = document.getElementById('hw-group');
+            if (WB.n > 1) g.value = WB.title.slice(0, 60);       // 날마다 과제가 학생 화면에서 게시물 하나로 모인다
+            await createHomework();
+            if (!document.getElementById('hw-title').value.trim()) {    // 다 올라갔으면 칸을 비운다
+                clearHwExtras(); cancelEditHomework();
+                WB = null; clearClassPicker('wb-target-class'); wbRender();
+            }
         }
         async function draftMissingExplanations() {
             const items = (HW_EXPL_MISSING || []).filter(q => !(HW_EXPLANATIONS || {})[q.no]);
