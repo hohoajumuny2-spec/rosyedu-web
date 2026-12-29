@@ -497,6 +497,27 @@
         .sc-result .score small { font-size: 20px; color: #6B7280; } .sc-result p { margin-top: 6px; font-size: 14px; line-height: 1.6; word-break: keep-all; }
         .sc-result .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
         .sc-result .btns button { padding: 12px 18px; border-radius: 12px; background: #fff; border: 1px solid #D1D5DB; font-size: 14.5px; font-weight: 800; color: #1A2332; } .sc-result .btns .main { border: 0; color: #fff; background: #F26A21; }
+        /* 🪜 단계 클리닉 — 쌍둥이 문제(2026-12-29): 틀린 번호와 닮은 문제를 화면에서 한 문제씩 푼다 */
+        .sc-twgo { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; padding: 11px 13px; border-radius: 12px; text-align: left; background: #EEF4FF; border: 1px solid #BFD3F7; color: #1E3A8A; font-size: 14px; font-weight: 800; letter-spacing: -.02em; }
+        .sc-twgo em { margin-left: auto; font-style: normal; }
+        .sc-tw-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .sc-tw-chips button { padding: 6px 11px; border-radius: 999px; background: #fff; border: 1px solid #D1D5DB; font-size: 13px; font-weight: 800; color: #4B5260; }
+        .sc-tw-chips button.cur { outline: 3px solid #F2A977; outline-offset: 1px; } .sc-tw-chips button.ok { background: #ECFDF3; border-color: #A7E3BF; color: #15803D; } .sc-tw-chips button.no { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; }
+        .sc-tw { padding: 16px; border-radius: 14px; background: #fff; border: 1px solid #E5E7EB; color: #1A2332; font-size: 15.5px; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+        .sc-tw-tag { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; background: #1A2332; color: #fff; font-size: 12.5px; font-weight: 800; }
+        .sc-tw-lead { font-size: 13.5px; font-weight: 800; color: #1D4ED8; }
+        .sc-tw-pass { margin: 6px 0 14px; padding: 12px 14px; border-radius: 10px; background: #F6F7FA; border-left: 4px solid #2F66B9; } .sc-tw-pass p { white-space: pre-wrap; padding-left: 1.2em; text-indent: -1.2em; } .sc-tw-pass.read p, .sc-tw-pass p.note { padding-left: 0; }
+        .sc-tw-pass.read p { text-indent: 1em; } @media (min-width: 720px) { .sc-tw-pass.read p { text-align: justify; } } .sc-tw-pass p.note { margin-top: 6px; font-size: 13px; color: #4B5260; text-indent: 0; text-align: left; }
+        .sc-tw-stem { font-weight: 800; letter-spacing: -.02em; } .sc-tw u { text-underline-offset: 3px; }
+        .sc-tw-box { margin: 8px 0 4px; padding: 10px 12px; border: 1px solid #9CA3AF; border-radius: 6px; font-size: 14.5px; } .sc-tw-box p { white-space: pre-wrap; } .sc-tw-box .hd { text-align: center; font-weight: 800; letter-spacing: .3em; color: #4B5260; }
+        .sc-tw-ch { display: grid; gap: 6px; margin-top: 10px; }
+        .sc-tw-ch button { display: flex; gap: 8px; align-items: flex-start; width: 100%; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1.5px solid #D1D5DB; text-align: left; font-size: 15px; line-height: 1.65; color: #1A2332; }
+        .sc-tw-ch button i { flex: none; font-style: normal; font-weight: 800; } .sc-tw-ch button span { flex: 1; min-width: 0; white-space: pre-wrap; }
+        .sc-tw-ch button.on { background: #1A2332; border-color: #1A2332; color: #fff; } .sc-tw-ch button.right { background: #ECFDF3; border-color: #16A34A; } .sc-tw-ch button.wrong { background: #FEF2F2; border-color: #DC2626; }
+        .sc-tw-ch button:disabled { opacity: 1; cursor: default; }
+        .sc-tw-exp { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #FFF7F1; border: 1px solid #FBD9C3; font-size: 14px; line-height: 1.75; } .sc-tw-exp > b { display: block; margin-bottom: 4px; font-size: 15.5px; color: #C2410C; }
+        .sc-tw-exp.ok { background: #ECFDF3; border-color: #A7E3BF; } .sc-tw-exp.ok > b { color: #15803D; } .sc-tw-exp p { white-space: pre-wrap; } .sc-tw-exp .src { margin-top: 6px; font-size: 12px; color: #6B7280; }
+        .sca-tw { margin-top: 10px; padding: 12px; border-radius: 12px; background: #F8FAFC; border: 1px solid #CBD5E1; color: #1A2332; } .sca-tw .sc-tw { margin-bottom: 10px; }
         /* 자료실 · 성적 리포트 (학생 화면) */
         .mat-group { margin: 18px 0 8px; font-size: 13px; font-weight: 800; color: #E0591A; letter-spacing: -.02em; }
         .mat-card { padding: 14px 16px; margin-bottom: 10px; border-radius: 14px; background: var(--hm-surface, #fff); border: 1px solid var(--hm-border, #E5E7EB); }
@@ -8340,7 +8361,7 @@ let lavUid = 0;
         }
         // ── 🪜 단계 클리닉 (2026-12-29 원장님: "학생 한 명 한 명이 자신의 단계를 밟아나갈 수 있도록") ──────────────
         //    앞 단계를 통과해야 다음 단계가 열린다. 채점은 서버가 하고, 틀린 번호만 알려 준다(정답은 통과한 뒤 해설에서).
-        let SC = { list: [], who: '', view: 'list', cid: '', no: 0, page: 0, ans: [], wrong: [], result: null, rv: 'a' };
+        let SC = { list: [], who: '', view: 'list', cid: '', no: 0, page: 0, ans: [], wrong: [], result: null, rv: 'a', tw: null };
         const SC_NUM = ['①', '②', '③', '④', '⑤'];
         function openStepClinic() { if (!currentUser) return showModal('auth'); openProgram('stepclinic'); }
         const scImg = u => escAttr(API_URL + encodeURI(u));
@@ -8363,7 +8384,7 @@ let lavUid = 0;
         function scDraw() {
             const box = document.getElementById('sc-box');
             if (!box) return;
-            box.innerHTML = SC.view === 'solve' ? scSolveHtml() : SC.view === 'result' ? scResultHtml() : SC.view === 'review' ? scReviewHtml() : scListHtml();
+            box.innerHTML = SC.view === 'solve' ? scSolveHtml() : SC.view === 'result' ? scResultHtml() : SC.view === 'review' ? scReviewHtml() : SC.view === 'twin' ? scTwinHtml() : scListHtml();
         }
         function scStepLabel(st) {
             if (st.state === 'done') return st.by_teacher && st.best == null ? '선생님 확인 통과' : `통과 · ${st.best == null ? '-' : st.best}/${st.count}`;
@@ -8381,10 +8402,11 @@ let lavUid = 0;
                 const go = c.finished ? '<p class="sc-done">🎉 마지막 단계까지 모두 마쳤어요. 단계를 누르면 해설을 다시 볼 수 있어요.</p>'
                     : !cur ? '' : cur.state === 'stuck' ? `<p class="sc-warn">${cur.no}단계는 풀 수 있는 횟수를 다 썼어요. 선생님께 확인받으면 다시 열려요.</p>`
                     : `<button type="button" class="sc-go" onclick="scOpen('${escAttr(c.id)}', ${cur.no})">${cur.no}단계 ${escapeHtml(cur.name)} ${cur.tries ? '다시 풀기' : '시작하기'} →</button>`;
+                const twins = c.stages.filter(st => scTwinLeft(st)).map(st => `<button type="button" class="sc-twgo" onclick="scTwinOpen('${escAttr(c.id)}', ${st.no})">👯 ${st.no}단계 쌍둥이 문제 ${scTwinLeft(st)}개가 남았어요<em>풀기 →</em></button>`).join('');
                 return `<div class="sc-card"><h3>${escapeHtml(c.title)}</h3>
                     <p class="sc-sub">${c.total}단계 가운데 <b>${c.done}단계</b> 통과</p>
                     <div class="sc-bar"><i style="width:${c.total ? Math.round(c.done / c.total * 100) : 0}%"></i></div>
-                    <div class="sc-steps">${steps}</div>${go}</div>`;
+                    <div class="sc-steps">${steps}</div>${go}${twins}</div>`;
             }).join('');
         }
         function scOpen(cid, no) {
@@ -8457,15 +8479,19 @@ let lavUid = 0;
             if (!c || !st || !r) return scListHtml();
             const next = c.stages.find(s => s.no > st.no && s.state === 'open');
             const head = `<div class="sc-top"><button type="button" onclick="scBack()">← 단계 목록</button><b>${st.no}단계 ${escapeHtml(st.name)}</b></div>`;
+            const tw = scTwinLeft(st);
+            const twBtn = (main) => tw ? `<button type="button" ${main ? 'class="main" ' : ''}onclick="scTwinOpen('${escAttr(c.id)}', ${st.no})">👯 쌍둥이 문제 풀기 (${tw}문제)${main ? ' →' : ''}</button>` : '';
             if (r.passed) return `${head}<div class="sc-result ok"><p class="big">🎉 통과!</p><p class="score">${r.score} <small>/ ${r.total}</small></p>
                 <p>${r.finished ? '마지막 단계까지 모두 마쳤어요. 정말 수고했어요!' : `${st.no}단계를 통과했어요. 해설을 보고 다음 단계로 가요.`}</p>
-                <div class="btns">${st.a_pages.length ? `<button type="button" onclick="scOpen('${escAttr(c.id)}', ${st.no})">해설 보기</button>` : ''}
+                ${tw ? `<p>틀렸던 문제와 닮은 <b>쌍둥이 문제 ${tw}개</b>로 한 번 더 확인해 봐요.</p>` : ''}
+                <div class="btns">${twBtn(false)}${st.a_pages.length ? `<button type="button" onclick="scOpen('${escAttr(c.id)}', ${st.no})">해설 보기</button>` : ''}
                     ${next ? `<button type="button" class="main" onclick="scOpen('${escAttr(c.id)}', ${next.no})">${next.no}단계 ${escapeHtml(next.name)} 시작 →</button>` : ''}</div></div>`;
             return `${head}<div class="sc-result"><p class="big">아직이에요</p><p class="score">${r.score} <small>/ ${r.total}</small></p>
                 <p>${r.need}개 이상 맞히면 통과예요. <b>틀린 번호: ${r.wrong.join(', ')}</b></p>
                 ${r.tries_left > 0 ? `<p>정답은 알려 주지 않아요. 지문에서 근거를 다시 찾아보세요. (남은 기회 ${r.tries_left}번)</p>
-                    <div class="btns"><button type="button" class="main" onclick="scOpen('${escAttr(c.id)}', ${st.no})">틀린 문제 다시 풀기 →</button></div>`
-                    : `<p>풀 수 있는 횟수를 다 썼어요. 선생님께 확인받으면 다시 열려요.</p><div class="btns"><button type="button" onclick="scBack()">단계 목록으로</button></div>`}</div>`;
+                    ${tw ? `<p>틀린 문제와 닮은 <b>쌍둥이 문제 ${tw}개</b>를 먼저 풀어 보면 다시 풀 때 도움이 돼요.</p>` : ''}
+                    <div class="btns">${twBtn(true)}<button type="button" ${tw ? '' : 'class="main" '}onclick="scOpen('${escAttr(c.id)}', ${st.no})">틀린 문제 다시 풀기 →</button></div>`
+                    : `<p>풀 수 있는 횟수를 다 썼어요. 선생님께 확인받으면 다시 열려요.</p><div class="btns">${twBtn(false)}<button type="button" onclick="scBack()">단계 목록으로</button></div>`}</div>`;
         }
         function scRv(k) { SC.rv = k; SC.page = 0; scDraw(); }
         function scReviewHtml() {
@@ -8476,11 +8502,81 @@ let lavUid = 0;
             const next = c.stages.find(s => s.no > st.no && s.state === 'open');
             return `<div class="sc-top"><button type="button" onclick="scBack()">← 단계 목록</button><b>${st.no}단계 ${escapeHtml(st.name)}</b><span>통과한 단계예요${st.best == null ? '' : ` · ${st.best}/${st.count}`}</span></div>
                 <div class="sc-tabs">${st.a_pages.length ? `<button type="button" class="${SC.rv === 'a' ? 'on' : ''}" onclick="scRv('a')">정답과 해설</button>` : ''}
-                    <button type="button" class="${SC.rv === 'q' ? 'on' : ''}" onclick="scRv('q')">문제 다시 보기</button></div>
+                    <button type="button" class="${SC.rv === 'q' ? 'on' : ''}" onclick="scRv('q')">문제 다시 보기</button>
+                    ${(st.twin_nos || []).length ? `<button type="button" onclick="scTwinOpen('${escAttr(c.id)}', ${st.no})">👯 쌍둥이 문제 ${st.twin_nos.length}</button>` : ''}</div>
                 ${pages.length ? `<div class="sc-page"><img src="${scImg(pages[page])}" alt="${SC.rv === 'a' ? '해설' : '문제'} ${page + 1}쪽"></div>` : '<p class="text-gray-500 text-sm">아직 올라온 쪽이 없어요.</p>'}
                 <div class="sc-nav"><button type="button" onclick="scGo(${page - 1})" ${page ? '' : 'disabled'}>← 이전</button><span>${pages.length ? page + 1 : 0} / ${pages.length}</span>
                     <button type="button" class="next" onclick="scGo(${page + 1})" ${page >= pages.length - 1 ? 'disabled' : ''}>다음 →</button>
                     ${next ? `<button type="button" class="send" onclick="scOpen('${escAttr(c.id)}', ${next.no})">${next.no}단계 시작 →</button>` : ''}</div>`;
+        }
+
+        // 👯 쌍둥이 문제(2026-12-29): 그 단계에서 한 번이라도 틀린 번호와 닮은 문제. 한 문제에 한 번 답하고, 답하면 정답 · 해설이 열린다.
+        const scTwinLeft = st => (st.twin_nos || []).filter(n => !(st.twin_done && String(n) in st.twin_done)).length;
+        // 문제 글의 밑줄 · 굵은 글씨 표시(⟦u⟧ ⟦b⟧)만 살리고 나머지는 글자 그대로 보여 준다
+        function scRich(v) {
+            let h = escapeHtml(String(v == null ? '' : v));
+            ['u', 'b'].forEach(t => {
+                const open = h.split(`⟦${t}⟧`).length - 1, close = h.split(`⟦/${t}⟧`).length - 1;
+                if (open !== close) h = h.split(`⟦${t}⟧`).join('').split(`⟦/${t}⟧`).join('');       // 짝이 안 맞으면 표시를 버린다
+                else h = h.split(`⟦${t}⟧`).join(`<${t}>`).split(`⟦/${t}⟧`).join(`</${t}>`);
+            });
+            return h.replace(/⟦[^⟧]*⟧/g, '');
+        }
+        function scTwinCard(t, pick, admin) {
+            const read = t.kind === '독서', done = t.done || admin;
+            const passage = (t.passage || []).length ? `<div class="sc-tw-pass${read ? ' read' : ''}">${t.passage.map(l => `<p>${scRich(read ? String(l).trim() : l) || '&nbsp;'}</p>`).join('')}${(t.notes || []).map(n => `<p class="note">${scRich(n)}</p>`).join('')}</div>` : '';
+            const box = (t.box || []).length ? `<div class="sc-tw-box">${t.box.map(l => { const m = String(l).match(/^\s*[<＜〈]\s*([^<>＜＞〈〉]{1,12}?)\s*[>＞〉]\s*$/); return m ? `<p class="hd">${escapeHtml(m[1].replace(/\s+/g, ''))}</p>` : `<p>${scRich(l) || '&nbsp;'}</p>`; }).join('')}</div>` : '';
+            const ch = t.choices.map((c, i) => { const n = i + 1, cls = done ? (n === t.answer ? 'right' : n === t.pick ? 'wrong' : '') : (pick === n ? 'on' : ''); return `<button type="button" class="${cls}" ${done ? 'disabled' : `onclick="scTwinPick(${n})"`}><i>${SC_NUM[i]}</i><span>${scRich(c)}</span></button>`; }).join('');
+            const exp = !done ? '' : `<div class="sc-tw-exp${!admin && t.ok ? ' ok' : ''}"><b>${admin ? `정답 ${SC_NUM[t.answer - 1]}` : t.ok ? `⭕ 맞았어요! 정답 ${SC_NUM[t.answer - 1]}` : `❌ 아쉬워요. 정답은 ${SC_NUM[t.answer - 1]}`}</b>${(t.explain || []).map(l => `<p>${scRich(l)}</p>`).join('')}${admin && t.src ? `<p class="src">출처: ${escapeHtml(t.src)}</p>` : ''}</div>`;
+            return `<div class="sc-tw"><span class="sc-tw-tag">${t.no}번의 쌍둥이 문제</span>${t.lead ? `<p class="sc-tw-lead">${scRich(t.lead)}</p>` : ''}${passage}<p class="sc-tw-stem">${scRich(t.stem)}</p>${box}<div class="sc-tw-ch">${ch}</div>${exp}</div>`;
+        }
+        async function scTwinOpen(cid, no) {
+            SC.cid = cid; SC.no = no;
+            if (!scStage() || SC.busy) return;
+            SC.busy = true; showLoader('쌍둥이 문제를 가져오는 중입니다...');
+            let d;
+            try { d = await (await fetch(`${API_URL}/api/step_clinic/twins?student_name=${encodeURIComponent(currentUser.name)}&clinic_id=${encodeURIComponent(cid)}&stage=${no}`)).json(); } catch (e) { d = null; }
+            SC.busy = false; hideLoader();
+            if (!d || !d.success) return alert((d && d.detail) || '쌍둥이 문제를 가져오지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+            if (!d.items.length) return showToast('이 단계에는 풀 쌍둥이 문제가 없어요.');
+            SC.tw = { items: d.items, i: Math.max(0, d.items.findIndex(t => !t.done)), pick: 0 };
+            SC.view = 'twin'; scDraw(); scTop();
+        }
+        function scTwinGo(i) { const T = SC.tw; if (!T) return; T.i = Math.max(0, Math.min(T.items.length - 1, i)); T.pick = 0; scDraw(); scTop(); }
+        function scTwinPick(n) { if (!SC.tw) return; SC.tw.pick = SC.tw.pick === n ? 0 : n; scDraw(); }
+        async function scTwinSend() {
+            const T = SC.tw, st = scStage();
+            if (!T || !st || SC.busy) return;
+            const t = T.items[T.i];
+            if (!T.pick) return showToast('답을 골라 주세요.');
+            SC.busy = true;
+            let r;
+            try {
+                r = await (await fetch(`${API_URL}/api/step_clinic/twin`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ student_name: currentUser.name, clinic_id: SC.cid, stage: SC.no, no: t.no, pick: T.pick }) })).json();
+            } catch (e) { r = null; }
+            SC.busy = false;
+            if (!r || !r.success) return alert((r && r.detail) || '답을 내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+            T.items[T.i] = r.item; T.pick = 0;
+            st.twin_done = Object.assign({}, st.twin_done, { [String(t.no)]: !!r.item.ok });
+            scDraw();
+        }
+        function scTwinHtml() {
+            const c = scClinic(), st = scStage(), T = SC.tw;
+            if (!c || !st || !T || !T.items.length) return scListHtml();
+            const t = T.items[T.i], left = T.items.filter(x => !x.done).length, right = T.items.filter(x => x.done && x.ok).length;
+            const nextTodo = T.items.findIndex((x, i) => i !== T.i && !x.done);
+            const chips = T.items.map((x, i) => `<button type="button" class="${i === T.i ? 'cur ' : ''}${x.done ? (x.ok ? 'ok' : 'no') : ''}" onclick="scTwinGo(${i})">${x.no}번${x.done ? (x.ok ? ' ⭕' : ' ❌') : ''}</button>`).join('');
+            const after = !t.done ? `<button type="button" class="send${T.pick ? '' : ' dim'}" onclick="scTwinSend()">이 답으로 정하기</button>`
+                : nextTodo >= 0 ? `<button type="button" class="send" onclick="scTwinGo(${nextTodo})">다음 쌍둥이 문제 →</button>`
+                : st.state === 'open' ? `<button type="button" class="send" onclick="scOpen('${escAttr(c.id)}', ${st.no})">틀린 문제 다시 풀기 →</button>`
+                : `<button type="button" class="send" onclick="scBack()">단계 목록으로</button>`;
+            return `<div class="sc-top"><button type="button" onclick="scBack()">← 단계 목록</button><b>${st.no}단계 ${escapeHtml(st.name)} · 쌍둥이 문제</b>
+                    <span>${left ? `틀린 문제와 닮은 문제예요. 한 문제에 한 번만 답할 수 있어요 · 남은 ${left}문제` : `모두 풀었어요 · ${T.items.length}문제 가운데 ${right}문제 맞힘`}</span></div>
+                <div class="sc-tw-chips">${chips}</div>
+                ${scTwinCard(t, T.pick, false)}
+                <div class="sc-nav"><button type="button" onclick="scTwinGo(${T.i - 1})" ${T.i ? '' : 'disabled'}>← 이전</button>
+                    <button type="button" onclick="scTwinGo(${T.i + 1})" ${T.i < T.items.length - 1 ? '' : 'disabled'}>다음 →</button>${after}</div>`;
         }
 
         // 학생 홈: 아직 안 끝난 단계 클리닉이 있으면 '몇 단계 차례'인지 한 줄로 보여 준다
@@ -25937,16 +26033,18 @@ let lavUid = 0;
         }
         function scaCellHtml(c, s, st) {
             const sc = v => v == null ? '-' : `${v}/${st.count}`;
+            const twDone = Object.keys(st.twin_done || {}).length, twOk = Object.values(st.twin_done || {}).filter(Boolean).length;
+            const tw = (st.twin_nos || []).length ? `<br><small style="color:#1d4ed8;white-space:nowrap">👯 쌍둥이 ${twDone}/${st.twin_nos.length} 풂${twDone ? ` · ${twOk} 맞음` : ''}</small>` : '';
             const btn = (act, label, color) => `<button onclick="scaFix('${escAttr(c.id)}', '${escAttr(s.name)}', ${st.no}, '${act}')" style="margin:2px 2px 0 0;padding:1px 6px;border-radius:5px;border:1px solid #9ca3af;color:${color};font-size:10.5px;font-weight:700">${label}</button>`;
-            if (st.state === 'done') return `<span style="color:#16a34a;font-weight:700">✓ ${st.by_teacher && st.first == null ? '확인' : sc(st.first)}</span>${st.tries > 1 ? `<small style="color:#6b7280"> · ${st.tries}번째 ${sc(st.best)}</small>` : ''}${st.by_teacher && st.first != null ? '<small style="color:#6b7280"> · 선생님 통과</small>' : ''}`;
-            if (st.state === 'stuck') return `<span style="color:#dc2626;font-weight:700">⚠ ${sc(st.score)}</span><small style="color:#6b7280"> · ${st.tries}번</small><br>${btn('reset', '다시 풀게', '#2563eb')}${btn('pass', '통과', '#16a34a')}`;
-            if (st.state === 'open') return st.tries ? `<span style="color:#ea580c;font-weight:700">${sc(st.score)}</span><small style="color:#6b7280"> · ${st.tries}번 · 틀림 ${st.wrong.join(',')}</small>` : '<span style="color:#ea580c;font-weight:700">풀 차례</span>';
+            if (st.state === 'done') return `<span style="color:#16a34a;font-weight:700">✓ ${st.by_teacher && st.first == null ? '확인' : sc(st.first)}</span>${st.tries > 1 ? `<small style="color:#6b7280"> · ${st.tries}번째 ${sc(st.best)}</small>` : ''}${st.by_teacher && st.first != null ? '<small style="color:#6b7280"> · 선생님 통과</small>' : ''}${tw}`;
+            if (st.state === 'stuck') return `<span style="color:#dc2626;font-weight:700">⚠ ${sc(st.score)}</span><small style="color:#6b7280"> · ${st.tries}번</small>${tw}<br>${btn('reset', '다시 풀게', '#2563eb')}${btn('pass', '통과', '#16a34a')}`;
+            if (st.state === 'open') return st.tries ? `<span style="color:#ea580c;font-weight:700">${sc(st.score)}</span><small style="color:#6b7280"> · ${st.tries}번 · 틀림 ${st.wrong.join(',')}</small>${tw}` : '<span style="color:#ea580c;font-weight:700">풀 차례</span>';
             return '<span style="color:#9ca3af">–</span>';
         }
         function scaCardHtml(c) {
             const tags = ((c.target_classes || []).length ? c.target_classes.map(n => `<span class="lec-tag" style="background:#0c4a6e;color:#bae6fd">${escapeHtml(n)}</span>`).join('') : '<span class="lec-tag" style="background:#1f2937;color:#9ca3af">재원생 모두</span>')
                 + `<span class="lec-tag" style="background:#1f2937;color:#fdba74">기회 ${c.max_tries}번</span>` + (c.hidden ? '<span class="lec-tag" style="background:#7f1d1d;color:#fecaca">숨김 — 학생에게 안 보임</span>' : '');
-            const stages = c.stages.map(s => `<span class="lec-tag" style="background:${s.ready ? '#14532d' : '#7f1d1d'};color:${s.ready ? '#bbf7d0' : '#fecaca'}">${s.no} ${escapeHtml(s.name)} · ${s.count}문항(통과 ${s.need}) · 그림 ${s.q_pages}/${s.a_pages}${s.ready ? '' : ' · 준비 안 됨'}</span>`).join('');
+            const stages = c.stages.map(s => `<span class="lec-tag" style="background:${s.ready ? '#14532d' : '#7f1d1d'};color:${s.ready ? '#bbf7d0' : '#fecaca'}">${s.no} ${escapeHtml(s.name)} · ${s.count}문항(통과 ${s.need}) · 그림 ${s.q_pages}/${s.a_pages}${s.twins ? ` · 쌍둥이 ${s.twins}` : ''}${s.ready ? '' : ' · 준비 안 됨'}</span>`).join('');
             const ready = c.stages.filter(s => s.ready);
             const done = c.students.filter(s => s.stages.length && s.stages.every(x => x.state === 'done')).length;
             const stuck = c.students.filter(s => s.stages.some(x => x.state === 'stuck')).length;
@@ -25957,11 +26055,13 @@ let lavUid = 0;
                    ${c.students.map(s => `<tr><td style="padding:5px 6px;border-bottom:1px solid #e5e7eb;white-space:nowrap;font-weight:700">${escapeHtml(s.name)}</td>${s.stages.map(st => `<td style="padding:5px 6px;border-bottom:1px solid #e5e7eb;vertical-align:top">${scaCellHtml(c, s, st)}</td>`).join('')}</tr>`).join('')}</table></div>`;
             return `<div class="bg-[#151922] border border-gray-700 rounded-xl p-4 mb-3 text-white">
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="flex:1;min-width:160px">🪜 ${escapeHtml(c.title)}</b>
+                    <button onclick="scaTwinPick('${escAttr(c.id)}')" class="text-sky-300 text-xs bg-sky-900/30 px-3 py-1 rounded">👯 쌍둥이 파일 넣기</button>
+                    ${c.stages.some(s => s.twins) ? `<button onclick="scaTwinSee('${escAttr(c.id)}', 0)" class="text-sky-300 text-xs bg-sky-900/30 px-3 py-1 rounded">쌍둥이 보기</button>` : ''}
                     <button onclick="scaEdit('${escAttr(c.id)}')" class="text-sky-300 text-xs bg-sky-900/30 px-3 py-1 rounded">고치기</button>
                     <button onclick="scaHide('${escAttr(c.id)}')" class="text-gray-300 text-xs bg-gray-700 px-3 py-1 rounded">${c.hidden ? '학생에게 보이기' : '숨기기'}</button>
                     <button onclick="scaDelete('${escAttr(c.id)}')" class="text-red-400 text-xs bg-red-900/30 hover:bg-red-900/50 px-3 py-1 rounded transition">삭제</button></div>
                 <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${tags}</div>
-                <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${stages || '<span class="text-gray-500 text-xs">아직 단계가 없습니다. [고치기]에서 PDF와 정답을 넣어 주세요.</span>'}</div>${table}</div>`;
+                <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${stages || '<span class="text-gray-500 text-xs">아직 단계가 없습니다. [고치기]에서 PDF와 정답을 넣어 주세요.</span>'}</div><div id="sca-tw-${escAttr(c.id)}"></div>${table}</div>`;
         }
         const scaMeta = (c, over) => Object.assign({ id: c.id, title: c.title, target_classes: (c.target_classes || []).join(','), pass_score: c.pass_score || 0, max_tries: c.max_tries, hidden: !!c.hidden }, over || {});
         function scaEdit(id) {
@@ -26060,6 +26160,47 @@ let lavUid = 0;
             try { await fetch(`${API_URL}/api/admin/step_clinic/${encodeURIComponent(id)}`, { method: 'DELETE' }); } catch (e) {}
             if (SCA.edit === id) scaCancel();
             hideLoader(); loadStepClinicsAdmin();
+        }
+        // 👯 쌍둥이 파일(…쌍둥이.json) 넣기 — 파일 하나에 모든 단계가 들어 있다. 파일에 든 단계만 바뀐다.
+        function scaTwinPick(id) {
+            const inp = document.createElement('input');
+            inp.type = 'file'; inp.accept = '.json,application/json';
+            inp.onchange = async () => {
+                const f = inp.files && inp.files[0];
+                if (!f) return;
+                let file;
+                try { file = JSON.parse(await f.text()); } catch (e) { return alert('쌍둥이 파일을 읽지 못했습니다. 받은 파일(…쌍둥이.json)을 그대로 골라 주세요.'); }
+                showLoader('쌍둥이 문제를 넣는 중입니다...');
+                const r = await adminPost('/api/admin/step_clinic/twins', { id, file });
+                hideLoader();
+                if (!r.ok) return alert(r.message || '쌍둥이 문제를 넣지 못했습니다.');
+                const added = Object.entries(r.data.added || {}).map(([k, n]) => `${k}단계 ${n}문제`).join(' · ');
+                alert(`쌍둥이 문제를 넣었습니다.\n${added}${r.data.note ? '\n\n확인해 주세요: ' + r.data.note : ''}\n\n학생이 틀린 번호의 쌍둥이 문제만 그 학생에게 나옵니다.`);
+                loadStepClinicsAdmin();
+            };
+            inp.click();
+        }
+        async function scaTwinSee(id, stage) {
+            const c = SCA.list.find(x => x.id === id), box = document.getElementById('sca-tw-' + id);
+            if (!c || !box) return;
+            if (!stage && box.innerHTML) { box.innerHTML = ''; return; }          // 한 번 더 누르면 접는다
+            const has = c.stages.filter(s => s.twins);
+            stage = stage || (has[0] && has[0].no);
+            if (!stage) return;
+            const tabs = has.map(s => `<button type="button" class="${s.no === stage ? 'on' : ''}" onclick="scaTwinSee('${escAttr(id)}', ${s.no})">${s.no}단계 (${s.twins})</button>`).join('');
+            box.innerHTML = `<div class="sca-tw"><div class="sc-tabs" style="flex-wrap:wrap">${tabs}</div><p style="font-size:13px">불러오는 중…</p></div>`;
+            const r = await adminGet(`/api/admin/step_clinic/twins?id=${encodeURIComponent(id)}&stage=${stage}`);
+            const items = (r.ok && r.data.items) || [];
+            box.innerHTML = `<div class="sca-tw"><div class="sc-tabs" style="flex-wrap:wrap">${tabs}</div>
+                ${items.length ? items.map(t => scTwinCard(t, 0, true)).join('') : `<p style="font-size:13px">${escapeHtml((!r.ok && r.message) || '이 단계에는 쌍둥이 문제가 없습니다.')}</p>`}
+                <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="scaTwinSee('${escAttr(id)}', 0)" style="padding:6px 12px;border-radius:8px;border:1px solid #9ca3af;font-size:12.5px;font-weight:700">접기</button>
+                <button type="button" onclick="scaTwinClear('${escAttr(id)}')" style="padding:6px 12px;border-radius:8px;border:1px solid #fca5a5;color:#b91c1c;font-size:12.5px;font-weight:700">이 클리닉의 쌍둥이 모두 지우기</button></div></div>`;
+        }
+        async function scaTwinClear(id) {
+            if (!confirm('이 클리닉에 넣은 쌍둥이 문제를 모두 지울까요?\n학생이 이미 푼 쌍둥이 기록은 남지만 문제는 다시 넣어야 보입니다.')) return;
+            const r = await adminPost('/api/admin/step_clinic/twins', { id, clear: true });
+            if (!r.ok) return alert(r.message || '지우지 못했습니다.');
+            showToast('쌍둥이 문제를 지웠어요.'); loadStepClinicsAdmin();
         }
         async function scaFix(id, student, stage, action) {
             if (!confirm(action === 'pass' ? `${student} 학생의 ${stage}단계를 통과로 바꿀까요?\n해설과 다음 단계가 열립니다.` : `${student} 학생이 ${stage}단계를 처음부터 다시 풀게 할까요?\n이 단계에서 낸 답은 지워집니다.`)) return;
