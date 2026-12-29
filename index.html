@@ -1816,6 +1816,114 @@
   html.theme-a .fix-expl { background:#ECFDF5; border-color:#6EE7B7; color:#064E3B; }
   html.theme-a .fix-expl .fix-expl-h { color:#047857; }
 </style>
+    <!-- 🧹 2026-12-29 정돈(원장님): ① 밝은 화면에서 색 때문에 안 보이던 글자 ② 첫 화면 접기 ③ 위 메뉴 줄이기 ④ 관리자 메뉴 묶음 -->
+    <style id="tidy-1229">
+      /* ① 관리자 '수업 질문 · 시험지 촬영 · 어휘 요일' — 어두운 화면 때 색이 그대로 남아 흰 바탕에 흰 글자가 되던 곳 */
+      html.theme-a .as-counts div { background:#F9FAFB; border:1px solid #E5E7EB; }
+      html.theme-a .as-counts b { color:#1A2332; }
+      html.theme-a .as-counts span { color:#6B7280; }
+      html.theme-a .as-counts .p b { color:#B45309; }
+      html.theme-a .as-alert { color:#92400E; }
+      html.theme-a .as-q { border-top-color:#E5E7EB; border-right-color:#E5E7EB; border-bottom-color:#E5E7EB; background:#FFFFFF; }
+      html.theme-a .as-q.f-done, html.theme-a .as-q.f-returned { border-left-color:#D1D5DB; }
+      html.theme-a .as-q-head strong { color:#1A2332; }
+      html.theme-a .as-meta { color:#6B7280; }
+      html.theme-a .as-pill { background:#F3F4F6; color:#374151; }
+      html.theme-a .as-pill.p { color:#B45309; }
+      html.theme-a .as-pill.d { color:#047857; }
+      html.theme-a .as-q dt { color:#6B7280; }
+      html.theme-a .as-q dd { color:#1F2937; }
+      html.theme-a .as-q dd.blk { color:#B45309; }
+      html.theme-a .as-sol { background:#F0FDF4; border:1px solid #BBF7D0; color:#1F2937; }
+      html.theme-a .as-sol .ans { color:#047857; }
+      html.theme-a .as-sol a { color:#047857; }
+      html.theme-a .as-sol .none { color:#B45309; }
+      html.theme-a .as-sol .note { color:#6B7280; }
+      html.theme-a .kv-admin .as-acts .abtn.amber { background:#fff; color:#B45309; border:1px solid #F0B37E; }
+      html.theme-a .as-ask textarea, html.theme-a .as-admin textarea { background:#FFFFFF; border:1px solid #D1D5DB; color:#1A2332; }
+      html.theme-a .as-ask .row label { color:#374151; }
+      html.theme-a .as-foot { color:#6B7280; }
+      html.theme-a .as-need-item { border-bottom:1px solid #F0F1F4; color:#1F2937; }
+      html.theme-a .as-need-item b { color:#1A2332; }
+      html.theme-a .as-rep h4 { color:#1A2332; }
+      html.theme-a .as-rep .q1 { color:#1F2937; border-bottom:1px solid #F0F1F4; }
+      html.theme-a .as-link { background:#F9FAFB; border:1px solid #E5E7EB; color:#374151; }
+      html.theme-a .as-missing { color:#B45309; }
+      html.theme-a .as-missing.ok { color:#047857; }
+      html.theme-a .ph-st { background:#FFFFFF; border:1px solid #E5E7EB; color:#1F2937; }
+      html.theme-a .ph-st b { color:#1A2332; }
+      html.theme-a .ph-st .c { color:#B45309; }
+      html.theme-a .ph-st.has { border-color:#059669; }
+      html.theme-a .ph-st.has .c { color:#047857; }
+      html.theme-a .ph-st .see { color:#6B7280; }
+      html.theme-a .ph-thumbs { background:#F3F4F6; }
+      html.theme-a .ph-thumbs figure { color:#6B7280; }
+      html.theme-a .ph-thumbs img { border:1px solid #E5E7EB; background:#E5E7EB; }
+      html.theme-a .kva-days label { border:1px solid #D1D5DB; color:#1F2937; }
+      html.theme-a .kva-week div { border:1px solid #E5E7EB; color:#6B7280; }
+      html.theme-a .kva-week div b { color:#1F2937; }
+      html.theme-a .kva-week div.d { color:#047857; }
+      html.theme-a .kva-week div.r { color:#92400E; }
+      html.theme-a .kva-week div.t { outline:2px solid #1A2332; }
+      html.theme-a .kva-plan { border:1px solid #E5E7EB; }
+      html.theme-a .kv-admin .kva-days label:has(input:checked) { color:#fff !important; }
+      html.theme-a .kv-admin .no, html.theme-a .as-admin .no, html.theme-a #prog-admin .no { color:#6B7280; }
+      html.theme-a .kv-stat.fire b { color:#C2410C; }
+      html.theme-a .kv-chip.g { color:#B4480F; }
+      html.theme-a .sa-ai { background:linear-gradient(135deg,#E0591A,#C94A0E); }
+      html.theme-a .sa-ai .k { opacity:1; color:#fff; }
+      html.theme-a .sa-tabbar button { color:#6B7280; }
+      html.theme-a .sa-tabbar button.on { color:#E0591A; }
+      html.theme-a .lfold > .shrink-0 > div.font-black { color:#C2410C !important; }
+      html.theme-a #hero-demo b { color:#C2410C !important; }
+      html.theme-a #wk-classes button span.opacity-70 { opacity:1; }
+      /* ② 첫 화면: 프로그램 소개 · 이용 안내를 제목만 보이게 접어 둔다(누르면 펼쳐진다) */
+      #intro-section, #guide-section { padding-top:56px !important; padding-bottom:56px !important; }
+      .lf-list { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+      .lf-list > * { margin:0 !important; }
+      .lf-list > section { grid-column:1 / -1; margin-bottom:6px !important; }
+      @media (min-width:900px) { .lf-list { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; } }
+      .lfold { flex-direction:row !important; align-items:flex-start; gap:14px !important; padding:14px 16px !important; cursor:pointer; }
+      .lfold > .shrink-0 { display:block !important; }
+      .lfold > .shrink-0 > div { width:44px !important; height:44px !important; font-size:22px !important; border-radius:12px !important; box-shadow:none !important; }
+      .lfold > .flex-grow { min-width:0; }
+      .lfold h3 { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 !important; min-height:24px; font-size:16.5px !important; line-height:1.35 !important; }
+      .lfold h3::after { content:''; flex:none; width:9px; height:9px; margin-right:4px; border-right:2px solid #9AA1AD; border-bottom:2px solid #9AA1AD; transform:rotate(45deg) translateY(-3px); transition:transform .2s; }
+      .lfold.open h3::after { transform:rotate(-135deg) translateY(-2px); }
+      .lfold h3:focus-visible { outline:2px solid #F26A21; outline-offset:4px; border-radius:6px; }
+      .lfold:not(.open) > .flex-grow > :not(h3) { display:none; }
+      .lfold:not(.open) > .flex-grow > p { display:block; margin:3px 22px 0 0 !important; font-size:13px; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:.8; }
+      .lfold.open { cursor:auto; }
+      .lfold.open h3 { cursor:pointer; margin-bottom:10px !important; }
+      .lbig:not(.open) > article, .lbig:not(.open) > .lbig-foot { display:none; }
+      .lbig > p.lbig-lead { margin-bottom:18px !important; }
+      .lbig-more { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px; border:1px solid #F26A21; color:#C2410C; background:#fff; font-size:14px; font-weight:800; }
+      .lbig-more:hover { background:#FFF4EC; }
+      .lbig.open > .lbig-more { margin-bottom:28px; }
+      /* ③ 로그인한 뒤 위 메뉴: 자주 쓰는 것만. 나머지는 [전체 메뉴] 안에 */
+      #nav-all { display:inline-flex; align-items:center; gap:6px; }
+      #nav-all svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+      #main-nav:has(#user-nav.flex) .nav-trim { display:none !important; }
+      /* ④ 관리자 메뉴: 묶음 이름을 늘 보이게(학생 관리 · 수업·과제 · 시험·퀴즈 · 운영 도구) */
+      html #prog-admin nav.admin-nav { align-items:flex-start !important; gap:10px 0; padding:10px 12px 12px; }
+      html #prog-admin .admin-nav-group { flex-direction:column; align-items:flex-start; gap:6px; padding:0 14px; }
+      html #prog-admin .admin-nav-group:first-child { padding-left:4px; }
+      html #prog-admin .admin-nav-title { display:block !important; font-size:11.5px; font-weight:800; letter-spacing:.01em; }
+      html.theme-a #prog-admin .admin-nav-title { color:#6B7280; }
+      @media (max-width:900px) { html #prog-admin .admin-nav-group { padding:0 4px; width:100%; } }
+      /* 학생 명단 위 단추: 하는 일끼리 묶고 색을 맞춘다(빨강은 지우기만) */
+      .ul-tools { display:flex; flex-direction:column; gap:6px; width:100%; }
+      .ul-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+      .ul-row > .lab { flex:none; width:58px; font-size:11.5px; font-weight:800; color:#6B7280; }
+      .ul-btn { display:inline-flex; align-items:center; gap:5px; min-height:32px; padding:5px 12px; border-radius:9px; font-size:12px; font-weight:800; white-space:nowrap; border:1px solid #D5DAE4; background:#fff; color:#374151; transition:background .15s, border-color .15s; }
+      .ul-btn:hover { background:#F3F4F6; border-color:#C3C9D4; }
+      .ul-btn.pri { background:#F26A21; border-color:#F26A21; color:#fff; }
+      .ul-btn.pri:hover { background:#E0591A; border-color:#E0591A; }
+      .ul-btn.danger { color:#B91C1C; border-color:#FECACA; }
+      .ul-btn.danger:hover { background:#FEF2F2; border-color:#FCA5A5; }
+      .ul-subj { display:inline-flex; align-items:center; gap:10px; padding:4px 10px; border:1px solid #E5E7EB; border-radius:9px; background:#F9FAFB; font-size:12px; }
+      html.theme-a .ul-subj label { color:#374151 !important; }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col relative overflow-x-hidden">
 
@@ -2923,9 +3031,9 @@
                 <button id="nav-cur" onclick="scrollToSection('curriculum-section')" class="nav-word nav-marketing hover:text-blue-400 hidden">커리큘럼</button>
                 <button onclick="scrollToSection('intro-section')" class="nav-word nav-marketing hover:text-blue-400">프로그램 소개</button>
                 <button onclick="scrollToSection('guide-section')" class="nav-word nav-marketing hover:text-blue-400">이용 안내</button>
-                <button onclick="openProgram('board'); loadBoard();" class="nav-word hover:text-blue-400">공지사항</button>
-                <button onclick="openProgram('inquiry'); loadInquiries();" class="nav-word hover:text-emerald-400">문의 사항</button>
-                <a href="https://logyedu.com" target="_blank" id="nav-home-link" class="nav-word hover:text-blue-400"><i class="fa-solid fa-arrow-up-right-from-square mr-1 text-xs"></i>로지에듀 홈페이지</a>
+                <button onclick="openProgram('board'); loadBoard();" class="nav-word nav-trim hover:text-blue-400">공지사항</button>
+                <button onclick="openProgram('inquiry'); loadInquiries();" class="nav-word nav-trim hover:text-emerald-400">문의 사항</button>
+                <a href="https://logyedu.com" target="_blank" id="nav-home-link" class="nav-word nav-trim hover:text-blue-400"><i class="fa-solid fa-arrow-up-right-from-square mr-1 text-xs"></i>로지에듀 홈페이지</a>
                 <!-- 💡 2026-12-28 원장님: 재원생만 쓰는 메뉴를 한 묶음으로. 로그인 전에 누르면 로그인 창이 뜬다 -->
                 <span id="nav-member" class="nav-member" role="group" aria-label="재원생 메뉴">
                     <button type="button" class="lead" onclick="goToDashboard()">재원생</button>
@@ -2934,8 +3042,8 @@
                 </span>
                 <span id="nav-student-menu" class="hidden md:flex items-center gap-6 border-l border-gray-700 pl-6">
                     <button onclick="goToDashboard()" class="nav-word nav-dup hover:text-emerald-400">바탕화면</button>
-                    <button onclick="openProgram('quiz-list'); loadStudentQuizzes();" class="nav-word hover:text-orange-400">타임어택 퀴즈</button>
-                    <button onclick="openProgram('kvocab')" class="nav-word hover:text-emerald-400">스마트 어휘</button>
+                    <button onclick="openProgram('quiz-list'); loadStudentQuizzes();" class="nav-word nav-trim hover:text-orange-400">타임어택 퀴즈</button>
+                    <button onclick="openProgram('kvocab')" class="nav-word nav-trim hover:text-emerald-400">스마트 어휘</button>
                     <button onclick="openProgram('vocab-list'); loadStudentVocabTests();" class="retired nav-word hover:text-cyan-400">영어 단어 시험</button>
                     
                     <button onclick="openProgram('lecture'); loadLectures();" class="retired nav-word hover:text-purple-400">수업 영상</button>
@@ -2945,6 +3053,7 @@
                     <button onclick="openProgram('qna'); loadQna();" class="retired nav-word hover:text-rose-400">질문 게시판</button>
                     
                     <button onclick="openProgram('essay')" class="retired nav-word hover:text-pink-400">AI 논술/요약 첨삭</button>
+                    <button type="button" id="nav-all" onclick="saOpenSheet()" class="nav-word hover:text-blue-400" title="퀴즈 · 어휘 · 영상 · 공지 · 문의 등 모든 메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>전체 메뉴</button>
                 </span>
             </div>
             <div class="flex items-center gap-3">
@@ -2976,8 +3085,8 @@
 
         <div id="mobile-menu" class="hidden flex-col bg-[#151922] border-t border-gray-800 text-sm font-bold text-gray-300 shadow-xl">
             <button id="nav-cur-m" onclick="scrollToSection('curriculum-section'); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-blue-400 w-full hidden">커리큘럼</button>
-            <button onclick="scrollToSection('intro-section'); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-blue-400 w-full">프로그램 소개</button>
-            <button onclick="scrollToSection('guide-section'); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-blue-400 w-full">이용 안내</button>
+            <button onclick="scrollToSection('intro-section'); toggleMobileMenu();" class="nav-marketing text-left p-4 border-b border-gray-800 hover:text-blue-400 w-full">프로그램 소개</button>
+            <button onclick="scrollToSection('guide-section'); toggleMobileMenu();" class="nav-marketing text-left p-4 border-b border-gray-800 hover:text-blue-400 w-full">이용 안내</button>
             <button onclick="openProgram('board'); loadBoard(); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-blue-400 w-full">공지사항</button>
             <button onclick="openProgram('inquiry'); loadInquiries(); toggleMobileMenu();" class="text-left p-4 border-b border-gray-800 hover:text-emerald-400 w-full">문의 사항</button>
             <a href="https://logyedu.com" target="_blank" class="p-4 border-b border-gray-800 hover:text-blue-400"><i class="fa-solid fa-globe mr-1"></i>로지에듀 홈페이지</a>
@@ -3005,7 +3114,7 @@
     </nav>
     <!-- 🎨 휴대폰 · 태블릿 아래 메뉴 (학생만, A 시안 2026-12-18) -->
     <nav id="sa-tabbar" class="sa-tabbar" aria-label="학생 메뉴"><button type="button" data-tab="home" onclick="goToDashboard()"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</button><button type="button" data-tab="hw" onclick="openHomeworkTab('class')"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>과제<span id="sa-tab-hw" class="sa-badge" hidden></span></button><button type="button" data-tab="study" onclick="saOpenSheet()"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4z"/><path d="M12 5v16"/></svg>공부</button><button type="button" data-tab="ai" onclick="openProgram('chat'); openChatSubject('korean');"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>AI 국최</button><button type="button" data-tab="me" onclick="openProgram('mypage'); loadMyPage();"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>나</button></nav>
-    <div id="sa-sheet" class="sa-sheet" onclick="if(event.target===this) saCloseSheet()" role="dialog" aria-modal="true" aria-label="전체 메뉴"><div><div class="grab"></div><h3>전체 메뉴</h3><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('class')"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="tx"><span class="k">수업 과제 확인 · 제출 · 종이 OMR</span><span class="n" style="display:block">과제 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('clinic')"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="tx"><span class="k">클리닉 과제 확인 · 제출</span><span class="n" style="display:block">클리닉 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openStepClinic();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 20h5v-4h4v-4h4V8h5"/></svg></span><span class="tx"><span class="k">1단계부터 마지막 단계까지 내 단계대로</span><span class="n" style="display:block">단계 클리닉</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('quiz-list'); loadStudentQuizzes();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span class="tx"><span class="k">제한 시간 안에 풀고 바로 채점</span><span class="n" style="display:block">타임어택 퀴즈</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('kvocab')"><span class="sa-ic"><span style="font-weight:800;font-size:17px">가</span></span><span class="tx"><span class="k">매일 국어 어휘, 틀린 건 다시</span><span class="n" style="display:block">스마트 어휘</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('lecture'); loadLectures();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="tx"><span class="k">수업 영상 · 짧은 영상을 앱에서 바로</span><span class="n" style="display:block">수업 영상</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openMaterials();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="tx"><span class="k">원장님이 올린 수업 자료</span><span class="n" style="display:block">자료실</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openScoreReport();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="tx"><span class="k">과제 · 퀴즈 · 모의고사 점수</span><span class="n" style="display:block">성적 리포트</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('qna'); loadQna();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tx"><span class="k">사진 찍어 묻고 서로 답하기</span><span class="n" style="display:block">질문 게시판</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('counsel'); loadMyCounsel();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="tx"><span class="k">내 성적으로 갈 수 있는 대학</span><span class="n" style="display:block">나의 진학 상담</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); window.open('https://logyedu.com/study','_blank','noopener')"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="tx"><span class="k">logyedu.com 학습실에서 열려요</span><span class="n" style="display:block">AI 논술 · 요약 첨삭</span></span><span class="sa-ic" style="background:none;width:24px;height:24px;color:#A1A6B0"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('mypage'); loadMyPage();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="tx"><span class="k">내 기록 · 틀린 문제 · 오답 점검</span><span class="n" style="display:block">마이페이지</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('board'); loadBoard();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l8 5V5L7 10z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg></span><span class="tx"><span class="k">학원 소식</span><span class="n" style="display:block">공지사항</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('inquiry'); loadInquiries();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="tx"><span class="k">궁금한 점 · 건의</span><span class="n" style="display:block">문의 사항</span></span></button><button type="button" class="close" onclick="saCloseSheet()">닫기</button></div></div>
+    <div id="sa-sheet" class="sa-sheet" onclick="if(event.target===this) saCloseSheet()" role="dialog" aria-modal="true" aria-label="전체 메뉴"><div><div class="grab"></div><h3>전체 메뉴</h3><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('class')"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="tx"><span class="k">수업 과제 확인 · 제출 · 종이 OMR</span><span class="n" style="display:block">과제 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openHomeworkTab('clinic')"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="tx"><span class="k">클리닉 과제 확인 · 제출</span><span class="n" style="display:block">클리닉 제출</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openStepClinic();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 20h5v-4h4v-4h4V8h5"/></svg></span><span class="tx"><span class="k">1단계부터 마지막 단계까지 내 단계대로</span><span class="n" style="display:block">단계 클리닉</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('quiz-list'); loadStudentQuizzes();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span class="tx"><span class="k">제한 시간 안에 풀고 바로 채점</span><span class="n" style="display:block">타임어택 퀴즈</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('kvocab')"><span class="sa-ic"><span style="font-weight:800;font-size:17px">가</span></span><span class="tx"><span class="k">매일 국어 어휘, 틀린 건 다시</span><span class="n" style="display:block">스마트 어휘</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('lecture'); loadLectures();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="tx"><span class="k">수업 영상 · 짧은 영상을 앱에서 바로</span><span class="n" style="display:block">수업 영상</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openMaterials();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="tx"><span class="k">원장님이 올린 수업 자료</span><span class="n" style="display:block">자료실</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openScoreReport();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="tx"><span class="k">과제 · 퀴즈 · 모의고사 점수</span><span class="n" style="display:block">성적 리포트</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('qna'); loadQna();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="tx"><span class="k">사진 찍어 묻고 서로 답하기</span><span class="n" style="display:block">질문 게시판</span></span></button><button type="button" class="sa-t retired" onclick="saCloseSheet(); openProgram('counsel'); loadMyCounsel();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="tx"><span class="k">내 성적으로 갈 수 있는 대학</span><span class="n" style="display:block">나의 진학 상담</span></span></button><button type="button" class="sa-t retired" onclick="saCloseSheet(); window.open('https://logyedu.com/study','_blank','noopener')"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="tx"><span class="k">logyedu.com 학습실에서 열려요</span><span class="n" style="display:block">AI 논술 · 요약 첨삭</span></span><span class="sa-ic" style="background:none;width:24px;height:24px;color:#A1A6B0"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('mypage'); loadMyPage();"><span class="sa-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="tx"><span class="k">내 기록 · 틀린 문제 · 오답 점검</span><span class="n" style="display:block">마이페이지</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('board'); loadBoard();"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l8 5V5L7 10z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg></span><span class="tx"><span class="k">학원 소식</span><span class="n" style="display:block">공지사항</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); openProgram('inquiry'); loadInquiries();"><span class="sa-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="tx"><span class="k">궁금한 점 · 건의</span><span class="n" style="display:block">문의 사항</span></span></button><button type="button" class="sa-t" onclick="saCloseSheet(); window.open('https://logyedu.com','_blank','noopener')"><span class="sa-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg></span><span class="tx"><span class="k">시간표 · 상담 예약 · 학원 소식</span><span class="n" style="display:block">로지에듀 홈페이지</span></span><span class="sa-ic" style="background:none;width:24px;height:24px;color:#A1A6B0"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></button><button type="button" class="close" onclick="saCloseSheet()">닫기</button></div></div>
 
     <div id="land-pop" role="dialog" aria-modal="true" aria-label="안내" onclick="if(event.target===this) landPopClose(false)">
         <div class="card"><div id="land-pop-body" class="body" onclick="landPopOpenNotice()"></div>
@@ -3027,7 +3136,7 @@
                     </p>
                     <p class="hero-sub mt-3 text-[15px] md:text-base leading-relaxed word-break-keep-all opacity-90">
                         24시간 답해주는 AI 국최, 사진 한 장으로 내는 과제와 매일 어휘,<br class="hidden md:block">
-                        그리고 내 성적으로 갈 수 있는 대학까지 — 한곳에서.
+                        그리고 한눈에 보는 성적 리포트까지 — 한곳에서.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mt-8">
                         <button onclick="goToDashboard()" class="hero-cta px-8 py-4 font-bold text-base md:text-lg">
@@ -3178,18 +3287,19 @@
         <div id="curriculum-section" class="cur-wrap hidden"></div>
         <div id="intro-section" class="w-full max-w-5xl mx-auto py-24 text-left border-t border-gray-800">
             <h2 class="text-3xl font-bold text-blue-400 mb-3"><i class="fa-solid fa-circle-info mr-2"></i>프로그램 소개</h2>
-            <p class="text-gray-400 mb-10">로지에듀 AI 스마트 프로그램에서 학생이 할 수 있는 모든 것을 하나씩 자세히 소개합니다. 천천히 스크롤하며 살펴보세요.</p>
-            <div class="space-y-5 md:space-y-6">
+            <p class="text-gray-400 mb-10">로지에듀 AI 스마트 프로그램에서 학생이 할 수 있는 것들입니다. 궁금한 것을 누르면 자세한 설명이 펼쳐집니다.</p>
+            <div class="lf-list">
             <!-- 스마트 상담 시스템 — 학원이 내세우는 것이라 소개 맨 앞에 크게 둔다.
                  성적으로 목표를 세우고, 과목·태도를 뜯어보고, 학생부까지 함께 본다. -->
-            <section id="feature-counsel" class="feature-reveal mb-8 md:mb-10 rounded-3xl border border-blue-800/60 bg-gradient-to-b from-[#161d2b] to-[#12151c] p-6 md:p-10">
+            <section id="feature-counsel" class="feature-reveal lbig mb-8 md:mb-10 rounded-3xl border border-blue-800/60 bg-gradient-to-b from-[#161d2b] to-[#12151c] p-6 md:p-10">
                 <p class="text-[11px] md:text-xs font-black tracking-[0.2em] text-blue-400 mb-2">LOGYEDU COUNSELING</p>
                 <h3 class="text-2xl md:text-4xl font-black text-white leading-snug mb-3">성적표 한 장으로 끝나지 않는<br class="hidden md:block"> 스마트 상담 시스템</h3>
-                <p class="text-gray-400 leading-relaxed mb-8 md:mb-10 max-w-3xl">
+                <p class="lbig-lead text-gray-400 leading-relaxed mb-8 md:mb-10 max-w-3xl">
                     내신과 모의고사를 넣으면 지금 갈 수 있는 대학이 먼저 보입니다.
                     거기서 그치지 않고 과목별로 무엇이 부족한지, 공부하는 태도는 어떤지,
                     학생부는 어떻게 읽히는지까지 함께 봅니다. 상담이 끝나면 다음에 무엇을 할지가 남습니다.
                 </p>
+                <button type="button" class="lbig-more" aria-expanded="false" onclick="landBigToggle(this)"><span>상담이 어떻게 진행되는지 보기</span><i class="fa-solid fa-chevron-down text-xs"></i></button>
 
                 <!-- ① 목표 설정 -->
                 <article class="grid md:grid-cols-2 gap-6 md:gap-10 items-center mb-10 md:mb-14">
@@ -3214,7 +3324,7 @@
                             <div class="rounded-xl bg-[#151922] border border-gray-700 py-3 text-center">
                                 <p class="text-[10px] text-gray-500 mb-1">상향</p><p class="text-2xl font-black text-white">12</p></div>
                             <div class="rounded-xl bg-blue-600 py-3 text-center">
-                                <p class="text-[10px] text-blue-100 mb-1">적정</p><p class="text-2xl font-black text-white">27</p></div>
+                                <p class="text-[10px] mb-1" style="color:#fff">적정</p><p class="text-2xl font-black text-white">27</p></div>
                             <div class="rounded-xl bg-[#151922] border border-gray-700 py-3 text-center">
                                 <p class="text-[10px] text-gray-500 mb-1">안정</p><p class="text-2xl font-black text-white">19</p></div>
                         </div>
@@ -3331,13 +3441,13 @@
                     </figure>
                 </article>
 
-                <div class="mt-8 md:mt-10 pt-6 border-t border-gray-800 flex flex-col sm:flex-row sm:items-center gap-3">
+                <div class="lbig-foot retired mt-8 md:mt-10 pt-6 border-t border-gray-800 flex flex-col sm:flex-row sm:items-center gap-3">
                     <p class="text-sm text-gray-400 flex-grow">상담 결과는 프로그램 안 <b class="text-gray-200">'나의 진학 상담'</b> 에 그대로 남아, 언제든 다시 열어볼 수 있습니다.</p>
                     <button onclick="goToDashboard()" class="shrink-0 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl px-5 py-3 text-sm transition">스마트 학습실에서 보기</button>
                 </div>
             </section>
 
-            <div id="feature-korean" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-korean" class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">🤖</div>
                 </div>
@@ -3351,7 +3461,7 @@
                     </ul>
                 </div>
             </div>
-            <div id="feature-quiz" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-quiz" class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">⏱️</div>
                 </div>
@@ -3364,7 +3474,7 @@
                     </ul>
                 </div>
             </div>
-            <div id="feature-wrong" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-wrong" class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">🎯</div>
                 </div>
@@ -3378,7 +3488,7 @@
                     </ul>
                 </div>
             </div>
-            <div id="feature-homework" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-homework" class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">📮</div>
                 </div>
@@ -3392,7 +3502,7 @@
                     </ul>
                 </div>
             </div>
-            <div id="feature-clinic" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-clinic" class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">🩺</div>
                 </div>
@@ -3406,7 +3516,7 @@
                     </ul>
                 </div>
             </div>
-            <div id="feature-kvocab" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-kvocab" class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">📚</div>
                 </div>
@@ -3420,7 +3530,7 @@
                     </ul>
                 </div>
             </div>
-            <div id="feature-lecture" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-lecture" class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">🎬</div>
                 </div>
@@ -3433,7 +3543,7 @@
                     </ul>
                 </div>
             </div>
-            <div id="feature-essay" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-essay" class="feature-reveal lfold retired bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">✍️</div>
                 </div>
@@ -3446,7 +3556,7 @@
                     </ul>
                 </div>
             </div>
-            <div id="feature-qna" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-qna" class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">🙋</div>
                 </div>
@@ -3460,7 +3570,7 @@
                     </ul>
                 </div>
             </div>
-            <div id="feature-mypage" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-mypage" class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">📊</div>
                 </div>
@@ -3474,7 +3584,7 @@
                     </ul>
                 </div>
             </div>
-            <div id="feature-counsel-card" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-counsel-card" class="feature-reveal lfold retired bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">🧭</div>
                 </div>
@@ -3487,7 +3597,7 @@
                     </ul>
                 </div>
             </div>
-            <div id="feature-board" class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div id="feature-board" class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0 flex items-center gap-4 md:block">
                     <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-3xl md:text-4xl bg-blue-600 text-white shadow-lg">📢</div>
                 </div>
@@ -3505,9 +3615,9 @@
 
         <div id="guide-section" class="w-full max-w-5xl mx-auto py-24 text-left border-t border-gray-800">
             <h2 class="text-3xl font-bold text-emerald-400 mb-3"><i class="fa-solid fa-book-open mr-2"></i>이용 안내</h2>
-            <p class="text-gray-400 mb-10">실제로 어떻게 사용하는지, 단계별로 자세히 안내해 드립니다.</p>
-            <div class="space-y-5 md:space-y-6">
-            <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <p class="text-gray-400 mb-10">실제로 어떻게 쓰는지 단계별로 안내합니다. 궁금한 것을 누르면 펼쳐집니다.</p>
+            <div class="lf-list">
+            <div class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
                     <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">1</div>
                 </div>
@@ -3516,7 +3626,7 @@
                     <p class="text-gray-300 leading-relaxed">오른쪽 위(휴대폰은 메뉴 아이콘 ☰ 안)의 [로그인] 버튼을 누른 뒤, 원장님께서 등록해 주신 학교 · 학년 · 본명을 정확히 입력하면 들어갑니다. 학교 · 학년 칸을 누르면 등록된 값이 목록으로 뜨니, 골라서 넣으면 오타 없이 입력할 수 있습니다. 명부에 이름이 없거나 정보가 다르면 들어갈 수 없으니, 이때는 원장님께 등록을 부탁해 주세요.</p>
                 </div>
             </div>
-            <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
                     <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">2</div>
                 </div>
@@ -3525,7 +3635,7 @@
                     <p class="text-gray-300 leading-relaxed">로그인한 뒤 바탕화면의 [국최에게 물어보세요]를 누르거나, 휴대폰에서는 아래 메뉴의 [AI 국최]를 누릅니다. 질문을 쓰거나 문제 사진을 첨부(또는 Ctrl+V로 캡처 붙여넣기)해서 보내면 됩니다.</p>
                 </div>
             </div>
-            <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
                     <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">3</div>
                 </div>
@@ -3534,7 +3644,7 @@
                     <p class="text-gray-300 leading-relaxed">바탕화면 바로가기의 [타임어택 퀴즈]에서 응시할 수 있는 퀴즈를 확인하고 들어갑니다. 제한 시간 안에 풀고 제출하면 바로 채점되고, 점수와 문항별 정답률을 볼 수 있습니다.</p>
                 </div>
             </div>
-            <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
                     <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">4</div>
                 </div>
@@ -3543,7 +3653,7 @@
                     <p class="text-gray-300 leading-relaxed">퀴즈 · 과제를 채점받으면 틀린 문항마다 [왜 틀렸나요?]가 나옵니다. '몰라서 찍었어요 · 둘 중에 고민했어요 · 문제를 잘못 봤어요' 중 하나를 고르면 맞춤 처방이 나오고, 요약 해설 · 자세한 해설 · 해설 영상을 볼 수 있습니다.</p>
                 </div>
             </div>
-            <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
                     <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">5</div>
                 </div>
@@ -3552,7 +3662,7 @@
                     <p class="text-gray-300 leading-relaxed">바탕화면의 [과제 제출](휴대폰은 아래 메뉴의 [과제])에서 낼 과제를 고릅니다. 화면 OMR에 답을 칠하거나, 종이 OMR 답안지 · 손글씨 · 스캔본을 사진으로 올립니다. 종이 OMR은 찍은 뒤 화면 OMR에 칠해진 답이 맞는지 확인하고 제출하세요. 문제지에 있는 QR을 휴대폰으로 찍으면 그 과제 화면으로 바로 들어갑니다.</p>
                 </div>
             </div>
-            <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
                     <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">6</div>
                 </div>
@@ -3561,7 +3671,7 @@
                     <p class="text-gray-300 leading-relaxed">원장님이 클리닉 시간을 열면 바탕화면의 '오늘 할 일' 아래에 신청 칸이 나타납니다. 편한 요일 · 시각을 골라 신청하세요. 클리닉에서 받은 과제는 [클리닉 제출]에서 냅니다.</p>
                 </div>
             </div>
-            <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
                     <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">7</div>
                 </div>
@@ -3570,7 +3680,7 @@
                     <p class="text-gray-300 leading-relaxed">[스마트 어휘]에서 [시작]을 누르면 오늘의 새 단어 카드가 나옵니다. 카드를 다 넘기면 퀴즈로 확인합니다. 모르는 단어 옆의 ☆를 누르거나 문제를 풀 때 [잘 모르겠어요]를 켜 두면, 틀린 단어와 함께 [내 단어장]에 모여 다시 연습할 수 있습니다.</p>
                 </div>
             </div>
-            <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div class="feature-reveal lfold retired bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
                     <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">8</div>
                 </div>
@@ -3579,36 +3689,36 @@
                     <p class="text-gray-300 leading-relaxed">로지에듀 홈페이지(logyedu.com) 학습실의 [AI 논술 · 요약 첨삭]에서 논제를 확인하고, 쓴 글(손글씨 사진 또는 PDF)을 올립니다. 잠시 뒤 칭찬할 점과 고칠 점이 담긴 첨삭을 볼 수 있습니다.</p>
                 </div>
             </div>
-            <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">9</div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">8</div>
                 </div>
                 <div class="flex-grow">
-                    <h3 class="text-xl font-bold text-white mb-2">마이페이지 · 진학 상담 보는 방법</h3>
-                    <p class="text-gray-300 leading-relaxed">휴대폰 아래 메뉴의 [나]나 위 메뉴의 [마이페이지]에서 학습 기록 · 성적 · 틀린 문제 · 일정을 봅니다. 진학 상담 결과는 [전체 메뉴] → [나의 진학 상담]에서 볼 수 있습니다.</p>
+                    <h3 class="text-xl font-bold text-white mb-2">마이페이지 보는 방법</h3>
+                    <p class="text-gray-300 leading-relaxed">휴대폰 아래 메뉴의 [나]나 위 메뉴의 [마이페이지]에서 학습 기록 · 성적 · 틀린 문제 · 일정을 봅니다.</p>
                 </div>
             </div>
-            <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">10</div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">9</div>
                 </div>
                 <div class="flex-grow">
                     <h3 class="text-xl font-bold text-white mb-2">공지사항 · 문의사항 이용 방법</h3>
                     <p class="text-gray-300 leading-relaxed">[공지사항]에서 학원의 새 소식을 확인하고, [문의 사항]에서 궁금한 점이나 건의를 자유롭게 남길 수 있습니다. 남긴 문의는 원장님이 확인하고 답해 드립니다.</p>
                 </div>
             </div>
-            <div class="feature-reveal bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div class="feature-reveal lfold bg-[#151922] border border-gray-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">11</div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">10</div>
                 </div>
                 <div class="flex-grow">
                     <h3 class="text-xl font-bold text-white mb-2">휴대폰 · 태블릿에서 이용하기</h3>
                     <p class="text-gray-300 leading-relaxed">휴대폰과 태블릿에서도 똑같이 쓸 수 있습니다. 화면 아래 메뉴(홈 · 과제 · 공부 · AI 국최 · 나)로 바로 옮겨 다니고, 그 밖의 메뉴는 [공부]나 오른쪽 위 ☰ 안에 있습니다. 사진 첨부나 문제 촬영도 그대로 됩니다.</p>
                 </div>
             </div>
-            <div class="feature-reveal bg-[#151922] border border-emerald-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
+            <div class="feature-reveal lfold bg-[#151922] border border-emerald-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8">
                 <div class="shrink-0">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">12</div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center">11</div>
                 </div>
                 <div class="flex-grow">
                     <h3 class="text-xl font-bold text-white mb-2"><i class="fa-solid fa-bell mr-2 text-emerald-400"></i>휴대폰 알림 받는 방법</h3>
@@ -4942,21 +5052,27 @@
                         <div class="col-span-1 lg:col-span-3 bg-[#151922] p-4 rounded h-[600px] flex flex-col">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-gray-700 pb-3">
                                 <h3 class="text-white font-bold"><i class="fa-solid fa-list-check mr-2 text-emerald-400"></i>반별 명단 <span class="text-gray-400 font-normal text-sm">(총 <span id="total-student-count">0</span>명)</span> <span id="push-on-count" class="hidden text-[11px] font-normal bg-emerald-900/40 text-emerald-300 px-2 py-0.5 rounded-full ml-1" title="휴대폰 알림을 켠 학생 수"></span></h3>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <select id="bulk-class" class="p-1.5 bg-gray-800 text-white rounded text-xs border border-gray-600 class-select"><option value="">반 미배정</option></select>
-                                    <button onclick="assignSelectedClass()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 text-xs rounded font-bold transition">선택 학생 반 배정</button>
-                                    <span class="flex items-center gap-2 bg-gray-800 border border-gray-600 rounded px-2 py-1 text-xs">
-                                        <label class="flex items-center gap-1 text-gray-300"><input type="checkbox" class="bulk-subject-cb" value="korean" id="bulk-subject-korean"> 국어</label>
-                                    <label class="flex items-center gap-1 text-gray-300"><input type="checkbox" class="bulk-subject-cb" value="math" id="bulk-subject-math"> 수학</label>
-                                    <label class="flex items-center gap-1 text-gray-300"><input type="checkbox" class="bulk-subject-cb" value="english" id="bulk-subject-english"> 영어</label>
-                                        <button onclick="assignSelectedSubjects()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-2 py-1 rounded font-bold transition">선택 학생 과목 배정</button>
-                                    </span>
-                                    <button onclick="openKakaoNotice()" title="체크한 학생에게 학원 안내 카톡" class="bg-yellow-400 hover:bg-yellow-300 text-gray-900 px-3 py-1.5 text-xs rounded font-black transition"><i class="fa-solid fa-comment mr-1"></i>선택 카톡</button>
-                                    <button onclick="openBoardForSelected()" title="체크한 학생에게만 보이는 공지를 씁니다. 올리면 그 학생들에게 앱 알림과 카톡이 갑니다" class="bg-amber-500 hover:bg-amber-400 text-gray-900 px-3 py-1.5 text-xs rounded font-black transition"><i class="fa-solid fa-bullhorn mr-1"></i>선택 공지</button>
-                                    <button onclick="openHomeworkForSelected()" title="체크한 학생에게만 보이는 과제를 냅니다. 올리면 그 학생들에게만 앱 알림과 카톡이 갑니다" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 text-xs rounded font-black transition"><i class="fa-solid fa-file-pen mr-1"></i>선택 과제</button>
-                                    <button onclick="withdrawSelectedStudents(true)" title="기록은 남기고 로그인 · 과제 · 알림에서 뺍니다. 다시 다니면 되돌릴 수 있어요" class="bg-amber-700 hover:bg-amber-600 text-white px-3 py-1.5 text-xs rounded font-bold transition">선택 퇴원 처리</button>
-                                    <button onclick="withdrawSelectedStudents(false)" title="퇴원생 칸에서 체크한 학생을 다시 다니는 학생으로 되돌립니다" class="bg-gray-600 hover:bg-gray-500 text-white px-3 py-1.5 text-xs rounded font-bold transition">선택 복귀</button>
-                                    <button onclick="deleteSelectedStudents()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 text-xs rounded font-bold transition">선택 삭제</button>
+                                <div class="ul-tools" role="group" aria-label="체크한 학생에게 할 일">
+                                    <div class="ul-row"><span class="lab">배정</span>
+                                        <select id="bulk-class" class="p-1.5 bg-gray-800 text-white rounded text-xs border border-gray-600 class-select"><option value="">반 미배정</option></select>
+                                        <button onclick="assignSelectedClass()" class="ul-btn pri">선택 학생 반 배정</button>
+                                        <span class="ul-subj">
+                                            <label class="flex items-center gap-1 text-gray-300"><input type="checkbox" class="bulk-subject-cb" value="korean" id="bulk-subject-korean"> 국어</label>
+                                            <label class="flex items-center gap-1 text-gray-300"><input type="checkbox" class="bulk-subject-cb" value="math" id="bulk-subject-math"> 수학</label>
+                                            <label class="flex items-center gap-1 text-gray-300"><input type="checkbox" class="bulk-subject-cb" value="english" id="bulk-subject-english"> 영어</label>
+                                        </span>
+                                        <button onclick="assignSelectedSubjects()" class="ul-btn pri">선택 학생 과목 배정</button>
+                                    </div>
+                                    <div class="ul-row"><span class="lab">보내기</span>
+                                        <button onclick="openKakaoNotice()" title="체크한 학생에게 학원 안내 카톡" class="ul-btn"><i class="fa-solid fa-comment"></i>선택 카톡</button>
+                                        <button onclick="openBoardForSelected()" title="체크한 학생에게만 보이는 공지를 씁니다. 올리면 그 학생들에게 앱 알림과 카톡이 갑니다" class="ul-btn"><i class="fa-solid fa-bullhorn"></i>선택 공지</button>
+                                        <button onclick="openHomeworkForSelected()" title="체크한 학생에게만 보이는 과제를 냅니다. 올리면 그 학생들에게만 앱 알림과 카톡이 갑니다" class="ul-btn"><i class="fa-solid fa-file-pen"></i>선택 과제</button>
+                                    </div>
+                                    <div class="ul-row"><span class="lab">명단 정리</span>
+                                        <button onclick="withdrawSelectedStudents(true)" title="기록은 남기고 로그인 · 과제 · 알림에서 뺍니다. 다시 다니면 되돌릴 수 있어요" class="ul-btn">선택 퇴원 처리</button>
+                                        <button onclick="withdrawSelectedStudents(false)" title="퇴원생 칸에서 체크한 학생을 다시 다니는 학생으로 되돌립니다" class="ul-btn">선택 복귀</button>
+                                        <button onclick="deleteSelectedStudents()" class="ul-btn danger">선택 삭제</button>
+                                    </div>
                                 </div>
                             </div>
                             <div id="roster-filters" class="flex flex-col gap-1.5 mb-2 text-xs"></div>
@@ -18137,7 +18253,7 @@ let lavUid = 0;
             const st = document.getElementById('hbv-state'), pv = document.getElementById('hbv-preview');
             if (!st) return;
             document.getElementById('hbv-url').value = v ? v.url : '';
-            st.style.color = v ? '#6ee7b7' : '#9ca3af';
+            st.style.color = v ? '#047857' : '#6b7280';
             st.innerText = v ? (v.youtube_id ? '유튜브 영상이 첫 화면 배경에 나오고 있습니다.' : '영상 파일이 첫 화면 배경에 나오고 있습니다.') + ' 첫 화면에는 1분 안에 바뀝니다.' : '지금은 배경 영상이 없습니다(선생님 그림이 나옵니다).';
             pv.innerHTML = v && v.youtube_id ? `<div style="position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000"><iframe title="배경 영상 미리 보기" src="https://www.youtube.com/embed/${escAttr(v.youtube_id)}?mute=1&rel=0&playsinline=1" allow="encrypted-media" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
                 <p class="text-[11px] text-gray-500 mt-1">여기서 '동영상을 재생할 수 없습니다'가 나오면 유튜브에서 <b>퍼가기 허용</b>이 꺼져 있거나 비공개 영상입니다. (일부 공개는 됩니다)</p>` : '';
@@ -18146,7 +18262,7 @@ let lavUid = 0;
             const st = document.getElementById('hbv-state');
             if (!st) return;
             const r = await adminGet('/api/admin/landing/hero_video');
-            if (!r.ok) { st.style.color = '#fca5a5'; st.innerText = r.message || '불러오지 못했습니다.'; return; }
+            if (!r.ok) { st.style.color = '#b91c1c'; st.innerText = r.message || '불러오지 못했습니다.'; return; }
             showHeroVideoState(r.data.hero_video);
         }
         async function saveHeroVideo(off) {
@@ -18172,7 +18288,7 @@ let lavUid = 0;
             const box = document.getElementById('faq-editor');
             if (!box || !FAQ_EDIT) return;
             const small = 'text-[11px] px-2 py-1 rounded transition font-bold';
-            box.innerHTML = `<p class="text-[11px] mb-2" style="color:${FAQ_SAVED ? '#6ee7b7' : '#fbbf24'}">${FAQ_SAVED ? '원장님이 저장한 질문이 첫 화면에 나오고 있습니다.' : '아직 저장한 적이 없어 기본 질문이 나오고 있습니다. 고친 뒤 저장해 주세요.'}</p>
+            box.innerHTML = `<p class="text-[11px] mb-2" style="color:${FAQ_SAVED ? '#047857' : '#b45309'}">${FAQ_SAVED ? '원장님이 저장한 질문이 첫 화면에 나오고 있습니다.' : '아직 저장한 적이 없어 기본 질문이 나오고 있습니다. 고친 뒤 저장해 주세요.'}</p>
                 ${FAQ_EDIT.map((it, i) => `<div class="bg-gray-800 rounded p-3 mb-2" style="border:1px solid #374151">
                     <div class="flex items-center gap-1 mb-2"><b class="text-sm text-white" style="margin-right:auto">질문 ${i + 1}</b>
                         <button onclick="faqMove(${i}, -1)" ${i ? '' : 'disabled'} class="${small} text-gray-300 bg-gray-700" title="위로">▲</button>
@@ -25981,8 +26097,8 @@ let lavUid = 0;
             const m = MAT_ADMIN.find(x => x.id === MAT_EDIT);
             if (!m) { box.innerHTML = ''; return; }
             box.innerHTML = '<p class="text-[11px] text-gray-400 mb-1">지금 올라가 있는 파일 — 뺄 파일은 [빼기]</p>' + m.files.map((f, i) => { const on = MAT_KEEP.includes(f.url);
-                return `<div style="display:flex;gap:8px;align-items:center;padding:4px 0;font-size:12px;color:${on ? '#e5e7eb' : '#6b7280'}"><span class="truncate" style="flex:1;min-width:0;${on ? '' : 'text-decoration:line-through'}">📄 ${escapeHtml(f.name)}</span>
-                    <button type="button" onclick="toggleMatKeep(${i})" style="flex:none;padding:2px 8px;border-radius:6px;border:1px solid #4b5563;color:${on ? '#fca5a5' : '#93c5fd'};font-size:11px;font-weight:700">${on ? '빼기' : '되돌리기'}</button></div>`; }).join('');
+                return `<div style="display:flex;gap:8px;align-items:center;padding:4px 0;font-size:12px;color:${on ? '#1f2937' : '#9ca3af'}"><span class="truncate" style="flex:1;min-width:0;${on ? '' : 'text-decoration:line-through'}">📄 ${escapeHtml(f.name)}</span>
+                    <button type="button" onclick="toggleMatKeep(${i})" style="flex:none;padding:2px 8px;border-radius:6px;border:1px solid #d1d5db;color:${on ? '#b91c1c' : '#1d4ed8'};font-size:11px;font-weight:700">${on ? '빼기' : '되돌리기'}</button></div>`; }).join('');
         }
         function toggleMatKeep(i) {
             const m = MAT_ADMIN.find(x => x.id === MAT_EDIT); if (!m || !m.files[i]) return;
@@ -26914,10 +27030,12 @@ let lavUid = 0;
             if (d.points >= d.cost) return `장식을 달 수 있어요! · 포인트 ${d.points}점`;
             return `장식 ${d.count}/${d.slots} · ${d.cost - d.points}점 더 모으면 장식 1개`;
         }
+        const XMAS_OFF = true;
         async function loadXmasStrip() {
             const home = document.getElementById('sa-xmas'), strip = document.getElementById('xmas-strip');
             const hide = () => { XM.d = null; if (home) home.innerHTML = ''; if (strip) strip.classList.add('hidden'); };
             if (!currentUser || currentUser.isAdmin) return hide();
+            if (XMAS_OFF) return hide();   // 🧹 2026-12-29 원장님: 크리스마스가 지나 학생 화면에서 내렸다(모은 장식 기록은 그대로 남아 있다)
             const d = await kvApi(`/api/xmas/tree?student_name=${kvName()}`);
             if (!d.success || !d.on) return hide();
             XM.d = d;
@@ -27813,6 +27931,17 @@ let lavUid = 0;
     }
     function saOpenSheet() { const s = document.getElementById('sa-sheet'); if (s) s.classList.add('open'); }
     function saCloseSheet() { const s = document.getElementById('sa-sheet'); if (s) s.classList.remove('open'); }
+    // 🧹 2026-12-29 첫 화면 접기: 프로그램 소개 · 이용 안내는 제목만 보이고, 누르면 펼쳐진다.
+    function landFoldSet(card, on) { card.classList.toggle('open', on); const h = card.querySelector('h3'); if (h) h.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    function landBigToggle(btn) { const box = btn.closest('.lbig'); if (!box) return; const on = box.classList.toggle('open'); btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+        btn.querySelector('span').innerText = on ? '접기' : '상담이 어떻게 진행되는지 보기'; const ic = btn.querySelector('i'); if (ic) ic.className = 'fa-solid fa-chevron-' + (on ? 'up' : 'down') + ' text-xs'; }
+    (function () {
+        document.querySelectorAll('.lfold h3').forEach(h => { h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'false'); });
+        document.addEventListener('click', e => { const card = e.target.closest && e.target.closest('.lfold'); if (!card) return;
+            if (!card.classList.contains('open')) landFoldSet(card, true); else if (e.target.closest('h3')) landFoldSet(card, false); });
+        document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const h = e.target.closest && e.target.closest('.lfold h3'); if (!h) return;
+            e.preventDefault(); const card = h.closest('.lfold'); landFoldSet(card, !card.classList.contains('open')); });
+    })();
 
     // 아래 메뉴: 보여 줄 화면과 불 켤 칸. 채팅 · 시험 보는 화면처럼 아래에 입력칸이 있는 곳에서는 숨긴다.
     const SA_TAB_OF = { 'dashboard': 'home', 'prog-homework': 'hw', 'prog-quiz-list': 'study', 'prog-kvocab': 'study', 'prog-xmas': 'home', 'prog-lecture': 'study', 'prog-materials': 'study', 'prog-stepclinic': 'hw', 'prog-report': 'me',
