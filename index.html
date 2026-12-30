@@ -19649,10 +19649,13 @@ let lavUid = 0;
             const g = n.length >= 3 ? n.slice(-2) : n.slice(1);
             return g + ((g.charCodeAt(g.length - 1) - 0xAC00) % 28 ? '아' : '야');
         }
+        // 💡 2026-12-30 원장님: "워크북 하나하나를 날짜와 마감과 상관없이 그냥 제출할 수 있도록. 아직 날짜가 되지 않았어도 미리."
+        //    워크북은 마감이 지나도 경고 없이 그냥 내고, '기한 후 제출'로 남지도 않는다(서버도 같다 — homework_anytime).
+        const hwAnytime = h => !!h && (!!h.anytime || !!h.workbook || /워크북/.test(`${h.title || ''} ${h.group || ''}`));
         function hwLateInfo(title) {         // 마감이 지난 과제면 {label, again}, 아니면 null
             const h = (STUDENT_HW_LIST || []).find(x => x.title === title);
             const d = h && parseHwDeadline(h.deadline);
-            if (!d || Date.now() <= d.getTime()) return null;
+            if (!d || Date.now() <= d.getTime() || hwAnytime(h)) return null;
             return { label: hwDeadlineLabel(h.deadline), again: !!MY_HW_REPORTS[title] };
         }
         function hwLateWarn(title) {         // Promise<boolean> — true면 그대로 낸다
@@ -19679,11 +19682,14 @@ let lavUid = 0;
         }
 
         // 학생 과제 목록에 붙이는 기한 표시 — 남은 시간에 따라 색이 바뀐다
-        function hwDeadlineChip(dl, submitted) {
+        function hwDeadlineChip(dl, submitted, anytime) {
             const d = parseHwDeadline(dl);
             if (!d) return '';
             const left = d - Date.now();
             const label = hwDeadlineLabel(dl);
+            if (left < 0 && anytime && !submitted) {      // 워크북 — 날짜가 지나도 그냥 낸다
+                return `<span class="hw-anytime text-[11px] text-sky-300"><i class="fa-regular fa-clock mr-1"></i>${label} 분량 · 날짜가 지났어도 그냥 내면 돼요</span>`;
+            }
             if (left < 0) {
                 return submitted ? `<span class="text-[11px] text-gray-500"><i class="fa-regular fa-clock mr-1"></i>마감 ${label}</span>`
                     : `<span class="text-[11px] font-bold text-rose-300 bg-rose-900/40 px-2 py-0.5 rounded-full"><i class="fa-solid fa-clock mr-1"></i>마감 ${label} 지남 · 지금 내면 '기한 후 제출'</span>`;
@@ -19691,13 +19697,14 @@ let lavUid = 0;
             const hours = left / 36e5;
             const rest = hours < 1 ? `${Math.max(1, Math.round(left / 6e4))}분 남음`
                 : hours < 24 ? `${Math.floor(hours)}시간 남음` : `D-${Math.ceil(hours / 24)}`;
-            const tone = submitted ? 'text-gray-400' : (hours < 24 ? 'text-amber-300 font-bold' : 'text-sky-300');
+            const tone = submitted ? 'text-gray-400' : (hours < 24 && !anytime ? 'text-amber-300 font-bold' : 'text-sky-300');
+            if (anytime && !submitted) return `<span class="hw-anytime text-[11px] ${tone}"><i class="fa-regular fa-clock mr-1"></i>${label} 분량 · 미리 내도 돼요</span>`;
             return `<span class="text-[11px] ${tone}"><i class="fa-regular fa-clock mr-1"></i>마감 ${label}${submitted ? '' : ' · ' + rest}</span>`;
         }
 
         // 제출 기록(report)에 붙이는 표시 — 원장님 장부와 학생 화면에서 같이 쓴다
         function hwLateBadge(r) {
-            if (!r) return '';
+            if (!r || /워크북/.test(r.task_name || '')) return '';      // 워크북은 늦음을 따지지 않는다
             if (r.late) return `<span class="text-[10px] font-bold text-rose-200 bg-rose-900/60 px-1.5 py-0.5 rounded-full ml-2" title="마감 ${escAttr(hwDeadlineLabel(r.deadline))} 뒤에 냈습니다">⏰ 기한 후 제출</span>`;
             if (r.late_edit) return `<span class="text-[10px] font-bold text-amber-200 bg-amber-900/50 px-1.5 py-0.5 rounded-full ml-2" title="처음에는 기한 안에 냈고, 마감 뒤에 고쳐 냈습니다">기한 후 수정</span>`;
             return '';
@@ -19798,8 +19805,8 @@ let lavUid = 0;
                             <div class="flex-grow">
                                 <span class="font-bold ${nested ? 'text-base' : 'text-lg'} text-emerald-400 block mb-1">
                                     <span class="text-[10px] px-2 py-0.5 rounded-full mr-2 align-middle ${kindTone}">${kindLabel}</span>
-                                    <i class="fa-solid ${isSubmitted ? 'fa-check' : 'fa-pen-to-square'} mr-2"></i>${escapeHtml(h.title)}${isSubmitted ? hwLateBadge(MY_HW_REPORTS[h.title]) : ''}</span>
-                                ${showDeadline ? `<div class="mb-1">${hwDeadlineChip(h.deadline, isSubmitted)}</div>` : ''}
+                                    <i class="fa-solid ${isSubmitted ? 'fa-check' : 'fa-pen-to-square'} mr-2"></i>${escapeHtml(h.title)}${isSubmitted && !hwAnytime(h) ? hwLateBadge(MY_HW_REPORTS[h.title]) : ''}</span>
+                                ${showDeadline ? `<div class="mb-1">${hwDeadlineChip(h.deadline, isSubmitted, hwAnytime(h))}</div>` : ''}
                                 <span class="text-xs text-gray-400">${isSubmitted
                                     ? (hasOmr ? (() => { const m = MY_HW_REPORTS[h.title] || {}; return `${m.score ? escapeHtml(String(m.score)) + '문항 맞음 · ' : ''}${h.expl_opened ? '해설을 열었어요. [결과 다시보기]에서 번호를 누르면 해설이 나와요.' : h.expl_locked ? `틀린 번호를 보고 고쳐 다시 낼 수 있어요. 해설은 마감(${escapeHtml(hwDeadlineLabel(h.expl_open_at))}) 뒤에 열려요.${h.expl_can_open ? ' 미리 냈으니 지금 열 수도 있어요.' : ''}` : '해설을 보고 틀린 답을 고쳐 다시 낼 수 있어요.'}`; })()
                                               : (h.answer_file_waiting ? `과제를 제출했습니다. 해설 자료는 마감(${escapeHtml(hwDeadlineLabel(h.expl_open_at))}) 뒤에 열려요.` : '과제를 성공적으로 제출했습니다. 해설 자료를 확인하세요.'))
@@ -19842,12 +19849,12 @@ let lavUid = 0;
                                 <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-900/60 text-amber-200"><i class="fa-solid fa-layer-group mr-1"></i>과제 ${n}개</span>
                                 <span class="font-black text-lg text-white">${escapeHtml(h.group)}</span>
                             </div>
-                            ${dl ? `<div class="mb-1">${hwDeadlineChip(dl, sub === n)}</div>` : ''}
+                            ${dl ? `<div class="mb-1">${hwDeadlineChip(dl, sub === n, hwAnytime(h))}</div>` : ''}
                             <div class="flex items-center gap-2 mb-3">
                                 <div class="flex-grow max-w-[220px] h-1.5 bg-gray-700 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${Math.round(sub / n * 100)}%"></div></div>
                                 <span class="text-[11px] ${sub === n ? 'text-emerald-300 font-bold' : 'text-gray-400'}">${sub === n ? '모두 냈어요 👍' : `${n}개 중 ${sub}개 냈어요`}</span>
                             </div>
-                            ${(dl === null && sub < n) ? `<p class="hw-early text-[11px] text-emerald-300 mb-3"><i class="fa-solid fa-forward mr-1"></i>날마다 하나씩 마감이에요. 미리 하고 싶으면 뒤 날짜 것도 지금 풀어서 낼 수 있어요.</p>` : ''}
+                            ${(hwAnytime(h) && sub < n) ? `<p class="hw-early text-[11px] text-emerald-300 mb-3"><i class="fa-solid fa-forward mr-1"></i>워크북은 날짜와 상관없이 하나씩 낼 수 있어요. 뒤 날짜 것을 미리 내도 되고, 날짜가 지난 것도 그냥 내면 돼요.</p>` : (dl === null && sub < n) ? `<p class="hw-early text-[11px] text-emerald-300 mb-3"><i class="fa-solid fa-forward mr-1"></i>날마다 하나씩 마감이에요. 미리 하고 싶으면 뒤 날짜 것도 지금 풀어서 낼 수 있어요.</p>` : ''}
                             <div class="space-y-2">${idx.map(k => itemHtml[k]).join('')}</div>
                         </div>`;
                     });
