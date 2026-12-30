@@ -1655,6 +1655,18 @@
         .scr-alert.k-emo { background: #F26A21; }
         .scr-wait img.emo { width: 44vmin; height: 44vmin; border: 0; border-radius: 0; object-fit: contain; animation: scrBob 3s ease-in-out infinite; }
         .ls-pop img.emo { width: 190px; height: 190px; border: 0; border-radius: 0; object-fit: contain; animation: scrEmoPop .55s cubic-bezier(.3,1.6,.5,1); }
+        /* 마감이 지난 과제를 낼 때 원장님 이모티콘 경고 (2026-12-30) */
+        .hwl-pop { position: fixed; inset: 0; z-index: 9990; display: none; align-items: center; justify-content: center; background: rgba(15,23,42,.6); padding: 18px; }
+        .hwl-pop.on { display: flex; }
+        .hwl-card { width: min(420px, 100%); max-height: 100%; overflow-y: auto; border-radius: 20px; background: #fff; padding: 20px 20px 18px; text-align: center; border-top: 8px solid #F26A21; animation: scrIn .2s ease-out; }
+        .hwl-card img { display: block; margin: 0 auto; width: min(200px, 52vw); height: auto; aspect-ratio: 1; object-fit: contain; animation: scrEmoPop .55s cubic-bezier(.3,1.6,.5,1); }
+        .hwl-card h3 { margin-top: 6px; font-size: 20px; line-height: 1.4; font-weight: 900; color: #1A2332; word-break: keep-all; }
+        .hwl-card .hwl-say { margin-top: 6px; font-size: 20px; line-height: 1.4; font-weight: 900; color: #C2410C; word-break: keep-all; }
+        .hwl-card .hwl-sub { margin-top: 10px; font-size: 13px; line-height: 1.5; font-weight: 600; color: #4B5563; word-break: keep-all; }
+        .hwl-btns { display: flex; gap: 8px; margin-top: 16px; }
+        .hwl-btns button { flex: 1; min-height: 52px; border-radius: 14px; font-size: 16px; font-weight: 900; }
+        .hwl-btns .hwl-no { background: #F26A21; color: #fff; }
+        .hwl-btns .hwl-go { background: #fff; color: #1A2332; border: 2px solid #CBD5E1; }
         .ls-now { position: relative; }
         .ls-emo { position: absolute; top: 8px; right: 8px; width: 60px; height: 60px; object-fit: contain; pointer-events: none; }
         @media (min-width: 600px) { .ls-emo { width: 104px; height: 104px; top: 10px; right: 10px; } .ls-now .ls-title, .ls-now .ls-note { padding: 0 100px; } }
@@ -19578,6 +19590,7 @@ let lavUid = 0;
             const fileInput = document.getElementById('hw-file'); const files = fileInput.files;
             if(files.length === 0) return alert("제출할 파일을 하나 이상 첨부해주세요.");
             if(!currentUser || !currentUser.name) return alert("로그인 정보가 확인되지 않습니다. 다시 로그인 후 시도해주세요.");
+            if (!(await hwLateWarn(t))) return;      // 마감이 지난 과제 — 원장님 이모티콘 경고
             // 💡 2026-12-02 원장님: 답을 올리면 너무 오래 걸린다 — 휴대폰 사진은 한 장에 수 MB 라
             //    그대로 올리면 느렸다. 사진은 긴 쪽 2000px JPEG(글씨는 그대로 읽힘)로 줄여 올리고, 올라가는 %를 보여 준다.
             showLoader("사진을 올리기 좋게 줄이는 중입니다...");
@@ -19623,6 +19636,46 @@ let lavUid = 0;
             const hasTime = /[T ]\d{2}:\d{2}/.test(String(dl));
             const day = `${d.getMonth() + 1}/${d.getDate()}(${'일월화수목금토'[d.getDay()]})`;
             return hasTime ? `${day} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : day;
+        }
+
+        // ── 마감이 지난 과제를 낼 때 원장님 이모티콘 경고 (2026-12-30 원장님) ──
+        //   "이미 낸 과제를 다시 제출할 때는 경고가 나오게. 내 이모티콘이 나와서
+        //    '너는 지금 시간이 지났는데 내는 거야. 성실한 사람이 되자. ○○아.'"
+        //   마감이 지난 과제를 낼 때(처음 내든 다시 내든) 내기 직전에 뜬다. 낼 수는 있다 — '그래도 낼게요'를 누르면 그대로 나간다.
+        //   마감 전에 답을 고쳐 다시 내는 것은 지금처럼 그냥 된다.
+        function hwCallName(name) {          // '김가상' → '가상아' · '이민수' → '민수야' (한글 이름이 아니면 빈 글)
+            const n = String(name || '').trim();
+            if (!/^[가-힣]{2,4}$/.test(n)) return '';
+            const g = n.length >= 3 ? n.slice(-2) : n.slice(1);
+            return g + ((g.charCodeAt(g.length - 1) - 0xAC00) % 28 ? '아' : '야');
+        }
+        function hwLateInfo(title) {         // 마감이 지난 과제면 {label, again}, 아니면 null
+            const h = (STUDENT_HW_LIST || []).find(x => x.title === title);
+            const d = h && parseHwDeadline(h.deadline);
+            if (!d || Date.now() <= d.getTime()) return null;
+            return { label: hwDeadlineLabel(h.deadline), again: !!MY_HW_REPORTS[title] };
+        }
+        function hwLateWarn(title) {         // Promise<boolean> — true면 그대로 낸다
+            const info = (currentUser && !currentUser.isAdmin) ? hwLateInfo(title) : null;
+            const pop = document.getElementById('hw-late-pop');
+            if (!info || !pop) return Promise.resolve(true);
+            const who = hwCallName(currentUser.name);
+            return new Promise(done => {
+                const close = ok => { pop.classList.remove('on'); pop.innerHTML = ''; document.removeEventListener('keydown', onKey); done(ok); };
+                const onKey = e => { if (e.key === 'Escape') close(false); };
+                pop.innerHTML = `<div class="hwl-card">
+                    <img src="${EMO('watching')}" alt="원장님 이모티콘">
+                    <h3 id="hwl-title">너는 지금 시간이 지났는데<br>${info.again ? '다시 ' : ''}내는 거야.</h3>
+                    <p class="hwl-say">성실한 사람이 되자${who ? ', ' + escapeHtml(who) : ''}.</p>
+                    <p class="hwl-sub">마감은 ${escapeHtml(info.label)}까지였어요.${info.again ? ' 이미 낸 과제예요.' : ''}<br>지금 내면 늦게 낸 것으로 선생님 장부에 남아요.</p>
+                    <div class="hwl-btns"><button type="button" class="hwl-go">그래도 낼게요</button><button type="button" class="hwl-no">안 낼래요</button></div></div>`;
+                pop.querySelector('.hwl-go').onclick = () => close(true);
+                pop.querySelector('.hwl-no').onclick = () => close(false);
+                pop.onclick = e => { if (e.target === pop) close(false); };
+                document.addEventListener('keydown', onKey);
+                pop.classList.add('on');
+                try { pop.querySelector('.hwl-no').focus(); } catch (e) {}
+            });
         }
 
         // 학생 과제 목록에 붙이는 기한 표시 — 남은 시간에 따라 색이 바뀐다
@@ -21212,6 +21265,7 @@ let lavUid = 0;
                 if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); } catch (e) {} }
                 return alert('1차를 푸는 데 걸린 시간(분)을 맨 위 칸에 적어 주세요.');
             }
+            if (!(await hwLateWarn(HW_OMR.title))) return;      // 마감이 지난 과제 — 원장님 이모티콘 경고
             showLoader("채점하는 중입니다...");
             const r = await adminPostPublic('/api/homework/omr_submit', {
                 school: currentUser.school, grade: currentUser.grade,
@@ -28100,5 +28154,6 @@ let lavUid = 0;
     </script>
     <div id="ls-screen"></div>
     <div id="ls-pop" class="ls-pop"></div>
+    <div id="hw-late-pop" class="hwl-pop" role="dialog" aria-modal="true" aria-labelledby="hwl-title"></div>
 </body>
 </html>
