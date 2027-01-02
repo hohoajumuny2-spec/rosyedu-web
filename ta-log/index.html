@@ -84,7 +84,18 @@ pre.rep{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
 'use strict';
 const API = 'https://korean-ai-tutor.onrender.com';
 let U = null; try { U = JSON.parse(localStorage.getItem('logyedu_user') || 'null'); } catch (e) {}
-const TOKEN = (U && U.admin_token) || '';
+// 💡 2027-01-02 원장님 요청: 홈페이지(logyedu.com) 관리자 계정으로도 연다.
+//    홈페이지 관리자 메뉴가 '#site=출입증'을 붙여 이 화면을 연다. 출입증은 조교 기록에서만, 12시간만 통한다.
+//    이 탭에만 두고(탭을 닫으면 사라진다) 주소창에서는 바로 지운다. 스마트 로지에듀 로그인(logyedu_user)은 건드리지 않는다.
+const SITE_KEY = 'talog:site';
+(function () {
+  const m = location.hash.match(/^#site=(ts_[0-9a-f]{20,80})$/);
+  if (!m) return;
+  try { sessionStorage.setItem(SITE_KEY, m[1]); } catch (e) {}
+  history.replaceState(null, '', location.pathname + location.search + '#/');
+})();
+let SITE = ''; try { SITE = sessionStorage.getItem(SITE_KEY) || ''; } catch (e) {}
+let TOKEN = SITE || (U && U.admin_token) || '';
 const S = { me: null, opt: null, list: [], cur: null, filter: 'all', jtab: 'time', jf: { scope: '', kind: '', pid: '' }, last: {}, focus: '', sheet: null, busy: false };
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -121,7 +132,7 @@ function draftKey() { return S.sheet && S.sheet.draft ? DKEY + S.sheet.draft : '
 function draftSave() { const k = draftKey(); if (!k) return; const o = {}; $$('#sheet [data-k]').forEach(el => { if (el.value) o[el.dataset.k] = el.value; }); try { Object.keys(o).length ? sessionStorage.setItem(k, JSON.stringify(o)) : sessionStorage.removeItem(k); } catch (e) {} }
 function draftLoad() { const k = draftKey(); if (!k) return; let o = null; try { o = JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) {} if (o) $$('#sheet [data-k]').forEach(el => { if (o[el.dataset.k] != null && !el.value) el.value = o[el.dataset.k]; }); }
 function draftClear() { const k = draftKey(); try { if (k) sessionStorage.removeItem(k); } catch (e) {} }
-function draftWipeAll() { try { Object.keys(sessionStorage).filter(k => k.startsWith('talog:')).forEach(k => sessionStorage.removeItem(k)); } catch (e) {} }
+function draftWipeAll() { try { Object.keys(sessionStorage).filter(k => k.startsWith(DKEY)).forEach(k => sessionStorage.removeItem(k)); } catch (e) {} }
 
 // ── 화면 이동 ──
 function go(h) { if (location.hash === h) route(); else location.hash = h; }
@@ -129,7 +140,13 @@ async function route() {
   closeSheet(true);
   if (!TOKEN) return renderLogin();
   if (!S.me) {
-    const d = await api('GET', '/api/admin/talog/me');
+    let d = await api('GET', '/api/admin/talog/me');
+    if (!d && SITE) {                                       // 홈페이지 출입증이 끝났다 → 지우고, 이 기기의 스마트 로지에듀 로그인이 있으면 그것으로
+      try { sessionStorage.removeItem(SITE_KEY); } catch (e) {}
+      SITE = ''; TOKEN = (U && U.admin_token) || '';
+      if (!TOKEN) return renderLogin(true, true);
+      d = await api('GET', '/api/admin/talog/me');
+    }
     if (!d) return renderLogin(true);
     S.me = d; S.opt = d.options;
     try { if (sessionStorage.getItem('talog:user') !== d.name) { draftWipeAll(); sessionStorage.setItem('talog:user', d.name); } } catch (e) {}
@@ -147,11 +164,12 @@ async function route() {
 }
 window.addEventListener('hashchange', route);
 
-function renderLogin(expired) {
+function renderLogin(expired, fromSite) {
   $('#app').innerHTML = `<div class="wrap"><div class="card" style="margin-top:40px;text-align:center"><h2 style="margin-top:6px">정규수업 조교 기록</h2>
-    <p>${expired ? '로그인이 만료되었거나 이 계정으로는 열 수 없습니다.' : '조교 · 원장님 계정으로 로그인한 뒤에 쓸 수 있습니다.'}</p>
-    <p class="mut">스마트 로지에듀에서 관리자 로그인을 하고 이 화면을 다시 열어 주세요.</p>
-    <p><a class="btn pri" style="display:inline-block;padding:12px 22px;text-decoration:none" href="../">로그인하러 가기</a></p></div></div>`;
+    <p>${fromSite ? '홈페이지에서 연 지 오래되어 연결이 끝났습니다.' : expired ? '로그인이 만료되었거나 이 계정으로는 열 수 없습니다.' : '조교 · 원장님 계정으로 로그인한 뒤에 쓸 수 있습니다.'}</p>
+    <p class="mut">${fromSite ? '홈페이지 관리자 화면의 「조교 기록」 메뉴를 다시 눌러 주세요. 저장한 기록은 그대로 있습니다.' : '홈페이지 관리자 화면의 「조교 기록」 메뉴로 열거나, 스마트 로지에듀에서 관리자 로그인을 하고 이 화면을 다시 열어 주세요.'}</p>
+    <p><a class="btn pri" style="display:inline-block;padding:12px 22px;text-decoration:none" href="https://logyedu.com/admin/ta-log">홈페이지 관리자로 열기</a>
+       <a class="btn line" style="display:inline-block;padding:12px 22px;text-decoration:none" href="../">스마트 로지에듀 로그인</a></p></div></div>`;
 }
 
 // ── 수업 목록 · 수업 열기 ──
@@ -164,7 +182,7 @@ async function renderHome() {
       <div class="btns2"><button class="btn pri" data-a="open" data-id="${esc(s.id)}">${S.me.owner ? '수업 보기' : '기록하기'}</button>
       ${S.me.owner ? `<button class="btn line" data-a="openReport" data-id="${esc(s.id)}">원장 보고</button>` : ''}
       ${S.me.owner && s.demo ? `<button class="btn line" data-a="dropDemo" data-id="${esc(s.id)}">시연 지우기</button>` : ''}</div></div>`;
-  $('#app').innerHTML = `<header class="top"><div class="in"><div class="t1"><b>정규수업 조교 기록</b><span class="sp"></span><span class="pill">${esc(S.me.name)}${S.me.owner ? ' · 원장' : ' · 조교'}</span></div></div></header>
+  $('#app').innerHTML = `<header class="top"><div class="in"><div class="t1"><b>정규수업 조교 기록</b><span class="sp"></span><span class="pill">${esc(S.me.name)}${S.me.owner ? ' · 원장' : ' · 조교'}${SITE ? ' · 홈페이지 계정' : ''}</span></div></div></header>
   <div class="wrap">
     <div class="btns2" style="margin-top:4px"><button class="btn pri" data-a="newSession">+ 수업 열기</button>${S.me.owner ? '<button class="btn line" data-a="makeDemo">시연 수업 만들기 (가상 학생 3명)</button>' : ''}</div>
     <h2>오늘 수업</h2>${S.list.filter(s => s.date === today).map(row).join('') || '<p class="empty">오늘 연 수업이 없습니다.</p>'}
@@ -440,7 +458,8 @@ function sheetActivity(pre) {
 const DET_PH = { '개념 설명': '예) 주장과 근거의 차이', '지문 다시 설명': '예) 독서 12쪽 2문단의 대조 관계', '문제 풀이 도움': '예) 8번 ③의 근거 찾기', '개별 첨삭': '예) 답안에서 빠진 판단 근거 추가', '질문 답변': '무엇을 답했는지', '재풀이 지도': '어떤 문항을 어떻게', '이해 확인': '학생이 무엇을 설명했는지', '기타': '직접 입력' };
 Object.assign(ACT, {
   activity: d => sheetActivity(d && d.pid ? { pid: d.pid } : {}),
-  again() { const last = [...S.cur.events].reverse().find(e => e.type === 'activity'); if (!last) return toast('앞서 적은 활동이 없습니다.', 1); sheetActivity({ scope: last.scope, pids: last.pids, kinds: last.kinds, ref: last.ref }); },   // 대상 · 종류 · 교재만 채운다(설명 내용 · 결과는 복사하지 않는다)
+  again() { const last = S.cur.events.filter(e => e.type === 'activity').sort((x, y) => (x.entered_at || '').localeCompare(y.entered_at || '') || (x.seq || 0) - (y.seq || 0)).pop();   // 본 시각이 아니라 가장 나중에 '입력한' 활동
+    if (!last) return toast('앞서 적은 활동이 없습니다.', 1); sheetActivity({ scope: last.scope, pids: last.pids, kinds: last.kinds, ref: last.ref }); },   // 대상 · 종류 · 교재만 채운다(설명 내용 · 결과는 복사하지 않는다)
   aScope(d) { const v = d.v; $('#a-stu').hidden = v === 'none'; if (v === 'all') $$('[data-g="a-pid"]').forEach(b => b.classList.add('on')); if (v === 'one') { const on = $$('[data-g="a-pid"].on'); on.slice(1).forEach(b => b.classList.remove('on')); } ACT.aLink(); },
   aStu(d, el) { const sc = picked('a-scope')[0]; if (sc === 'one') $$('[data-g="a-pid"]').forEach(b => b.classList.toggle('on', b === el)); else el.classList.toggle('on'); ACT.aLink(); },
   aKinds() { const keep = {}; $$('#a-det input').forEach(i => keep[i.dataset.kind] = i.value); $('#a-det').innerHTML = picked('a-kind').map(k => `<label class="f">${esc(k)} — 무엇을 했는지 짧게</label><input type="text" data-kind="${esc(k)}" value="${esc(keep[k] || '')}" placeholder="${esc(DET_PH[k] || '')}">`).join(''); },
